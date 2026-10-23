@@ -7,11 +7,6 @@ import { authenticate, type AuthenticatedRequest } from '../middleware/auth.midd
 import { requireAdmin } from '../middleware/admin.middleware';
 import { createError } from '../middleware/error.middleware';
 import { configSchema, DEFAULT_CONFIG, getAiConfig, periodStart } from './config';
-import { MAX_CARD_UPLOAD_BYTES } from '../services/card-image.service';
-import {
-  adminList, characterSchema, chooseCharacter, companionsMe, createCharacter, createTopic, deleteCharacter, deleteTopic,
-  reorder, setFavorite, setTopicImage, startTopicSession, topicSchema, updateCharacter, updateTopic,
-} from './companions';
 import { audioMime, consent, deleteSession, getMe, getSession, sendTurn, speechFor, startSession, usageFor } from './service';
 
 const router = Router();
@@ -50,41 +45,8 @@ router.get('/turns/:id/speech', limiter, async (req, res) => {
   res.type(audio.mimeType).send(audio.buffer);
 });
 
-// ─── Topic companions (the app's "Suhbat" tab) ───────────────────────────────
-const idParam = z.string().min(1).max(40);
-router.get('/companions', async (req, res) => { res.json(await companionsMe(uid(req))); });
-router.put('/companions/character', async (req, res) => {
-  const { characterId } = validate(z.object({ characterId: idParam }).strict(), req.body);
-  res.json(await chooseCharacter(uid(req), characterId));
-});
-router.put('/companions/favorites/:topicId', async (req, res) => { res.json(await setFavorite(uid(req), validate(idParam, req.params.topicId), true)); });
-router.delete('/companions/favorites/:topicId', async (req, res) => { res.json(await setFavorite(uid(req), validate(idParam, req.params.topicId), false)); });
-router.post('/companions/sessions', limiter, async (req, res) => {
-  const { topicId } = validate(z.object({ topicId: idParam }).strict(), req.body);
-  res.status(201).json(await startTopicSession(uid(req), topicId));
-});
-
 // Settings, prompt text and credentials are never sent by the student routes.
 router.use('/admin', requireAdmin);
-router.get('/admin/companions', async (_req, res) => { res.json(await adminList()); });
-router.post('/admin/companions/topics', async (req, res) => { res.status(201).json(await createTopic(validate(topicSchema, req.body))); });
-router.put('/admin/companions/topics/:id', async (req, res) => { res.json(await updateTopic(req.params.id, validate(topicSchema, req.body))); });
-router.delete('/admin/companions/topics/:id', async (req, res) => { await deleteTopic(req.params.id); res.json({ ok: true }); });
-const imageUpload = multer({ storage: multer.memoryStorage(), limits: { fileSize: MAX_CARD_UPLOAD_BYTES, files: 1, fields: 0 } }).single('image');
-router.post('/admin/companions/topics/:id/image', (req, res, next) => {
-  imageUpload(req, res, error => error ? next(createError(error instanceof multer.MulterError && error.code === 'LIMIT_FILE_SIZE' ? 'Rasm 10 MB dan oshmasin.' : 'Rasm yuklanmadi.', 400)) : next());
-}, async (req, res) => {
-  if (!req.file?.buffer.length) throw createError('Rasm tanlang.', 400);
-  res.json(await setTopicImage(req.params.id, req.file));
-});
-router.delete('/admin/companions/topics/:id/image', async (req, res) => { res.json(await setTopicImage(req.params.id, null)); });
-router.post('/admin/companions/characters', async (req, res) => { res.status(201).json(await createCharacter(validate(characterSchema, req.body))); });
-router.put('/admin/companions/characters/:id', async (req, res) => { res.json(await updateCharacter(req.params.id, validate(characterSchema, req.body))); });
-router.delete('/admin/companions/characters/:id', async (req, res) => { await deleteCharacter(req.params.id); res.json({ ok: true }); });
-router.put('/admin/companions/order', async (req, res) => {
-  const body = validate(z.object({ model: z.enum(['topics', 'characters']), ids: z.array(idParam).max(500) }).strict(), req.body);
-  await reorder(body.model, body.ids); res.json({ ok: true });
-});
 router.get('/admin/config', async (_req, res) => {
   const key = await prisma.siteConfiguration.findUnique({ where: { key: 'gemini_api_key' } });
   res.json({ config: await getAiConfig(), defaults: DEFAULT_CONFIG, keyConfigured: !!(key?.value.trim() || process.env.GEMINI_API_KEY?.trim()) });

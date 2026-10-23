@@ -11,7 +11,6 @@ import {
   CreditCard,
   Flag,
   AlertTriangle,
-  MessagesSquare,
 } from 'lucide-react';
 
 export const ADMIN_NAV = [
@@ -103,14 +102,6 @@ export const ADMIN_NAV = [
     parent: '/admin/ai',
     description: 'AI sarfi, tokenlar va foydalanuvchi limitlari',
     keywords: 'ai hisobot individual limit token xarajat foydalanish tts',
-  },
-  {
-    href: '/admin/ai-suhbat',
-    label: 'AI suhbatdoshlar',
-    icon: MessagesSquare,
-    group: 'TIZIM',
-    description: 'Ilovadagi «Suhbat» bo‘limi: mavzu kartalari va xarakterlar',
-    keywords: 'ai suhbat mavzu xarakter companion chat karta',
   },
   {
     href: '/admin/errors',

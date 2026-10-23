@@ -63,10 +63,6 @@ function RootNavigator() {
       <Stack.Screen name="(tabs)" />
       <Stack.Screen name="search" options={{ animation: 'fade', animationDuration: 220 }} />
       <Stack.Screen name="chat" />
-      <Stack.Screen name="companion/[id]" />
-      <Stack.Screen name="companion-favorites" />
-      <Stack.Screen name="companion-settings" />
-      <Stack.Screen name="coming-soon" />
       <Stack.Screen name="ai-terms" />
       <Stack.Screen name="change-password" />
       <Stack.Screen name="delete-account" />

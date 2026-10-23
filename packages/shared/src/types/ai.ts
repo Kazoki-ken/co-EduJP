@@ -21,14 +21,3 @@ export interface AiAdminConfig {
   ttsProvider: 'google' | 'edge'; ttsModel: string; ttsPriceIn: number; ttsPriceOut: number;
   personas: (AiPersona & { character: string; uzWords: string; enabled: boolean; ttsVoice: string; ttsStyle: string })[];
 }
-
-/** A conversation card in the app's "Suhbat" tab. */
-export interface AiTopic {
-  id: string; title: string; description: string; imageUrl: string | null; color: string;
-  language: 'ja' | 'uz'; favorite: boolean;
-}
-export interface AiCharacter { id: string; name: string; description: string; color: string }
-export interface AiCompanions {
-  enabled: boolean; premium: boolean; sessionMinutes: number;
-  topics: AiTopic[]; characters: AiCharacter[]; characterId: string | null;
-}
