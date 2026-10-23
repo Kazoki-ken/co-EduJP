@@ -1,0 +1,27 @@
+[Unit]
+Description=VocabJP API
+After=network-online.target postgresql.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=vocabjp
+Group=vocabjp
+WorkingDirectory=/var/www/vocabjp/apps/backend
+EnvironmentFile=/var/www/vocabjp/apps/backend/.env
+ExecStart=/usr/bin/node /var/www/vocabjp/apps/backend/dist/index.js
+Restart=on-failure
+RestartSec=5
+UMask=0027
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+# ProtectSystem=strict makes the disk read-only for the API except these.
+# The course media folder must match COURSE_PRIVATE_MEDIA_ROOT in .env
+# (live server: a drop-in adds it, see /etc/systemd/system/vocabjp-backend.service.d/).
+ReadWritePaths=/var/www/vocabjp/apps/backend/uploads /var/www/vocabjp/private-course-media
+LimitNOFILE=65535
+
+[Install]
+WantedBy=multi-user.target

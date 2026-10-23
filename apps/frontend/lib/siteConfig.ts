@@ -21,6 +21,25 @@ export interface SiteConfig {
   /** 'on' while the site is closed for maintenance. */
   maintenance_mode?: string;
   maintenance_message?: string;
+  /** Telegram account for help, e.g. "@kzk_exe" (admin setting). */
+  support_telegram?: string;
+}
+
+const DEFAULT_SUPPORT_TELEGRAM = 'kzk_exe';
+
+/** "@name", "t.me/name" or "https://t.me/name" → "name". */
+export const telegramHandle = (value?: string | null): string =>
+  (value ?? '').trim().replace(/^https?:\/\//, '').replace(/^t\.me\//, '').replace(/^@/, '').replace(/[^A-Za-z0-9_]/g, '') || DEFAULT_SUPPORT_TELEGRAM;
+
+/** The help Telegram account from the admin settings, with the default until it loads. */
+export function useSupportTelegram(): { handle: string; url: string } {
+  const [handle, setHandle] = useState(DEFAULT_SUPPORT_TELEGRAM);
+  useEffect(() => {
+    let alive = true;
+    loadSiteConfig().then((cfg) => { if (alive) setHandle(telegramHandle(cfg.support_telegram)); });
+    return () => { alive = false; };
+  }, []);
+  return { handle, url: `https://t.me/${handle}` };
 }
 
 export const DEFAULT_MAINTENANCE_MESSAGE =
@@ -102,7 +121,7 @@ export function useMaintenance(): MaintenanceState {
 }
 
 /** The site name, with the product default until the request resolves. */
-export function useSiteName(fallback = 'VocabJP'): string {
+export function useSiteName(fallback = 'KitsuGO'): string {
   const [name, setName] = useState(fallback);
 
   useEffect(() => {

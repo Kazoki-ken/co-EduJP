@@ -22,6 +22,7 @@ const PUBLIC_USER_FIELDS = {
   id: true,
   username: true,
   avatarUrl: true,
+  coverUrl: true,
   createdAt: true,
   tier: true,
   premiumUntil: true,
@@ -213,6 +214,7 @@ export const getPublicProfile = async (username: string, viewerId?: string) => {
       id: user.id,
       username: user.username,
       avatarUrl: user.avatarUrl,
+      coverUrl: user.coverUrl,
       createdAt: user.createdAt,
       isPremium: effectiveTier(user) !== 'FREE',
       streak: user.profile?.streak ?? 0,
@@ -242,7 +244,7 @@ export const getPublicProfile = async (username: string, viewerId?: string) => {
  * The words inside a public topic, so a learner can see what they are about to
  * save. Private topics are reported as missing rather than forbidden.
  */
-export const getPublicTopicWords = async (topicId: string) => {
+export const getPublicTopicWords = async (topicId: string, viewerId?: string) => {
   const topic = await prisma.topic.findFirst({
     where: { id: topicId, isPublic: true },
     include: {
@@ -255,8 +257,14 @@ export const getPublicTopicWords = async (topicId: string) => {
               japaneseWord: true,
               hiragana: true,
               meaning: true,
+              imageUrl: true,
               exampleSentence: true,
               exampleTranslation: true,
+              userProgress: {
+                where: { userId: viewerId ?? '__anonymous__' },
+                select: { level: true, xp: true },
+                take: 1,
+              },
             },
           },
         },
@@ -270,6 +278,13 @@ export const getPublicTopicWords = async (topicId: string) => {
     id: topic.id,
     name: topic.name,
     author: topic.author,
-    words: topic.wordTopics.map((wt) => wt.word),
+    words: topic.wordTopics.map((wordTopic) => {
+      const { userProgress, ...word } = wordTopic.word;
+      return {
+        ...word,
+        learningLevel: userProgress[0]?.level ?? 1,
+        learningXp: userProgress[0]?.xp ?? 0,
+      };
+    }),
   };
 };

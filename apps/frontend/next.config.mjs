@@ -1,5 +1,31 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  distDir: process.env.NEXT_DIST_DIR || '.next',
+  async headers() {
+    return [
+      {
+        source: '/:path*',
+        headers: [
+          {
+            // The parts of a CSP that cannot break the app: no plugins, no
+            // <base> hijacking, no framing by other sites, forms post only
+            // here (or to Google sign-in). Scripts are not restricted yet —
+            // Next's inline scripts would need nonces first.
+            key: 'Content-Security-Policy',
+            value: "object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self' https://accounts.google.com",
+          },
+        ],
+      },
+    ];
+  },
+  async rewrites() {
+    return [
+      {
+        source: '/api/:path*',
+        destination: 'http://localhost:4000/api/:path*',
+      },
+    ];
+  },
   eslint: {
     // Still ignored: the codebase has ~100 `react/no-unescaped-entities`
     // errors (Uzbek apostrophes in JSX text) plus unused imports. They are

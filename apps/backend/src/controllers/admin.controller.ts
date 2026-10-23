@@ -11,6 +11,7 @@ import {
   upsertConfig,
   deleteConfig,
   getPlatformStats,
+  getOnboardingAnalytics,
 } from '../services/admin.service';
 
 // ─── Validation Schemas ───────────────────────────────────────────────────────
@@ -24,7 +25,7 @@ const SetRoleSchema = z.object({
 const ConfigUpsertSchema = z
   .record(z.string().min(1), z.string())
   .refine((obj) => Object.keys(obj).length > 0, {
-    message: 'Must provide at least one key-value pair',
+    message: 'Kamida bitta sozlama yuboring.',
   });
 
 const GlobalUploadQuerySchema = z.object({
@@ -36,7 +37,7 @@ const GlobalUploadQuerySchema = z.object({
 
 const BookUploadBodySchema = z.object({
   bookId: z.string().cuid('Invalid bookId'),
-  topicName: z.string().min(1, 'topicName is required').max(200),
+  topicName: z.string().min(1, 'Mavzu nomi kiritilishi shart.').max(200),
 });
 
 const ListUsersQuerySchema = z.object({
@@ -86,7 +87,7 @@ export const uploadGlobalWords = async (
 
   const result = await bulkUploadWords(buffer, req.user!.id, parsed.data.topicIds);
   res.status(207).json({
-    message: `Bulk upload complete: ${result.created} created, ${result.skipped} skipped, ${result.errors.length} errors.`,
+    message: `Yuklash tugadi: ${result.created} ta qo‘shildi, ${result.skipped} ta o‘tkazib yuborildi, ${result.errors.length} ta xato.`,
     ...result,
   });
 };
@@ -119,7 +120,7 @@ export const uploadBookWords = async (
   const { bookId, topicName } = parsed.data;
   const result = await bulkUploadBookWords(buffer, req.user!.id, bookId, topicName);
   res.status(207).json({
-    message: `Bulk book upload complete: ${result.created} created, ${result.skipped} skipped, ${result.errors.length} errors.`,
+    message: `Yuklash tugadi: ${result.created} ta qo‘shildi, ${result.skipped} ta o‘tkazib yuborildi, ${result.errors.length} ta xato.`,
     ...result,
   });
 };
@@ -198,7 +199,7 @@ export const getConfig = async (
  * PUT /api/admin/config
  *
  * Upserts one or more config keys.
- * Body: { "gemini_api_key": "...", "site_name": "..." }
+ * Body: { "site_name": "...", ... } — AI keys live on the AI page instead.
  */
 export const putConfig = async (
   req: AuthenticatedRequest,
@@ -239,4 +240,12 @@ export const getStats = async (
 ): Promise<void> => {
   const stats = await getPlatformStats();
   res.json(stats);
+};
+
+/** GET /api/admin/onboarding-analytics */
+export const getOnboardingAnalyticsReport = async (
+  _req: AuthenticatedRequest,
+  res: Response,
+): Promise<void> => {
+  res.json(await getOnboardingAnalytics());
 };

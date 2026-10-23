@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useSafeTimeout } from '@/hooks/useSafeTimeout';
-import { Volume2, VolumeX } from 'lucide-react';
+import { Volume2, VolumeX, Flame, Eraser } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import {
   GRID,
@@ -365,10 +365,10 @@ export function BlockBlastGame({ session, userId, onComplete }: BlockBlastGamePr
             <div className="flex items-center gap-3 text-xs text-text-muted">
               {combo > 1 && (
                 <span className="font-black text-primary tabular-nums">
-                  🔥 {comboMultiplier(combo).toFixed(1)}x
+                  <Flame size={13} className="inline-block align-[-0.125em]" /> {comboMultiplier(combo).toFixed(1)}x
                 </span>
               )}
-              <span className="tabular-nums">🧹 {lines}</span>
+              <span className="tabular-nums inline-flex items-center gap-1" title="Tozalangan qatorlar"><Eraser size={13} /> {lines}</span>
               <span className={cn('tabular-nums', fillPct > 75 && 'text-danger font-bold')}>
                 {fillPct}%
               </span>

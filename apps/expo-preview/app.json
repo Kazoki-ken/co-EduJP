@@ -1,0 +1,68 @@
+{
+  "expo": {
+    "name": "KitsuGO",
+    "slug": "vocabjp-preview",
+    "owner": "edujp",
+    "scheme": "vocabjp-preview",
+    "version": "1.0.2",
+    "orientation": "portrait",
+    "icon": "./assets/kitsugo-app-icon.png",
+    "userInterfaceStyle": "automatic",
+    "experiments": {
+      "typedRoutes": true
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "uz.edujp.app",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "android": {
+      "package": "uz.edujp.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#82A942",
+        "foregroundImage": "./assets/kitsugo-adaptive-foreground.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "permissions": [
+        "android.permission.MODIFY_AUDIO_SETTINGS"
+      ],
+      "versionCode": 3
+    },
+    "web": {
+      "favicon": "./assets/kitsugo-mark.png"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-status-bar",
+      "expo-secure-store",
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "Sensei AI bilan ovozli suhbatlashish uchun mikrofonga ruxsat bering.",
+          "recordAudioAndroid": true,
+          "enableBackgroundPlayback": false
+        }
+      ],
+      "expo-asset",
+      "expo-font",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Kartochka va profilingiz uchun surat tanlang.",
+          "cameraPermission": false,
+          "microphonePermission": false
+        }
+      ],
+      "expo-image",
+      "expo-iap"
+    ],
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "596be341-a43a-400a-ab51-e4c6408015ad"
+      }
+    }
+  }
+}

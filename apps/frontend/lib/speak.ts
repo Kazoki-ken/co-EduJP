@@ -1,4 +1,4 @@
-const API_BASE = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:4000/api';
+import { API_BASE_URL } from './api';
 
 /** Nanami is the most natural Japanese female neural voice the backend offers. */
 const DEFAULT_VOICE = 'ja-JP-NanamiNeural';
@@ -31,7 +31,7 @@ export async function speak(
 
   try {
     const res = await fetch(
-      `${API_BASE}/tts?text=${encodeURIComponent(text)}&voice=${encodeURIComponent(voice)}`,
+      `${API_BASE_URL}/tts?text=${encodeURIComponent(text)}&voice=${encodeURIComponent(voice)}`,
     );
     if (!res.ok) {
       // A spent daily quota answers 402 here; there is nothing to play, and the

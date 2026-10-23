@@ -6,3 +6,10 @@ allowBuilds:
   '@prisma/engines': true
   esbuild: true
   prisma: true
+
+# Keep package cache on the same disk as this workspace.
+storeDir: .tmp/android-build/pnpm-store
+
+# Link the workspace root instead of recursively copying local build caches.
+overrides:
+  'backend>vocabjp': 'link:.'

@@ -7,8 +7,11 @@ import { listTopics, getTopicsByBook, toggleSaveWord, toggleSaveTopic } from './
  * it". Computing it is the hottest query in the dictionary and is about to be
  * rewritten, so these tests pin the observable behaviour first.
  *
- * They run against the development database and clean up after themselves.
+ * They write to a real database and clean up after themselves, so they run
+ * only on request: RUN_DB_TESTS=1 with DATABASE_URL pointing at a disposable
+ * database — never at production.
  */
+describe.skipIf(process.env.RUN_DB_TESTS !== '1')('saved words and topics on a real database', () => {
 
 let userId: string;
 let otherUserId: string;
@@ -159,4 +162,5 @@ describe('toggleSaveTopic', () => {
     const topics = (await listTopics(undefined, userId)) as { id: string; isSaved: boolean }[];
     expect(find(topics, partialTopicId).isSaved).toBe(false);
   });
+});
 });

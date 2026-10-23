@@ -31,6 +31,8 @@ import { PremiumMark } from '@/components/premium/PremiumBadge';
 import type { CommunityAuthor, Topic } from '@/lib/types';
 import { motion } from 'framer-motion';
 import { cn } from '@/lib/utils';
+import { SectionTour } from '@/components/layout/SectionTour';
+import type { SpotlightStep } from '@/components/layout/SpotlightTour';
 
 type Tab = 'words' | 'topics' | 'books' | 'users';
 
@@ -42,11 +44,29 @@ const TABS: { id: Tab; label: string; icon: LucideIcon }[] = [
 ];
 
 const PLACEHOLDER: Record<Tab, string> = {
-  words: "So'z, hiragana yoki ma'nosini yozing...",
+  words: "So'z, romaji (taberu) yoki ma'nosini yozing...",
   topics: "Mavzu nomi yoki so'z qidiring...",
   books: "Kitob nomi yoki so'z qidiring...",
   users: "Foydalanuvchi nomini yozing...",
 };
+
+const DICTIONARY_TOUR_STEPS: SpotlightStep[] = [
+  {
+    selector: '[data-tour="dictionary-tabs"]',
+    title: 'Kerakli bo‘limni tanlang',
+    description: 'So‘zlar, mavzular, kitoblar yoki boshqa foydalanuvchilar lug‘atini shu yerdan ochasiz.',
+  },
+  {
+    selector: '[data-tour="dictionary-search"]',
+    title: 'So‘zni qidiring',
+    description: 'Yaponcha yozuv, hiragana yoki o‘zbekcha ma’noni kiriting va Enter bosing.',
+  },
+  {
+    selector: '[data-tour="dictionary-actions"]',
+    title: 'Tezkor amal',
+    description: 'Bu joyda tanlangan bo‘limga qarab kengaytirilgan qidiruv yoki barcha materiallarni ochish amali chiqadi.',
+  },
+];
 
 export default function DictionaryPage() {
   const [activeTab, setActiveTab] = useState<Tab>('words');
@@ -59,6 +79,13 @@ export default function DictionaryPage() {
 
   /** One shared search box drives all four tabs — see PLACEHOLDER above. */
   const [searchQuery, setSearchQuery] = useState('');
+
+  /**
+   * On phones, typing only edits the input. The committed query changes after
+   * the learner presses the keyboard's Search/Enter key.
+   */
+  const [submittedQuery, setSubmittedQuery] = useState('');
+  const [isPhone, setIsPhone] = useState(false);
 
   /** Total word count, shown as a hint under the search box. */
   const [wordCount, setWordCount] = useState<number | null>(null);
@@ -83,9 +110,23 @@ export default function DictionaryPage() {
   const inputRef = useRef<HTMLInputElement>(null);
   const resultsRef = useRef<HTMLDivElement>(null);
 
+  const inputQuery = searchQuery.trim();
+  const hasInput = inputQuery.length > 0;
+  const query = (isPhone ? submittedQuery : inputQuery).trim();
+  const isSearching = query.length > 0;
+
   // Pagination for topics
   const [topicPage, setTopicPage] = useState(1);
   const topicsPerPage = 15;
+
+  useEffect(() => {
+    const media = window.matchMedia('(max-width: 639px)');
+    const syncPhoneState = () => setIsPhone(media.matches);
+
+    syncPhoneState();
+    media.addEventListener('change', syncPhoneState);
+    return () => media.removeEventListener('change', syncPhoneState);
+  }, []);
 
   useEffect(() => {
     if (activeTab === 'topics' && topics.length === 0) {
@@ -110,11 +151,11 @@ export default function DictionaryPage() {
   // Reset topic page when search query or active tab changes
   useEffect(() => {
     setTopicPage(1);
-  }, [searchQuery, activeTab]);
+  }, [query, activeTab]);
 
   /**
-   * The user directory searches as you type — it is small and filtered
-   * server-side — but only once something has been typed.
+   * The user directory searches as you type on desktop, while phone searches
+   * wait for an explicit keyboard submit. It is filtered server-side.
    *
    * It used to fire on entering the tab with an empty term, which listed every
    * author before anyone asked for one and shrank the hero on arrival. The
@@ -123,7 +164,7 @@ export default function DictionaryPage() {
   useEffect(() => {
     if (activeTab !== 'users') return;
 
-    const term = searchQuery.trim();
+    const term = query;
     if (!term) {
       setAuthors([]);
       setAuthorsLoading(false);
@@ -144,10 +185,7 @@ export default function DictionaryPage() {
     }, 300);
 
     return () => clearTimeout(timer);
-  }, [activeTab, searchQuery]);
-
-  const query = searchQuery.trim();
-  const isSearching = query.length > 0;
+  }, [activeTab, query]);
 
   /**
    * The hero owns the whole first screen until there is actually something to
@@ -202,6 +240,15 @@ export default function DictionaryPage() {
     { enabled: activeTab === 'words' && wordsQuery !== '' },
   );
 
+  const {
+    words: sampleWords,
+    isLoading: sampleWordsLoading,
+    toggleSave: toggleSaveSampleWord,
+  } = useWords(
+    { page: 1, limit: 3, compact: true },
+    { enabled: isPhone && activeTab === 'words' && wordsQuery === '' },
+  );
+
   /**
    * Runs the word search itself, in place on this page, against the same
    * /api/words endpoint the dedicated /dictionary/words page uses — used by
@@ -209,17 +256,42 @@ export default function DictionaryPage() {
    * empty box (the arrow button is only shown while there is a query anyway).
    */
   const submitWordSearch = () => {
-    if (!query) return;
+    if (!inputQuery) return;
     // On the users tab the directory already filters as you type, so Enter
     // must not yank the learner over to a word search.
     if (activeTab === 'users') return;
 
     setActiveTab('words');
-    setWordsQuery(query);
+    setWordsQuery(inputQuery);
     setWordsPage(1);
     requestAnimationFrame(() =>
       resultsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }),
     );
+  };
+
+  const submitMobileSearch = () => {
+    if (!inputQuery) return;
+
+    setSubmittedQuery(inputQuery);
+    setBrowseAll(false);
+
+    if (activeTab === 'words') {
+      setWordsQuery(inputQuery);
+      setWordsPage(1);
+    }
+
+    requestAnimationFrame(() =>
+      resultsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }),
+    );
+  };
+
+  const submitSearch = () => {
+    if (isPhone) {
+      submitMobileSearch();
+      return;
+    }
+
+    submitWordSearch();
   };
 
   const revealAll = () => {
@@ -231,6 +303,7 @@ export default function DictionaryPage() {
 
   const clearAll = () => {
     setSearchQuery('');
+    setSubmittedQuery('');
     setBrowseAll(false);
     setWordsQuery('');
     setWordsPage(1);
@@ -248,7 +321,8 @@ export default function DictionaryPage() {
   };
 
   return (
-    <div className="page-container pb-16 animate-fade-in">
+    <div className="page-container max-sm:px-0 pb-20 sm:pb-16 animate-fade-in">
+      <SectionTour tourKey="dictionary" steps={DICTIONARY_TOUR_STEPS} />
       {/* ── Hero: fills the first screen until there is something to show ── */}
       {/*
         Deliberately plain CSS rather than framer-motion `layout`: the layout
@@ -268,24 +342,29 @@ export default function DictionaryPage() {
       */}
       <section
         style={{ minHeight: showResults ? undefined : '68vh' }}
-        className="flex flex-col items-center justify-center text-center pt-10 pb-8"
+        className="mobile-dictionary-hero flex flex-col items-start sm:items-center justify-center text-left sm:text-center pt-5 sm:pt-10 pb-6 sm:pb-8"
       >
         {/* Eyebrow */}
-        <div className="flex items-center gap-2 text-primary text-sm font-semibold mb-3">
-          <BookOpen size={15} />
-          <span>{"Lug'at"}</span>
+        <div className="flex items-center gap-2 text-text-primary mb-3">
+          <BookOpen size={15} className="text-primary" />
+          <h2 className="text-[15px] font-extrabold">{"Lug'at"}</h2>
         </div>
 
         {/* Heading + description */}
         <h1
           className={cn(
-            'font-extrabold text-text-primary tracking-tight',
-            showResults ? 'text-3xl' : 'text-4xl sm:text-5xl',
+            'font-extrabold text-text-primary tracking-tight max-sm:text-[26px] max-sm:leading-[1.15]',
+            showResults ? 'sm:text-3xl' : 'sm:text-5xl',
           )}
         >
-          Kutubxona &amp; Mavzular
+          <span className="sm:hidden">
+            Qaysi so‘zni
+            <br />
+            o‘rganamiz?
+          </span>
+          <span className="hidden sm:inline">Lug‘at va mavzular</span>
         </h1>
-        <p className="text-text-secondary mt-3 max-w-xl font-medium">
+        <p className="hidden sm:block text-base text-text-secondary mt-3 max-w-xl font-medium">
           {"Lug'atdagi so'zlarni kitoblar yoki alohida mavzular kesimida o'rganing."}
         </p>
 
@@ -293,13 +372,13 @@ export default function DictionaryPage() {
             So'zlar and Foydalanuvchi share the exact same button markup as
             Mavzular/Kitoblar (including the shared layoutId glow), so all
             four look and behave identically — no separate outline styling. */}
-        <div className="flex flex-wrap items-center justify-center gap-1 bg-surface-2/60 p-1.5 rounded-xl border border-border/40 w-fit relative mt-8">
+        <div data-tour="dictionary-tabs" className="hidden sm:flex items-center justify-center gap-1 bg-surface-2/60 p-1.5 rounded-xl border border-border/40 w-fit relative mt-8">
           {TABS.map(({ id, label, icon: Icon }) => (
             <button
               key={id}
               onClick={() => switchTab(id)}
               className={cn(
-                'relative flex items-center gap-2 px-5 py-2 rounded-lg text-sm font-semibold transition-colors duration-200',
+                'relative flex shrink-0 items-center gap-2 px-5 py-2 rounded-lg text-sm font-semibold transition-colors duration-200',
                 activeTab === id ? 'text-white' : 'text-text-muted hover:text-text-secondary',
               )}
             >
@@ -317,31 +396,35 @@ export default function DictionaryPage() {
         </div>
 
         {/* ── The single search box ──────────────────────────────────── */}
-        <div className="w-full max-w-2xl mt-6">
+        <div className="w-full max-w-2xl mt-4 sm:mt-6">
           <div
+            data-tour="dictionary-search"
             className={cn(
               'group flex items-center gap-3 w-full rounded-2xl border transition-all duration-200',
-              'bg-surface/80 backdrop-blur-md px-5 py-4',
+              'bg-surface/80 backdrop-blur-md px-4 sm:px-5 py-3 sm:py-4',
               'border-border/70 hover:border-primary/40',
               'focus-within:border-primary focus-within:shadow-glow-sm',
+              'max-sm:min-h-11 max-sm:gap-2.5 max-sm:rounded-[14px] max-sm:px-3.5',
+              'max-sm:focus-within:border-primary/50 max-sm:focus-within:shadow-none',
             )}
           >
-            <Search size={20} className="shrink-0 text-text-muted group-focus-within:text-primary transition-colors" />
+            <Search size={18} className="shrink-0 text-text-muted group-focus-within:text-primary transition-colors sm:h-5 sm:w-5" />
 
             <input
               ref={inputRef}
               type="text"
+              enterKeyHint="search"
               autoComplete="off"
-              placeholder={PLACEHOLDER[activeTab]}
+              placeholder={isPhone ? 'So‘z, romaji yoki ma’no' : PLACEHOLDER[activeTab]}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              onKeyDown={(e) => e.key === 'Enter' && submitWordSearch()}
-              className="flex-1 min-w-0 bg-transparent text-base text-text-primary
+              onKeyDown={(e) => e.key === 'Enter' && submitSearch()}
+              className="flex-1 min-w-0 bg-transparent text-[16px] text-text-primary
                          placeholder:text-text-muted outline-none text-left"
             />
 
-            {isSearching ? (
-              <div className="flex items-center gap-1.5 shrink-0">
+            {hasInput ? (
+              <div className="hidden sm:flex items-center gap-1.5 shrink-0">
                 <button
                   onClick={() => setSearchQuery('')}
                   aria-label="Tozalash"
@@ -350,7 +433,7 @@ export default function DictionaryPage() {
                   <X size={16} />
                 </button>
                 <button
-                  onClick={submitWordSearch}
+                  onClick={submitSearch}
                   aria-label="So'zlar ichidan qidirish"
                   className="p-2 rounded-lg bg-primary text-white hover:bg-primary-hover
                              transition-colors active:scale-95"
@@ -366,8 +449,33 @@ export default function DictionaryPage() {
             )}
           </div>
 
+          {/* Mobile: compact section buttons live below the search field. */}
+          <div
+            data-tour="dictionary-tabs"
+            className="mt-3 flex items-center gap-1.5 overflow-x-auto sm:hidden"
+            role="tablist"
+          >
+            {TABS.map(({ id, label }) => (
+              <button
+                key={id}
+                type="button"
+                role="tab"
+                aria-selected={activeTab === id}
+                onClick={() => switchTab(id)}
+                className={cn(
+                  'min-h-8 shrink-0 rounded-[10px] border px-3 py-1.5 text-[11px] font-bold transition-colors',
+                  activeTab === id
+                    ? 'border-primary bg-primary text-white'
+                    : 'border-border bg-surface text-text-secondary',
+                )}
+              >
+                {id === 'users' ? 'Mualliflar' : id === 'words' ? 'So‘zlar' : label}
+              </button>
+            ))}
+          </div>
+
           {/* ── Quick actions (ChatGPT-style rows) ───────────────────── */}
-          <div className="mt-5 flex flex-col items-stretch gap-1">
+          <div data-tour="dictionary-actions" className="mt-5 hidden flex-col items-stretch gap-1 sm:flex">
             {isSearching && activeTab !== 'words' && (
               <button
                 onClick={submitWordSearch}
@@ -408,7 +516,7 @@ export default function DictionaryPage() {
                 <span>
                   {"Kengaytirilgan qidiruv (filtrlar bilan)"}
                   {wordCount !== null && (
-                    <span className="text-text-muted"> · {wordCount.toLocaleString()} ta so'z</span>
+                    <span className="text-text-muted"> · {wordCount.toLocaleString()} ta so‘z</span>
                   )}
                 </span>
               </Link>
@@ -436,6 +544,80 @@ export default function DictionaryPage() {
           </div>
         </div>
       </section>
+
+      {/* A few real database items keep the compact mobile screen useful
+          before the learner submits a search. */}
+      {!showResults && activeTab !== 'users' && (
+        <section className="mt-2 sm:hidden">
+          <h2 className="mb-3 text-[15px] font-bold text-text-primary">
+            {activeTab === 'words'
+              ? 'Namuna so‘zlar'
+              : activeTab === 'topics'
+                ? 'Namuna mavzular'
+                : 'Namuna kitoblar'}
+          </h2>
+
+          {activeTab === 'words' ? (
+            sampleWordsLoading ? (
+              <div className="grid grid-cols-1 gap-2.5">
+                {Array.from({ length: 3 }).map((_, index) => (
+                  <WordResultRowSkeleton key={index} />
+                ))}
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 gap-2.5">
+                {sampleWords.slice(0, 3).map((word) => (
+                  <WordResultRow
+                    key={word.id}
+                    word={word}
+                    isAuthenticated={isAuthenticated}
+                    onToggleSave={toggleSaveSampleWord}
+                  />
+                ))}
+              </div>
+            )
+          ) : activeTab === 'topics' ? (
+            topicsLoading ? (
+              <div className="grid grid-cols-1 gap-2.5">
+                {Array.from({ length: 3 }).map((_, index) => (
+                  <div key={index} className="h-[74px] skeleton rounded-xl" />
+                ))}
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 gap-2.5">
+                {topics
+                  .filter((topic) => topic.bookId === null)
+                  .slice(0, 3)
+                  .map((topic) => (
+                    <TopicCard
+                      key={topic.id}
+                      topic={topic}
+                      bookId={topic.bookId || ''}
+                      isAuthenticated={isAuthenticated}
+                    />
+                  ))}
+              </div>
+            )
+          ) : isLoading ? (
+            <div className="grid grid-cols-1 gap-2.5">
+              {Array.from({ length: 3 }).map((_, index) => (
+                <BookCardSkeleton key={index} />
+              ))}
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 gap-2.5">
+              {books.slice(0, 3).map((book, index) => (
+                <BookCard
+                  key={book.id}
+                  book={book}
+                  index={index}
+                  isAuthenticated={isAuthenticated}
+                />
+              ))}
+            </div>
+          )}
+        </section>
+      )}
 
       {/* ── Error Displays ───────────────────────────────────────────── */}
       {(error || topicsError || wordsError) && (
@@ -508,7 +690,7 @@ export default function DictionaryPage() {
                 </div>
               ) : wordResults.length === 0 ? (
                 <EmptyState
-                  icon="🔍"
+                  icon={Search}
                   message="So'zlar topilmadi"
                   description="Boshqa kalit so'z bilan qayta urinib ko'ring."
                 />
@@ -541,7 +723,7 @@ export default function DictionaryPage() {
               )
             ) : activeTab === 'users' ? (
               authorsError ? (
-                <EmptyState icon="⚠️" message="Xatolik" description={authorsError} />
+                <EmptyState icon={AlertCircle} message="Xatolik" description={authorsError} />
               ) : authorsLoading ? (
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                   {Array.from({ length: 6 }).map((_, i) => (
@@ -550,7 +732,7 @@ export default function DictionaryPage() {
                 </div>
               ) : authors.length === 0 ? (
                 <EmptyState
-                  icon="👤"
+                  icon={User}
                   message="Foydalanuvchi topilmadi"
                   description="Boshqa nom bilan qidirib ko'ring."
                 />
@@ -569,7 +751,7 @@ export default function DictionaryPage() {
                   ))}
                 </div>
               ) : filteredBooks.length === 0 ? (
-                <EmptyState message="Kitoblar topilmadi" />
+                <EmptyState icon={BookOpen} message="Kitoblar topilmadi" />
               ) : (
                 <>
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -596,7 +778,7 @@ export default function DictionaryPage() {
                 ))}
               </div>
             ) : filteredTopics.length === 0 ? (
-              <EmptyState message="Mavzular topilmadi" />
+              <EmptyState icon={Tag} message="Mavzular topilmadi" />
             ) : (
               <>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -642,7 +824,8 @@ function PopularAuthors() {
   useEffect(() => {
     api
       .get<{ data: CommunityAuthor[] }>('/community/users', {
-        params: { sort: 'popular', limit: 6 },
+        // The ten authors whose topics other learners saved most (same as the app).
+        params: { sort: 'popular', limit: 10 },
       })
       .then(({ data }) => setAuthors(data.data))
       .catch(() => {})
@@ -708,17 +891,19 @@ function AuthorCard({ author }: { author: CommunityAuthor }) {
 }
 
 function EmptyState({
-  icon = '📚',
+  icon: Icon = BookOpen,
   message,
   description,
 }: {
-  icon?: string;
+  icon?: LucideIcon;
   message: string;
   description?: string;
 }) {
   return (
     <div className="flex flex-col items-center justify-center py-20 text-center animate-fade-in">
-      <div className="text-5xl mb-4">{icon}</div>
+      <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl border border-primary/20 bg-primary/10 text-primary">
+        <Icon size={27} strokeWidth={1.8} />
+      </div>
       <h3 className="text-xl font-bold text-text-primary mb-2">{message}</h3>
       <p className="text-text-muted max-w-xs">
         {description ?? "Mavzular yoki so'zlar ro'yxati hozircha bo'sh yoki kalit so'zga mos kelmadi."}

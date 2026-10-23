@@ -57,6 +57,7 @@ export interface JlptAttempt {
   maxScore: number | null;
   passed: boolean | null;
   sectionScores: Record<string, { score: number; max: number }> | null;
+  answers?: { questionId: string; chosen: number | null }[];
 }
 
 export interface JlptSetPaper {
@@ -106,8 +107,13 @@ export const saveAnswers = (
     )
     .then((r) => r.data);
 
-export const finishAttempt = (attemptId: string) =>
-  api.post<JlptAttempt>(`/jlpt/attempts/${attemptId}/finish`).then((r) => r.data);
+export const finishAttempt = (
+  attemptId: string,
+  answers: { questionId: string; chosen: number | null }[],
+) =>
+  api
+    .post<JlptAttempt>(`/jlpt/attempts/${attemptId}/finish`, { answers })
+    .then((r) => r.data);
 
 /**
  * Turns a stored media path into one the browser can fetch.

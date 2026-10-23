@@ -44,7 +44,7 @@ export const refreshLimiter = rateLimit({
   max: perEnv(100, 2000),
   standardHeaders: true,
   legacyHeaders: false,
-  message: { error: 'Too many refresh attempts, please sign in again.' },
+  message: { error: 'Juda ko‘p urinish. Qayta kiring.' },
 });
 
 /** Umumiy API uchun yengilroq limit. */

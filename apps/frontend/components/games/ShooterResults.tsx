@@ -1,14 +1,14 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { Home, RotateCcw, Trophy, Zap, Flame, Layers } from 'lucide-react';
+import { Home, RotateCcw, Trophy, Zap, Flame, Layers, Rocket, Orbit, Star, Crosshair, Bomb } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import type { ArcadeStats } from './ShooterCanvas';
 import type { GameResult } from '@/lib/types';
 
 interface ShooterResultsProps {
   stats: ArcadeStats;
-  /** Server response — profile XP/coins. Absent if the submit failed. */
+  /** Server response — profile XP. Absent if the submit failed. */
   result: GameResult | null;
   onPlayAgain: () => void;
   onGoHome: () => void;
@@ -35,7 +35,11 @@ export function ShooterResults({ stats, result, onPlayAgain, onGoHome }: Shooter
           transition={{ type: 'spring', stiffness: 220, damping: 16 }}
           className="text-6xl mb-3"
         >
-          {beatSomething ? '🏆' : stats.level >= 3 ? '🚀' : '🪐'}
+          {beatSomething
+            ? <Trophy size={60} className="mx-auto text-accent" />
+            : stats.level >= 3
+              ? <Rocket size={60} className="mx-auto text-primary" />
+              : <Orbit size={60} className="mx-auto text-primary" />}
         </motion.div>
 
         <h2 className="text-3xl font-extrabold text-text-primary">
@@ -65,7 +69,7 @@ export function ShooterResults({ stats, result, onPlayAgain, onGoHome }: Shooter
         </p>
         {stats.isNewHighScore && (
           <p className="text-xs text-accent font-bold mt-2">
-            ⭐ Avvalgi rekord: {stats.prevHighScore} XP
+            <Star size={12} className="inline-block align-[-0.125em] fill-current" /> Avvalgi rekord: {stats.prevHighScore} XP
           </p>
         )}
       </motion.div>
@@ -96,8 +100,8 @@ export function ShooterResults({ stats, result, onPlayAgain, onGoHome }: Shooter
         className="card-glass p-4 mb-4 grid grid-cols-3 gap-3 text-center"
       >
         <Detail icon={<Flame size={15} className="text-primary" />} label="Eng uzun seriya" value={stats.bestStreak} />
-        <Detail icon={<span className="text-sm">🎯</span>} label="Topilgan" value={stats.correct} />
-        <Detail icon={<span className="text-sm">💥</span>} label="Xato" value={stats.wrong} />
+        <Detail icon={<Crosshair size={14} className="text-success" />} label="Topilgan" value={stats.correct} />
+        <Detail icon={<Bomb size={14} className="text-danger" />} label="Xato" value={stats.wrong} />
       </motion.div>
 
       {/* ── Profile rewards ────────────────────────────────────────────── */}
@@ -110,9 +114,6 @@ export function ShooterResults({ stats, result, onPlayAgain, onGoHome }: Shooter
         >
           <span className="flex items-center gap-1.5 font-bold text-accent">
             <Zap size={15} /> +{result.xpEarned} XP
-          </span>
-          <span className="flex items-center gap-1.5 font-bold text-text-secondary">
-            🪙 +{result.coinsEarned}
           </span>
           <span className="text-xs text-text-muted">hisobingizga</span>
         </motion.div>

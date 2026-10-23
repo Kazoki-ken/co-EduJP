@@ -12,6 +12,7 @@ import {
   putConfig,
   removeConfig,
   getStats,
+  getOnboardingAnalyticsReport,
 } from '../controllers/admin.controller';
 import {
   postGrantPremium,
@@ -21,6 +22,8 @@ import {
   postApprovePayment,
   postRejectPayment,
 } from '../controllers/premium.controller';
+import { getReports, patchReport } from '../controllers/report.controller';
+import { clearResolvedErrors, getErrors, patchError } from '../controllers/error-report.controller';
 
 const router = Router();
 
@@ -156,5 +159,15 @@ router.delete('/config/:key', removeConfig);
  * GET /api/admin/stats — Platform-wide statistics for admin dashboard
  */
 router.get('/stats', getStats);
+
+// ─── Content reports (learners' complaints about public content) ──────────────
+router.get('/reports', getReports);
+router.patch('/reports/:id', patchReport);
+
+// ─── Error reports (crashes from web, app and API) ─────────────────────────────
+router.get('/errors', getErrors);
+router.delete('/errors/resolved', clearResolvedErrors);
+router.patch('/errors/:id', patchError);
+router.get('/onboarding-analytics', getOnboardingAnalyticsReport);
 
 export default router;

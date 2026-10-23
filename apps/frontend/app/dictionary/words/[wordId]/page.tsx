@@ -7,13 +7,12 @@ import {
   AlertCircle, ArrowLeft, Bookmark, BookmarkCheck, ChevronRight,
   Loader2, Volume2,
 } from 'lucide-react';
-import api from '@/lib/api';
+import api, { API_BASE_URL } from '@/lib/api';
 import { cn } from '@/lib/utils';
 import { useAuth } from '@/context/AuthContext';
 import { WordDetail } from '@/components/dictionary/WordDetail';
 import type { Word } from '@/lib/types';
-
-const API_BASE = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:4000/api';
+import { usePremiumSheet } from '@/components/premium/PremiumSheet';
 
 export default function WordPage() {
   const params = useParams();
@@ -47,7 +46,7 @@ export default function WordPage() {
     try {
       const text = word.hiragana || word.japaneseWord;
       const res = await fetch(
-        `${API_BASE}/tts?text=${encodeURIComponent(text)}&voice=ja-JP-NanamiNeural`,
+        `${API_BASE_URL}/tts?text=${encodeURIComponent(text)}&voice=ja-JP-NanamiNeural`,
       );
       if (!res.ok) throw new Error('TTS failed');
       const audioUrl = URL.createObjectURL(await res.blob());
@@ -61,18 +60,20 @@ export default function WordPage() {
     }
   }, [isPlaying, word]);
 
+  const { handlePremiumError } = usePremiumSheet();
   const handleSave = useCallback(async () => {
     if (isSaving || !isAuthenticated || !word) return;
     setIsSaving(true);
     setWord({ ...word, isSaved: !word.isSaved });
     try {
       await api.post(`/words/${word.id}/save`);
-    } catch {
+    } catch (error) {
       setWord({ ...word, isSaved: word.isSaved });
+      handlePremiumError(error, 'library');
     } finally {
       setIsSaving(false);
     }
-  }, [isSaving, isAuthenticated, word]);
+  }, [isSaving, isAuthenticated, word, handlePremiumError]);
 
   if (isLoading) {
     return (

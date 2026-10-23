@@ -32,14 +32,3 @@ export function leagueColor(league: string): string {
   return map[league] ?? 'text-text-secondary';
 }
 
-/** Returns the emoji icon for a league tier. */
-export function leagueIcon(league: string): string {
-  const map: Record<string, string> = {
-    BRONZE:   '🥉',
-    SILVER:   '🥈',
-    GOLD:     '🥇',
-    PLATINUM: '💎',
-    DIAMOND:  '💠',
-  };
-  return map[league] ?? '⭐';
-}

@@ -1,66 +1,68 @@
 'use client';
 
 /**
- * JLPT overview — DESIGN PREVIEW.
+ * JLPT overview.
  *
- * Level picker, the four exam sections, and the list of mock tests inside the
- * selected section. Counts come from lib/jlpt.ts and are illustrative; the
- * only behaviour that is real here is the premium gate, which genuinely sends
- * non-subscribers to /premium.
+ * Level picker, the four exam sections, and the published tests inside the
+ * selected section. Every count and card comes from the API; a section with
+ * nothing published says so instead of showing placeholder tests.
  */
 
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
-import { ArrowRight, Play, Shuffle, Sparkles, Timer, Trophy } from 'lucide-react';
+import { ArrowRight, Clock, Play, Shuffle, Timer, Trophy } from 'lucide-react';
 import { LEVELS, SECTIONS, fullExamMinutes, type LevelId, type Section } from '@/lib/jlpt';
 import { PremiumGateNotice, StartAction } from '@/components/jlpt/StartAction';
 import { cn } from '@/lib/utils';
-import api from '@/lib/api';
+import { nextTest, testsInSection, useJlptLevelTests } from '@/lib/useJlptLevelTests';
+import { usePremiumGate } from '@/components/premium/PremiumSheet';
+import { SectionTour } from '@/components/layout/SectionTour';
+import type { SpotlightStep } from '@/components/layout/SpotlightTour';
 
 const container = { hidden: {}, show: { transition: { staggerChildren: 0.03 } } };
 const item = { hidden: { opacity: 0, y: 8 }, show: { opacity: 1, y: 0 } };
+
+const JLPT_TOUR_STEPS: SpotlightStep[] = [
+  {
+    selector: '[data-tour="jlpt-full-exam"]',
+    title: 'To‘liq sinov imtihoni',
+    description: 'Imtihon sharoitini sinash uchun barcha bo‘limlarni ketma-ket ishlaysiz.',
+  },
+  {
+    selector: '[data-tour="jlpt-levels"]',
+    title: 'Darajangizni tanlang',
+    description: 'Boshlang‘ich N5 dan yuqori N1 gacha kerakli darajani shu yerdan tanlang.',
+  },
+  {
+    selector: '[data-tour="jlpt-sections"]',
+    title: 'Bo‘lim bo‘yicha mashq qiling',
+    description: 'So‘z, grammatika, o‘qish va tinglash savollarini alohida mashq qilishingiz mumkin.',
+  },
+  {
+    selector: '[data-tour="jlpt-random-test"]',
+    title: 'Birinchi testni boshlang',
+    description: 'Tasodifiy test avval tugallanmagan savollarni tanlaydi. Boshlash tugmasini bosish kifoya.',
+  },
+];
 
 export default function JlptPage() {
   const [level, setLevel] = useState<LevelId>('N5');
   const [sectionId, setSectionId] = useState(SECTIONS[0].id);
 
-  // Real tests from the API. The sample counts in lib/jlpt.ts stay as the
-  // fallback for sections nobody has written questions for yet.
-  const [live, setLive] = useState<LiveTest[]>([]);
-  useEffect(() => {
-    let cancelled = false;
-    api
-      .get<{ tests: LiveTest[] }>(`/jlpt/levels/${level}`)
-      .then((r) => !cancelled && setLive(r.data.tests))
-      .catch(() => !cancelled && setLive([]));
-    return () => {
-      cancelled = true;
-    };
-  }, [level]);
+  const { tests: live, loaded } = useJlptLevelTests(level);
 
   const activeLevel = LEVELS.find((l) => l.id === level)!;
   const section = SECTIONS.find((s) => s.id === sectionId)!;
-  const stats = section.byLevel[level];
-  const sectionTests = live.filter(
-    (t) => t.section === SECTION_KEYS[section.id] && t.questionCount > 0,
-  );
+  const sectionTests = testsInSection(live, section.id);
+  const firstTest = nextTest(sectionTests);
+
+  // JLPT is a Premium section: free learners see it behind the paywall.
+  usePremiumGate('jlpt');
 
   return (
     <div className="page-container py-8 animate-fade-in">
-
-      {/* Shown only for sections nobody has written questions for yet — once a
-          section has real tests, saying it is a mock-up would be a lie. */}
-      {sectionTests.length === 0 && (
-        <div className="mb-5 flex items-start gap-2.5 rounded-xl border border-border bg-surface-2/60
-                        px-4 py-3 text-sm text-text-secondary">
-          <Sparkles size={16} className="mt-0.5 shrink-0 text-text-muted" />
-          <p>
-            <span className="font-bold text-text-primary">Namuna ko&rsquo;rinish.</span>{' '}
-            Bu boʻlimga savollar hali qoʻshilmagan — testlar soni namunaviy.
-          </p>
-        </div>
-      )}
+      <SectionTour tourKey="jlpt" steps={JLPT_TOUR_STEPS} completionLabel="Testni tanlash" />
 
       <PremiumGateNotice className="mb-6" />
 
@@ -76,6 +78,7 @@ export default function JlptPage() {
 
       {/* ── Full exam banner ───────────────────────────────────────────── */}
       <Link
+        data-tour="jlpt-full-exam"
         href={`/jlpt/full?level=${level}`}
         className="group mb-8 block rounded-2xl border border-primary/25 bg-primary/[0.07] p-4 sm:p-5
                    transition-colors hover:border-primary/50 hover:bg-primary/[0.1]"
@@ -105,7 +108,7 @@ export default function JlptPage() {
       {/* overflow-x-auto also clips vertically, so the row needs padding for the
           hover lift and the glow to live in — without it the card's top edge is
           shaved off mid-animation. Negative margins keep the layout unchanged. */}
-      <div className="flex gap-2 overflow-x-auto -mx-1 px-1 -mt-3 pt-3 pb-3 mb-5">
+      <div data-tour="jlpt-levels" className="flex gap-2 overflow-x-auto -mx-1 px-1 -mt-3 pt-3 pb-3 mb-5">
         {LEVELS.map((l) => {
           const active = l.id === level;
           return (
@@ -143,7 +146,7 @@ export default function JlptPage() {
       </div>
 
       {/* ── Section tabs ───────────────────────────────────────────────── */}
-      <div className="flex items-center gap-1.5 overflow-x-auto border-b border-border pb-px mb-7">
+      <div data-tour="jlpt-sections" className="flex items-center gap-1.5 overflow-x-auto border-b border-border pb-px mb-7">
         {SECTIONS.map((s) => {
           const active = s.id === sectionId;
           return (
@@ -163,8 +166,7 @@ export default function JlptPage() {
                   active ? 'bg-primary/15 text-primary' : 'bg-surface-2 text-text-muted',
                 )}
               >
-                {live.filter((t) => t.section === SECTION_KEYS[s.id] && t.questionCount > 0)
-                  .length || s.byLevel[level].tests}
+                {testsInSection(live, s.id).length}
               </span>
             </button>
           );
@@ -179,8 +181,7 @@ export default function JlptPage() {
             <span className="text-text-muted font-bold text-lg">{section.jp}</span>
           </h2>
           <p className="text-sm text-text-muted mt-1">
-            {sectionTests.length || stats.tests} ta test · {activeLevel.words}
-            {sectionTests.length === 0 && ' · namunaviy'}
+            {sectionTests.length} ta test · {activeLevel.words}
           </p>
         </div>
         <Link
@@ -193,7 +194,7 @@ export default function JlptPage() {
       </div>
 
       {/* ── Random test ────────────────────────────────────────────────── */}
-      <div className="mb-6 rounded-2xl border border-border bg-surface-2/50 p-4
+      <div data-tour="jlpt-random-test" className="mb-6 rounded-2xl border border-border bg-surface-2/50 p-4
                       flex flex-col sm:flex-row sm:items-center gap-4">
         <div className="w-11 h-11 shrink-0 rounded-xl bg-accent/15 border border-accent/25
                         flex items-center justify-center text-accent">
@@ -205,7 +206,11 @@ export default function JlptPage() {
             Avval tugallanmaganlari, so&rsquo;ng eng eski ishlanganlari
           </p>
         </div>
-        <StartAction full={false} className="shrink-0 py-2.5 px-4" />
+        <StartAction
+          full={false}
+          className="shrink-0 py-2.5 px-4"
+          href={firstTest && `/jlpt/test/${firstTest.id}`}
+        />
       </div>
 
       {/* ── Test grid ──────────────────────────────────────────────────── */}
@@ -216,49 +221,35 @@ export default function JlptPage() {
         animate="show"
         className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4"
       >
-        {sectionTests.length > 0
-          ? sectionTests.map((t) => (
-              <motion.div key={t.id} variants={item}>
-                <TestCard
-                  index={t.number}
-                  level={level}
-                  section={section}
-                  href={`/jlpt/test/${t.id}`}
-                  questionCount={t.questionCount}
-                  best={t.best}
-                />
-              </motion.div>
-            ))
-          : Array.from({ length: stats.tests }, (_, i) => (
-              <motion.div key={i} variants={item}>
-                <TestCard index={i + 1} level={level} section={section} />
-              </motion.div>
-            ))}
+        {sectionTests.map((t) => (
+          <motion.div key={t.id} variants={item}>
+            <TestCard
+              index={t.number}
+              level={level}
+              section={section}
+              href={`/jlpt/test/${t.id}`}
+              questionCount={t.questionCount}
+              best={t.best}
+            />
+          </motion.div>
+        ))}
       </motion.div>
+
+      {loaded && sectionTests.length === 0 && (
+        <div className="flex flex-col items-center gap-2 rounded-2xl border border-dashed border-border
+                        bg-surface-2/40 px-6 py-12 text-center">
+          <Clock size={22} className="text-text-muted" />
+          <p className="font-bold text-text-primary">Bu bo&rsquo;limga testlar hali qo&rsquo;shilmagan</p>
+          <p className="text-sm text-text-muted">
+            {level} · {section.label} testlari tayyor bo&rsquo;lishi bilan shu yerda paydo bo&rsquo;ladi.
+          </p>
+        </div>
+      )}
     </div>
   );
 }
 
 // ─── Test card ────────────────────────────────────────────────────────────────
-
-interface LiveTest {
-  id: string;
-  section: string;
-  number: number;
-  title: string | null;
-  minutes: number;
-  questionCount: number;
-  /** The learner's own best result, once they have sat this test. */
-  best: { score: number; maxScore: number } | null;
-}
-
-/** lib/jlpt.ts ids are lowercase; the API speaks the enum. */
-const SECTION_KEYS: Record<string, string> = {
-  moji: 'MOJI_GOI',
-  bunpou: 'BUNPOU',
-  dokkai: 'DOKKAI',
-  choukai: 'CHOUKAI',
-};
 
 function TestCard({
   index,
@@ -271,13 +262,13 @@ function TestCard({
   index: number;
   level: LevelId;
   section: Section;
-  href?: string;
+  href: string;
   questionCount?: number;
   best?: { score: number; maxScore: number } | null;
 }) {
   return (
     <Link
-      href={href ?? `/jlpt/${section.id}?level=${level}&test=${index}`}
+      href={href}
       className={cn(
         'group card-glass p-4 flex flex-col gap-3 h-full border-border',
         'transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/40',

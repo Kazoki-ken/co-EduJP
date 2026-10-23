@@ -7,39 +7,40 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useAuth } from '@/context/AuthContext';
 import { useGoogleLogin } from '@react-oauth/google';
 import {
-  Mail, Lock, User, ArrowRight, ArrowLeft, Loader2, AlertCircle, Phone, Send,
+  ArrowRight, ArrowLeft, Loader2, AlertCircle, Phone, Send,
   ShieldCheck,
 } from 'lucide-react';
 import SetupProfileModal from '@/components/auth/SetupProfileModal';
 import { OnboardingQuiz } from '@/components/auth/OnboardingQuiz';
-import { cn } from '@/lib/utils';
 import api from '@/lib/api';
+import {
+  clearPendingOnboarding,
+  storePendingOnboarding,
+  syncPendingOnboarding,
+} from '@/lib/onboarding';
+import { BrandMark } from '@/components/ui/BrandMark';
+import { LegalConsent, hasAcceptedLegal } from '@/components/auth/LegalConsent';
 
 const GoogleIcon = () => (
   <svg width="20" height="20" viewBox="0 0 48 48" className="shrink-0" aria-hidden>
-    <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+    <path fill="#ACBE61" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
     <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
-    <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+    <path fill="#A0B54B" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
     <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
   </svg>
 );
-
-type Method = 'PHONE' | 'EMAIL';
 
 // ─── Register Page ────────────────────────────────────────────────────────────
 
 export default function RegisterPage() {
   /**
-   * Two phases: the onboarding questions, then the account form. The questions
-   * are display-only (see OnboardingQuiz) — nothing they answer is sent
-   * anywhere, so the account form below is the first real data collection.
+   * Two phases: onboarding questions, then account creation. The answers wait
+   * in local storage until any of the three signup methods authenticates, then
+   * they are attached to the new profile.
    */
   const [phase, setPhase] = useState<'QUIZ' | 'AUTH'>('QUIZ');
-  const [method, setMethod] = useState<Method>('PHONE');
-
-  const [username, setUsername] = useState('');
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
+  const [privacyAccepted, setPrivacyAccepted] = useState(false);
+  useEffect(() => { if (hasAcceptedLegal()) setPrivacyAccepted(true); }, []);
 
   // Phone form
   const [phone, setPhone] = useState('+998');
@@ -52,7 +53,7 @@ export default function RegisterPage() {
   const [googleLoading, setGoogleLoading] = useState(false);
   const [showModal, setShowModal] = useState(false);
 
-  const { register, googleLogin, needsUsername, setTokensAndUser } = useAuth();
+  const { googleLogin, needsUsername, setTokensAndUser } = useAuth();
   const router = useRouter();
   const prevNeedsUsername = useRef(needsUsername);
   const pollingInterval = useRef<NodeJS.Timeout | null>(null);
@@ -85,7 +86,8 @@ export default function RegisterPage() {
            * that reason. Asking again on the web was the duplicate step.
            */
           setTokensAndUser(res.data.accessToken, res.data.user, false);
-          router.push('/');
+          await syncPendingOnboarding();
+          router.push('/onboarding/first-lesson');
         }
       } catch (err: any) {
         if (err.response?.status === 400 || err.response?.status === 404) {
@@ -100,6 +102,7 @@ export default function RegisterPage() {
 
   const handlePhoneSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!privacyAccepted) return;
     setError('');
     setIsLoading(true);
     try {
@@ -120,22 +123,9 @@ export default function RegisterPage() {
     }
   };
 
-  const handleEmailSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setError('');
-    setIsLoading(true);
-    try {
-      await register(username, email, password);
-      router.push('/');
-    } catch (err: any) {
-      setError(err.response?.data?.error || "Hisob yaratib bo'lmadi. Iltimos, qaytadan urinib ko'ring.");
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
   const handleGoogleLogin = useGoogleLogin({
     onSuccess: async (tokenResponse) => {
+      if (!privacyAccepted) { setGoogleLoading(false); return; }
       setGoogleLoading(true);
       setError('');
       try {
@@ -145,9 +135,12 @@ export default function RegisterPage() {
          * the rest of the signup.
          */
         const isNewUser = await googleLogin(undefined, tokenResponse.access_token);
+        await syncPendingOnboarding();
         if (isNewUser) {
           setShowModal(true);
         } else {
+          // This Google account already existed. First-run teaching belongs to
+          // account creation only, so returning users go straight home.
           router.push('/');
         }
       } catch (err: any) {
@@ -164,7 +157,7 @@ export default function RegisterPage() {
 
   const handleModalClose = () => {
     setShowModal(false);
-    router.push('/');
+    router.push('/onboarding/first-lesson');
   };
 
   // ── Phase 1: onboarding questions ────────────────────────────────────────
@@ -172,8 +165,14 @@ export default function RegisterPage() {
     return (
       <AuthScreen>
         <OnboardingQuiz
-          onFinish={() => setPhase('AUTH')}
-          onSkip={() => setPhase('AUTH')}
+          onFinish={(answers) => {
+            storePendingOnboarding(answers);
+            setPhase('AUTH');
+          }}
+          onSkip={() => {
+            clearPendingOnboarding();
+            setPhase('AUTH');
+          }}
         />
       </AuthScreen>
     );
@@ -192,7 +191,7 @@ export default function RegisterPage() {
           <div className="text-center mb-7">
             <div className="w-14 h-14 bg-primary/15 rounded-2xl flex items-center justify-center
                             mx-auto mb-4 border border-primary/25 shadow-glow-sm">
-              <span className="text-2xl">🎌</span>
+              <BrandMark size={34} />
             </div>
             <h1 className="text-2xl font-black text-text-primary tracking-tight mb-2">
               {'Oxirgi qadam — hisob yaratish'}
@@ -214,12 +213,16 @@ export default function RegisterPage() {
               </motion.div>
             )}
 
+            <div className="mb-5">
+              <LegalConsent id="register-privacy-consent" checked={privacyAccepted} onChange={setPrivacyAccepted} />
+            </div>
+
             {/* Google — the fastest route, so it sits first */}
             <button
               type="button"
               id="google-signup-btn"
               onClick={() => { setGoogleLoading(true); handleGoogleLogin(); }}
-              disabled={googleLoading}
+              disabled={googleLoading || !privacyAccepted}
               className="w-full flex items-center justify-center gap-3 py-3.5 px-5 rounded-xl
                          border border-border bg-surface-2/60 hover:bg-surface-2
                          hover:border-primary/40 transition-all duration-200
@@ -241,31 +244,8 @@ export default function RegisterPage() {
               <div className="flex-1 h-px bg-border" />
             </div>
 
-            {/* Method switch */}
-            <div className="grid grid-cols-2 gap-1 p-1 rounded-xl bg-surface-2/60 border border-border/60 mb-6">
-              {([
-                { id: 'PHONE' as Method, label: 'Telefon', icon: Phone },
-                { id: 'EMAIL' as Method, label: 'Email', icon: Mail },
-              ]).map(({ id, label, icon: Icon }) => (
-                <button
-                  key={id}
-                  type="button"
-                  onClick={() => { setMethod(id); setError(''); }}
-                  className={cn(
-                    'flex items-center justify-center gap-2 py-2.5 rounded-lg text-sm font-bold transition-all',
-                    method === id
-                      ? 'bg-surface text-text-primary shadow-glass border border-border/60'
-                      : 'text-text-muted hover:text-text-secondary',
-                  )}
-                >
-                  <Icon size={15} />
-                  {label}
-                </button>
-              ))}
-            </div>
-
-            {method === 'PHONE' ? (
-              !phoneToken ? (
+            {/* New accounts: phone through the Telegram bot, or Google above. */}
+            {!phoneToken ? (
                 <form onSubmit={handlePhoneSubmit} className="space-y-5">
                   <div className="space-y-1.5">
                     <label className="text-sm font-medium text-text-secondary pl-1">Telefon raqam</label>
@@ -285,13 +265,13 @@ export default function RegisterPage() {
                         on this route, so the web form asks for neither. */}
                     <p className="text-xs text-text-muted pl-1 pt-1 flex items-start gap-1.5">
                       <Send size={12} className="shrink-0 mt-0.5" />
-                      {"Foydalanuvchi nomi va parolni Telegram botning o'zi so'raydi."}
+                      {"Parolni Telegram bot so'raydi, foydalanuvchi nomini esa keyin shu yerda tanlaysiz."}
                     </p>
                   </div>
 
                   <button
                     type="submit"
-                    disabled={isLoading}
+                    disabled={isLoading || !privacyAccepted}
                     className="btn-primary w-full py-3.5 flex items-center justify-center gap-2 group"
                   >
                     {isLoading ? (
@@ -315,7 +295,7 @@ export default function RegisterPage() {
                     {[
                       'Telegram botni oching',
                       "Raqamingizni tasdiqlang",
-                      "Botda username va parol tanlang",
+                      "Botda parol yozing — bot «Tayyor» deganda shu yerga qayting va nom tanlang",
                     ].map((t, i) => (
                       <li key={t} className="flex items-start gap-2.5">
                         <span className="w-5 h-5 rounded-full bg-surface-2 border border-border/60
@@ -351,79 +331,12 @@ export default function RegisterPage() {
                     {"Raqamni o'zgartirish"}
                   </button>
                 </div>
-              )
-            ) : (
-              <form onSubmit={handleEmailSubmit} className="space-y-5">
-                <div className="space-y-1.5">
-                  <label className="text-sm font-medium text-text-secondary pl-1">{'Foydalanuvchi nomi'}</label>
-                  <div className="relative group">
-                    <User className="absolute left-3.5 top-1/2 -translate-y-1/2 text-text-muted group-focus-within:text-primary transition-colors" size={18} />
-                    <input
-                      id="register-username"
-                      type="text"
-                      required
-                      value={username}
-                      onChange={(e) => setUsername(e.target.value)}
-                      className="input-field pl-10 py-3"
-                      placeholder="ninja"
-                    />
-                  </div>
-                </div>
-
-                <div className="space-y-1.5">
-                  <label className="text-sm font-medium text-text-secondary pl-1">Email</label>
-                  <div className="relative group">
-                    <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 text-text-muted group-focus-within:text-primary transition-colors" size={18} />
-                    <input
-                      id="register-email"
-                      type="email"
-                      required
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      className="input-field pl-10 py-3"
-                      placeholder="you@example.com"
-                    />
-                  </div>
-                </div>
-
-                <div className="space-y-1.5">
-                  <label className="text-sm font-medium text-text-secondary pl-1">{'Parol'}</label>
-                  <div className="relative group">
-                    <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 text-text-muted group-focus-within:text-primary transition-colors" size={18} />
-                    <input
-                      id="register-password"
-                      type="password"
-                      required
-                      minLength={6}
-                      value={password}
-                      onChange={(e) => setPassword(e.target.value)}
-                      className="input-field pl-10 py-3"
-                      placeholder="••••••••"
-                    />
-                  </div>
-                </div>
-
-                <button
-                  type="submit"
-                  id="register-submit-btn"
-                  disabled={isLoading}
-                  className="btn-primary w-full py-3.5 flex items-center justify-center gap-2 group"
-                >
-                  {isLoading ? (
-                    <Loader2 className="animate-spin" size={20} />
-                  ) : (
-                    <>
-                      {'Hisob yaratish'}
-                      <ArrowRight size={18} className="group-hover:translate-x-0.5 transition-transform" />
-                    </>
-                  )}
-                </button>
-              </form>
-            )}
+              )}
           </div>
 
           {/* Reassurance + login link */}
           <div className="mt-6 space-y-3 text-center">
+            <p className="text-[11px] text-text-muted">Bir akkauntda bitta faol qurilma ishlaydi. Boshqa qurilmada kirish avvalgisidan chiqaradi.</p>
             <p className="text-[11px] text-text-muted inline-flex items-center gap-1.5">
               <ShieldCheck size={13} />
               {"Karta so'ralmaydi · Takrorlash bepul"}
@@ -465,7 +378,7 @@ function AuthScreen({ children }: { children: React.ReactNode }) {
       </div>
 
       <Link href="/" className="flex items-center gap-2 mb-8 group">
-        <span className="text-xl">🎌</span>
+        <BrandMark size={24} />
         <span className="font-black text-text-primary group-hover:text-primary transition-colors">
           {'Bosh sahifa'}
         </span>

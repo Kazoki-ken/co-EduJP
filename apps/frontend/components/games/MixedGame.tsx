@@ -64,8 +64,8 @@ export function MixedGame({ session, onComplete }: MixedGameProps) {
 
   const handleRoundDone = useCallback(
     (answers: GameAnswer[], wasClean: boolean) => {
-      answersRef.current = [...answersRef.current, ...answers];
-      if (wasClean) setCorrectRounds((n) => n + 1);
+      answersRef.current = [...answersRef.current, ...answers.map(answer => ({ ...answer, roundIndex }))];
+      if (wasClean && rounds[roundIndex]?.kind !== 'MATCH') setCorrectRounds((n) => n + 1);
 
       if (roundIndex + 1 >= rounds.length) {
         onComplete(answersRef.current);
@@ -73,7 +73,7 @@ export function MixedGame({ session, onComplete }: MixedGameProps) {
         setRoundIndex((i) => i + 1);
       }
     },
-    [roundIndex, rounds.length, onComplete],
+    [roundIndex, rounds, onComplete],
   );
 
   if (!round || roundWords.length === 0) return null;

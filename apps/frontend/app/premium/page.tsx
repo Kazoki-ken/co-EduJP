@@ -29,6 +29,10 @@ function LimitValue({ value, suffix }: { value: number | null; suffix?: string }
 }
 
 export default function PremiumPage() {
+  return <div className="premium-original"><PremiumPageContent /></div>;
+}
+
+function PremiumPageContent() {
   const { isAuthenticated, entitlements } = useAuth();
   const [plans, setPlans] = useState<PremiumPlans | null>(null);
   const [isLoading, setIsLoading] = useState(true);
@@ -73,7 +77,7 @@ export default function PremiumPage() {
         </div>
         <h1 className="text-4xl font-extrabold text-text-primary mb-3">Tarifni tanlang</h1>
         <p className="text-text-secondary max-w-lg mx-auto font-medium">
-          {"Takrorlash (SRS) har doim bepul va cheksiz. Premium — ko'proq o'yin, kengroq shaxsiy lug'at va AI suhbatdosh uchun."}
+          {"O'rganish o'yinlari, takrorlash (SRS) va so'zlar talaffuzi har doim bepul va cheksiz. Premium — Blok jumboq, kengroq shaxsiy lug'at va AI suhbatdosh uchun."}
         </p>
       </div>
 
@@ -101,12 +105,10 @@ export default function PremiumPage() {
             </span>
           ) : (
             <span className="text-sm text-text-secondary">
-              {'Bugun: '}
-              <b className="text-text-primary">{entitlements.usage.gamesToday}</b>
-              {free.dailyGames !== null && `/${free.dailyGames}`} o&rsquo;yin ·{' '}
-              <b className="text-text-primary">{entitlements.usage.aiMessagesToday}</b>
-              {free.dailyAiMessages !== null && `/${free.dailyAiMessages}`} AI xabar
-            </span>
+              {'Saqlangan so‘zlar: '}
+              <b className="text-text-primary">{entitlements.usage.savedWords}</b>
+              {free.maxSavedWords !== null && `/${free.maxSavedWords}`}
+             </span>
           )}
         </div>
       )}
@@ -158,18 +160,15 @@ export default function PremiumPage() {
               <Row icon={Sparkles} label="Takrorlash (SRS)">
                 {{ free: <Unlimited />, premium: <Unlimited /> }}
               </Row>
-              <Row icon={Gamepad2} label="Kunlik o'yin">
-                {{
-                  free: <LimitValue value={free.dailyGames} suffix="ta" />,
-                  premium: <LimitValue value={premium.dailyGames} suffix="ta" />,
-                }}
-              </Row>
-              <Row icon={Gamepad2} label="Barcha o'yin turlari">
+              <Row icon={Gamepad2} label="O'rganish o'yinlari (cheksiz)">
                 {{ free: <Yes />, premium: <Yes /> }}
+              </Row>
+              <Row icon={Gamepad2} label="Blok jumboq va Kosmik otishma">
+                {{ free: <No />, premium: <Yes /> }}
               </Row>
               <Row icon={MessageCircle} label="AI suhbatdosh (kuniga)">
                 {{
-                  free: <LimitValue value={free.dailyAiMessages} suffix="ta" />,
+                  free: <No />,
                   premium: <LimitValue value={premium.dailyAiMessages} suffix="ta" />,
                 }}
               </Row>
@@ -191,9 +190,9 @@ export default function PremiumPage() {
                   premium: <LimitValue value={premium.maxSavedWords} suffix="ta" />,
                 }}
               </Row>
-              <Row icon={Volume2} label="Talaffuz (kuniga)">
+              <Row icon={Volume2} label="AI ovozli javob (kuniga)">
                 {{
-                  free: <LimitValue value={free.dailyTts} suffix="ta" />,
+                  free: <No />,
                   premium: <LimitValue value={premium.dailyTts} suffix="ta" />,
                 }}
               </Row>
@@ -203,7 +202,7 @@ export default function PremiumPage() {
                   premium: premium.canShare ? <Yes /> : <No />,
                 }}
               </Row>
-              <Row icon={GraduationCap} label="JLPT sinov imtihonlari" last>
+              <Row icon={GraduationCap} label="JLPT sinov imtihonlari (tez orada)" last>
                 {{ free: <No />, premium: <Yes /> }}
               </Row>
             </tbody>
@@ -327,8 +326,8 @@ function BuyPanel({
                 className={cn(
                   'absolute inset-x-0 top-0 h-1 bg-gradient-to-r transition-opacity',
                   best
-                    ? 'from-accent to-orange-600 opacity-100'
-                    : 'from-primary to-red-700 opacity-40 group-hover:opacity-90',
+                    ? 'from-accent to-premium-orange-600 opacity-100'
+                    : 'from-primary to-premium-red-700 opacity-40 group-hover:opacity-90',
                 )}
               />
 
@@ -503,11 +502,11 @@ function FeatureCarousel({ free, premium }: { free: TierLimits; premium: TierLim
   const cards: ShowcaseCard[] = [
     {
       id: 'jlpt',
-      badge: 'Faqat Premium',
+      badge: 'Tez orada · Premium',
       title: 'JLPT sinov imtihonlari',
       subtitle:
         "Haqiqiy imtihon tuzilishida: to'rt bo'lim, taymer, avtomatik baholash va xatolar ustida ishlash.",
-      band: 'bg-gradient-to-br from-primary via-red-600 to-red-800',
+      band: 'bg-gradient-to-br from-primary via-premium-red-600 to-premium-red-800',
       edge: 'border-primary/35',
       ink: 'text-primary',
       soft: 'border-primary/40 bg-primary/10 hover:border-primary hover:bg-primary/15',
@@ -517,8 +516,8 @@ function FeatureCarousel({ free, premium }: { free: TierLimits; premium: TierLim
       tiles: [
         { top: '文字・語彙', bottom: "Iyerogliflar & So'z", tint: 'from-emerald-500 to-teal-700' },
         { top: '文法', bottom: 'Grammatika', tint: 'from-sky-500 to-indigo-700' },
-        { top: '読解', bottom: "O'qish", tint: 'from-rose-500 to-red-700' },
-        { top: '聴解', bottom: 'Tinglash', tint: 'from-amber-400 to-orange-600' },
+        { top: '読解', bottom: "O'qish", tint: 'from-premium-rose-500 to-premium-red-700' },
+        { top: '聴解', bottom: 'Tinglash', tint: 'from-premium-amber-400 to-premium-orange-600' },
       ],
       points: [
         "Bo'limlarni alohida mashq qilish yoki to'liq imtihon",
@@ -529,10 +528,10 @@ function FeatureCarousel({ free, premium }: { free: TierLimits; premium: TierLim
     },
     {
       id: 'games',
-      badge: `Bepulda kuniga ${free.dailyGames ?? '∞'} ta`,
+      badge: "O'rganish o'yinlari bepul",
       title: "Mashg'ulot va o'yinlar",
       subtitle:
-        "Olti xil o'yin: so'zni tanish, juftlash, yozish va tezlik. Har g'alaba XP va tanga olib keladi.",
+        "Flashcard, test, juftlash, yozish va aralash mashq hammaga cheksiz. Blok jumboq va Kosmik otishma — Premium.",
       band: 'bg-gradient-to-br from-indigo-500 via-violet-600 to-purple-800',
       edge: 'border-violet-500/35',
       ink: 'text-violet-600 dark:text-violet-400',
@@ -547,18 +546,18 @@ function FeatureCarousel({ free, premium }: { free: TierLimits; premium: TierLim
         { top: 'ミックス', bottom: 'Aralash mashq', tint: 'from-indigo-500 to-violet-700' },
       ],
       points: [
-        `Kunlik chek: ${cap(free.dailyGames, 'ta')} → ${cap(premium.dailyGames, 'ta')}`,
-        "Barcha o'yin turlari ikkala tarifda ham ochiq",
+        "O'rganish o'yinlari ikkala tarifda ham cheksiz",
+        'Blok jumboq va Kosmik otishma (tez orada) — Premium',
         'Natijalar SRS takrorlash navbatini yangilaydi',
         'Haftalik reyting va liga uchun XP',
       ],
     },
     {
       id: 'ai',
-      badge: `Bepulda kuniga ${free.dailyAiMessages ?? '∞'} ta xabar`,
+      badge: 'Faqat Premium',
       title: 'AI suhbatdosh',
       subtitle:
-        'Yapon tilida yozishmoq va gapirmoq uchun sabrli suhbatdosh — xatolaringizni tushuntirib boradi.',
+        'Yapon tilida ovozli suhbat uchun sabrli Sensei — xatolaringizni tushuntirib boradi.',
       band: 'bg-gradient-to-br from-teal-500 via-cyan-600 to-blue-800',
       edge: 'border-cyan-500/35',
       ink: 'text-cyan-600 dark:text-cyan-400',
@@ -567,14 +566,14 @@ function FeatureCarousel({ free, premium }: { free: TierLimits; premium: TierLim
       href: '/chat',
       linkLabel: 'Suhbatni ochish',
       tiles: [
-        { top: '会話', bottom: 'Matnli suhbat', tint: 'from-teal-500 to-cyan-700' },
-        { top: '音声', bottom: 'Ovozli javob', tint: 'from-amber-400 to-orange-600' },
-        { top: '先生', bottom: 'Sensei tanlash', tint: 'from-rose-500 to-pink-700' },
+        { top: '会話', bottom: 'Ovozli suhbat', tint: 'from-teal-500 to-cyan-700' },
+        { top: '音声', bottom: 'Ovozli javob', tint: 'from-premium-amber-400 to-premium-orange-600' },
+        { top: '先生', bottom: 'Sensei tanlash', tint: 'from-premium-rose-500 to-premium-pink-700' },
         { top: '訂正', bottom: 'Xatoni tuzatish', tint: 'from-violet-500 to-purple-700' },
       ],
       points: [
-        `Kunlik xabar: ${cap(free.dailyAiMessages, 'ta')} → ${cap(premium.dailyAiMessages, 'ta')}`,
-        `Talaffuz tinglash: ${cap(free.dailyTts, 'ta')} → ${cap(premium.dailyTts, 'ta')}`,
+        `Kuniga ${cap(premium.dailyAiMessages, 'ta')} javob`,
+        `Kuniga ${cap(premium.dailyTts, 'ta')} ovozli javob`,
         'Darajangizga qarab soddalashtirilgan yapon tili',
         "O'zbekcha izoh bilan xatolarni ko'rsatadi",
       ],
@@ -585,18 +584,18 @@ function FeatureCarousel({ free, premium }: { free: TierLimits; premium: TierLim
       title: "Lug'at va takrorlash",
       subtitle:
         "Oraliqli takrorlash (SRS) hech qachon cheklanmaydi. Premium shaxsiy lug'atingiz hajmini ochadi.",
-      band: 'bg-gradient-to-br from-amber-500 via-orange-600 to-red-700',
-      edge: 'border-amber-500/35',
-      ink: 'text-amber-600 dark:text-amber-400',
-      soft: 'border-amber-500/40 bg-amber-500/10 hover:border-amber-500 hover:bg-amber-500/15',
+      band: 'bg-gradient-to-br from-premium-amber-500 via-premium-orange-600 to-premium-red-700',
+      edge: 'border-premium-amber-500/35',
+      ink: 'text-premium-amber-600 dark:text-premium-amber-400',
+      soft: 'border-premium-amber-500/40 bg-premium-amber-500/10 hover:border-premium-amber-500 hover:bg-premium-amber-500/15',
       watermark: '辞書',
       href: '/dictionary',
       linkLabel: "Lug'atni ochish",
       tiles: [
         { top: 'SRS', bottom: 'Oraliqli takror', tint: 'from-emerald-500 to-teal-700' },
         { top: '単語', bottom: "Saqlangan so'z", tint: 'from-sky-500 to-blue-700' },
-        { top: '話題', bottom: 'Shaxsiy mavzu', tint: 'from-amber-400 to-orange-600' },
-        { top: '発音', bottom: 'Talaffuz', tint: 'from-rose-500 to-pink-700' },
+        { top: '話題', bottom: 'Shaxsiy mavzu', tint: 'from-premium-amber-400 to-premium-orange-600' },
+        { top: '発音', bottom: 'Talaffuz', tint: 'from-premium-rose-500 to-premium-pink-700' },
       ],
       points: [
         `Shaxsiy mavzu: ${cap(free.maxTopics, 'ta')} → ${cap(premium.maxTopics, 'ta')}`,
@@ -874,7 +873,7 @@ function PlanCard({
           // Both headers share a height so the two feature lists start on the
           // same line — the premium one is taller by a price and two chips.
           'relative flex min-h-[12.5rem] flex-col overflow-hidden px-6 pb-5 pt-6',
-          highlight ? 'bg-gradient-to-br from-accent via-amber-500 to-orange-700 text-white' : '',
+          highlight ? 'bg-gradient-to-br from-accent via-premium-amber-500 to-premium-orange-700 text-white' : '',
         )}
       >
         {highlight && (
@@ -970,14 +969,12 @@ function PlanCard({
       {/* ── What is included ───────────────────────────────────────── */}
       <ul className="flex-1 space-y-2.5 px-6 pb-6 pt-5 text-sm">
         <Feature ok>Takrorlash (SRS) — cheksiz</Feature>
-        <Feature ok>
-          {limits.dailyGames === null ? "Cheksiz o'yin" : `Kuniga ${limits.dailyGames} ta o'yin`}
-        </Feature>
-        <Feature ok>Barcha o&rsquo;yin turlari</Feature>
-        <Feature ok>
+        <Feature ok>O&rsquo;rganish o&rsquo;yinlari — cheksiz</Feature>
+        <Feature ok={highlight}>Blok jumboq va Kosmik otishma</Feature>
+        <Feature ok={!!limits.dailyAiMessages || limits.dailyAiMessages === null}>
           {limits.dailyAiMessages === null
             ? 'Cheksiz AI suhbat'
-            : `Kuniga ${limits.dailyAiMessages} ta AI xabar`}
+            : limits.dailyAiMessages === 0 ? 'Sensei AI' : `Sensei AI — kuniga ${limits.dailyAiMessages} ta xabar`}
         </Feature>
         <Feature ok>
           {limits.maxTopics === null ? 'Cheksiz mavzu' : `${limits.maxTopics} ta shaxsiy mavzu`}
@@ -988,13 +985,13 @@ function PlanCard({
             ? "Cheksiz saqlangan so'z"
             : `${limits.maxSavedWords} ta saqlangan so'z`}
         </Feature>
-        <Feature ok>
-          {limits.dailyTts === null ? 'Cheksiz talaffuz' : `Kuniga ${limits.dailyTts} ta talaffuz`}
+        <Feature ok={highlight}>
+          {limits.dailyTts === null ? 'Cheksiz AI ovozli javob' : highlight ? `Kuniga ${limits.dailyTts} ta AI ovozli javob` : 'AI ovozli javob'}
         </Feature>
         <Feature ok={limits.canShare}>Materialni ommaga ulashish</Feature>
         {/* The only outright-closed feature, so it is stated plainly rather
             than as a number. */}
-        <Feature ok={highlight}>JLPT sinov imtihonlari (N5–N1)</Feature>
+        <Feature ok={highlight}>JLPT sinov imtihonlari (tez orada)</Feature>
       </ul>
     </div>
   );

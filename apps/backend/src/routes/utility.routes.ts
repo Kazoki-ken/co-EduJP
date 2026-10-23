@@ -2,32 +2,11 @@ import { Router } from 'express';
 import rateLimit from 'express-rate-limit';
 import { authenticate, optionalAuth } from '../middleware/auth.middleware';
 import {
-  chatHandler,
   ttsHandler,
-  ttsDialogueHandler,
-  ttsVoicesHandler,
   getPublicConfigHandler,
 } from '../controllers/utility.controller';
 
 const router = Router();
-
-// ─── Chat Rate Limiter ────────────────────────────────────────────────────────
-/**
- * Stricter limit on the AI chat endpoint to protect Gemini API quota.
- * 30 messages per user per 15 minutes.
- */
-const chatLimiter = rateLimit({
-  windowMs: 15 * 60 * 1000, // 15 minutes
-  max: 30,
-  standardHeaders: true,
-  legacyHeaders: false,
-  keyGenerator: (req) => {
-    // Rate-limit per authenticated user ID (falls back to IP)
-    const authReq = req as typeof req & { user?: { id: string } };
-    return authReq.user?.id ?? req.ip ?? 'unknown';
-  },
-  message: { error: 'Too many chat messages. Please wait a few minutes before continuing.' },
-});
 
 // ─── TTS Rate Limiter ─────────────────────────────────────────────────────────
 /**
@@ -39,27 +18,15 @@ const ttsLimiter = rateLimit({
   max: 120,
   standardHeaders: true,
   legacyHeaders: false,
-  message: { error: 'Too many TTS requests. Please slow down.' },
+  message: { error: 'Talaffuz so‘rovlari juda ko‘p. Biroz kuting.' },
 });
 
 // ─── Routes ───────────────────────────────────────────────────────────────────
 
-/**
- * POST /api/chat
- *
- * Streams a vocabulary-focused Gemini AI response via Server-Sent Events.
- * Requires authentication.
- *
- * Body:
- *   message  (string, max 1000 chars) — the user's message
- *   history  (array, max 20 turns)    — previous conversation turns
- *
- * SSE events:
- *   data: {"text":"..."}   — text chunk
- *   data: [DONE]           — stream complete
- *   event: error           — error during stream
- */
-router.post('/chat', authenticate, chatLimiter, chatHandler);
+// Older clients get an explicit retirement response.
+router.post('/chat', authenticate, (_req, res) => {
+  res.status(410).json({ error: 'Eski AI yopildi. Ilovani yangilang va yangi Sensei AI suhbatini oching.' });
+});
 
 /**
  * GET /api/tts?text=...&voice=ja-JP-NanamiNeural
@@ -76,22 +43,6 @@ router.post('/chat', authenticate, chatLimiter, chatHandler);
 // visitors keep working — they simply fall under the IP limiter instead of a
 // per-account daily quota.
 router.get('/tts', optionalAuth, ttsLimiter, ttsHandler);
-
-/**
- * GET /api/tts/dialogue?text=...&voice=uz-UZ-MadinaNeural&jaVoice=ja-JP-NanamiNeural
- *
- * Speaks one sentence of the AI tutor's reply, switching voices between the
- * Uzbek explanation and the Japanese words inside it. Used by the voice mode of
- * the chat page. Authentication required — this one is not public.
- */
-router.get('/tts/dialogue', authenticate, ttsLimiter, ttsDialogueHandler);
-
-/**
- * GET /api/tts/voices
- *
- * Returns a list of supported Japanese TTS voices for the frontend picker.
- */
-router.get('/tts/voices', ttsVoicesHandler);
 
 /**
  * GET /api/config/public

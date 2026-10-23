@@ -1,0 +1,58 @@
+{
+  "generatedAt": "2026-10-07T17:00:42.321Z",
+  "source": "Isolated Next.js14.2.35 production build; .env excluded; audit worker cpus=2 only",
+  "method": "Unique JS union of root layout and route manifests; each file compressed separately with Node defaults. No HTTP transfer/CWV timing measurement.",
+  "rows": [
+    {
+      "route": "/page",
+      "jsFiles": 14,
+      "rawBytes": 690171,
+      "gzipBytes": 210628,
+      "brotliBytes": 184351
+    },
+    {
+      "route": "/auth/login/page",
+      "jsFiles": 13,
+      "rawBytes": 647307,
+      "gzipBytes": 199137,
+      "brotliBytes": 173987
+    },
+    {
+      "route": "/auth/register/page",
+      "jsFiles": 14,
+      "rawBytes": 672533,
+      "gzipBytes": 206911,
+      "brotliBytes": 180923
+    },
+    {
+      "route": "/dictionary/page",
+      "jsFiles": 13,
+      "rawBytes": 671633,
+      "gzipBytes": 205827,
+      "brotliBytes": 179938
+    },
+    {
+      "route": "/games/mixed/page",
+      "jsFiles": 15,
+      "rawBytes": 670105,
+      "gzipBytes": 208014,
+      "brotliBytes": 181918
+    },
+    {
+      "route": "/chat/page",
+      "jsFiles": 14,
+      "rawBytes": 665400,
+      "gzipBytes": 207001,
+      "brotliBytes": 181078
+    },
+    {
+      "route": "/jlpt/page",
+      "jsFiles": 13,
+      "rawBytes": 649934,
+      "gzipBytes": 201544,
+      "brotliBytes": 176105
+    }
+  ],
+  "landingHtmlBytes": 10190,
+  "landingRenderedText": "VocabJP — Yapon tili so&#x27;zlarini o&#x27;rganish platformasi Yuklanmoqda..."
+}

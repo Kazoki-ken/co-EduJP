@@ -1,12 +1,26 @@
 'use client';
 
-import { useEffect, useState } from 'react';
-import { motion } from 'framer-motion';
-import { Users, BookOpen, Tag, Gamepad2, Bookmark, UserPlus, Zap, Trophy, TrendingUp } from 'lucide-react';
-import api from '@/lib/api';
-import { cn, leagueIcon } from '@/lib/utils';
-
-// ─── Types ────────────────────────────────────────────────────────────────────
+import { useCallback, useEffect, useState } from 'react';
+import Link from 'next/link';
+import {
+  ArrowRight,
+  ArrowUpRight,
+  BookOpen,
+  Gamepad2,
+  RefreshCw,
+  Tag,
+  Upload,
+  Users,
+  GraduationCap,
+  BarChart3,
+  Bookmark,
+  Coins,
+  Zap,
+  TrendingUp,
+} from 'lucide-react';
+import api, { errorMessage } from '@/lib/api';
+import { formatDate } from '@/lib/utils';
+import { LeagueIcon } from '@/components/ui/LeagueIcon';
 
 interface PlatformStats {
   totals: {
@@ -26,134 +40,375 @@ interface PlatformStats {
     wordsLearned: number;
   };
 }
-
-// ─── Stat Card ────────────────────────────────────────────────────────────────
-
-function StatCard({
-  icon, label, value, sub, delay, gradient,
-}: {
-  icon: React.ReactNode; label: string; value: number | string;
-  sub?: string; delay: number; gradient: string;
-}) {
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 16 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ delay, duration: 0.4 }}
-      className={cn('card-glass p-5 relative overflow-hidden')}
-    >
-      <div className={cn('absolute inset-0 bg-gradient-to-br opacity-5', gradient)} />
-      <div className="relative">
-        <div className="flex items-center justify-between mb-3">
-          <div className={cn('w-10 h-10 rounded-xl flex items-center justify-center bg-gradient-to-br', gradient)}>
-            {icon}
-          </div>
-        </div>
-        <p className="text-2xl font-extrabold text-text-primary">
-          {typeof value === 'number' ? value.toLocaleString() : value}
-        </p>
-        <p className="text-sm text-text-muted mt-0.5">{label}</p>
-        {sub && <p className="text-xs text-text-muted/60 mt-1">{sub}</p>}
-      </div>
-    </motion.div>
-  );
+interface RecentUser {
+  id: string;
+  username: string;
+  email: string;
+  createdAt: string;
+  role: string;
 }
-
-// ─── Dashboard Page ───────────────────────────────────────────────────────────
+const number = (value: number) => value.toLocaleString('uz-UZ');
+const quickActions = [
+  {
+    href: '/admin/users',
+    title: 'Foydalanuvchi topish',
+    description: 'Hisob, ruxsatlar va Premium',
+    icon: Users,
+  },
+  {
+    href: '/admin/upload',
+    title: 'So‘zlarni yuklash',
+    description: 'CSV yoki Excel orqali import',
+    icon: Upload,
+  },
+  {
+    href: '/admin/topics',
+    title: 'Mavzularni tartiblash',
+    description: 'Kitoblar va dars materiallari',
+    icon: Tag,
+  },
+  {
+    href: '/admin/jlpt',
+    title: 'JLPT testlari',
+    description: 'Savollar va imtihonlar',
+    icon: GraduationCap,
+  },
+];
 
 export default function AdminDashboard() {
-  const [stats,   setStats]   = useState<PlatformStats | null>(null);
+  const [stats, setStats] = useState<PlatformStats | null>(null);
+  const [recent, setRecent] = useState<RecentUser[]>([]);
+  const [recentError, setRecentError] = useState(false);
   const [loading, setLoading] = useState(true);
-  const [error,   setError]   = useState<string | null>(null);
-
-  useEffect(() => {
-    api.get<PlatformStats>('/admin/stats')
-      .then(({ data }) => setStats(data))
-      .catch(() => setError("Statistikani yuklab bo'lmadi."))
-      .finally(() => setLoading(false));
+  const [error, setError] = useState('');
+  const [updated, setUpdated] = useState<Date | null>(null);
+  const load = useCallback(async () => {
+    setLoading(true);
+    setError('');
+    setRecentError(false);
+    const [summary, users] = await Promise.allSettled([
+      api.get<PlatformStats>('/admin/stats'),
+      api.get<{ data: RecentUser[] }>('/admin/users', {
+        params: { page: 1, limit: 5 },
+      }),
+    ]);
+    if (summary.status === 'fulfilled') {
+      setStats(summary.value.data);
+      setUpdated(new Date());
+    } else
+      setError(
+        errorMessage(
+          summary.reason,
+          'Statistikani yuklab bo‘lmadi. Qayta urinib ko‘ring.',
+        ),
+      );
+    if (users.status === 'fulfilled') setRecent(users.value.data.data);
+    else setRecentError(true);
+    setLoading(false);
   }, []);
+  useEffect(() => {
+    void load();
+  }, [load]);
 
-  if (loading) {
-    return (
-      <div className="space-y-4">
-        <div className="h-8 w-48 skeleton rounded" />
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-          {[...Array(8)].map((_, i) => <div key={i} className="h-28 skeleton rounded-xl" />)}
-        </div>
-      </div>
-    );
-  }
-
-  if (error || !stats) {
-    return <p className="text-danger text-sm">{error ?? "Ma'lumotlar yo'q."}</p>;
-  }
-
-  const { totals, currentWeek, leagueDistribution } = stats;
-
-  // League chart: find max for relative bar width
-  const maxLeague = Math.max(...leagueDistribution.map((l) => l.count), 1);
+  const cards = stats
+    ? [
+        {
+          label: 'Foydalanuvchilar',
+          value: stats.totals.users,
+          note: `+${number(stats.totals.newUsersThisWeek)} so‘nggi 7 kunda`,
+          icon: Users,
+          href: '/admin/users',
+        },
+        {
+          label: 'So‘zlar bazasi',
+          value: stats.totals.words,
+          note: `${number(stats.totals.books)} ta kitobda`,
+          icon: BookOpen,
+          href: '/admin/words',
+        },
+        {
+          label: 'O‘quv mavzulari',
+          value: stats.totals.topics,
+          note: 'Barcha kitob va mavzular',
+          icon: Tag,
+          href: '/admin/topics',
+        },
+        {
+          label: 'Yakunlangan o‘yinlar',
+          value: stats.totals.completedGameSessions,
+          note: `${number(stats.currentWeek.gamesPlayed)} ta shu haftada`,
+          icon: Gamepad2,
+          href: '/admin/analytics',
+        },
+      ]
+    : [];
 
   return (
-    <div className="space-y-8 animate-fade-in">
-      <div>
-        <h1 className="text-2xl font-extrabold text-text-primary mb-1">Boshqaruv paneli</h1>
-        <p className="text-text-muted text-sm">Plataformaning umumiy holati</p>
+    <div className="space-y-6">
+      <div className="admin-page-heading">
+        <div>
+          <span className="admin-section-label">BOSHQARUV MARKAZI</span>
+          <h1 className="mt-2">Umumiy ko‘rinish</h1>
+          <p>Platformadagi muhim raqamlar va kundalik ishlar — bir sahifada.</p>
+        </div>
+        <button
+          onClick={load}
+          disabled={loading}
+          className="btn-ghost flex items-center gap-2 text-xs"
+        >
+          <RefreshCw size={14} className={loading ? 'animate-spin' : ''} />{' '}
+          Yangilash
+        </button>
       </div>
-
-      {/* ── Totals ──────────────────────────────────────────────── */}
-      <section>
-        <h2 className="text-sm font-semibold text-text-muted uppercase tracking-widest mb-4">Platformaning umumiy ko'rsatkichlari</h2>
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-          <StatCard icon={<Users size={18} className="text-white" />}      label="Jami foydalanuvchilar"    value={totals.users}                  delay={0.05} gradient="from-violet-600 to-purple-800" />
-          <StatCard icon={<BookOpen size={18} className="text-white" />}   label="Jami so'zlar"    value={totals.words}                  delay={0.10} gradient="from-sky-600 to-blue-800" />
-          <StatCard icon={<BookOpen size={18} className="text-white" />}   label="Kitoblar"          value={totals.books}                  delay={0.15} gradient="from-emerald-600 to-teal-800" />
-          <StatCard icon={<Tag size={18} className="text-white" />}        label="Mavzular"         value={totals.topics}                 delay={0.20} gradient="from-amber-600 to-orange-800" />
-          <StatCard icon={<Gamepad2 size={18} className="text-white" />}   label="O'ynalgan o'yinlar"   value={totals.completedGameSessions}  delay={0.25} gradient="from-rose-600 to-pink-800" />
-          <StatCard icon={<Bookmark size={18} className="text-white" />}   label="Saqlangan so'zlar"    value={totals.savedWords}             delay={0.30} gradient="from-cyan-600 to-indigo-800" />
-          <StatCard icon={<UserPlus size={18} className="text-white" />}   label="Yangi foydalanuvchilar"      value={totals.newUsersThisWeek}       delay={0.35} gradient="from-fuchsia-600 to-purple-800" sub="shu haftada" />
-          <StatCard icon={<TrendingUp size={18} className="text-white" />} label="O'rganilgan so'zlar"  value={currentWeek.wordsLearned}      delay={0.40} gradient="from-green-600 to-emerald-800" sub="shu haftada" />
+      {error && (
+        <div
+          role="alert"
+          className="rounded-xl border border-danger/20 bg-danger/5 p-4 text-sm text-danger"
+        >
+          {error}
         </div>
-      </section>
-
-      {/* ── This Week ───────────────────────────────────────────── */}
-      <section>
-        <h2 className="text-sm font-semibold text-text-muted uppercase tracking-widest mb-4">Joriy hafta</h2>
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-          <StatCard icon={<Gamepad2 size={18} className="text-white" />} label="O'ynalgan o'yinlar"  value={currentWeek.gamesPlayed} delay={0.45} gradient="from-violet-600 to-purple-800" />
-          <StatCard icon={<span className="text-lg">🪙</span>}           label="Yutilgan tangalar"  value={currentWeek.coinsEarned} delay={0.50} gradient="from-amber-500 to-orange-700" />
-          <StatCard icon={<Zap size={18} className="text-white" />}      label="Yutilgan XP"     value={currentWeek.xpEarned}   delay={0.55} gradient="from-sky-600 to-blue-800" />
-          <StatCard icon={<Trophy size={18} className="text-white" />}   label="O'rganilgan so'zlar" value={currentWeek.wordsLearned} delay={0.60} gradient="from-emerald-600 to-teal-800" />
+      )}
+      {loading && !stats ? (
+        <div
+          className="admin-stat-grid"
+          role="status"
+          aria-label="Statistika yuklanmoqda"
+        >
+          {Array.from({ length: 4 }, (_, i) => (
+            <div className="skeleton h-40 rounded-xl" key={i} />
+          ))}
         </div>
-      </section>
-
-      {/* ── League Distribution ─────────────────────────────────── */}
-      <section>
-        <h2 className="text-sm font-semibold text-text-muted uppercase tracking-widest mb-4">Ligalar bo'yicha taqsimot</h2>
-        <div className="card-glass p-6 space-y-4">
-          {leagueDistribution.length === 0 ? (
-            <p className="text-text-muted text-sm">Hozircha liga ma'lumotlari yo'q.</p>
-          ) : (
-            leagueDistribution.map((l, i) => (
-              <div key={l.league} className="space-y-1">
-                <div className="flex items-center justify-between text-sm">
-                  <span className="font-medium text-text-secondary">
-                    {leagueIcon(l.league)} {l.league}
+      ) : (
+        stats && (
+          <>
+            <div className="admin-stat-grid">
+              {cards.map((card) => (
+                <Link
+                  key={card.label}
+                  href={card.href}
+                  className="admin-stat transition-colors hover:border-primary/40"
+                >
+                  <div className="admin-stat-top">
+                    <span>{card.label}</span>
+                    <span className="admin-stat-icon">
+                      <card.icon size={17} />
+                    </span>
+                  </div>
+                  <strong>{number(card.value)}</strong>
+                  <small>{card.note}</small>
+                </Link>
+              ))}
+            </div>
+            <div className="admin-dashboard-columns">
+              <section className="admin-panel">
+                <div className="admin-panel-title">
+                  <h2>Bu haftadagi faollik</h2>
+                  <span className="text-[10px] text-text-muted">
+                    Joriy hafta
                   </span>
-                  <span className="text-text-muted">{l.count} ta foydalanuvchi</span>
                 </div>
-                <div className="h-2.5 bg-surface-2 rounded-full overflow-hidden">
-                  <motion.div
-                    initial={{ width: 0 }}
-                    animate={{ width: `${(l.count / maxLeague) * 100}%` }}
-                    transition={{ duration: 0.7, delay: 0.1 * i }}
-                    className="h-full bg-primary rounded-full"
-                  />
+                <div className="grid grid-cols-2 gap-x-6 gap-y-7">
+                  {[
+                    {
+                      label: 'O‘rganilgan so‘zlar',
+                      value: stats.currentWeek.wordsLearned,
+                      icon: TrendingUp,
+                    },
+                    {
+                      label: 'O‘ynalgan o‘yinlar',
+                      value: stats.currentWeek.gamesPlayed,
+                      icon: Gamepad2,
+                    },
+                    {
+                      label: 'Yig‘ilgan XP',
+                      value: stats.currentWeek.xpEarned,
+                      icon: Zap,
+                    },
+                    {
+                      label: 'Yig‘ilgan tangalar',
+                      value: stats.currentWeek.coinsEarned,
+                      icon: Coins,
+                    },
+                  ].map((item) => (
+                    <div key={item.label}>
+                      <div className="mb-2 flex items-center gap-2 text-text-muted">
+                        <item.icon size={14} />
+                        <span className="text-[11px]">{item.label}</span>
+                      </div>
+                      <strong className="text-2xl font-bold tracking-tight">
+                        {number(item.value)}
+                      </strong>
+                    </div>
+                  ))}
                 </div>
-              </div>
-            ))
-          )}
+                <div className="mt-6 flex items-center gap-2 border-t border-border pt-4 text-[11px] text-text-muted">
+                  <Bookmark size={13} /> Jami {number(stats.totals.savedWords)}{' '}
+                  ta so‘z saqlangan
+                </div>
+              </section>
+              <section className="admin-panel">
+                <div className="admin-panel-title">
+                  <h2>Ligalar taqsimoti</h2>
+                  <BarChart3 size={16} className="text-text-muted" />
+                </div>
+                {stats.leagueDistribution.length ? (
+                  <div className="space-y-4">
+                    {stats.leagueDistribution.map((item) => {
+                      const total = stats.leagueDistribution.reduce(
+                        (sum, league) => sum + league.count,
+                        0,
+                      );
+                      const percent = total ? (item.count / total) * 100 : 0;
+                      return (
+                        <div key={item.league}>
+                          <div className="mb-1.5 flex items-center justify-between text-[11px]">
+                            <span className="inline-flex items-center gap-2 text-text-secondary">
+                              <LeagueIcon league={item.league} size={13} />
+                              {(
+                                {
+                                  BRONZE: 'Bronza',
+                                  SILVER: 'Kumush',
+                                  GOLD: 'Oltin',
+                                  PLATINUM: 'Platina',
+                                  DIAMOND: 'Olmos',
+                                } as Record<string, string>
+                              )[item.league] ?? item.league}
+                            </span>
+                            <span className="font-semibold">
+                              {number(item.count)}{' '}
+                              <span className="ml-1 font-normal text-text-muted">
+                                {Math.round(percent)}%
+                              </span>
+                            </span>
+                          </div>
+                          <div className="h-1.5 overflow-hidden rounded-full bg-surface-2">
+                            <div
+                              className="h-full rounded-full bg-primary"
+                              style={{ width: `${percent}%` }}
+                            />
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                ) : (
+                  <p className="text-sm text-text-muted">
+                    Hali liga ma’lumotlari yo‘q.
+                  </p>
+                )}
+              </section>
+            </div>
+          </>
+        )
+      )}
+      <section className="admin-panel">
+        <div className="admin-panel-title">
+          <h2>Tezkor amallar</h2>
+          <span className="text-[10px] text-text-muted">
+            Kundalik boshqaruv
+          </span>
+        </div>
+        <div className="admin-quick-grid">
+          {quickActions.map((action) => (
+            <Link
+              className="admin-quick-link"
+              href={action.href}
+              key={action.href}
+            >
+              <action.icon size={20} />
+              <span>
+                {action.title}
+                <small>{action.description}</small>
+              </span>
+              <ArrowUpRight size={15} />
+            </Link>
+          ))}
         </div>
       </section>
+      <section className="admin-panel">
+        <div className="admin-panel-title">
+          <h2>Yangi foydalanuvchilar</h2>
+          <Link href="/admin/users">
+            Barchasini ko‘rish <ArrowRight size={13} />
+          </Link>
+        </div>
+        {recentError ? (
+          <p className="text-sm text-danger">
+            Foydalanuvchilar yuklanmadi. Yangilash tugmasi bilan qayta urinib
+            ko‘ring.
+          </p>
+        ) : recent.length ? (
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-xs">
+              <thead>
+                <tr className="border-b border-border text-[10px] uppercase tracking-wider text-text-muted">
+                  <th className="p-3">Foydalanuvchi</th>
+                  <th className="p-3">Ro‘yxatdan o‘tgan</th>
+                  <th className="p-3">Rol</th>
+                  <th className="p-3">
+                    <span className="sr-only">Ochish</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {recent.map((user) => (
+                  <tr
+                    key={user.id}
+                    className="border-b border-border/60 last:border-0"
+                  >
+                    <td className="p-3">
+                      <Link
+                        href={`/admin/users?search=${encodeURIComponent(user.email)}`}
+                        className="flex items-center gap-3"
+                      >
+                        <span className="admin-avatar">
+                          {user.username.slice(0, 2).toUpperCase()}
+                        </span>
+                        <span className="font-semibold">
+                          {user.username}
+                          <small className="mt-1 block font-normal text-text-muted">
+                            {user.email}
+                          </small>
+                        </span>
+                      </Link>
+                    </td>
+                    <td className="p-3 text-text-secondary">
+                      {formatDate(user.createdAt)}
+                    </td>
+                    <td className="p-3">
+                      <span className="rounded-md bg-surface-2 px-2 py-1 text-[10px] text-text-secondary">
+                        {user.role === 'ADMIN' ? 'Admin' : 'O‘quvchi'}
+                      </span>
+                    </td>
+                    <td className="p-3">
+                      <Link
+                        href={`/admin/users?search=${encodeURIComponent(user.email)}`}
+                        aria-label={`${user.username} tafsilotlari`}
+                        className="inline-flex p-2 text-primary"
+                      >
+                        <ArrowUpRight size={15} />
+                      </Link>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        ) : (
+          <p className="text-sm text-text-muted">
+            {loading ? 'Yuklanmoqda…' : 'Hozircha foydalanuvchilar yo‘q.'}
+          </p>
+        )}
+      </section>
+      {updated && (
+        <p className="text-right text-[10px] text-text-muted">
+          Oxirgi yangilanish:{' '}
+          {updated.toLocaleTimeString('uz-UZ', {
+            hour: '2-digit',
+            minute: '2-digit',
+          })}
+        </p>
+      )}
     </div>
   );
 }

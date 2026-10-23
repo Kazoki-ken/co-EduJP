@@ -1,0 +1,1175 @@
+{
+  "files": [
+    {
+      "path": "scripts/allow-expo-lan-origin.cjs",
+      "lines": 41,
+      "imports": [
+        "./lib/ssh",
+        "node:fs",
+        "node:child_process"
+      ],
+      "headings": [],
+      "flags": {
+        "remote": true,
+        "dbWrite": false,
+        "backup": true,
+        "applyFlag": true
+      }
+    },
+    {
+      "path": "scripts/check-profile-gifs.cjs",
+      "lines": 53,
+      "imports": [
+        "./lib/ssh",
+        "dotenv/config",
+        "node:assert/strict",
+        "node:crypto",
+        "node:fs/promises",
+        "node:path",
+        "sharp",
+        "jsonwebtoken",
+        "@prisma/client"
+      ],
+      "headings": [],
+      "flags": {
+        "remote": true,
+        "dbWrite": true,
+        "backup": false,
+        "applyFlag": false
+      }
+    },
+    {
+      "path": "scripts/check-profile-images.cjs",
+      "lines": 64,
+      "imports": [
+        "./lib/ssh",
+        "dotenv/config",
+        "node:assert/strict",
+        "node:crypto",
+        "node:fs/promises",
+        "node:path",
+        "sharp",
+        "jsonwebtoken",
+        "@prisma/client"
+      ],
+      "headings": [],
+      "flags": {
+        "remote": true,
+        "dbWrite": true,
+        "backup": false,
+        "applyFlag": false
+      }
+    },
+    {
+      "path": "scripts/create-play-review-account.cjs",
+      "lines": 78,
+      "imports": [
+        "node:crypto",
+        "node:fs",
+        "node:path",
+        "./lib/ssh",
+        "dotenv",
+        "@prisma/client",
+        "bcryptjs"
+      ],
+      "headings": [],
+      "flags": {
+        "remote": true,
+        "dbWrite": true,
+        "backup": false,
+        "applyFlag": false
+      }
+    },
+    {
+      "path": "scripts/deploy-icons-web.cjs",
+      "lines": 170,
+      "imports": [
+        "node:fs",
+        "node:os",
+        "node:path",
+        "node:crypto",
+        "./lib/ssh"
+      ],
+      "headings": [],
+      "flags": {
+        "remote": true,
+        "dbWrite": true,
+        "backup": true,
+        "applyFlag": false
+      }
+    },
+    {
+      "path": "scripts/deploy-kosmik-lock.cjs",
+      "lines": 49,
+      "imports": [
+        "node:fs",
+        "node:path",
+        "./lib/ssh",
+        "node:fs"
+      ],
+      "headings": [],
+      "flags": {
+        "remote": true,
+        "dbWrite": false,
+        "backup": true,
+        "applyFlag": true
+      }
+    },
+    {
+      "path": "scripts/deploy-mixed-games.cjs",
+      "lines": 84,
+      "imports": [
+        "node:fs",
+        "node:path",
+        "./lib/ssh",
+        "node:assert/strict",
+        "./dist/utils/mixedPlan",
+        "./dist/services/game.service",
+        "./dist/utils/mixedScoring"
+      ],
+      "headings": [],
+      "flags": {
+        "remote": true,
+        "dbWrite": false,
+        "backup": true,
+        "applyFlag": false
+      }
+    },
+    {
+      "path": "scripts/deploy-mixed-scoring-web.cjs",
+      "lines": 66,
+      "imports": [
+        "node:fs",
+        "node:path",
+        "./lib/ssh"
+      ],
+      "headings": [],
+      "flags": {
+        "remote": true,
+        "dbWrite": false,
+        "backup": true,
+        "applyFlag": true
+      }
+    },
+    {
+      "path": "scripts/deploy-palette.cjs",
+      "lines": 72,
+      "imports": [
+        "node:fs",
+        "node:path",
+        "node:crypto",
+        "./lib/ssh"
+      ],
+      "headings": [],
+      "flags": {
+        "remote": true,
+        "dbWrite": false,
+        "backup": true,
+        "applyFlag": false
+      }
+    },
+    {
+      "path": "scripts/deploy-play-policy-pages.cjs",
+      "lines": 120,
+      "imports": [
+        "node:crypto",
+        "node:fs",
+        "node:path",
+        "./lib/ssh"
+      ],
+      "headings": [],
+      "flags": {
+        "remote": true,
+        "dbWrite": false,
+        "backup": true,
+        "applyFlag": false
+      }
+    },
+    {
+      "path": "scripts/deploy-privacy-consent-web.cjs",
+      "lines": 80,
+      "imports": [
+        "node:crypto",
+        "node:fs",
+        "node:path",
+        "./lib/ssh"
+      ],
+      "headings": [],
+      "flags": {
+        "remote": true,
+        "dbWrite": false,
+        "backup": true,
+        "applyFlag": false
+      }
+    },
+    {
+      "path": "scripts/deploy-profile-gifs.cjs",
+      "lines": 44,
+      "imports": [
+        "node:fs",
+        "node:path",
+        "./lib/ssh",
+        "fs"
+      ],
+      "headings": [],
+      "flags": {
+        "remote": true,
+        "dbWrite": false,
+        "backup": true,
+        "applyFlag": false
+      }
+    },
+    {
+      "path": "scripts/deploy-profile-images.cjs",
+      "lines": 52,
+      "imports": [
+        "node:path",
+        "./lib/ssh",
+        "fs"
+      ],
+      "headings": [],
+      "flags": {
+        "remote": true,
+        "dbWrite": false,
+        "backup": true,
+        "applyFlag": false
+      }
+    },
+    {
+      "path": "scripts/deploy.js",
+      "lines": 44,
+      "imports": [
+        "./lib/ssh"
+      ],
+      "headings": [],
+      "flags": {
+        "remote": true,
+        "dbWrite": false,
+        "backup": false,
+        "applyFlag": false
+      }
+    },
+    {
+      "path": "scripts/fix-profile-media-headers.cjs",
+      "lines": 22,
+      "imports": [
+        "./lib/ssh",
+        "fs",
+        "child_process"
+      ],
+      "headings": [],
+      "flags": {
+        "remote": true,
+        "dbWrite": false,
+        "backup": true,
+        "applyFlag": false
+      }
+    },
+    {
+      "path": "scripts/install-play-billing-key.cjs",
+      "lines": 99,
+      "imports": [
+        "node:fs",
+        "./lib/ssh",
+        "google-auth-library",
+        "node:fs",
+        "dotenv",
+        "./dist/services/playSubscription.service"
+      ],
+      "headings": [],
+      "flags": {
+        "remote": true,
+        "dbWrite": false,
+        "backup": false,
+        "applyFlag": false
+      }
+    },
+    {
+      "path": "scripts/lessons/build-bundle.cjs",
+      "lines": 37,
+      "imports": [
+        "node:fs",
+        "node:path"
+      ],
+      "headings": [],
+      "flags": {
+        "remote": false,
+        "dbWrite": false,
+        "backup": false,
+        "applyFlag": false
+      }
+    },
+    {
+      "path": "scripts/lessons/build-lesson.cjs",
+      "lines": 23,
+      "imports": [
+        "node:fs",
+        "node:path",
+        "node:child_process"
+      ],
+      "headings": [],
+      "flags": {
+        "remote": false,
+        "dbWrite": false,
+        "backup": false,
+        "applyFlag": false
+      }
+    },
+    {
+      "path": "scripts/lessons/preview-plan.cjs",
+      "lines": 57,
+      "imports": [
+        "node:fs",
+        "node:path",
+        "../../infra/vps/lesson-import-plan.cjs"
+      ],
+      "headings": [],
+      "flags": {
+        "remote": false,
+        "dbWrite": false,
+        "backup": false,
+        "applyFlag": false
+      }
+    },
+    {
+      "path": "scripts/lessons/remote-import.cjs",
+      "lines": 71,
+      "imports": [
+        "node:fs",
+        "node:path",
+        "../lib/ssh"
+      ],
+      "headings": [],
+      "flags": {
+        "remote": true,
+        "dbWrite": false,
+        "backup": true,
+        "applyFlag": false
+      }
+    },
+    {
+      "path": "scripts/lessons/remote-update.cjs",
+      "lines": 62,
+      "imports": [
+        "node:path",
+        "../lib/ssh"
+      ],
+      "headings": [],
+      "flags": {
+        "remote": true,
+        "dbWrite": false,
+        "backup": true,
+        "applyFlag": false
+      }
+    },
+    {
+      "path": "scripts/lessons/source/helpers.cjs",
+      "lines": 60,
+      "imports": [
+        "node:fs",
+        "node:path"
+      ],
+      "headings": [],
+      "flags": {
+        "remote": false,
+        "dbWrite": false,
+        "backup": false,
+        "applyFlag": false
+      }
+    },
+    {
+      "path": "scripts/lessons/source/lesson-11.cjs",
+      "lines": 715,
+      "imports": [
+        "./helpers.cjs"
+      ],
+      "headings": [],
+      "flags": {
+        "remote": false,
+        "dbWrite": false,
+        "backup": false,
+        "applyFlag": false
+      }
+    },
+    {
+      "path": "scripts/lessons/source/lesson-12.cjs",
+      "lines": 642,
+      "imports": [
+        "./helpers.cjs"
+      ],
+      "headings": [],
+      "flags": {
+        "remote": false,
+        "dbWrite": false,
+        "backup": false,
+        "applyFlag": false
+      }
+    },
+    {
+      "path": "scripts/lessons/source/lesson-13.cjs",
+      "lines": 534,
+      "imports": [
+        "./helpers.cjs"
+      ],
+      "headings": [],
+      "flags": {
+        "remote": false,
+        "dbWrite": false,
+        "backup": false,
+        "applyFlag": false
+      }
+    },
+    {
+      "path": "scripts/lessons/source/lesson-14.cjs",
+      "lines": 555,
+      "imports": [
+        "./helpers.cjs"
+      ],
+      "headings": [],
+      "flags": {
+        "remote": false,
+        "dbWrite": false,
+        "backup": false,
+        "applyFlag": false
+      }
+    },
+    {
+      "path": "scripts/lessons/source/lesson-15.cjs",
+      "lines": 403,
+      "imports": [
+        "./helpers.cjs"
+      ],
+      "headings": [],
+      "flags": {
+        "remote": false,
+        "dbWrite": false,
+        "backup": false,
+        "applyFlag": false
+      }
+    },
+    {
+      "path": "scripts/lessons/source/lesson-16.cjs",
+      "lines": 719,
+      "imports": [
+        "./helpers.cjs"
+      ],
+      "headings": [],
+      "flags": {
+        "remote": false,
+        "dbWrite": false,
+        "backup": false,
+        "applyFlag": false
+      }
+    },
+    {
+      "path": "scripts/lessons/validate-lesson.cjs",
+      "lines": 101,
+      "imports": [
+        "node:fs",
+        "node:path"
+      ],
+      "headings": [],
+      "flags": {
+        "remote": false,
+        "dbWrite": false,
+        "backup": false,
+        "applyFlag": false
+      }
+    },
+    {
+      "path": "scripts/lib/matcha-palette.cjs",
+      "lines": 55,
+      "imports": [
+        "node:fs",
+        "node:path"
+      ],
+      "headings": [],
+      "flags": {
+        "remote": false,
+        "dbWrite": false,
+        "backup": false,
+        "applyFlag": false
+      }
+    },
+    {
+      "path": "scripts/lib/premium-palette.cjs",
+      "lines": 19,
+      "imports": [
+        "node:fs",
+        "node:path"
+      ],
+      "headings": [],
+      "flags": {
+        "remote": false,
+        "dbWrite": false,
+        "backup": false,
+        "applyFlag": false
+      }
+    },
+    {
+      "path": "scripts/lib/ssh.js",
+      "lines": 98,
+      "imports": [
+        "fs",
+        "path",
+        "node-ssh"
+      ],
+      "headings": [],
+      "flags": {
+        "remote": true,
+        "dbWrite": false,
+        "backup": false,
+        "applyFlag": false
+      }
+    },
+    {
+      "path": "scripts/remote.js",
+      "lines": 44,
+      "imports": [
+        "./lib/ssh"
+      ],
+      "headings": [],
+      "flags": {
+        "remote": true,
+        "dbWrite": false,
+        "backup": false,
+        "applyFlag": false
+      }
+    },
+    {
+      "path": "scripts/vocab-json-to-csv.js",
+      "lines": 80,
+      "imports": [
+        "fs",
+        "path"
+      ],
+      "headings": [],
+      "flags": {
+        "remote": false,
+        "dbWrite": false,
+        "backup": false,
+        "applyFlag": false
+      }
+    },
+    {
+      "path": "scripts/windows/local-db.ps1",
+      "lines": 46,
+      "imports": [],
+      "headings": [
+        "Credentials stay private and are read only from the local development .env."
+      ],
+      "flags": {
+        "remote": false,
+        "dbWrite": false,
+        "backup": false,
+        "applyFlag": false
+      }
+    },
+    {
+      "path": "scripts/windows/setup-android-tools.ps1",
+      "lines": 21,
+      "imports": [],
+      "headings": [],
+      "flags": {
+        "remote": false,
+        "dbWrite": false,
+        "backup": false,
+        "applyFlag": false
+      }
+    },
+    {
+      "path": "scripts/windows/setup-dev.ps1",
+      "lines": 83,
+      "imports": [],
+      "headings": [],
+      "flags": {
+        "remote": false,
+        "dbWrite": false,
+        "backup": false,
+        "applyFlag": false
+      }
+    },
+    {
+      "path": "infra/vps/backup-vocabjp.sh",
+      "lines": 15,
+      "imports": [],
+      "headings": [
+        "Keep two weeks of daily backups on the VPS."
+      ],
+      "flags": {
+        "remote": false,
+        "dbWrite": false,
+        "backup": true,
+        "applyFlag": false
+      }
+    },
+    {
+      "path": "infra/vps/fail2ban-sshd.local",
+      "lines": 7,
+      "imports": [],
+      "headings": [],
+      "flags": {
+        "remote": false,
+        "dbWrite": false,
+        "backup": false,
+        "applyFlag": false
+      }
+    },
+    {
+      "path": "infra/vps/import-lessons.cjs",
+      "lines": 172,
+      "imports": [
+        "node:fs",
+        "node:path",
+        "node:crypto",
+        "./lesson-import-plan.cjs"
+      ],
+      "headings": [],
+      "flags": {
+        "remote": false,
+        "dbWrite": true,
+        "backup": true,
+        "applyFlag": true
+      }
+    },
+    {
+      "path": "infra/vps/lesson-import-plan.cjs",
+      "lines": 151,
+      "imports": [],
+      "headings": [],
+      "flags": {
+        "remote": false,
+        "dbWrite": false,
+        "backup": false,
+        "applyFlag": false
+      }
+    },
+    {
+      "path": "infra/vps/migrate-book.cjs",
+      "lines": 117,
+      "imports": [
+        "node:fs",
+        "node:path",
+        "node:crypto"
+      ],
+      "headings": [],
+      "flags": {
+        "remote": false,
+        "dbWrite": true,
+        "backup": false,
+        "applyFlag": false
+      }
+    },
+    {
+      "path": "infra/vps/nginx-domain.conf",
+      "lines": 103,
+      "imports": [],
+      "headings": [],
+      "flags": {
+        "remote": false,
+        "dbWrite": false,
+        "backup": false,
+        "applyFlag": false
+      }
+    },
+    {
+      "path": "infra/vps/nginx-http.conf",
+      "lines": 31,
+      "imports": [],
+      "headings": [],
+      "flags": {
+        "remote": false,
+        "dbWrite": false,
+        "backup": false,
+        "applyFlag": false
+      }
+    },
+    {
+      "path": "infra/vps/nginx-ip-https.conf",
+      "lines": 48,
+      "imports": [],
+      "headings": [],
+      "flags": {
+        "remote": false,
+        "dbWrite": false,
+        "backup": false,
+        "applyFlag": false
+      }
+    },
+    {
+      "path": "infra/vps/README.md",
+      "lines": 65,
+      "imports": [],
+      "headings": [
+        "VocabJP VPS deployment",
+        "Service checks"
+      ],
+      "flags": {
+        "remote": false,
+        "dbWrite": false,
+        "backup": true,
+        "applyFlag": true
+      }
+    },
+    {
+      "path": "infra/vps/rotate-default-admin.cjs",
+      "lines": 45,
+      "imports": [
+        "node:crypto",
+        "node:fs"
+      ],
+      "headings": [],
+      "flags": {
+        "remote": false,
+        "dbWrite": true,
+        "backup": false,
+        "applyFlag": false
+      }
+    },
+    {
+      "path": "infra/vps/update-words.cjs",
+      "lines": 112,
+      "imports": [
+        "node:fs",
+        "node:path",
+        "./lesson-import-plan.cjs"
+      ],
+      "headings": [],
+      "flags": {
+        "remote": false,
+        "dbWrite": true,
+        "backup": true,
+        "applyFlag": true
+      }
+    },
+    {
+      "path": "infra/vps/verify-bots.cjs",
+      "lines": 48,
+      "imports": [
+        "node:fs"
+      ],
+      "headings": [],
+      "flags": {
+        "remote": false,
+        "dbWrite": false,
+        "backup": false,
+        "applyFlag": false
+      }
+    },
+    {
+      "path": "infra/vps/vocabjp-backend.service",
+      "lines": 25,
+      "imports": [],
+      "headings": [],
+      "flags": {
+        "remote": false,
+        "dbWrite": false,
+        "backup": false,
+        "applyFlag": false
+      }
+    },
+    {
+      "path": "infra/vps/vocabjp-backup.service",
+      "lines": 8,
+      "imports": [],
+      "headings": [],
+      "flags": {
+        "remote": false,
+        "dbWrite": false,
+        "backup": true,
+        "applyFlag": false
+      }
+    },
+    {
+      "path": "infra/vps/vocabjp-backup.timer",
+      "lines": 11,
+      "imports": [],
+      "headings": [],
+      "flags": {
+        "remote": false,
+        "dbWrite": false,
+        "backup": true,
+        "applyFlag": false
+      }
+    },
+    {
+      "path": "infra/vps/vocabjp-frontend.service",
+      "lines": 26,
+      "imports": [],
+      "headings": [],
+      "flags": {
+        "remote": false,
+        "dbWrite": false,
+        "backup": false,
+        "applyFlag": false
+      }
+    },
+    {
+      "path": "docs/windows-setup.md",
+      "lines": 115,
+      "imports": [],
+      "headings": [
+        "Windows 10 ishlab chiqish muhiti — EduJP / VocabJP",
+        "Loyiha xaritasi",
+        "Windows'da tayyorlangan vositalar",
+        "Ishga tushirish",
+        "PostgreSQL lokal baza jarayonini ishga tushirish:",
+        "Alohida terminallarda:",
+        "Aniqlangan va tuzatilgan muammolar",
+        "Yakuniy tekshiruv natijalari",
+        "Migratsiya tarixidagi kamchilik",
+        "Paketlar va ish tartibi",
+        "Rasmiy manbalar"
+      ],
+      "flags": {
+        "remote": false,
+        "dbWrite": false,
+        "backup": true,
+        "applyFlag": false
+      }
+    },
+    {
+      "path": ".agents/skills/jlpt-savol/SKILL.md",
+      "lines": 102,
+      "imports": [],
+      "headings": [
+        "JLPT savol yozish",
+        "Foydalanuvchidan nima kerak",
+        "Testning tuzilishi",
+        "Qoidalar",
+        "Ish tartibi",
+        "Muhim"
+      ],
+      "flags": {
+        "remote": false,
+        "dbWrite": false,
+        "backup": false,
+        "applyFlag": false
+      }
+    },
+    {
+      "path": ".claude/launch.json",
+      "lines": 18,
+      "imports": [],
+      "headings": [],
+      "flags": {
+        "remote": false,
+        "dbWrite": false,
+        "backup": false,
+        "applyFlag": false
+      }
+    },
+    {
+      "path": ".claude/settings.local.json",
+      "lines": 37,
+      "imports": [],
+      "headings": [],
+      "flags": {
+        "remote": false,
+        "dbWrite": false,
+        "backup": true,
+        "applyFlag": false
+      }
+    },
+    {
+      "path": ".claude/skills/jlpt-savol/SKILL.md",
+      "lines": 102,
+      "imports": [],
+      "headings": [
+        "JLPT savol yozish",
+        "Foydalanuvchidan nima kerak",
+        "Testning tuzilishi",
+        "Qoidalar",
+        "Ish tartibi",
+        "Muhim"
+      ],
+      "flags": {
+        "remote": false,
+        "dbWrite": false,
+        "backup": false,
+        "applyFlag": false
+      }
+    },
+    {
+      "path": "EXPO_GOOGLE_KIRISH_TAHLILI_2026_10_04.md",
+      "lines": 102,
+      "headings": [
+        "Expo ilovasida Google orqali kirish tahlili",
+        "To‘g‘ri bajarilgan qismlar",
+        "Aniqlangan muammolar",
+        "Expo Go, web va haqiqiy build",
+        "Tekshiruv natijalari"
+      ]
+    },
+    {
+      "path": "EXPO_MOBILE_UI_TAHLILI_2026_10_06.md",
+      "lines": 169,
+      "headings": [
+        "EduJP Expo mobil ilovasi: UI, UX va texnik tahlil",
+        "Tahlil qamrovi va dalil chegarasi",
+        "Saqlab qolishga arziydigan tomonlar",
+        "Ekranlar bo‘yicha baho",
+        "Birinchi tuzatish kerak bo‘lgan topilmalar",
+        "Vizual tizim va accessibility",
+        "Qanday tartibda o‘zgartirish tavsiya qilinadi",
+        "Keyingi native sinov uchun aniq ssenariylar",
+        "Preview tasvirlari"
+      ]
+    },
+    {
+      "path": "GOOGLE_KIRISH_TUZATISHLAR_CHECKLIST.md",
+      "lines": 58,
+      "headings": [
+        "Google kirishi: tuzatishlar va Android AAB rejasi",
+        "Sizga oddiy tushuntirish",
+        "Hozirgi tekshiruv natijalari",
+        "iOS"
+      ]
+    },
+    {
+      "path": "LOYIHA_TAHLILI_2026_10_04.md",
+      "lines": 1096,
+      "headings": [
+        "EduJP / VocabJP — to'liq loyiha tahlili",
+        "0. Umumiy baho: **6.5 / 10**",
+        "1. Loyiha nima va qanday qurilgan",
+        "2. Testlar — real natijalar",
+        "3. Ilova darajasidagi muammolar",
+        "4. Loyihani boshqarish — eng katta muammo",
+        ".github/workflows/ci.yml",
+        "5. 🔴 Dependency (kutubxona) qarzi: 5 critical, 60 high, 57 moderate",
+        "1. Avval commit qiling (§4.1), keyin:",
+        "2. Oson va xavfsiz yangilanishlar",
+        "3. O'lik workspace'ni olib tashlash",
+        "pnpm-workspace.yaml dan apps/mobile ni chiqarib tashlash",
+        "4. @types/react to'qnashuvini tuzatish (§2.3)",
+        ".npmrc ga: public-hoist-pattern[]=!@types/react",
+        "public-hoist-pattern[]=!@types/react-dom",
+        "6. Xavfsizlik — batafsil",
+        "Avval kuzatish rejimida, loglarni ko'rib chiqib keyin yoqish:",
+        "add_header Content-Security-Policy-Report-Only",
+        "\"default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com;",
+        "frame-src https://accounts.google.com; img-src 'self' data: https:;",
+        "style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self'\" always;",
+        "7. Moslashuv (tizimlar o'rtasida mos kelishi) tekshiruvlari",
+        "8. Kod sifati va toza emas joylar",
+        "9. Nima qilish kerak — tartiblangan reja",
+        "10. Yakuniy fikr"
+      ]
+    },
+    {
+      "path": "MOBILE_APP_PLAN.md",
+      "lines": 33,
+      "headings": [
+        "VocabJP iPhone va Android ilovasi rejasi",
+        "Talab",
+        "Ish ketma-ketligi",
+        "Hozirgi holat (2026-09-26)"
+      ]
+    },
+    {
+      "path": "OYINLAR_MUTANOSIBLIK_TAHLILI_2026_10_02.md",
+      "lines": 101,
+      "headings": [
+        "Mobil o‘yinlar va takrorlash tahlili",
+        "Hozir tuzatilgan takrorlash xatosi",
+        "Nega so‘z tezda yana paydo bo‘lishi mumkin?",
+        "O‘yinlarning vazifasi va hisoblanishi",
+        "Tasdiqlangan kamchiliklar va ustuvorlik",
+        "Yaxshi tomonlar",
+        "Taklif qilinadigan keyingi ish tartibi",
+        "Tekshiruv va chiqarish"
+      ]
+    },
+    {
+      "path": "OYINLAR_VA_BACKEND_TAHLILI.md",
+      "lines": 697,
+      "headings": [
+        "O'yinlar bo'limi va backend ball tizimi auditi",
+        "1. Qisqa xulosa",
+        "2. Hozirgi arxitektura",
+        "3. To'g'ri ishlangan qismlar",
+        "4. Kritik va yuqori ustuvor muammolar",
+        "5. O'rta ustuvor muammolar",
+        "6. Past ustuvor va texnik qarzlar",
+        "7. SRS tizimi bo'yicha baho",
+        "8. Ball iqtisodiyoti bo'yicha taklif",
+        "9. Tavsiya etiladigan yangi sessiya modeli",
+        "10. Amalga oshirish yo'l xaritasi",
+        "11. Majburiy test matritsasi",
+        "12. Tekshiruv natijalari",
+        "13. Yakuniy tavsiya"
+      ]
+    },
+    {
+      "path": "QUIZLET_BILAN_TAQQOSLASH_VA_YODLASH_TAKLIFLARI.md",
+      "lines": 737,
+      "headings": [
+        "EasyNihongo’ni Quizlet darajasiga va undan yuqoriga olib chiqish tahlili",
+        "1. Qisqa xulosa",
+        "2. Hozirgi tizimdagi bog‘lanishlar",
+        "3. Quizlet bilan funksional taqqoslash",
+        "4. Yodlash nega qiyin bo‘lib qolmoqda?",
+        "5. Qo‘shilishi kerak bo‘lgan 36 ta taklif",
+        "6. Eng yaxshi yangi mahsulot: “Aqlli o‘rganish”",
+        "7. Tavsiya etiladigan ma’lumotlar modeli",
+        "8. Backend va platforma bo‘yicha zarur ishlar",
+        "9. Ball, tanga va motivatsiya tizimini qayta yo‘naltirish",
+        "10. UX bo‘yicha ideal asosiy ekranlar",
+        "11. Amalga oshirish yo‘l xaritasi",
+        "12. Nima birinchi qilinmasligi kerak?",
+        "13. O‘lchanishi kerak bo‘lgan KPI’lar",
+        "14. Definition of Done — muhim funksiyalar",
+        "15. Yakuniy ustuvor tavsiya",
+        "16. Audit qilingan asosiy kod qismlari"
+      ]
+    },
+    {
+      "path": "README.md",
+      "lines": 70,
+      "headings": [
+        "VocabJP / EduJP",
+        "Windows 10",
+        "Setup",
+        "Deployment",
+        "Monorepo notes"
+      ]
+    },
+    {
+      "path": "SAHIFALAR_TAHLILI_2026_10_05.md",
+      "lines": 328,
+      "headings": [
+        "EduJP — bo'limma-bo'lim, sahifama-sahifa tahlil",
+        "0. Qisqa xulosa",
+        "1. Infratuzilma va backend yadrosi",
+        "2. Landing sahifa (mehmonlar uchun) — `/`",
+        "3. Ro'yxatdan o'tish va kirish — `/auth/register`, `/auth/login`",
+        "4. Onboarding — `/onboarding/first-lesson`, sayohat (tour)",
+        "5. Bosh sahifa (dashboard) — `/`",
+        "6. Lug'at — `/dictionary`, `/dictionary/words/[id]`, kitob/mavzu sahifalari",
+        "7. Shaxsiy lug'at (kutubxona) va jamoa — `/library`, `/dictionary/users/[username]`",
+        "8. O'yinlar — `/games/*`",
+        "9. JLPT — `/jlpt`, `/jlpt/test/*`, `/jlpt/review/*`",
+        "10. AI suhbat — `/chat`",
+        "11. Haftalik reyting — `/leaderboard`",
+        "12. Uskunalar — `/tools` (Alifbo, Pomodoro)",
+        "13. Profil — `/profile`, `/profile/saved`",
+        "14. Premium va to'lov — `/premium`",
+        "15. Admin panel — `/admin/*`",
+        "16. Mobil ilova — `apps/expo-preview` (Android, Google Play)",
+        "17. Testlar, CI, deploy, repozitoriy",
+        "18. Bosqichli reja"
+      ]
+    }
+  ],
+  "envs": [
+    {
+      "path": ".env.deploy",
+      "keys": [
+        "DEPLOY_HOST",
+        "DEPLOY_USER",
+        "DEPLOY_PORT",
+        "DEPLOY_APP_DIR",
+        "DEPLOY_PASSWORD",
+        "DEPLOY_SSH_KEY"
+      ]
+    },
+    {
+      "path": ".env.deploy.example",
+      "keys": [
+        "DEPLOY_HOST",
+        "DEPLOY_USER",
+        "DEPLOY_PORT",
+        "DEPLOY_APP_DIR",
+        "DEPLOY_SSH_KEY"
+      ]
+    },
+    {
+      "path": ".env.play-review",
+      "keys": [
+        "PLAY_REVIEW_EMAIL",
+        "PLAY_REVIEW_USERNAME",
+        "PLAY_REVIEW_PASSWORD"
+      ]
+    },
+    {
+      "path": "apps/backend/.env",
+      "keys": [
+        "PORT",
+        "NODE_ENV",
+        "DATABASE_URL",
+        "JWT_ACCESS_SECRET",
+        "JWT_REFRESH_SECRET",
+        "JWT_ACCESS_EXPIRES_IN",
+        "JWT_REFRESH_EXPIRES_IN",
+        "FRONTEND_URL",
+        "GEMINI_API_KEY",
+        "GEMINI_MODEL",
+        "ADMIN_EMAIL",
+        "ADMIN_USERNAME",
+        "ADMIN_PASSWORD",
+        "GOOGLE_WEB_CLIENT_ID",
+        "TELEGRAM_BOT_USERNAME",
+        "PAYMENT_BOT_TOKEN",
+        "PAYMENT_BOT_USERNAME",
+        "PAYMENT_ADMIN_CHAT_ID",
+        "TELEGRAM_BOT_TOKEN"
+      ]
+    },
+    {
+      "path": "apps/backend/.env.example",
+      "keys": [
+        "PORT",
+        "NODE_ENV",
+        "DATABASE_URL",
+        "JWT_ACCESS_SECRET",
+        "JWT_REFRESH_SECRET",
+        "JWT_ACCESS_EXPIRES_IN",
+        "JWT_REFRESH_EXPIRES_IN",
+        "FRONTEND_URL",
+        "GEMINI_API_KEY",
+        "GEMINI_MODEL",
+        "ADMIN_EMAIL",
+        "ADMIN_USERNAME",
+        "ADMIN_PASSWORD",
+        "GOOGLE_WEB_CLIENT_ID",
+        "GOOGLE_APPLICATION_CREDENTIALS",
+        "PAYMENT_BOT_TOKEN",
+        "PAYMENT_BOT_USERNAME",
+        "PAYMENT_ADMIN_CHAT_ID",
+        "PROFILE_MEDIA_ROOT"
+      ]
+    },
+    {
+      "path": "apps/frontend/.env.local",
+      "keys": [
+        "NEXT_PUBLIC_API_URL"
+      ]
+    },
+    {
+      "path": "apps/expo-preview/.env.example",
+      "keys": [
+        "EXPO_PUBLIC_API_URL",
+        "EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID"
+      ]
+    },
+    {
+      "path": "apps/expo-preview/.env.local",
+      "keys": [
+        "EXPO_PUBLIC_API_URL",
+        "EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID"
+      ]
+    },
+    {
+      "path": "apps/mobile/.env.example",
+      "keys": [
+        "VITE_API_URL"
+      ]
+    }
+  ],
+  "connectivity": {
+    "backendDatabaseLocal": true,
+    "webGoogleAudienceMatchesLocalBackend": true,
+    "expoUsesProductionApi": true
+  }
+}

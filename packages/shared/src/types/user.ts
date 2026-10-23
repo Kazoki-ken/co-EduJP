@@ -23,6 +23,7 @@ export interface User {
   role: UserRole;
   createdAt: string;
   profile: UserProfile | null;
+  hasPassword?: boolean;
 }
 
 export interface Badge {

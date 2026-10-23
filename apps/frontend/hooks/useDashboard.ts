@@ -9,11 +9,15 @@ interface ProgressResponse {
   levelBreakdown: { level: number; count: number }[];
   totalSaved: number;
   dueTodayCount: number;
+  newCount: number;
+  reviewDueCount: number;
 }
 
 export interface DashboardData {
   /** How many saved words the SRS says are due for review right now. */
   dueTodayCount: number;
+  newCount: number;
+  reviewDueCount: number;
   /** Saved words per mastery level (1–5), always five entries. */
   levels: { level: number; count: number }[];
   totalSaved: number;
@@ -52,6 +56,8 @@ export function useDashboard(enabled: boolean) {
 
     setData({
       dueTodayCount: progress?.dueTodayCount ?? 0,
+      newCount: progress?.newCount ?? 0,
+      reviewDueCount: progress?.reviewDueCount ?? 0,
       levels,
       totalSaved: progress?.totalSaved ?? 0,
       wordOfTheDay,

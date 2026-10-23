@@ -6,18 +6,19 @@ import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useAuth } from '@/context/AuthContext';
 import { useGoogleLogin } from '@react-oauth/google';
-import { Mail, Lock, ArrowRight, Loader2, AlertCircle, Phone, Send } from 'lucide-react';
-import { cn } from '@/lib/utils';
+import { Lock, ArrowRight, Loader2, AlertCircle, Phone, Send, UserRound } from 'lucide-react';
 import SetupProfileModal from '@/components/auth/SetupProfileModal';
 import api from '@/lib/api';
+import { BrandMark } from '@/components/ui/BrandMark';
+import { LegalConsent, hasAcceptedLegal } from '@/components/auth/LegalConsent';
 
 // ─── Custom Google Button using useGoogleLogin popup ──────────────────────────
 
 const GoogleIcon = () => (
   <svg width="20" height="20" viewBox="0 0 48 48" className="shrink-0" aria-hidden>
-    <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+    <path fill="#ACBE61" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
     <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
-    <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+    <path fill="#A0B54B" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
     <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
   </svg>
 );
@@ -25,10 +26,13 @@ const GoogleIcon = () => (
 // ─── Login Page ───────────────────────────────────────────────────────────────
 
 export default function LoginPage() {
-  const [authMode, setAuthMode] = useState<'PHONE' | 'EMAIL'>('PHONE');
+  // LOGIN is a username + password form for staff and store review accounts;
+  // everyone else signs in with a phone (Telegram) or Google.
+  const [authMode, setAuthMode] = useState<'PHONE' | 'LOGIN'>('PHONE');
 
-  // Email form
-  const [email, setEmail] = useState('');
+  const [legalAccepted, setLegalAccepted] = useState(false);
+  useEffect(() => { if (hasAcceptedLegal()) setLegalAccepted(true); }, []);
+  const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
 
   // Phone form
@@ -37,6 +41,8 @@ export default function LoginPage() {
   const [botUsername, setBotUsername] = useState<string>('');
   const [isPolling, setIsPolling] = useState(false);
   const [showPasswordInput, setShowPasswordInput] = useState(false);
+  /** The Telegram wait screen is for a password reset, not a sign-up. */
+  const [resetting, setResetting] = useState(false);
 
   const [error, setError] = useState('');
   const [isLoading, setIsLoading] = useState(false);
@@ -89,9 +95,16 @@ export default function LoginPage() {
     }, 3000);
   };
 
+  const needsConsent = () => {
+    if (legalAccepted) return false;
+    setError('Davom etish uchun Foydalanish shartlari va Maxfiylik siyosatiga rozilik bering.');
+    return true;
+  };
+
   const handlePhoneSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
+    if (needsConsent()) return;
     setIsLoading(true);
     try {
       if (showPasswordInput) {
@@ -100,7 +113,12 @@ export default function LoginPage() {
       } else {
         const checkRes = await api.post('/auth/phone/check', { phone });
         if (checkRes.data.exists) {
-          setShowPasswordInput(true);
+          // A known number signs in through the Telegram bot — no password.
+          const { data } = await api.post('/auth/phone/start', { phone });
+          setBotUsername(String(data.botUsername).replace(/^@/, ''));
+          setPhoneToken(data.token);
+          setResetting(false);
+          startPolling(data.token);
         } else {
           setError("Bunday foydalanuvchi mavjud emas. Iltimos, ro'yxatdan o'ting.");
         }
@@ -112,12 +130,32 @@ export default function LoginPage() {
     }
   };
 
-  const handleEmailSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
+  // Forgotten password: the bot confirms the number and takes a new password,
+  // then the polling below signs the learner in.
+  const handleForgotPassword = async () => {
     setError('');
     setIsLoading(true);
     try {
-      await login(email, password);
+      const { data } = await api.post('/auth/phone/reset/start', { phone });
+      setBotUsername(String(data.botUsername).replace(/^@/, ''));
+      setPhoneToken(data.token);
+      setResetting(true);
+      startPolling(data.token);
+      window.open(`https://t.me/${String(data.botUsername).replace(/^@/, '')}?start=${data.token}`, '_blank', 'noopener');
+    } catch (err: any) {
+      setError(err.response?.data?.error || "Xatolik yuz berdi");
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const handleLoginSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setError('');
+    if (needsConsent()) return;
+    setIsLoading(true);
+    try {
+      await login(username.trim(), password);
       router.push('/');
     } catch (err: any) {
       setError(err.response?.data?.error || "Kirish muvaffaqiyatsiz tugadi. Iltimos, ma'lumotlaringizni tekshiring.");
@@ -165,7 +203,7 @@ export default function LoginPage() {
 
         {/* The app chrome is hidden on /auth, so the way back home lives here. */}
         <Link href="/" className="flex items-center gap-2 mb-8 group">
-          <span className="text-xl">🎌</span>
+          <BrandMark size={24} />
           <span className="font-black text-text-primary group-hover:text-primary transition-colors">
             {'Bosh sahifa'}
           </span>
@@ -183,7 +221,7 @@ export default function LoginPage() {
               transition={{ type: 'spring', bounce: 0.5 }}
               className="w-16 h-16 bg-primary/20 rounded-2xl flex items-center justify-center mx-auto mb-4 border border-primary/30 shadow-glow-sm"
             >
-              <span className="text-3xl">🎌</span>
+              <BrandMark size={40} />
             </motion.div>
             <h1 className="text-2xl font-extrabold text-text-primary mb-2">Xush kelibsiz</h1>
             <p className="text-text-muted text-sm">{"Lug'at boyligingizni oshirishda davom etish uchun tizimga kiring"}</p>
@@ -200,11 +238,17 @@ export default function LoginPage() {
             </motion.div>
           )}
 
+          {/* Signing in (Google can also create an account) means accepting the
+              terms and the privacy policy; ticked once per document version. */}
+          <div className="mb-5">
+            <LegalConsent id="login-legal-consent" checked={legalAccepted} onChange={(value) => { setLegalAccepted(value); if (value) setError(''); }} />
+          </div>
+
           {/* Google first — one tap for anyone who signed up that way. */}
           <button
             type="button"
             id="google-signin-btn"
-            onClick={() => { setGoogleLoading(true); handleGoogleLogin(); }}
+            onClick={() => { if (needsConsent()) return; setGoogleLoading(true); handleGoogleLogin(); }}
             disabled={googleLoading}
             className="w-full flex items-center justify-center gap-3 py-3.5 px-5 rounded-xl
                        border border-border bg-surface-2/60 hover:bg-surface-2
@@ -225,34 +269,6 @@ export default function LoginPage() {
             <div className="flex-1 h-px bg-border" />
             <span className="text-text-muted text-xs">yoki</span>
             <div className="flex-1 h-px bg-border" />
-          </div>
-
-          {/* Method switch */}
-          <div className="grid grid-cols-2 gap-1 p-1 rounded-xl bg-surface-2/60 border border-border/60 mb-6">
-            {([
-              { id: 'PHONE' as const, label: 'Telefon', icon: Phone },
-              { id: 'EMAIL' as const, label: 'Email', icon: Mail },
-            ]).map(({ id, label, icon: Icon }) => (
-              <button
-                key={id}
-                type="button"
-                onClick={() => {
-                  setAuthMode(id);
-                  setError('');
-                  setPassword('');
-                  setShowPasswordInput(false);
-                }}
-                className={cn(
-                  'flex items-center justify-center gap-2 py-2.5 rounded-lg text-sm font-bold transition-all',
-                  authMode === id
-                    ? 'bg-surface text-text-primary shadow-glass border border-border/60'
-                    : 'text-text-muted hover:text-text-secondary',
-                )}
-              >
-                <Icon size={15} />
-                {label}
-              </button>
-            ))}
           </div>
 
           {authMode === 'PHONE' ? (
@@ -320,6 +336,17 @@ export default function LoginPage() {
                 {showPasswordInput && (
                   <button
                     type="button"
+                    onClick={() => void handleForgotPassword()}
+                    disabled={isLoading}
+                    className="text-sm font-semibold text-primary hover:text-primary-hover transition-colors block mx-auto"
+                  >
+                    Parolni unutdingizmi?
+                  </button>
+                )}
+
+                {showPasswordInput && (
+                  <button
+                    type="button"
                     onClick={() => { setShowPasswordInput(false); setPassword(''); setError(''); }}
                     className="text-xs text-text-muted hover:text-primary transition-colors mt-2 block mx-auto"
                   >
@@ -335,7 +362,9 @@ export default function LoginPage() {
                 </div>
                 
                 <p className="text-sm text-text-muted">
-                  Tizimga kirish uchun Telegram botimizga o'ting va raqamingizni tasdiqlang.
+                  {resetting
+                    ? "Telegram botda raqamingizni tasdiqlang va yangi parol yozing. Keyin shu yerda avtomatik kirasiz."
+                    : "Tizimga kirish uchun Telegram botimizga o'ting va raqamingizni tasdiqlang."}
                 </p>
 
                 <a
@@ -356,7 +385,10 @@ export default function LoginPage() {
                 )}
                 
                 <button
-                  onClick={() => { setPhoneToken(null); setShowPasswordInput(false); setPassword(''); }}
+                  onClick={() => {
+                    if (pollingInterval.current) clearInterval(pollingInterval.current);
+                    setIsPolling(false); setPhoneToken(null); setResetting(false); setShowPasswordInput(false); setPassword('');
+                  }}
                   className="text-xs text-text-muted hover:text-primary transition-colors mt-4 block mx-auto"
                 >
                   Raqamni o'zgartirish
@@ -364,19 +396,21 @@ export default function LoginPage() {
               </div>
             )
           ) : (
-            <form onSubmit={handleEmailSubmit} className="space-y-5">
+            <form onSubmit={handleLoginSubmit} className="space-y-5">
               <div className="space-y-1.5">
-                <label className="text-sm font-medium text-text-secondary pl-1">Email</label>
+                <label className="text-sm font-medium text-text-secondary pl-1">Login</label>
                 <div className="relative group">
-                  <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 text-text-muted group-focus-within:text-primary transition-colors" size={18} />
+                  <UserRound className="absolute left-3.5 top-1/2 -translate-y-1/2 text-text-muted group-focus-within:text-primary transition-colors" size={18} />
                   <input
-                    id="login-email"
-                    type="email"
+                    id="login-username"
+                    type="text"
                     required
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
+                    autoCapitalize="none"
+                    autoComplete="username"
+                    value={username}
+                    onChange={(e) => setUsername(e.target.value)}
                     className="input-field pl-10 py-3"
-                    placeholder="you@example.com"
+                    placeholder="Foydalanuvchi nomi"
                   />
                 </div>
               </div>
@@ -415,7 +449,16 @@ export default function LoginPage() {
             </form>
           )}
 
-          <p className="text-center text-sm text-text-muted mt-8">
+          <button
+            type="button"
+            onClick={() => { setAuthMode(authMode === 'PHONE' ? 'LOGIN' : 'PHONE'); setError(''); setPassword(''); setShowPasswordInput(false); }}
+            className="text-xs font-semibold text-text-muted hover:text-primary transition-colors mt-6 block mx-auto"
+          >
+            {authMode === 'PHONE' ? 'Login bilan kirish' : 'Telefon bilan kirish'}
+          </button>
+
+          <p className="text-center text-sm text-text-muted mt-6">
+            <span className="block text-xs mb-3">Yangi qurilmada kirish avvalgi qurilmadagi sessiyani yakunlaydi.</span>
             {"Hisobingiz yo'qmi?"}{' '}
             <Link href="/auth/register" className="text-primary font-bold hover:text-primary-hover transition-colors">
               {"Ro'yxatdan o'tish"}

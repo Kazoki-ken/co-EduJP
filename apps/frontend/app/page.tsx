@@ -16,13 +16,15 @@ import {
   Check,
   Library,
   Volume2,
+  GraduationCap,
 } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
 import { TierStrip } from '@/components/premium/SubscriptionCard';
 import { speakWord } from '@/lib/speak';
 import { useDashboard } from '@/hooks/useDashboard';
 import { LandingPage } from '@/components/landing/LandingPage';
-import { cn, leagueIcon } from '@/lib/utils';
+import { cn } from '@/lib/utils';
+import { LeagueIcon } from '@/components/ui/LeagueIcon';
 
 const LEAGUE_NAMES: Record<string, string> = {
   BRONZE: 'Bronza',
@@ -75,25 +77,25 @@ function AuthenticatedDashboard() {
     {
       href: '/dictionary',
       icon: BookOpen,
-      title: "Lug'at & Mavzular",
+      title: "Lug‘at",
       desc: "10 000+ so'z, mavzular kesimida",
     },
     {
       href: '/library',
       icon: Library,
-      title: "Mening lug'atim",
+      title: "Shaxsiy lug‘atim",
       desc: "O'z mavzu va kitoblaringizni yarating",
     },
     {
       href: '/games',
       icon: Gamepad2,
-      title: "Mashg'ulot & O'yinlar",
+      title: "Mashqlar va o‘yinlar",
       desc: "Test, juftlik, yozish va Space Shooter",
     },
     {
       href: '/chat',
       icon: Brain,
-      title: 'AI Suhbatdosh',
+      title: 'AI suhbat',
       desc: "So'zlarni sun'iy idrok bilan mashq qiling",
     },
     {
@@ -110,7 +112,7 @@ function AuthenticatedDashboard() {
     },
   ];
   return (
-    <div className="page-container py-8 space-y-8 animate-fade-in">
+    <div className="page-container max-sm:px-0 py-5 sm:py-8 space-y-5 sm:space-y-8 animate-fade-in">
 
       {/* ── Header: greeting + the four numbers, in one compact strip ──────
           Previously two full-width banners stacked on top of each other, so
@@ -121,16 +123,16 @@ function AuthenticatedDashboard() {
             <Sparkles size={12} />
             {"Yapon tili sari olg'a"}
           </div>
-          <h1 className="text-2xl md:text-3xl font-black text-text-primary tracking-tight">
+          <h1 className="text-[26px] leading-tight md:text-3xl font-black text-text-primary tracking-tight">
             {'Konnichiwa, '}
             <span className="bg-gradient-to-r from-primary to-primary-hover bg-clip-text text-transparent">
               {user.username}
             </span>
-            ! 🇯🇵
+            !
           </h1>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="hidden lg:flex flex-wrap items-center gap-2">
           <HeaderStat
             icon={Flame}
             value={profile?.streak ?? 0}
@@ -144,7 +146,7 @@ function AuthenticatedDashboard() {
             className="stat-pill hover:border-primary/40 transition-colors group"
             title={`${LEAGUE_NAMES[league] ?? league} ligasi`}
           >
-            <span className="text-base leading-none">{leagueIcon(league)}</span>
+            <LeagueIcon league={league} size={15} />
             <span className="text-text-primary font-bold">{LEAGUE_NAMES[league] ?? league}</span>
             <ChevronRight size={12} className="text-text-muted group-hover:text-primary transition-colors" />
           </Link>
@@ -152,18 +154,69 @@ function AuthenticatedDashboard() {
       </div>
 
       {/* ── Primary action: what the SRS actually wants you to do today ──── */}
-      <ReviewCard
-        isLoading={dataLoading}
-        dueCount={data?.dueTodayCount ?? 0}
-        totalSaved={data?.totalSaved ?? 0}
-      />
+      <div data-tour="dashboard-plan">
+        <ReviewCard
+          isLoading={dataLoading}
+          dueCount={data?.dueTodayCount ?? 0}
+          newCount={data?.newCount ?? 0}
+          reviewDueCount={data?.reviewDueCount ?? 0}
+          totalSaved={data?.totalSaved ?? 0}
+        />
+      </div>
+
+      {/* Phone-only quick access mirrors the approved compact prototype. */}
+      <section className="sm:hidden">
+        <div className="mb-3 flex items-center justify-between">
+          <h2 className="text-[17px] font-extrabold text-text-primary">Tezkor kirish</h2>
+          <Link href="/tools" className="text-xs font-bold text-primary hover:text-primary-hover transition-colors">
+            Barchasi →
+          </Link>
+        </div>
+        <div className="grid grid-cols-2 gap-2.5">
+          {[
+            { href: '/dictionary', icon: BookOpen, title: "Lug‘at", desc: "So‘z qidiring" },
+            { href: '/games', icon: Gamepad2, title: "O‘yinlar", desc: 'Mashq qiling' },
+            { href: '/jlpt', icon: GraduationCap, title: 'JLPT', desc: 'Sinov testlari' },
+            { href: '/library', icon: Library, title: "Lug‘atlarim", desc: 'Saqlanganlar' },
+          ].map(({ href, icon: Icon, title, desc }) => (
+            <Link
+              key={href}
+              href={href}
+              className="flex min-h-24 flex-col items-start gap-1.5 rounded-2xl border border-border bg-surface p-3.5 text-left active:scale-[0.99] transition-transform"
+            >
+              <Icon size={20} className="text-primary" />
+              <strong className="mt-0.5 text-[13px] font-extrabold text-text-primary">{title}</strong>
+              <small className="text-[11px] text-text-muted">{desc}</small>
+            </Link>
+          ))}
+        </div>
+
+        <div className="mt-5">
+          <div className="mb-3 flex items-center justify-between">
+            <h2 className="text-[17px] font-extrabold text-text-primary">Bugungi natija</h2>
+            <Link href="/games" className="text-xs font-bold text-primary">Mashqlar →</Link>
+          </div>
+          <div className="rounded-2xl bg-surface-2 p-4">
+            <div className="flex items-center justify-between text-[13px] font-bold">
+              <span className="text-text-secondary">Kunlik maqsad</span>
+              <strong className="text-primary">{doneGoals} / {goals.length}</strong>
+            </div>
+            <div className="mt-3 h-2 overflow-hidden rounded-full bg-border/70">
+              <div
+                className="h-full rounded-full bg-primary transition-all duration-500"
+                style={{ width: `${(doneGoals / goals.length) * 100}%` }}
+              />
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/* Tier state, kept deliberately quiet so it sits under the review call
           to action rather than competing with it. */}
-      <TierStrip />
+      <div className="hidden sm:block"><TierStrip /></div>
 
       {/* ── Mastery + daily goals + word of the day ──────────────────────── */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
+      <div className="hidden sm:grid grid-cols-1 lg:grid-cols-3 gap-5">
 
         {/* Mastery breakdown — real SRS levels, the app's core mechanic and
             previously not shown anywhere on the dashboard. */}
@@ -283,12 +336,16 @@ function AuthenticatedDashboard() {
       </div>
 
       {/* ── Word of the day — a real dictionary entry, rotating daily ────── */}
-      {data?.wordOfTheDay && <WordOfTheDay word={data.wordOfTheDay} />}
+      {data?.wordOfTheDay && (
+        <div className="hidden sm:block">
+          <WordOfTheDay word={data.wordOfTheDay} />
+        </div>
+      )}
 
       {/* ── Sections ──────────────────────────────────────────────────────
           Compact rows rather than six large gradient tiles: this repeats the
           sidebar, so it should not dominate the page. */}
-      <div className="space-y-4">
+      <div className="hidden sm:block space-y-4">
         <h2 className="text-xs font-bold text-text-muted uppercase tracking-widest">
           {"Ilova bo'limlari"}
         </h2>
@@ -356,26 +413,26 @@ function HeaderStat({
 function ReviewCard({
   isLoading,
   dueCount,
+  newCount,
+  reviewDueCount,
   totalSaved,
 }: {
   isLoading: boolean;
   dueCount: number;
+  newCount: number;
+  reviewDueCount: number;
   totalSaved: number;
 }) {
-  if (isLoading) {
-    return <div className="h-28 skeleton rounded-xl" />;
-  }
+  if (isLoading) return <div className="h-28 skeleton rounded-2xl sm:rounded-xl" />;
 
   if (totalSaved === 0) {
     return (
-      <div className="card-glass p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-border/50">
+      <div className="card-glass rounded-[22px] sm:rounded-xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-border/50">
         <div>
           <h2 className="text-lg font-black text-text-primary">{"Birinchi so'zlaringizni saqlang"}</h2>
-          <p className="text-sm text-text-secondary mt-1">
-            {"O'yin boshlash uchun kamida 4 ta saqlangan so'z kerak."}
-          </p>
+          <p className="text-sm text-text-secondary mt-1">{"Bitta so'zdan boshlab ham takrorlash mumkin."}</p>
         </div>
-        <Link href="/dictionary" className="btn-primary flex items-center gap-2 text-sm shrink-0">
+        <Link href="/dictionary" className="btn-primary flex w-full sm:w-auto items-center justify-center gap-2 text-sm shrink-0">
           {"Lug'atga o'tish"} <ArrowRight size={15} />
         </Link>
       </div>
@@ -384,51 +441,53 @@ function ReviewCard({
 
   if (dueCount === 0) {
     return (
-      <div className="card-glass p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-success/30 bg-success/[0.04]">
+      <div className="card-glass rounded-[22px] sm:rounded-xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-success/30 bg-success/[0.04]">
         <div className="flex items-center gap-3.5">
           <span className="w-11 h-11 rounded-xl bg-success/15 border border-success/30 flex items-center justify-center text-success shrink-0">
             <Check size={20} strokeWidth={2.5} />
           </span>
           <div>
             <h2 className="text-lg font-black text-text-primary">{"Bugungi takrorlash tugadi"}</h2>
-            <p className="text-sm text-text-secondary mt-0.5">
-              {"Navbatdagi so'zlar vaqti kelganda shu yerda paydo bo'ladi."}
-            </p>
+            <p className="text-sm text-text-secondary mt-0.5">{"Navbatdagi so'zlar vaqti kelganda shu yerda paydo bo'ladi."}</p>
           </div>
         </div>
-        <Link href="/games" className="btn-ghost flex items-center gap-2 text-sm shrink-0">
+        <Link href="/games" className="btn-ghost flex w-full sm:w-auto items-center justify-center gap-2 text-sm shrink-0">
           {"Baribir mashq qilish"} <ArrowRight size={15} />
         </Link>
       </div>
     );
   }
 
+  const queueParts = [
+    newCount > 0 ? `${newCount} ta yangi so'z` : null,
+    reviewDueCount > 0 ? `${reviewDueCount} ta takrorlash` : null,
+  ].filter(Boolean);
+
   return (
-    <div className="card-glass p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-5
-                    border-primary/40 bg-gradient-to-r from-primary/10 to-transparent shadow-glow-sm">
-      <div className="flex items-center gap-4">
+    <div className="relative overflow-hidden card-glass rounded-[22px] sm:rounded-xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-5 border-primary/40 max-sm:border-primary/25 bg-gradient-to-r from-primary/10 to-transparent max-sm:bg-gradient-to-br max-sm:from-primary/[0.16] max-sm:via-surface/90 max-sm:to-accent/[0.10] max-sm:backdrop-blur-xl shadow-glow-sm max-sm:shadow-[0_12px_30px_rgba(109,123,54,0.12)]">
+      <span className="pointer-events-none absolute -right-3 -top-4 hidden h-20 w-20 place-items-center rounded-[26px] bg-primary/10 text-primary/20 sm:hidden max-sm:grid" aria-hidden="true">
+        <Sparkles size={36} strokeWidth={1.8} />
+      </span>
+      <div className="relative z-[1] flex items-center gap-4">
         <div className="text-center shrink-0">
           <p className="text-4xl font-black text-primary leading-none">{dueCount}</p>
-          <p className="text-[10px] text-text-muted uppercase tracking-wider font-bold mt-1">
-            {"so'z"}
-          </p>
+          <p className="text-[10px] text-text-muted uppercase tracking-wider font-bold mt-1">{"so'z"}</p>
         </div>
         <div className="w-px h-12 bg-border/60 shrink-0" />
         <div>
-          <h2 className="text-lg font-black text-text-primary">{'Bugun takrorlash kerak'}</h2>
-          <p className="text-sm text-text-secondary mt-0.5">
-            {"Oraliqli takrorlash tizimi bu so'zlarni unutish arafangizda tanladi."}
+          <h2 className="text-lg font-black text-text-primary">
+            <span className="sm:hidden">Takrorlash vaqti</span>
+            <span className="hidden sm:inline">{"Bugungi o'qish navbati"}</span>
+          </h2>
+          <p className="text-sm text-text-secondary mt-0.5">{queueParts.join(' · ')}</p>
+          <p className="hidden sm:block text-[11px] text-success mt-1 font-semibold">
+            SRS takrorlash kunlik o&rsquo;yin limitini sarflamaydi
           </p>
         </div>
       </div>
-
-      {/* The combined mode is the review mode now. It needs no ?due=1: the
-          server already deals SRS-due words into a session before anything
-          else, so the rounds open with exactly what is waiting. */}
       <Link
-        href="/games/mixed"
-        className="btn-primary flex items-center gap-2 text-sm px-5 py-3 shrink-0 shadow-glow
-                   hover:-translate-y-0.5 transition-all group"
+        href="/games/mixed?review=1"
+        className="relative z-[1] btn-primary flex w-full sm:w-auto items-center justify-center gap-2 text-sm px-5 py-3 shrink-0 shadow-glow hover:-translate-y-0.5 transition-all group"
       >
         {'Takrorlashni boshlash'}
         <ArrowRight size={16} className="group-hover:translate-x-0.5 transition-transform" />
@@ -444,7 +503,7 @@ function WordOfTheDay({ word }: { word: { id: string; japaneseWord: string; hira
     <div className="card-glass p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-border/40">
       <div className="min-w-0">
         <div className="inline-flex items-center gap-1.5 text-[10px] font-bold text-text-muted uppercase tracking-wider mb-1.5">
-          <span>📖</span> {"Bugungi so'z"}
+          <BookOpen size={12} /> {"Bugungi so'z"}
         </div>
         <div className="flex items-baseline gap-2.5 flex-wrap">
           <span className="text-2xl font-black text-text-primary tracking-wide">
@@ -482,18 +541,10 @@ function WordOfTheDay({ word }: { word: { id: string; japaneseWord: string; hira
 export default function HomePage() {
   const { isAuthenticated, isLoading } = useAuth();
 
-  if (isLoading) {
-    return (
-      <div className="flex items-center justify-center min-h-[60vh]">
-        <div className="flex flex-col items-center gap-4">
-          <div className="w-12 h-12 rounded-full border-2 border-primary border-t-transparent animate-spin" />
-          <p className="text-text-muted text-sm">{"Yuklanmoqda..."}</p>
-        </div>
-      </div>
-    );
-  }
-
-  if (isAuthenticated) {
+  // While the sign-in check runs the landing page is already in the HTML, so
+  // search engines and link previews read it. A returning learner sees the
+  // layout's spinner over it instead (see AppLayoutShell).
+  if (!isLoading && isAuthenticated) {
     return <AuthenticatedDashboard />;
   }
 

@@ -1,6 +1,8 @@
 node_modules/
+/.npm-cache/
 dist/
 .next/
+.next-sensei/
 .expo/
 
 # ─── Secrets ──────────────────────────────────────────────────────────────────
@@ -9,6 +11,9 @@ dist/
 !.env.example
 !.env.deploy.example
 .env.deploy
+*.p8
+*.p12
+*.mobileprovision
 
 # ─── Logs & crash dumps ───────────────────────────────────────────────────────
 *.log
@@ -34,3 +39,17 @@ Thumbs.db
 
 # Yuklangan JLPT rasm va audiolari — kodga emas, serverga tegishli
 apps/backend/uploads/
+
+# Local Android tooling and build cache.
+/.tmp/
+/artifacts/course-platform/backup/*.dump
+/apps/frontend/public/pdfjs/
+
+# ─── Local-only working files (screenshots, builds, release reports) ──────────
+# Too big for GitHub (brag-output 216 MB, an 80 MB .aab in artifacts) and
+# useless to anyone else.
+/artifacts/
+/brag-output/
+/.pnpm-store/
+/apps/frontend/.next-audit-*/
+jprq.exe

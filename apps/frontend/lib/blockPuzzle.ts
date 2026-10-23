@@ -18,12 +18,15 @@ export interface Shape {
 
 export type Grid = (number | null)[][];
 
+/** Distinct hues so neighbouring pieces read apart on the board. */
 export const SHAPE_COLORS = [
-  '#e83929', // vermilion
-  '#f2a900', // gold
-  '#2d7a47', // matcha
-  '#3b82f6', // sky
-  '#a855f7', // violet
+  '#ef4444', // red
+  '#f97316', // orange
+  '#eab308', // yellow
+  '#22c55e', // green
+  '#06b6d4', // cyan
+  '#3b82f6', // blue
+  '#8b5cf6', // violet
   '#ec4899', // pink
 ] as const;
 
@@ -83,14 +86,17 @@ export const shapeSize = (shape: Shape) => {
 let shapeCounter = 0;
 const nextShapeId = () => `s${++shapeCounter}-${Math.random().toString(36).slice(2, 7)}`;
 
-export const randomShape = (): Shape => ({
+export const randomShape = (color = Math.floor(Math.random() * SHAPE_COLORS.length)): Shape => ({
   id: nextShapeId(),
   cells: SHAPE_PATTERNS[Math.floor(Math.random() * SHAPE_PATTERNS.length)],
-  color: Math.floor(Math.random() * SHAPE_COLORS.length),
+  color,
 });
 
-export const randomTray = (count = 3): Shape[] =>
-  Array.from({ length: count }, randomShape);
+/** Each piece in a tray gets its own colour, so no two look alike. */
+export const randomTray = (count = 3): Shape[] => {
+  const colors = SHAPE_COLORS.map((_, i) => i).sort(() => Math.random() - 0.5);
+  return Array.from({ length: count }, (_, i) => randomShape(colors[i % colors.length]));
+};
 
 // ─── Placement ────────────────────────────────────────────────────────────────
 

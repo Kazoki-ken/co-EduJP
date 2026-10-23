@@ -744,14 +744,14 @@ export default function AdminTopicsPage() {
                         <button
                           onClick={() => setTransferringWord(word)}
                           className="px-2.5 py-1.5 rounded-lg border border-border text-text-muted hover:text-primary hover:border-primary/50 transition-all text-xs font-semibold flex items-center gap-1.5"
-                          title="Transfer word to another topic"
+                          title="So‘zni boshqa mavzuga ko‘chirish"
                         >
                           <ArrowRightLeft size={12} /> {"Ko'chirish"}
                         </button>
                         <button
                           onClick={() => handleDeleteWord(word.id)}
                           className="px-2.5 py-1.5 rounded-lg border border-border text-text-muted hover:text-danger hover:border-danger/50 transition-all text-xs font-semibold flex items-center gap-1.5"
-                          title="Delete word from server"
+                          title="So‘zni serverdan o‘chirish"
                         >
                           <Trash2 size={12} /> {"O'chirish"}
                         </button>

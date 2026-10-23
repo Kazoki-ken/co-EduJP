@@ -2,50 +2,117 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { LayoutDashboard, Users, Tag, Upload, Settings, ChevronRight, BookOpen, GraduationCap } from 'lucide-react';
+import { ArrowUpRight, LogOut, ShieldCheck, X } from 'lucide-react';
+import { ADMIN_NAV, getAdminSection } from './navigation';
+import { useAuth } from '@/context/AuthContext';
 import { cn } from '@/lib/utils';
 
-const NAV = [
-  { href: '/admin',         label: 'Dashboard',    icon: LayoutDashboard, exact: true },
-  { href: '/admin/users',   label: 'Users',        icon: Users            },
-  { href: '/admin/words',   label: 'Manage Words', icon: BookOpen         },
-  { href: '/admin/topics',  label: 'Manage Topics', icon: Tag             },
-  { href: '/admin/jlpt',    label: 'JLPT',         icon: GraduationCap    },
-  { href: '/admin/upload',  label: 'Bulk Upload',  icon: Upload           },
-  { href: '/admin/config',  label: 'Site Config',  icon: Settings         },
-];
-
-export function AdminNav() {
+export function AdminNav({
+  open,
+  onClose,
+  onLogout,
+  busy,
+}: {
+  open: boolean;
+  onClose: () => void;
+  onLogout: () => void;
+  busy: boolean;
+}) {
   const pathname = usePathname();
-
+  const { user } = useAuth();
+  const active = getAdminSection(pathname);
   return (
-    <aside className="w-56 shrink-0">
-      <div className="card-glass p-2 sticky top-20">
-        <p className="px-3 py-2 text-xs font-semibold text-text-muted uppercase tracking-widest">
-          Admin Panel
-        </p>
-        {NAV.map(({ href, label, icon: Icon, exact }) => {
-          const active = exact ? pathname === href : pathname.startsWith(href);
-          return (
-            <Link
-              key={href}
-              href={href}
-              className={cn(
-                'flex items-center justify-between gap-2.5 px-3 py-2.5 rounded-lg text-sm font-medium transition-all',
-                active
-                  ? 'bg-primary/20 text-primary'
-                  : 'text-text-secondary hover:bg-surface-2 hover:text-text-primary',
+    <>
+      {open && (
+        <button
+          className="admin-nav-backdrop"
+          onClick={onClose}
+          aria-label="Menyuni yopish"
+        />
+      )}
+      <aside
+        id="admin-navigation"
+        className={cn('admin-sidebar', open && 'is-open')}
+        role={open ? 'dialog' : undefined}
+        aria-modal={open ? true : undefined}
+        aria-label="Boshqaruv menyusi"
+      >
+        <div className="admin-sidebar-brand">
+          <Link href="/admin" onClick={onClose} className="admin-brand">
+            <span className="admin-brand-icon">
+              <ShieldCheck size={22} />
+            </span>
+            <span>
+              KitsuGO <small>BOSHQARUV MARKAZI</small>
+            </span>
+          </Link>
+          <button
+            className="admin-mobile-close"
+            onClick={onClose}
+            aria-label="Menyuni yopish"
+          >
+            <X size={20} />
+          </button>
+        </div>
+        <nav className="admin-nav-list">
+          {['ASOSIY', 'O‘QUV MATERIALLARI', 'TIZIM'].map((group) => (
+            <div key={group} className="admin-nav-group">
+              <p>{group}</p>
+              {ADMIN_NAV.filter((item) => item.group === group).map(
+                ({ href, label, icon: Icon, parent }) => (
+                  <Link
+                    key={href}
+                    href={href}
+                    onClick={onClose}
+                    aria-current={active?.href === href ? 'page' : undefined}
+                    className={cn(
+                      'admin-nav-link',
+                      parent &&
+                        '!ml-3 !gap-2 border-l border-border !rounded-l-none !text-[11px]',
+                      active?.href === href && 'active',
+                    )}
+                  >
+                    <Icon
+                      size={parent ? 15 : 18}
+                      strokeWidth={1.8}
+                      className="shrink-0"
+                    />
+                    <span className={parent ? 'leading-relaxed' : undefined}>
+                      {label}
+                    </span>
+                    {active?.href === href && (
+                      <span className="admin-active-dot" />
+                    )}
+                  </Link>
+                ),
               )}
+            </div>
+          ))}
+        </nav>
+        <div className="admin-sidebar-footer">
+          <Link href="/" className="admin-back-link">
+            O‘quvchi ilovasini ochish
+            <ArrowUpRight size={16} />
+          </Link>
+          <div className="admin-account">
+            <span className="admin-avatar">
+              {user?.username.slice(0, 2).toUpperCase()}
+            </span>
+            <div>
+              <strong>{user?.username}</strong>
+              <small>Administrator</small>
+            </div>
+            <button
+              onClick={onLogout}
+              disabled={busy}
+              title="Hisobdan chiqish"
+              aria-label="Hisobdan chiqish"
             >
-              <span className="flex items-center gap-2.5">
-                <Icon size={15} />
-                {label}
-              </span>
-              {active && <ChevronRight size={13} className="text-primary/60" />}
-            </Link>
-          );
-        })}
-      </div>
-    </aside>
+              <LogOut size={17} />
+            </button>
+          </div>
+        </div>
+      </aside>
+    </>
   );
 }

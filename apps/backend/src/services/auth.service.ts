@@ -1,11 +1,13 @@
 import crypto from 'crypto';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
-import { OAuth2Client } from 'google-auth-library';
+import { Prisma } from '@prisma/client';
+import { verifyGoogleIdentity, type GoogleIdentity } from './googleIdentity.service';
 import prisma from '../lib/prisma';
 import { createError } from '../middleware/error.middleware';
 import { updateStreakOnLogin, syncStreakAndDailyCounts } from './streak.service';
 import { getEntitlements } from './entitlement.service';
+import { issueSingleSession, logoutSingleSession, refreshSingleSession, singleSessionEnabled } from './single-session.service';
 
 interface RegisterDto {
   username: string;
@@ -79,6 +81,13 @@ const hashToken = (token: string): string =>
  */
 const ROTATION_GRACE_MS = 60 * 1000;
 
+/**
+ * Revocation time for a deliberate sign-out (logout, password change, token
+ * theft). It is dated just before the grace window, so such a token is never
+ * mistaken for one that was merely rotated by a parallel refresh.
+ */
+const revokedOutsideGrace = (): Date => new Date(Date.now() - ROTATION_GRACE_MS - 1000);
+
 const persistRefreshToken = async (
   userId: string,
   refreshToken: string,
@@ -90,6 +99,7 @@ const persistRefreshToken = async (
     : new Date(Date.now() + 7 * 24 * 60 * 60 * 1000);
 
   await prisma.refreshToken.create({
+    select: { id: true },
     data: {
       tokenHash: hashToken(refreshToken),
       userId,
@@ -107,6 +117,7 @@ export const issueTokens = async (
   payload: { id: string; email: string | null; username: string; role: string },
   userAgent?: string,
 ): Promise<TokenPair> => {
+  if (singleSessionEnabled()) return issueSingleSession(payload, userAgent);
   const tokens = signTokens(payload);
   await persistRefreshToken(payload.id, tokens.refreshToken, userAgent);
   return tokens;
@@ -115,9 +126,10 @@ export const issueTokens = async (
 /** Revokes a single refresh token (normal logout). Never throws. */
 export const revokeRefreshToken = async (refreshToken: string): Promise<void> => {
   try {
+    if (singleSessionEnabled()) { await logoutSingleSession(refreshToken); return; }
     await prisma.refreshToken.updateMany({
       where: { tokenHash: hashToken(refreshToken), revokedAt: null },
-      data: { revokedAt: new Date() },
+      data: { revokedAt: revokedOutsideGrace() },
     });
   } catch {
     // Logout must succeed for the client even if the write fails.
@@ -126,9 +138,10 @@ export const revokeRefreshToken = async (refreshToken: string): Promise<void> =>
 
 /** Revokes every active session for a user (password change, token reuse). */
 export const revokeAllUserTokens = async (userId: string): Promise<void> => {
+  if (singleSessionEnabled()) await prisma.loginSession.updateMany({ where: { userId, revokedAt: null }, data: { revokedAt: new Date(), revokedReason: 'REVOKED' } });
   await prisma.refreshToken.updateMany({
     where: { userId, revokedAt: null },
-    data: { revokedAt: new Date() },
+    data: { revokedAt: revokedOutsideGrace() },
   });
 };
 
@@ -139,14 +152,14 @@ export const registerUser = async (dto: RegisterDto) => {
     where: { email: dto.email.toLowerCase() },
   });
   if (existingEmail) {
-    throw createError('Email already in use', 409);
+    throw createError('Bu email allaqachon ishlatilgan.', 409);
   }
 
   const existingUsername = await prisma.user.findUnique({
     where: { username: dto.username },
   });
   if (existingUsername) {
-    throw createError('Username already taken', 409);
+    throw createError('Bu login band. Boshqasini tanlang.', 409);
   }
 
   const passwordHash = await bcrypt.hash(dto.password, 12);
@@ -186,25 +199,22 @@ export const registerUser = async (dto: RegisterDto) => {
     role: user.role,
   });
 
-  return { user, tokens };
+  return { user: { ...user, hasPassword: true }, tokens };
 };
 
 export const loginUser = async (dto: LoginDto, timezoneOffset: number = 0) => {
-  const identifier = dto.email.toLowerCase();
-  const isEmail = identifier.includes('@');
+  const identifier = dto.email.trim();
+  if (identifier.includes('@')) {
+    throw createError("Email bilan kirish yopilgan. Telefon (Telegram), Google yoki login bilan kiring.", 400);
+  }
 
   let user;
-  if (isEmail) {
+  if (/^(?=.*[a-zA-Z_])[a-zA-Z0-9_]{3,30}$/.test(identifier)) {
     user = await prisma.user.findUnique({
-      where: { email: identifier },
-      include: { 
+      where: { username: identifier },
+      include: {
         profile: true,
-        _count: {
-          select: {
-            savedWords: true,
-            badges: true,
-          },
-        },
+        _count: { select: { savedWords: true, badges: true } },
       },
     });
   } else {
@@ -225,18 +235,17 @@ export const loginUser = async (dto: LoginDto, timezoneOffset: number = 0) => {
   }
 
   if (!user) {
-    throw createError('Invalid email, phone number, or password', 401);
+    throw createError("Login, telefon yoki parol noto'g'ri.", 401);
   }
 
   if (!user.passwordHash) {
-    throw createError('Bu hisob Google orqali yaratilgan. Google bilan kiring.', 401);
+    throw createError('Bu hisobda parol yo\'q. Google yoki Apple bilan kiring.', 401);
   }
 
   const isPasswordValid = await bcrypt.compare(dto.password, user.passwordHash);
   if (!isPasswordValid) {
-    throw createError('Invalid email or password', 401);
+    throw createError("Login, telefon yoki parol noto'g'ri.", 401);
   }
-
 
   // Update streak and daily reset
   const updatedProfile = await updateStreakOnLogin(user.id, user.profile, timezoneOffset);
@@ -251,7 +260,7 @@ export const loginUser = async (dto: LoginDto, timezoneOffset: number = 0) => {
   const { passwordHash: _, ...safeUser } = user;
 
   return {
-    user: { ...safeUser, profile: updatedProfile },
+    user: { ...safeUser, profile: updatedProfile, hasPassword: true },
     tokens,
   };
 };
@@ -271,11 +280,12 @@ export const refreshTokens = async (
   refreshToken: string,
   userAgent?: string,
 ): Promise<TokenPair & { rotated: boolean }> => {
+  if (singleSessionEnabled()) return refreshSingleSession(refreshToken, userAgent);
   let payload: { id: string };
   try {
     payload = verifyRefreshToken(refreshToken);
   } catch {
-    throw createError('Invalid or expired refresh token', 401);
+    throw createError('Sessiya muddati tugagan. Qayta kiring.', 401);
   }
 
   const user = await prisma.user.findUnique({
@@ -284,21 +294,21 @@ export const refreshTokens = async (
   });
 
   if (!user) {
-    throw createError('User not found', 401);
+    throw createError('Foydalanuvchi topilmadi.', 401);
   }
 
   const tokenHash = hashToken(refreshToken);
-  const stored = await prisma.refreshToken.findUnique({ where: { tokenHash } });
+  const stored = await prisma.refreshToken.findUnique({ where: { tokenHash }, select: { id: true, userId: true, expiresAt: true, revokedAt: true } });
 
-  // Tokens issued before this feature shipped have no store entry. Accept them
-  // once and adopt them into the store so nobody is logged out by the upgrade.
+  // Every refresh token is recorded when issued. One without a row was either
+  // never ours or was purged after revocation — accepting it would let a
+  // signed-out token back in.
   if (!stored) {
-    const tokens = await issueTokens(user, userAgent);
-    return { ...tokens, rotated: true };
+    throw createError('Sessiya muddati tugagan. Qayta kiring.', 401);
   }
 
   if (stored.expiresAt < new Date()) {
-    throw createError('Invalid or expired refresh token', 401);
+    throw createError('Sessiya muddati tugagan. Qayta kiring.', 401);
   }
 
   if (stored.revokedAt) {
@@ -311,7 +321,7 @@ export const refreshTokens = async (
 
     // Replay of an old token: assume it leaked and kill every session.
     await revokeAllUserTokens(user.id);
-    throw createError('Refresh token has been revoked. Please sign in again.', 401);
+    throw createError('Sessiya yopilgan. Qayta kiring.', 401);
   }
 
   const tokens = await issueTokens(user, userAgent);
@@ -337,8 +347,13 @@ export const getMe = async (userId: string, timezoneOffset: number = 0) => {
       createdAt: true,
       profile: true,
       avatarUrl: true,
+      coverUrl: true,
+      profileGifEnabled: true,
       tier: true,
       premiumUntil: true,
+      googleProfilePending: true,
+      appleIdentity: { select: { subject: true } },
+      passwordHash: true,
       _count: {
         select: {
           savedWords: true,
@@ -348,7 +363,7 @@ export const getMe = async (userId: string, timezoneOffset: number = 0) => {
     },
   });
 
-  if (!user) throw createError('User not found', 404);
+  if (!user) throw createError('Foydalanuvchi topilmadi.', 404);
 
   // The entitlement snapshot rides along with /me so the shell knows the tier
   // and today's usage on first paint, without a second round trip. It is
@@ -356,249 +371,230 @@ export const getMe = async (userId: string, timezoneOffset: number = 0) => {
   // which may have been minted before an upgrade or an expiry.
   const entitlements = await getEntitlements(userId, timezoneOffset);
 
-  return { ...user, tier: entitlements.tier, entitlements };
+  const { passwordHash, appleIdentity, ...safeUser } = user;
+  return {
+    ...safeUser,
+    hasAppleLogin: !!appleIdentity,
+    hasPassword: Boolean(passwordHash),
+    tier: entitlements.tier,
+    entitlements,
+  };
 };
 
 // ─── Google OAuth ─────────────────────────────────────────────────────────────
 
-const googleClient = new OAuth2Client(process.env.GOOGLE_WEB_CLIENT_ID);
+const googleUserInclude = {
+  profile: true,
+  _count: { select: { savedWords: true, badges: true } },
+} as const;
 
-export const googleAuth = async (idToken?: string, accessToken?: string) => {
-  let googleId: string;
-  let email: string | undefined;
-  let name: string | undefined;
-  let picture: string | undefined;
-
-  if (idToken) {
-    // Mobile flow — verify idToken with google-auth-library
-    let ticket;
-    try {
-      ticket = await googleClient.verifyIdToken({
-        idToken,
-        audience: process.env.GOOGLE_WEB_CLIENT_ID,
-      });
-    } catch {
-      throw createError('Invalid Google token', 401);
-    }
-    const payload = ticket.getPayload();
-    if (!payload) throw createError('Google token payload is empty', 401);
-    googleId = payload.sub;
-    email = payload.email;
-    name = payload.name;
-    picture = payload.picture;
-  } else if (accessToken) {
-    // Web flow — fetch userinfo from Google API
-    try {
-      const res = await fetch(
-        `https://www.googleapis.com/oauth2/v3/userinfo?access_token=${accessToken}`,
-      );
-      if (!res.ok) throw new Error('Failed to fetch user info');
-      const info = await res.json() as { sub: string; email: string; name?: string; picture?: string };
-      googleId = info.sub;
-      email = info.email;
-      name = info.name;
-      picture = info.picture;
-    } catch {
-      throw createError('Invalid Google access token', 401);
-    }
-  } else {
-    throw createError('Google token required', 400);
+async function findGoogleUser(identity: GoogleIdentity) {
+  const bySubject = await prisma.user.findUnique({
+    where: { googleId: identity.googleId }, include: googleUserInclude,
+  });
+  if (bySubject) return bySubject;
+  const byEmail = await prisma.user.findUnique({
+    where: { email: identity.email }, include: googleUserInclude,
+  });
+  if (!byEmail) return null;
+  if (byEmail.googleId === identity.googleId) return byEmail;
+  if (byEmail.googleId || !identity.canLinkByEmail) {
+    throw createError('Bu emailga hisob mavjud. Mavjud kirish usulingiz orqali kiring; Google hisobi avtomatik bog‘lanmadi.', 409);
   }
-
-  if (!email) throw createError('Google account has no email', 400);
-
-  // 2. Mavjud foydalanuvchini topish (google ID yoki email orqali)
-  let user = await prisma.user.findFirst({
-    where: { OR: [{ googleId }, { email: email.toLowerCase() }] },
-    include: {
-      profile: true,
-      _count: { select: { savedWords: true, badges: true } },
+  // Prevent concurrent requests from replacing another Google identity.
+  await prisma.user.updateMany({
+    where: { id: byEmail.id, googleId: null },
+    data: {
+      googleId: identity.googleId,
+      avatarUrl: byEmail.avatarUrl?.startsWith('/api/profile/media/')
+        ? byEmail.avatarUrl : identity.picture ?? byEmail.avatarUrl,
     },
   });
+  const linked = await prisma.user.findUnique({ where: { id: byEmail.id }, include: googleUserInclude });
+  if (!linked || linked.googleId !== identity.googleId) {
+    throw createError('Google hisobini bog‘lab bo‘lmadi. Mavjud kirish usulingiz orqali kiring.', 409);
+  }
+  return linked;
+}
 
+export const googleAuth = async (idToken?: string, accessToken?: string, timezoneOffset = 0) => {
+  const identity = await verifyGoogleIdentity(idToken, accessToken);
+  let user = await findGoogleUser(identity);
   let isNewUser = false;
-
   if (!user) {
-    // 3. Yangi foydalanuvchi yaratish (username keyinroq o'rnatiladi)
-    isNewUser = true;
-    const tempUsername = `user_${googleId.slice(0, 8)}`; // vaqtinchalik username
-
-    user = await prisma.user.create({
-      data: {
-        username: tempUsername,
-        email: email.toLowerCase(),
-        googleId,
-        avatarUrl: picture ?? null,
-        profile: {
-          create: {
-            streak: 0,
-            lastLoginDate: new Date(),
+    for (let attempt = 0; attempt < 3; attempt++) {
+      try {
+        user = await prisma.user.create({
+          data: {
+            username: 'user_' + crypto.randomBytes(10).toString('hex'),
+            email: identity.email,
+            googleId: identity.googleId,
+            googleProfilePending: true,
+            avatarUrl: identity.picture ?? null,
+            profile: { create: { streak: 0, lastLoginDate: new Date() } },
           },
-        },
-      },
-      include: {
-        profile: true,
-        _count: { select: { savedWords: true, badges: true } },
-      },
-    });
-  } else if (!user.googleId) {
-    // 4. Email orqali topildi — Google ID ni bog'lash
-    user = await prisma.user.update({
-      where: { id: user.id },
-      data: { googleId, avatarUrl: picture ?? user.avatarUrl },
-      include: {
-        profile: true,
-        _count: { select: { savedWords: true, badges: true } },
-      },
-    });
+          include: googleUserInclude,
+        });
+        isNewUser = true;
+        break;
+      } catch (error) {
+        if (!(error instanceof Prisma.PrismaClientKnownRequestError) || error.code !== 'P2002') throw error;
+        // A duplicate request may have just created the same Google account.
+        user = await findGoogleUser(identity);
+        if (user) break;
+        if (attempt === 2) throw createError('Hisobni yaratib bo‘lmadi. Qaytadan urinib ko‘ring.', 409);
+      }
+    }
   }
-
-  // 5. Streak yangilash
-  if (user.profile) {
-    await updateStreakOnLogin(user.id, user.profile, 0);
-  }
-
-  const tokens = await issueTokens({
-    id: user.id,
-    email: user.email,
-    username: user.username,
-    role: user.role,
-  });
-
-  const { passwordHash: _, ...safeUser } = user as typeof user & { passwordHash?: string };
-
-  return { user: safeUser, tokens, isNewUser };
+  if (!user) throw createError('Hisobni yaratib bo‘lmadi.', 409);
+  if (user.profile) await updateStreakOnLogin(user.id, user.profile, timezoneOffset);
+  const tokens = await issueTokens({ id: user.id, email: user.email, username: user.username, role: user.role });
+  const { passwordHash, ...safeUser } = user;
+  return {
+    user: { ...safeUser, hasPassword: Boolean(passwordHash) },
+    tokens,
+    isNewUser,
+    needsUsername: user.googleProfilePending,
+  };
 };
 
 // ─── Set Username (social login yangi foydalanuvchilar uchun) ─────────────────
 
-export const setPasswordService = async (userId: string, password: string) => {
-  const passwordHash = await bcrypt.hash(password, 12);
-  const user = await prisma.user.update({
-    where: { id: userId },
-    data: { passwordHash },
-    select: {
-      id: true,
-      username: true,
-      email: true,
-      role: true,
-      createdAt: true,
-      avatarUrl: true,
-      profile: true,
-      _count: { select: { savedWords: true, badges: true } },
+const passwordUserSelect = {
+  id: true,
+  username: true,
+  email: true,
+  role: true,
+  createdAt: true,
+  avatarUrl: true,
+  coverUrl: true,
+  profileGifEnabled: true,
+  profile: true,
+  _count: { select: { savedWords: true, badges: true } },
+} satisfies Prisma.UserSelect;
+
+const revokeOtherSessions = async (
+  tx: Prisma.TransactionClient,
+  userId: string,
+  currentRefreshToken?: string,
+) => {
+  const currentTokenHash = currentRefreshToken
+    ? hashToken(currentRefreshToken)
+    : null;
+
+  await tx.refreshToken.updateMany({
+    where: {
+      userId,
+      revokedAt: null,
+      ...(currentTokenHash && { tokenHash: { not: currentTokenHash } }),
     },
+    data: { revokedAt: revokedOutsideGrace() },
   });
-  return user;
+};
+
+/** First password creation for an account that currently has no password. */
+export const setPasswordService = async (
+  userId: string,
+  password: string,
+  currentRefreshToken?: string,
+) => {
+  return prisma.$transaction(async (tx) => {
+    await tx.$queryRaw`
+      SELECT "id"
+      FROM "users"
+      WHERE "id" = ${userId}
+      FOR UPDATE
+    `;
+
+    const existing = await tx.user.findUnique({
+      where: { id: userId },
+      select: { passwordHash: true },
+    });
+    if (!existing) throw createError('Foydalanuvchi topilmadi.', 404);
+    if (existing.passwordHash) {
+      throw createError('Parol allaqachon o‘rnatilgan. Uni almashtirish uchun joriy parolni kiriting.', 409);
+    }
+
+    const passwordHash = await bcrypt.hash(password, 12);
+    const user = await tx.user.update({
+      where: { id: userId },
+      data: { passwordHash },
+      select: passwordUserSelect,
+    });
+    await revokeOtherSessions(tx, userId, currentRefreshToken);
+    return { ...user, hasPassword: true };
+  });
+};
+
+/** Change an existing password after verifying the current password. */
+export const changePasswordService = async (
+  userId: string,
+  currentPassword: string,
+  newPassword: string,
+  currentRefreshToken?: string,
+) => {
+  return prisma.$transaction(async (tx) => {
+    await tx.$queryRaw`
+      SELECT "id"
+      FROM "users"
+      WHERE "id" = ${userId}
+      FOR UPDATE
+    `;
+
+    const existing = await tx.user.findUnique({
+      where: { id: userId },
+      select: { passwordHash: true },
+    });
+    if (!existing) throw createError('Foydalanuvchi topilmadi.', 404);
+    if (!existing.passwordHash) {
+      throw createError('Bu hisobda hali parol yo‘q. Avval parol yarating.', 409);
+    }
+
+    const currentMatches = await bcrypt.compare(currentPassword, existing.passwordHash);
+    if (!currentMatches) throw createError('Joriy parol noto‘g‘ri', 403);
+
+    const unchanged = await bcrypt.compare(newPassword, existing.passwordHash);
+    if (unchanged) throw createError('Yangi parol joriy paroldan farq qilishi kerak', 400);
+
+    const newPasswordHash = await bcrypt.hash(newPassword, 12);
+    const user = await tx.user.update({
+      where: { id: userId },
+      data: { passwordHash: newPasswordHash },
+      select: passwordUserSelect,
+    });
+    await revokeOtherSessions(tx, userId, currentRefreshToken);
+    return { ...user, hasPassword: true };
+  });
 };
 
 export const setUsernameService = async (userId: string, username: string) => {
   // Username mavjudligini tekshirish
   const existing = await prisma.user.findUnique({ where: { username } });
   if (existing && existing.id !== userId) {
-    throw createError('Username already taken', 409);
+    throw createError('Bu login band. Boshqasini tanlang.', 409);
   }
 
   const user = await prisma.user.update({
     where: { id: userId },
-    data: { username },
+    data: { username, googleProfilePending: false },
     select: {
       id: true,
       username: true,
+      googleProfilePending: true,
       email: true,
       role: true,
       createdAt: true,
       avatarUrl: true,
+      coverUrl: true,
+      profileGifEnabled: true,
+      passwordHash: true,
       profile: true,
       _count: { select: { savedWords: true, badges: true } },
     },
   });
 
-  return user;
-};
-
-// ─── Google Login Only (yangi hisob yaratilmaydi) ────────────────────────────
-// Card game kabi ikkilamchi ilovalar uchun: faqat mavjud foydalanuvchilar kira oladi
-
-export const googleLoginOnlyService = async (idToken?: string, accessToken?: string) => {
-  let googleId: string;
-  let email: string | undefined;
-  let picture: string | undefined;
-
-  if (idToken) {
-    // idToken orqali (native mobile)
-    let ticket;
-    try {
-      ticket = await googleClient.verifyIdToken({
-        idToken,
-        audience: process.env.GOOGLE_WEB_CLIENT_ID,
-      });
-    } catch {
-      throw createError('Invalid Google token', 401);
-    }
-    const payload = ticket.getPayload();
-    if (!payload) throw createError('Google token payload is empty', 401);
-    googleId = payload.sub;
-    email = payload.email;
-    picture = payload.picture;
-  } else if (accessToken) {
-    // accessToken orqali (web/expo)
-    try {
-      const res = await fetch(
-        `https://www.googleapis.com/oauth2/v3/userinfo?access_token=${accessToken}`,
-      );
-      if (!res.ok) throw new Error('Failed to fetch user info');
-      const info = await res.json() as { sub: string; email: string; picture?: string };
-      googleId = info.sub;
-      email = info.email;
-      picture = info.picture;
-    } catch {
-      throw createError('Invalid Google access token', 401);
-    }
-  } else {
-    throw createError('Google token required', 400);
-  }
-
-  if (!email) throw createError('Google account has no email', 400);
-
-  // ⚠️ Faqat mavjud foydalanuvchini qidirish — yangi yaratilmaydi!
-  const user = await prisma.user.findFirst({
-    where: { OR: [{ googleId }, { email: email.toLowerCase() }] },
-    include: {
-      profile: true,
-      _count: { select: { savedWords: true, badges: true } },
-    },
-  });
-
-  if (!user) {
-    // Foydalanuvchi bazada yo'q — kirish taqiqlanadi
-    throw createError(
-      "Siz VocabJP ilovasida ro'yxatdan o'tmagansiz. Iltimos, avval edujp.uz saytida ro'yxatdan o'ting.",
-      403,
-    );
-  }
-
-  // Google ID ni bog'lash (agar email orqali topilgan bo'lsa)
-  if (!user.googleId) {
-    await prisma.user.update({
-      where: { id: user.id },
-      data: { googleId, avatarUrl: picture ?? user.avatarUrl },
-    });
-  }
-
-  // Streak yangilash
-  if (user.profile) {
-    await updateStreakOnLogin(user.id, user.profile, 0);
-  }
-
-  const tokens = await issueTokens({
-    id: user.id,
-    email: user.email,
-    username: user.username,
-    role: user.role,
-  });
-
-  const { passwordHash: _, ...safeUser } = user as typeof user & { passwordHash?: string };
-  return { user: safeUser, tokens };
+  const { passwordHash, ...safeUser } = user;
+  return { ...safeUser, hasPassword: Boolean(passwordHash) };
 };
 
 // ─── Telegram Phone Auth ──────────────────────────────────────────────────────
@@ -636,7 +632,30 @@ export const startPhoneAuthService = async (phone: string) => {
   return session;
 };
 
-export const checkPhoneAuthStatusService = async (token: string) => {
+/**
+ * Starts a password reset through the Telegram bot. The number must already
+ * have an account; the bot then asks for a new password and the app signs in.
+ */
+export const startPhoneResetService = async (phone: string) => {
+  const cleanPhone = phone.replace(/\D/g, '');
+  if (!cleanPhone.startsWith('998') || cleanPhone.length !== 12) {
+    throw createError("Faqat +998 bilan boshlanuvchi O'zbekiston raqamlari qabul qilinadi", 400);
+  }
+  const user = await prisma.user.findUnique({ where: { phone: `+${cleanPhone}` }, select: { id: true } });
+  if (!user) throw createError("Bu raqamga hisob topilmadi.", 404);
+
+  await prisma.authSession.deleteMany({ where: { phone: `+${cleanPhone}`, status: 'PENDING' } });
+  return prisma.authSession.create({
+    data: {
+      token: crypto.randomBytes(32).toString('base64url'),
+      phone: `+${cleanPhone}`,
+      purpose: 'RESET',
+      expiresAt: new Date(Date.now() + 5 * 60 * 1000),
+    },
+  });
+};
+
+export const checkPhoneAuthStatusService = async (token: string, timezoneOffset = 0) => {
   const session = await prisma.authSession.findUnique({
     where: { token },
   });
@@ -673,17 +692,17 @@ export const checkPhoneAuthStatusService = async (token: string) => {
       });
     }
 
-    // Return isNewUser = false so the frontend doesn't prompt for username setup modal,
-    // as they already chose their username and password inside the Telegram bot.
-    const isNewUser = false;
+    // The bot only takes a password now; a new account still has to choose
+    // its name, on the same screen Google and Apple sign-ups use.
+    const isNewUser = Boolean(user?.googleProfilePending);
 
     // Streak yangilash
     if (user && user.profile) {
-      await updateStreakOnLogin(user.id, user.profile, 0);
+      await updateStreakOnLogin(user.id, user.profile, timezoneOffset);
     }
 
     if (!user) {
-      throw createError("User not found after verification", 404);
+      throw createError("Foydalanuvchi topilmadi.", 404);
     }
 
     const tokens = await issueTokens({
@@ -697,7 +716,13 @@ export const checkPhoneAuthStatusService = async (token: string) => {
     await prisma.authSession.delete({ where: { id: session.id } });
 
     const { passwordHash: _, ...safeUser } = user as typeof user & { passwordHash?: string };
-    return { status: 'VERIFIED', user: safeUser, tokens, isNewUser };
+    return {
+      status: 'VERIFIED',
+      user: { ...safeUser, hasPassword: Boolean(user.passwordHash) },
+      tokens,
+      isNewUser,
+      needsUsername: isNewUser,
+    };
   }
 
   throw createError("Noma'lum holat", 500);
@@ -713,5 +738,3 @@ export const checkPhoneExistsService = async (phone: string): Promise<boolean> =
   
   return !!user;
 };
-
-

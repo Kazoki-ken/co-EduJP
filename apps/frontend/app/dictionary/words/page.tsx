@@ -2,7 +2,7 @@
 
 import { Suspense, useEffect, useState } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
-import { AlertCircle, BookOpen, ChevronRight } from 'lucide-react';
+import { AlertCircle, BookOpen, ChevronRight, Lightbulb, SearchX } from 'lucide-react';
 import Link from 'next/link';
 import api from '@/lib/api';
 import { useWords } from '@/hooks/useWords';
@@ -114,7 +114,7 @@ function WordsPageInner() {
           {!isAuthenticated && (
             <p className="text-xs text-text-muted bg-surface-2 border border-border
                           rounded-lg px-3 py-2 max-w-xs">
-              💡{' '}
+              <Lightbulb size={12} className="inline-block text-accent align-[-0.125em]" />{' '}
               <Link href="/auth/login" className="text-primary hover:underline">
                 {"Tizimga kiring"}
               </Link>{' '}
@@ -201,7 +201,7 @@ export default function WordsPage() {
 function EmptyState() {
   return (
     <div className="flex flex-col items-center justify-center py-24 text-center">
-      <div className="text-5xl mb-4">🔍</div>
+      <SearchX size={48} className="mx-auto mb-4 text-text-muted" />
       <h3 className="text-xl font-bold text-text-primary mb-2">{"So'zlar topilmadi"}</h3>
       <p className="text-text-muted max-w-xs">
         {"Qidiruv matnini o'zgartiring yoki filtrlarni tozalang."}

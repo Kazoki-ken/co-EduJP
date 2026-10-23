@@ -10,32 +10,46 @@ import { cn } from '@/lib/utils';
 
 const KNOWN_KEYS: { key: string; label: string; desc: string; sensitive: boolean; placeholder: string }[] = [
   {
-    key:         'gemini_api_key',
-    label:       'Gemini API Key',
-    desc:        'Google Gemini API key for the AI Chat feature. Leave empty to use the .env fallback.',
-    sensitive:   true,
-    placeholder: 'AIza…',
-  },
-  {
-    key:         'gemini_model',
-    label:       'Gemini Model',
-    desc:        "AI chat qaysi modelda ishlaydi. Bo'sh qoldirilsa: gemini-2.5-flash-lite (eng arzoni — $0.10/$0.40 per 1M token). Qimmatroq, ammo kuchliroq variant: gemini-3.1-flash-lite.",
-    sensitive:   false,
-    placeholder: 'gemini-2.5-flash-lite',
-  },
-  {
     key:         'site_name',
-    label:       'Site Name',
-    desc:        'Display name shown in metadata and emails.',
+    label:       'Sayt nomi',
+    desc:        'Menyu va sarlavhalarda ko‘rinadigan nom.',
     sensitive:   false,
-    placeholder: 'VocabJP',
+    placeholder: 'KitsuGO',
+  },
+  {
+    key:         'support_telegram',
+    label:       'Yordam uchun Telegram',
+    desc:        'Saytda va ilovada "Telegram orqali yozish" havolasi shu akkauntga olib boradi. Bo‘sh qolsa — @kzk_exe.',
+    sensitive:   false,
+    placeholder: '@kzk_exe',
+  },
+  {
+    key:         'app_min_version_android',
+    label:       'Android: eng kichik versiya',
+    desc:        'Shundan eski ilovada faqat "Yangilang" ekrani chiqadi. Yangi versiya Google Play’da chiqqandan keyin qo‘ying. Bo‘sh — majburlanmaydi.',
+    sensitive:   false,
+    placeholder: '1.0.3',
+  },
+  {
+    key:         'app_min_version_ios',
+    label:       'iPhone: eng kichik versiya',
+    desc:        'Shundan eski ilovada faqat "Yangilang" ekrani chiqadi. Yangi versiya App Store’da chiqqandan keyin qo‘ying. Bo‘sh — majburlanmaydi.',
+    sensitive:   false,
+    placeholder: '1.0.3',
+  },
+  {
+    key:         'app_store_url_ios',
+    label:       'App Store havolasi',
+    desc:        '"Yangilang" tugmasi ochadigan sahifa (masalan, https://apps.apple.com/app/id123456789).',
+    sensitive:   false,
+    placeholder: 'https://apps.apple.com/app/id…',
   },
   {
     key:         'site_announcement',
-    label:       'Site Announcement',
-    desc:        'Optional banner message shown to all users.',
+    label:       'Sayt e’loni',
+    desc:        'Barcha foydalanuvchilarga ko‘rinadigan ixtiyoriy e’lon.',
     sensitive:   false,
-    placeholder: 'Welcome to VocabJP!',
+    placeholder: 'KitsuGO’ga xush kelibsiz!',
   },
 
   // ─── Premium: pricing ───────────────────────────────────────────────────
@@ -402,7 +416,7 @@ export default function AdminConfigPage() {
     try {
       const { data } = await api.get<Record<string, string>>('/admin/config');
       setConfig(data);
-    } catch { setError('Failed to load configuration.'); }
+    } catch { setError('Sozlamalar yuklanmadi.'); }
     finally { setLoading(false); }
   }, []);
 
@@ -412,9 +426,9 @@ export default function AdminConfigPage() {
     try {
       const { data } = await api.put<Record<string, string>>('/admin/config', { [key]: value });
       setConfig(data);
-      showToast(`"${key}" saved.`);
+      showToast(`"${key}" saqlandi.`);
     } catch {
-      showToast(`Failed to save "${key}".`, 'error');
+      showToast(`"${key}" saqlanmadi.`, 'error');
     }
   };
 
@@ -422,9 +436,9 @@ export default function AdminConfigPage() {
     try {
       await api.delete(`/admin/config/${key}`);
       setConfig((prev) => { const n = { ...prev }; delete n[key]; return n; });
-      showToast(`"${key}" removed.`);
+      showToast(`"${key}" o‘chirildi.`);
     } catch {
-      showToast(`Failed to delete "${key}".`, 'error');
+      showToast(`"${key}" o‘chirilmadi.`, 'error');
     }
   };
 
@@ -435,9 +449,9 @@ export default function AdminConfigPage() {
       const { data } = await api.put<Record<string, string>>('/admin/config', { [newKey.trim()]: newVal.trim() });
       setConfig(data);
       setNewKey(''); setNewVal(''); setShowNewForm(false);
-      showToast(`"${newKey.trim()}" added.`);
+      showToast(`"${newKey.trim()}" qo‘shildi.`);
     } catch {
-      showToast('Failed to add key.', 'error');
+      showToast('Sozlama qo‘shilmadi.', 'error');
     } finally { setAddingNew(false); }
   };
 
@@ -453,8 +467,8 @@ export default function AdminConfigPage() {
     <div className="space-y-6 animate-fade-in max-w-2xl">
       <div className="flex items-start justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-extrabold text-text-primary mb-1">Site Configuration</h1>
-          <p className="text-text-muted text-sm">Manage dynamic settings stored in the database.</p>
+          <h1 className="text-2xl font-extrabold text-text-primary mb-1">Sayt sozlamalari</h1>
+          <p className="text-text-muted text-sm">Bazada saqlanadigan sozlamalarni boshqarish.</p>
         </div>
         <button onClick={fetchConfig} disabled={loading} className="p-2 rounded-lg border border-border text-text-muted hover:text-primary hover:border-primary/50 transition-all">
           <RefreshCw size={14} className={loading ? 'animate-spin' : ''} />
@@ -531,7 +545,7 @@ export default function AdminConfigPage() {
                 onClick={() => setShowNewForm(true)}
                 className="flex items-center gap-2 text-sm text-primary hover:text-primary/80 transition-colors"
               >
-                <Plus size={14} /> Add custom key
+                <Plus size={14} /> Yangi sozlama qo‘shish
               </button>
             ) : (
               <motion.div
@@ -539,23 +553,23 @@ export default function AdminConfigPage() {
                 animate={{ opacity: 1, height: 'auto' }}
                 className="card-glass p-5 space-y-3"
               >
-                <p className="font-semibold text-text-primary text-sm">New Configuration Key</p>
+                <p className="font-semibold text-text-primary text-sm">Yangi sozlama</p>
                 <input
                   type="text"
                   value={newKey}
                   onChange={(e) => setNewKey(e.target.value)}
-                  placeholder="key_name (snake_case)"
+                  placeholder="kalit_nomi (snake_case)"
                   className="input-field text-sm font-mono"
                 />
                 <input
                   type="text"
                   value={newVal}
                   onChange={(e) => setNewVal(e.target.value)}
-                  placeholder="Value…"
+                  placeholder="Qiymati…"
                   className="input-field text-sm"
                 />
                 <div className="flex gap-2">
-                  <button onClick={() => setShowNewForm(false)} className="btn-ghost flex-1 py-2 text-sm">Cancel</button>
+                  <button onClick={() => setShowNewForm(false)} className="btn-ghost flex-1 py-2 text-sm">Bekor qilish</button>
                   <button
                     onClick={handleAddNew}
                     disabled={!newKey.trim() || !newVal.trim() || addingNew}
@@ -563,7 +577,7 @@ export default function AdminConfigPage() {
                   >
                     {addingNew
                       ? <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                      : <><Save size={13} /> Save</>
+                      : <><Save size={13} /> Saqlash</>
                     }
                   </button>
                 </div>

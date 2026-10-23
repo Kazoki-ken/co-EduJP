@@ -1,0 +1,25 @@
+[Unit]
+Description=VocabJP web frontend
+After=network-online.target vocabjp-backend.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=vocabjp
+Group=vocabjp
+WorkingDirectory=/var/www/vocabjp/apps/frontend
+Environment=NODE_ENV=production
+Environment=NEXT_TELEMETRY_DISABLED=1
+ExecStart=/usr/bin/node /var/www/vocabjp/apps/frontend/node_modules/next/dist/bin/next start -H 127.0.0.1 -p 3000
+Restart=on-failure
+RestartSec=5
+UMask=0027
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/var/www/vocabjp/apps/frontend/.next/cache
+LimitNOFILE=65535
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,623 @@
+/**
+ * Minna no Nihongo II, 36-dars (on the site: 11-dars) — source for
+ * data/minna-no-nihongo-2/lesson-36.json (build with
+ * LESSON_DATA=minna-no-nihongo-2). Word list and order follow the textbook's
+ * "Yangi so'zlar". This lesson teaches 「～ように、～」 (purpose with
+ * potential／non-volitional verbs: 忘れないように、メモします),
+ * 「～ようになります」 (泳げるようになりました), 「～ようにします」
+ * (毎日運動するようにしています) and 「～ようにしてください」, so many
+ * examples use them. Verb nuances give the group and a ～ように／
+ * ～ようになります use; verb pitch accents are the dictionary-form accents.
+ * Every entry is JLPT N4.
+ * 出ます ("take part [試合に～]") and 打ちます ("type [ワープロを～]") are new
+ * cards next to Minna I's 出ます and lesson 33's 打ちます (電報を～).
+ * 健康, できるだけ, 飛びます, 宇宙 and 地球 reuse lessons 32, 33, 27, 26 and
+ * 30. Examples use only Minna I (1–25), Minna II 26–33 and this lesson.
+ */
+const { word, k, ex, c, fromLesson } = require('./helpers.cjs');
+
+const N4 = { jlptLevel: 'N4' };
+const verb = (w) => word({ partOfSpeech: "fe'l", ...N4, ...w });
+const noun = (w) => word({ partOfSpeech: 'ot', ...N4, ...w });
+const adv = (w) => word({ partOfSpeech: 'ravish', ...N4, ...w });
+const iAdj = (w) => word({ partOfSpeech: 'i-sifat', ...N4, ...w });
+const naAdj = (w) => word({ partOfSpeech: 'na-sifat', ...N4, ...w });
+const phrase = (w) => word({ partOfSpeech: 'ibora', ...N4, ...w });
+const suffix = (w) => word({ partOfSpeech: "qo'shimcha", ...N4, ...w });
+const particle = (w) => word({ partOfSpeech: 'zarracha', ...N4, ...w });
+
+const MAI = k('毎', 'har, har bir', '-', 'mai', 6);
+const DEN = k('電', 'elektr', '-', 'den', 13);
+const KO = k('子', 'bola; kichik narsa', 'ko', 'shi, su', 3);
+const KI_STEAM = k('汽', "bug'", '-', 'ki', 7);
+const TOO = k('遠', 'uzoq', 'too(i)', 'en, on', 13);
+
+module.exports = [
+  verb({
+    japaneseWord: '届きます', hiragana: 'とどきます', meaning: 'yetib kelmoq [荷物が～]',
+    frequency: 'Top 1000', pitchAccent: '②',
+    forms: ['届いて', '届いた', '届かない', '届きます'],
+    example: ex('国から荷物が届きました。', 'くにからにもつがとどきました。', 'Vatanimdan posilka yetib keldi.'),
+    more: [
+      ex('誕生日までに届くように、きょう荷物を送ります。', 'たんじょうびまでにとどくように、きょうにもつをおくります。', "Tug'ilgan kungacha yetib borishi uchun posilkani bugun jo'nataman."),
+      ex('母の手紙がやっと届きました。', 'ははのてがみがやっととどきました。', 'Onamning xati nihoyat yetib keldi.'),
+    ],
+    synonyms: [], antonyms: [],
+    nuance: "Ⅰ guruh, き → いて: 届いて, 届かない; oddiy shakli 届く. Yuborilgan narsa 「が」 bilan yetib keladi. Iroda bilan bo'lmaydigan fe'l, shuning uchun maqsad 「～ように」 bilan: 「あしたまでに届くように、送ります」.",
+    compounds: [c('届けます', 'とどけます', 'yetkazib bermoq, eltib bermoq'), c('届け', 'とどけ', 'rasmiy bildirishnoma, ariza')],
+    kanjiInfo: [k('届', 'yetib bormoq', 'todo(ku), todo(keru)', '-', 8)],
+  }),
+  verb({
+    newCard: true, japaneseWord: '出ます', hiragana: 'でます', meaning: '(musobaqada) qatnashmoq [試合に～]',
+    frequency: 'Top 100', pitchAccent: '①',
+    forms: ['出て', '出た', '出ない', '出ます'],
+    example: ex('来年の試合に出られるように、毎日練習しています。', 'らいねんのしあいにでられるように、まいにちれんしゅうしています。', 'Kelasi yilgi musobaqada qatnasha olish uchun har kuni mashq qilyapman.'),
+    more: [
+      ex('兄はあしたテニスの試合に出ます。', 'あにはあしたてにすのしあいにでます。', 'Akam ertaga tennis musobaqasida qatnashadi.'),
+      ex('けがをしたから、試合に出られません。', 'けがをしたから、しあいにでられません。', "Jarohat olganim uchun musobaqada qatnasha olmayman."),
+    ],
+    synonyms: ['参加します'], antonyms: [],
+    nuance: "Ⅱ guruh: 出て, 出ない; oddiy shakli 出る. Bu darsda 「試合に出ます」 — musobaqada qatnashmoq (「に」 bilan). Minna I 13-darsdagi 「喫茶店を出ます」 (chiqmoq)dan farqli. Potensial bilan: 「出られるように、練習します」.",
+    compounds: [c('出場します', 'しゅつじょうします', "(musobaqada) ishtirok etmoq (rasmiy)"), c('出席します', 'しゅっせきします', "(majlis, darsda) qatnashmoq")],
+    kanjiInfo: [k('出', 'chiqmoq', 'de(ru), da(su)', 'shutsu, sui', 5)],
+  }),
+  verb({
+    newCard: true, japaneseWord: '打ちます', hiragana: 'うちます', meaning: '(klaviaturada) yozmoq, termoq [ワープロを～]',
+    frequency: 'Top 1000', pitchAccent: '①',
+    forms: ['打って', '打った', '打たない', '打ちます'],
+    example: ex('ワープロが速く打てるようになりました。', 'わーぷろがはやくうてるようになりました。', 'Matn protsessorida tez yoza oladigan bo\'ldim.'),
+    more: [
+      ex('このごろ、手紙はパソコンで打ちます。', 'このごろ、てがみはぱそこんでうちます。', 'Keyingi paytda xatlarni kompyuterda teraman.'),
+      ex('間違えないように、ゆっくり打ってください。', 'まちがえないように、ゆっくりうってください。', 'Xato qilmaslik uchun sekin tering.'),
+    ],
+    synonyms: [], antonyms: [],
+    nuance: "Ⅰ guruh, ち → って: 打って, 打たない; oddiy shakli 打つ. Bu darsda 「ワープロを打ちます」 — klaviaturada matn termoq. 8-darsdagi 「電報を打ちます」 (telegramma jo'natmoq)dan farqli. 「速く打てるようになりました」.",
+    compounds: [c('打ち込みます', 'うちこみます', "(kompyuterga ma'lumot) kiritmoq")],
+    kanjiInfo: [k('打', 'urmoq', 'u(tsu)', 'da', 5)],
+  }),
+  verb({
+    japaneseWord: '貯金します', hiragana: 'ちょきんします', meaning: "pul yig'moq (jamg'armoq)",
+    frequency: 'Top 5000', pitchAccent: '⓪',
+    forms: ['貯金して', '貯金した', '貯金しない', '貯金します'],
+    example: ex('車が買えるように、毎月貯金しています。', 'くるまがかえるように、まいつきちょきんしています。', "Mashina sotib ola olishim uchun har oy pul yig'yapman."),
+    more: [
+      ex('毎月1万円ずつ貯金するようにしています。', 'まいつきいちまんえんずつちょきんするようにしています。', "Har oy 10 ming iyenadan jamg'arishga harakat qilyapman."),
+      ex('若いときから、貯金したほうがいいですよ。', 'わかいときから、ちょきんしたほうがいいですよ。', "Yoshlikdan pul yig'ib borgan yaxshi."),
+    ],
+    synonyms: [], antonyms: [],
+    nuance: "Ⅲ guruh: 貯金して, 貯金しない. 「貯金」 o'zi ot — jamg'arma: 「貯金があります」. Bankka — 「銀行に貯金します」. Maqsad potensial bilan: 「車が買えるように、貯金します」; odat — 「貯金するようにしています」.",
+    compounds: [c('貯金箱', 'ちょきんばこ', "cho'chqacha (pul yig'iladigan quti)"), c('預金', 'よきん', 'bankdagi omonat')],
+    kanjiInfo: [k('貯', "to'plamoq, yig'moq", '-', 'cho', 12), k('金', 'pul; oltin', 'kane, kana', 'kin, kon', 8)],
+  }),
+  verb({
+    japaneseWord: '太ります', hiragana: 'ふとります', meaning: 'semirmoq',
+    frequency: 'Top 2000', pitchAccent: '②',
+    forms: ['太って', '太った', '太らない', '太ります'],
+    example: ex('太らないように、毎日運動しています。', 'ふとらないように、まいにちうんどうしています。', 'Semirib ketmaslik uchun har kuni sport bilan shug\'ullanaman.'),
+    more: [
+      ex('夜遅く食べると、太りますよ。', 'よるおそくたべると、ふとりますよ。', 'Kechasi kech ovqatlansangiz, semirasiz.'),
+      ex('兄は少し太っています。', 'あにはすこしふとっています。', 'Akam biroz to\'la.'),
+    ],
+    synonyms: [], antonyms: ['やせます'],
+    nuance: "Ⅰ guruh (Ⅱ ga o'xshaydi, lekin Ⅰ): 太って, 太らない; oddiy shakli 太る. Holat 「太っています」 — semiz, to'la. Iroda bilan bo'lmaydi: 「太らないように、運動します」. Ziddi — 「やせます」.",
+    compounds: [c('太い', 'ふとい', "yo'g'on"), c('太陽', 'たいよう', 'quyosh')],
+    kanjiInfo: [k('太', "yo'g'on, katta", 'futo(i), futo(ru)', 'tai, ta', 4)],
+  }),
+  verb({
+    japaneseWord: 'やせます', hiragana: 'やせます', meaning: 'ozmoq',
+    frequency: 'Top 2000', pitchAccent: '⓪',
+    forms: ['やせて', 'やせた', 'やせない', 'やせます'],
+    example: ex('医者は「少しやせたほうがいいですよ」と言いました。', 'いしゃは「すこしやせたほうがいいですよ」といいました。', "Shifokor \"Biroz ozganingiz yaxshi\" dedi."),
+    more: [
+      ex('やせるように、毎朝30分歩いています。', 'やせるように、まいあささんじゅっぷんあるいています。', 'Ozish uchun har tong 30 daqiqa piyoda yuraman.'),
+      ex('弟はやせていますが、よく食べます。', 'おとうとはやせていますが、よくたべます。', 'Ukam ozg\'in, lekin ko\'p ovqat yeydi.'),
+    ],
+    synonyms: [], antonyms: ['太ります'],
+    nuance: "Ⅱ guruh: やせて, やせない; oddiy shakli やせる. Holat 「やせています」 — ozg'in. Iroda bilan bo'lmaydi: 「やせるように、歩きます」. Ziddi — 「太ります」. Kanjida 「痩せます」, darslikda kana.",
+    compounds: [c('痩せます', 'やせます', 'ozmoq (kanjida)')],
+    kanjiInfo: [],
+  }),
+  verb({
+    japaneseWord: '過ぎます', hiragana: 'すぎます', meaning: "o'tmoq (vaqt) [7時を～]",
+    frequency: 'Top 1000', pitchAccent: '②',
+    forms: ['過ぎて', '過ぎた', '過ぎない', '過ぎます'],
+    example: ex('もう7時を過ぎました。急げ！', 'もうしちじをすぎました。いそげ！', 'Soat 7 dan o\'tib ketdi. Shoshil!'),
+    more: [
+      ex('日本に来てから、1年が過ぎました。', 'にほんにきてから、いちねんがすぎました。', 'Yaponiyaga kelganimdan beri bir yil o\'tdi.'),
+      ex('夜10時を過ぎたら、電話しないでください。', 'よるじゅうじをすぎたら、でんわしないでください。', "Kechqurun soat 10 dan o'tsa, qo'ng'iroq qilmang."),
+    ],
+    synonyms: [], antonyms: [],
+    nuance: "Ⅱ guruh: 過ぎて, 過ぎない; oddiy shakli 過ぎる. Vaqt chegarasi 「を」 bilan: 「7時を過ぎます」; joydan o'tish ham: 「駅を過ぎました」. 「～ように」 bilan: 「10時を過ぎないように、帰ります」.",
+    compounds: [c('昼過ぎ', 'ひるすぎ', 'tushdan keyin'), c('過去', 'かこ', "o'tmish")],
+    kanjiInfo: [k('過', "o'tmoq", 'su(giru), su(gosu)', 'ka', 12)],
+  }),
+  verb({
+    japaneseWord: '慣れます', hiragana: 'なれます', meaning: "ko'nikmoq [習慣に～]",
+    frequency: 'Top 1000', pitchAccent: '②',
+    forms: ['慣れて', '慣れた', '慣れない', '慣れます'],
+    example: ex('日本の習慣にもう慣れましたか。', 'にほんのしゅうかんにもうなれましたか。', "Yapon urf-odatlariga ko'nikdingizmi?"),
+    more: [
+      ex('早く生活に慣れるように、日本人の友達とたくさん話しています。', 'はやくせいかつになれるように、にほんじんのともだちとたくさんはなしています。', "Hayotga tezroq ko'nikish uchun yapon do'stlarim bilan ko'p gaplashyapman."),
+      ex('新しい仕事にやっと慣れました。', 'あたらしいしごとにやっとなれました。', "Yangi ishga nihoyat ko'nikdim."),
+    ],
+    synonyms: [], antonyms: [],
+    nuance: "Ⅱ guruh: 慣れて, 慣れない; oddiy shakli 慣れる. Nimaga — 「に」: 「習慣に慣れます」 (3-darsdagi 「習慣」). Minna I 8-darsdagi 「日本の生活に慣れましたか」. Iroda bilan bo'lmaydi: 「早く慣れるように」.",
+    compounds: [c('慣れ', 'なれ', "ko'nikma, o'rganib qolish"), c('習慣', 'しゅうかん', 'odat, urf')],
+    kanjiInfo: [k('慣', "ko'nikmoq, odat", 'na(reru)', 'kan', 14)],
+  }),
+  iAdj({
+    japaneseWord: '硬い', hiragana: 'かたい', meaning: 'qattiq',
+    frequency: 'Top 2000', pitchAccent: '⓪',
+    example: ex('このパンは硬いです。', 'このぱんはかたいです。', 'Bu non qattiq.'),
+    more: [
+      ex('父は歯が悪いですから、硬い物が食べられません。', 'ちちははがわるいですから、かたいものがたべられません。', "Otamning tishlari yomon, shuning uchun qattiq narsa yeya olmaydi."),
+      ex('このベッドは硬いですから、よく寝られません。', 'このべっどはかたいですから、よくねられません。', 'Bu karavot qattiq, shuning uchun yaxshi uxlay olmayman.'),
+    ],
+    synonyms: [], antonyms: ['軟らかい'],
+    nuance: "Bosganda egilmaydigan, qattiq: 「硬いパン」, 「硬い肉」. Ziddi — 「軟らかい」. Xuddi shunday o'qiladigan 「固い」 (mahkam: 「固く結ぶ」) va 「堅い」 (ishonchli) ham bor; darslikda 「硬い」.",
+    compounds: [c('硬貨', 'こうか', 'tanga'), c('固い', 'かたい', 'mahkam, qattiq (boshqa yozuvi)')],
+    kanjiInfo: [k('硬', 'qattiq', 'kata(i)', 'kou', 12)],
+  }),
+  iAdj({
+    japaneseWord: '軟らかい', hiragana: 'やわらかい', meaning: 'yumshoq',
+    frequency: 'Top 2000', pitchAccent: '④',
+    example: ex('この肉は軟らかくて、おいしいです。', 'このにくはやわらかくて、おいしいです。', "Bu go'sht yumshoq va mazali."),
+    more: [
+      ex('軟らかいパンが好きです。', 'やわらかいぱんがすきです。', 'Yumshoq nonni yaxshi ko\'raman.'),
+      ex('このベッドは軟らかくて、よく寝られます。', 'このべっどはやわらかくて、よくねられます。', 'Bu karavot yumshoq, yaxshi uxlay olaman.'),
+    ],
+    synonyms: [], antonyms: ['硬い'],
+    nuance: "Bosganda egiladigan, yumshoq: 「軟らかい肉」, 「軟らかいパン」. Ziddi — 「硬い」. Mato, teri, odam xarakteri uchun ko'pincha 「柔らかい」 deb yoziladi; o'qilishi bir xil. Darslikda 「軟らかい」.",
+    compounds: [c('柔らかい', 'やわらかい', "yumshoq (mato, teri; boshqa yozuvi)")],
+    kanjiInfo: [k('軟', 'yumshoq', 'yawa(rakai)', 'nan', 11)],
+  }),
+  suffix({
+    japaneseWord: '電子～', hiragana: 'でんし～', meaning: 'elektron ～ (電子辞書)',
+    frequency: 'Top 2000', pitchAccent: '',
+    example: ex('電子辞書は軽くて、便利です。', 'でんしじしょはかるくて、べんりです。', "Elektron lug'at yengil va qulay."),
+    more: [
+      ex('電子辞書で漢字の読み方を調べます。', 'でんしじしょでかんじのよみかたをしらべます。', "Elektron lug'atda kanjining o'qilishini qarab chiqaman."),
+      ex('友達に電子メールを送りました。', 'ともだちにでんしめーるをおくりました。', "Do'stimga elektron xat yubordim."),
+    ],
+    synonyms: [], antonyms: [],
+    nuance: "Ot oldidan — \"elektron\": 「電子辞書」, 1-darsdagi 「電子メール」, 「電子レンジ」. 「電子辞書」 — Yaponiyada talabalar ko'p ishlatadigan cho'ntak lug'at qurilmasi.",
+    compounds: [c('電子辞書', 'でんしじしょ', "elektron lug'at"), c('電子レンジ', 'でんしレンジ', "mikroto'lqinli pech")],
+    kanjiInfo: [DEN, KO],
+  }),
+  suffix({
+    japaneseWord: '携帯～', hiragana: 'けいたい～', meaning: "ko'chma, cho'ntak ～ (携帯電話)",
+    frequency: 'Top 1000', pitchAccent: '',
+    example: ex('携帯電話を家に忘れました。', 'けいたいでんわをうちにわすれました。', 'Mobil telefonimni uyda qoldirib ketdim.'),
+    more: [
+      ex('授業中は携帯電話を使わないでください。', 'じゅぎょうちゅうはけいたいでんわをつかわないでください。', 'Dars paytida mobil telefondan foydalanmang.'),
+      ex('このごろ、携帯電話でいろいろなことができるようになりました。', 'このごろ、けいたいでんわでいろいろなことができるようになりました。', "Keyingi paytda mobil telefonda turli ishlarni qilsa bo'ladigan bo'ldi."),
+    ],
+    synonyms: [], antonyms: [],
+    nuance: "Ot oldidan — \"o'zi bilan olib yuriladigan\": 「携帯電話」, 「携帯ラジオ」. Og'zaki nutqda 「携帯電話」 qisqacha 「携帯」 yoki 「ケータイ」 deyiladi. 「携帯」 o'zi \"olib yurish\" degan ot.",
+    compounds: [c('携帯電話', 'けいたいでんわ', 'mobil telefon'), c('スマートフォン', 'スマートフォン', 'smartfon')],
+    kanjiInfo: [k('携', "qo'lda olib yurmoq", 'tazusa(eru)', 'kei', 13), k('帯', "kamar; o'zida olib yurmoq", 'obi, o(biru)', 'tai', 10)],
+  }),
+  noun({
+    japaneseWord: '工場', hiragana: 'こうじょう', meaning: 'zavod',
+    frequency: 'Top 1000', pitchAccent: '③',
+    example: ex('この工場で車を作っています。', 'このこうじょうでくるまをつくっています。', 'Bu zavodda mashina ishlab chiqaradi.'),
+    more: [
+      ex('工場の中は危ないですから、気をつけてください。', 'こうじょうのなかはあぶないですから、きをつけてください。', "Zavod ichi xavfli, shuning uchun ehtiyot bo'ling."),
+      ex('父は車の工場で働いています。', 'ちちはくるまのこうじょうではたらいています。', 'Otam avtomobil zavodida ishlaydi.'),
+    ],
+    synonyms: [], antonyms: [],
+    nuance: "Mahsulot ishlab chiqariladigan joy: 「工場で作ります」, 「工場で働きます」. 「こうば」 deb ham o'qiladi — odatda kichik ustaxona ma'nosida. Ekskursiya — 「工場見学」 (Minna I 18-darsdagi 「見学します」).",
+    compounds: [c('工場見学', 'こうじょうけんがく', 'zavodga ekskursiya'), c('工業', 'こうぎょう', 'sanoat')],
+    kanjiInfo: [k('工', 'hunar, ishlab chiqarish', '-', 'kou, ku', 3), k('場', 'joy', 'ba', 'jou', 12)],
+  }),
+  fromLesson(32, '健康'),
+  noun({
+    japaneseWord: '剣道', hiragana: 'けんどう', meaning: 'kendo (yapon qilichbozligi)',
+    frequency: 'Top 5000', pitchAccent: '①',
+    example: ex('剣道が上手になるように、毎日練習しています。', 'けんどうがじょうずになるように、まいにちれんしゅうしています。', "Kendoni yaxshi o'rganish uchun har kuni mashq qilyapman."),
+    more: [
+      ex('兄は大学のとき、剣道をしていました。', 'あにはだいがくのとき、けんどうをしていました。', 'Akam universitetda o\'qiganida kendo bilan shug\'ullanardi.'),
+      ex('剣道の道具は高いです。', 'けんどうのどうぐはたかいです。', 'Kendo anjomlari qimmat.'),
+    ],
+    synonyms: [], antonyms: [],
+    nuance: "Bambuk qilich (竹刀) va himoya kiyimi bilan bajariladigan yapon qilichbozligi: 「剣道をします」. 1-darsdagi 「柔道」 kabi 「～道」 — \"yo'l, san'at\" degan ma'noni beradi.",
+    compounds: [c('柔道', 'じゅうどう', 'dzyudo'), c('空手', 'からて', 'karate')],
+    kanjiInfo: [k('剣', 'qilich', 'tsurugi', 'ken', 10), k('道', "yo'l", 'michi', 'dou', 12)],
+  }),
+  noun({
+    japaneseWord: '毎週', hiragana: 'まいしゅう', meaning: 'har hafta',
+    frequency: 'Top 1000', pitchAccent: '⓪',
+    example: ex('毎週日曜日に、プールで泳いでいます。', 'まいしゅうにちようびに、ぷーるでおよいでいます。', "Har hafta yakshanba kuni basseynda suzaman."),
+    more: [
+      ex('毎週1回、日本語の授業があります。', 'まいしゅういっかい、にほんごのじゅぎょうがあります。', 'Har haftada bir marta yapon tili darsi bor.'),
+      ex('毎週水曜日にごみを出します。', 'まいしゅうすいようびにごみをだします。', 'Har hafta chorshanba kuni axlat chiqaraman.'),
+    ],
+    synonyms: [], antonyms: [],
+    nuance: "Minna I 4-darsdagi 「毎日」, 「毎朝」 qatoridan. 「毎週」 o'zidan keyin 「に」 olmaydi: 「毎週行きます」. Hafta kuni bilan — 「毎週日曜日に」. Odat haqida gapirganda 「～ています」 bilan ko'p ishlatiladi.",
+    compounds: [c('今週', 'こんしゅう', 'shu hafta'), c('週末', 'しゅうまつ', 'dam olish kunlari (hafta oxiri)')],
+    kanjiInfo: [MAI, k('週', 'hafta', '-', 'shuu', 11)],
+  }),
+  noun({
+    japaneseWord: '毎月', hiragana: 'まいつき', meaning: 'har oy',
+    frequency: 'Top 1000', pitchAccent: '⓪',
+    example: ex('毎月国の家族に手紙を書きます。', 'まいつきくにのかぞくにてがみをかきます。', 'Har oy vatandagi oilamga xat yozaman.'),
+    more: [
+      ex('毎月25日に給料をもらいます。', 'まいつきにじゅうごにちにきゅうりょうをもらいます。', 'Har oyning 25-sanasida maosh olaman.'),
+      ex('毎月1回、母に電話するようにしています。', 'まいつきいっかい、ははにでんわするようにしています。', "Har oy bir marta onamga qo'ng'iroq qilishga harakat qilaman."),
+    ],
+    synonyms: [], antonyms: [],
+    nuance: "Odatda 「まいつき」 deb o'qiladi; 「まいげつ」 — rasmiyroq va kamroq. O'zidan keyin 「に」 olmaydi: 「毎月貯金します」. Sana bilan — 「毎月25日に」. 「毎日・毎週・毎月・毎年」 qatori.",
+    compounds: [c('今月', 'こんげつ', 'shu oy'), c('月末', 'げつまつ', 'oy oxiri')],
+    kanjiInfo: [MAI, k('月', 'oy', 'tsuki', 'getsu, gatsu', 4)],
+  }),
+  noun({
+    japaneseWord: '毎年', hiragana: 'まいとし', meaning: 'har yili',
+    frequency: 'Top 1000', pitchAccent: '⓪',
+    example: ex('毎年夏に、家族と海へ行きます。', 'まいとしなつに、かぞくとうみへいきます。', 'Har yili yozda oilam bilan dengizga boraman.'),
+    more: [
+      ex('毎年8月に、この川で花火を見ます。', 'まいとしはちがつに、このかわではなびをみます。', "Har yili avgustda shu daryo bo'yida mushak otishni tomosha qilamiz."),
+      ex('毎年誕生日に、母から手紙が届きます。', 'まいとしたんじょうびに、ははからてがみがとどきます。', "Har yili tug'ilgan kunimda onamdan xat keladi."),
+    ],
+    synonyms: [], antonyms: [],
+    nuance: "Ikki xil o'qiladi: 「まいとし」 (og'zaki, ko'proq) va 「まいねん」 (rasmiyroq) — ikkalasi ham to'g'ri. O'zidan keyin 「に」 olmaydi: 「毎年行きます」. Oy, fasl bilan — 「毎年夏に」.",
+    compounds: [c('今年', 'ことし', 'bu yil'), c('来年', 'らいねん', 'kelasi yil')],
+    kanjiInfo: [MAI, k('年', 'yil', 'toshi', 'nen', 6)],
+  }),
+  adv({
+    japaneseWord: 'やっと', hiragana: 'やっと', meaning: 'nihoyat',
+    frequency: 'Top 1000', pitchAccent: '⓪',
+    example: ex('3か月練習して、やっと泳げるようになりました。', 'さんかげつれんしゅうして、やっとおよげるようになりました。', "Uch oy mashq qilib, nihoyat suza oladigan bo'ldim."),
+    more: [
+      ex('やっと日本の生活に慣れました。', 'やっとにほんのせいかつになれました。', "Nihoyat Yaponiyadagi hayotga ko'nikdim."),
+      ex('待っていたバスがやっと来ました。', 'まっていたばすがやっときました。', 'Kutayotgan avtobusim nihoyat keldi.'),
+    ],
+    synonyms: ['ようやく'], antonyms: [],
+    nuance: "Uzoq kutilgan yoki ko'p harakat qilingan narsa nihoyat ro'yobga chiqqanda, yengil tortish bilan: 「やっと～ました」. Ko'pincha 「～ようになりました」 bilan: 「やっと読めるようになりました」.",
+    compounds: [],
+    kanjiInfo: [],
+  }),
+  adv({
+    japaneseWord: 'かなり', hiragana: 'かなり', meaning: 'ancha, xiyla',
+    frequency: 'Top 500', pitchAccent: '①',
+    example: ex('日本語がかなり上手になりましたね。', 'にほんごがかなりじょうずになりましたね。', 'Yapon tilingiz ancha yaxshilanibdi.'),
+    more: [
+      ex('きょうはかなり寒いです。', 'きょうはかなりさむいです。', 'Bugun ancha sovuq.'),
+      ex('駅からかなり遠いですから、タクシーで行きましょう。', 'えきからかなりとおいですから、たくしーでいきましょう。', "Bekatdan ancha uzoq, taksida boraylik."),
+    ],
+    synonyms: [], antonyms: [],
+    nuance: "Kutilganidan ko'proq darajani bildiradi: 「かなり難しい」. 「とても」dan biroz kuchsizroq, 「少し」dan ancha kuchli. Ijobiy va salbiy holatlarda ham ishlatiladi.",
+    compounds: [],
+    kanjiInfo: [],
+  }),
+  adv({
+    japaneseWord: '必ず', hiragana: 'かならず', meaning: "albatta, so'zsiz",
+    frequency: 'Top 500', pitchAccent: '⓪',
+    example: ex('毎日必ず日本語を勉強するようにしています。', 'まいにちかならずにほんごをべんきょうするようにしています。', "Har kuni albatta yapon tilini o'qishga harakat qilaman."),
+    more: [
+      ex('あしたは必ず来てください。', 'あしたはかならずきてください。', 'Ertaga albatta keling.'),
+      ex('寝る前に、必ず窓を閉めます。', 'ねるまえに、かならずまどをしめます。', 'Uxlashdan oldin har doim derazani yopaman.'),
+    ],
+    synonyms: [], antonyms: [],
+    nuance: "Istisnosiz, har doim yoki qat'iy: 「必ず来てください」, 「必ず～ます」. Inkor bilan deyarli ishlatilmaydi — \"aslo ～ emas\" uchun 「絶対に～ない」 ishlatiladi.",
+    compounds: [c('必要', 'ひつよう', 'zarur, kerak')],
+    kanjiInfo: [k('必', 'albatta, zarur', 'kanara(zu)', 'hitsu', 5)],
+  }),
+  adv({
+    japaneseWord: '絶対に', hiragana: 'ぜったいに', meaning: 'mutlaqo; (inkor bilan) aslo',
+    frequency: 'Top 500', pitchAccent: '⓪',
+    example: ex('このことは絶対にだれにも言わないでください。', 'このことはぜったいにだれにもいわないでください。', 'Bu haqda aslo hech kimga aytmang.'),
+    more: [
+      ex('来年は絶対に日本へ行きます。', 'らいねんはぜったいににほんへいきます。', 'Kelasi yil albatta Yaponiyaga boraman.'),
+      ex('危ないですから、ここで絶対に泳がないでください。', 'あぶないですから、ここでぜったいにおよがないでください。', "Xavfli, shuning uchun bu yerda aslo suzmang."),
+    ],
+    synonyms: [], antonyms: [],
+    nuance: "Kuchli ishonch, qat'iyat: 「絶対に行きます」. Inkor bilan — \"aslo, hech qachon\": 「絶対に言わないでください」. Og'zakida 「に」 tushib qolishi mumkin: 「絶対行く」. 「必ず」 inkor bilan ishlatilmaydi.",
+    compounds: [c('絶対', 'ぜったい', 'mutlaq'), c('反対', 'はんたい', 'qarshi; teskari')],
+    kanjiInfo: [k('絶', 'uzilmoq; mutlaq', 'ta(eru), ta(tsu)', 'zetsu', 12), k('対', 'qarshi, juft', '-', 'tai, tsui', 7)],
+  }),
+  adv({
+    japaneseWord: '上手に', hiragana: 'じょうずに', meaning: 'mohirona, yaxshi qilib',
+    frequency: 'Top 1000', pitchAccent: '③',
+    example: ex('日本語が上手に話せるようになりました。', 'にほんごがじょうずにはなせるようになりました。', "Yapon tilida yaxshi gapira oladigan bo'ldim."),
+    more: [
+      ex('はしが上手に使えるように、毎日練習しています。', 'はしがじょうずにつかえるように、まいにちれんしゅうしています。', "Cho'pni yaxshi ishlata olish uchun har kuni mashq qilyapman."),
+      ex('母は料理を上手に作ります。', 'はははりょうりをじょうずにつくります。', 'Onam ovqatni mohirona tayyorlaydi.'),
+    ],
+    synonyms: [], antonyms: ['下手に'],
+    nuance: "Minna I 9-darsdagi 「上手[な]」ning ravish shakli — harakat qanday bajarilishini bildiradi: 「上手に話します」. Ko'pincha potensial va 「～ようになります」 bilan: 「上手に書けるようになりました」. Ziddi 「下手に」.",
+    compounds: [c('上手[な]', 'じょうず[な]', 'mohir, usta')],
+    kanjiInfo: [k('上', 'yuqori, ust', 'ue, a(geru)', 'jou', 3), k('手', "qo'l", 'te', 'shu', 4)],
+  }),
+  fromLesson(33, 'できるだけ'),
+  adv({
+    japaneseWord: 'このごろ', hiragana: 'このごろ', meaning: 'shu kunlarda, keyingi paytda',
+    frequency: 'Top 2000', pitchAccent: '⓪',
+    example: ex('このごろ、よく雨が降りますね。', 'このごろ、よくあめがふりますね。', "Shu kunlarda tez-tez yomg'ir yog'yapti-a."),
+    more: [
+      ex('このごろ、日本のドラマを見るようにしています。', 'このごろ、にほんのどらまをみるようにしています。', "Keyingi paytda yapon seriallarini ko'rishga harakat qilyapman."),
+      ex('弟はこのごろ、野菜も食べるようになりました。', 'おとうとはこのごろ、やさいもたべるようになりました。', "Ukam keyingi paytda sabzavot ham yeydigan bo'ldi."),
+    ],
+    synonyms: ['最近'], antonyms: [],
+    nuance: "Yaqin o'tmishdan hozirgacha davom etayotgan holat yoki odat: 「このごろ～ます／～ています」, 「このごろ～ようになりました」. Bir martalik voqea uchun Minna I 21-darsdagi 「最近」 ma'qulroq.",
+    compounds: [],
+    kanjiInfo: [],
+  }),
+  suffix({
+    japaneseWord: '～ずつ', hiragana: '～ずつ', meaning: '～tadan',
+    frequency: 'Top 1000', pitchAccent: '',
+    example: ex('少しずつ日本語が話せるようになりました。', 'すこしずつにほんごがはなせるようになりました。', "Asta-sekin yapon tilida gapira oladigan bo'ldim."),
+    more: [
+      ex('子どもたちにりんごを2つずつあげました。', 'こどもたちにりんごをふたつずつあげました。', 'Bolalarga ikkitadan olma berdim.'),
+      ex('毎日新しい漢字を5つずつ覚えるようにしています。', 'まいにちあたらしいかんじをいつつずつおぼえるようにしています。', "Har kuni beshtadan yangi kanji yodlashga harakat qilaman."),
+    ],
+    synonyms: [], antonyms: [],
+    nuance: "Son yoki miqdordan keyin — teng taqsimlash yoki bir xil miqdorda takrorlash: 「2つずつ」 (ikkitadan), 「1万円ずつ」. 「少しずつ」 — asta-sekin, oz-ozdan. Doim hiraganada yoziladi.",
+    compounds: [c('少しずつ', 'すこしずつ', 'asta-sekin, oz-ozdan'), c('一つずつ', 'ひとつずつ', 'bittadan')],
+    kanjiInfo: [],
+  }),
+  phrase({
+    japaneseWord: 'そのほうが～', hiragana: 'そのほうが～', meaning: 'shunisi (yaxshiroq) ～',
+    frequency: 'Boshqa', pitchAccent: '',
+    example: ex('毎日少しずつ運動したほうがいいですか。…ええ、そのほうが健康にいいですよ。', 'まいにちすこしずつうんどうしたほうがいいですか。…ええ、そのほうがけんこうにいいですよ。', "Har kuni ozgina sport qilgan yaxshimi? — Ha, shunisi sog'liq uchun foydaliroq."),
+    more: [
+      ex('電車で行きましょう。そのほうが速いですから。', 'でんしゃでいきましょう。そのほうがはやいですから。', 'Poyezdda boraylik. Shunisi tezroq.'),
+      ex('日本語で話しましょう。そのほうが早く上手になりますよ。', 'にほんごではなしましょう。そのほうがはやくじょうずになりますよ。', "Yaponcha gaplashaylik. Shunda tezroq o'rganasiz."),
+    ],
+    synonyms: [], antonyms: [],
+    nuance: "Hozirgina aytilgan variantni boshqasidan afzal deb baholash: 「そのほうが～です」 — \"shunisi ～roq\". 7-darsdagi 「～たほうがいい」 maslahatiga javoban ko'p ishlatiladi: 「ええ、そのほうがいいですよ」.",
+    compounds: [],
+    kanjiInfo: [],
+  }),
+  noun({
+    japaneseWord: 'ショパン', hiragana: 'ショパン', meaning: 'Shopen (1810–1849), polyak bastakori',
+    frequency: 'Boshqa', pitchAccent: '',
+    example: ex('ショパンのピアノの音楽が好きです。', 'しょぱんのぴあののおんがくがすきです。', 'Shopenning fortepiano musiqasini yaxshi ko\'raman.'),
+    more: [
+      ex('ショパンが弾けるように、毎日ピアノを練習しています。', 'しょぱんがひけるように、まいにちぴあのをれんしゅうしています。', 'Shopenni chala olish uchun har kuni pianino mashq qilyapman.'),
+      ex('ショパンは39歳で亡くなりました。', 'しょぱんはさんじゅうきゅうさいでなくなりました。', 'Shopen 39 yoshida vafot etgan.'),
+    ],
+    synonyms: [], antonyms: [],
+    nuance: "Frederik Shopen (1810–1849) — Polshada tug'ilgan bastakor va pianinochi; umrining ikkinchi yarmini Parijda o'tkazgan. Asosan fortepiano uchun asarlar yozgan. 「ショパンを弾きます」 — Shopen asarlarini chalmoq.",
+    compounds: [],
+    kanjiInfo: [],
+  }),
+  noun({
+    japaneseWord: 'お客様', hiragana: 'おきゃくさま', meaning: 'mijoz, mehmon (hurmatli)',
+    frequency: 'Top 1000', pitchAccent: '⓪',
+    example: ex('お客様、こちらへどうぞ。', 'おきゃくさま、こちらへどうぞ。', 'Hurmatli mijoz, bu yoqqa marhamat.'),
+    more: [
+      ex('お客様が来ますから、部屋を片付けておきます。', 'おきゃくさまがきますから、へやをかたづけておきます。', 'Mehmon keladi, shuning uchun xonani yig\'ishtirib qo\'yaman.'),
+      ex('お客様の荷物を部屋まで運びました。', 'おきゃくさまのにもつをへやまではこびました。', 'Mijozning yukini xonasigacha olib bordim.'),
+    ],
+    synonyms: ['お客[さん]'], antonyms: [],
+    nuance: "6-darsdagi 「お客[さん]」ning eng hurmatli shakli. Do'kon, mehmonxona, bank xodimlari mijoz haqida gapirganda va unga to'g'ridan-to'g'ri murojaat qilganda ishlatadi: 「お客様、こちらへどうぞ」.",
+    compounds: [c('お客[さん]', 'おきゃく[さん]', 'mijoz; mehmon')],
+    kanjiInfo: [k('客', 'mehmon, mijoz', '-', 'kyaku, kaku', 9), k('様', "hurmat qo'shimchasi; ko'rinish", 'sama', 'you', 14)],
+  }),
+  naAdj({
+    japaneseWord: '特別[な]', hiragana: 'とくべつ[な]', meaning: 'alohida, maxsus',
+    frequency: 'Top 1000', pitchAccent: '⓪',
+    example: ex('きょうは特別な日ですから、レストランで食べましょう。', 'きょうはとくべつなひですから、れすとらんでたべましょう。', 'Bugun alohida kun, restoranda ovqatlanaylik.'),
+    more: [
+      ex('誕生日に、母が特別なケーキを作ってくれました。', 'たんじょうびに、ははがとくべつなけーきをつくってくれました。', "Tug'ilgan kunimda onam maxsus tort pishirib berdi."),
+      ex('剣道を始めるとき、特別な道具が要りますか。', 'けんどうをはじめるとき、とくべつなどうぐがいりますか。', "Kendoni boshlashda maxsus anjomlar kerakmi?"),
+    ],
+    synonyms: [], antonyms: ['普通'],
+    nuance: "Odatdagidan farq qiladigan, alohida: 「特別な日」, 「特別な料理」. Ravish shakli — 「特別に」: 「特別に安くします」. Ziddi — 6-darsdagi 「普通の」.",
+    compounds: [c('特別に', 'とくべつに', 'alohida tarzda'), c('特急', 'とっきゅう', 'ekspress poyezd')],
+    kanjiInfo: [k('特', 'maxsus, alohida', '-', 'toku', 10), k('別', 'boshqa, alohida', 'waka(reru)', 'betsu', 7)],
+  }),
+  phrase({
+    japaneseWord: 'していらっしゃいます', hiragana: 'していらっしゃいます', meaning: 'qilyaptilar (「しています」ning hurmat shakli)',
+    frequency: 'Boshqa', pitchAccent: '',
+    example: ex('先生は今何をしていらっしゃいますか。', 'せんせいはいまなにをしていらっしゃいますか。', 'Ustoz hozir nima qilyaptilar?'),
+    more: [
+      ex('どんなスポーツをしていらっしゃいますか。', 'どんなすぽーつをしていらっしゃいますか。', 'Qanday sport bilan shug\'ullanasiz?'),
+      ex('社長は今会議をしていらっしゃいます。', 'しゃちょうはいまかいぎをしていらっしゃいます。', 'Direktor hozir majlis o\'tkazyaptilar.'),
+    ],
+    synonyms: [], antonyms: [],
+    nuance: "「しています」ning hurmat shakli: 「いらっしゃいます」 — 「います」ning hurmatli varianti. Kattalar, ustoz, mijoz haqida yoki ularga savolda: 「何をしていらっしゃいますか」. O'zingiz haqida ishlatilmaydi.",
+    compounds: [],
+    kanjiInfo: [],
+  }),
+  noun({
+    japaneseWord: '水泳', hiragana: 'すいえい', meaning: 'suzish (sport)',
+    frequency: 'Top 5000', pitchAccent: '⓪',
+    example: ex('健康にいいですから、毎週水泳をしています。', 'けんこうにいいですから、まいしゅうすいえいをしています。', "Sog'liq uchun foydali, shuning uchun har hafta suzish bilan shug'ullanaman."),
+    more: [
+      ex('わたしの趣味は水泳です。', 'わたしのしゅみはすいえいです。', 'Mening qiziqishim — suzish.'),
+      ex('子どものとき、水泳を習いました。', 'こどものとき、すいえいをならいました。', "Bolaligimda suzishni o'rganganman."),
+    ],
+    synonyms: [], antonyms: [],
+    nuance: "Sport yoki mashg'ulot sifatida suzish — ot: 「水泳をします」, 「水泳を習います」. Harakatning o'zi — Minna I 13-darsdagi 「泳ぎます」: 「海で泳ぎます」.",
+    compounds: [c('水泳選手', 'すいえいせんしゅ', 'suzuvchi sportchi'), c('水着', 'みずぎ', "cho'milish kiyimi")],
+    kanjiInfo: [k('水', 'suv', 'mizu', 'sui', 4), k('泳', 'suzmoq', 'oyo(gu)', 'ei', 8)],
+  }),
+  particle({
+    japaneseWord: '～とか～とか', hiragana: '～とか～とか', meaning: "～mi, ～mi (misol keltirish)",
+    frequency: 'Top 500', pitchAccent: '',
+    example: ex('休みの日は、テニスとか水泳とかをしています。', 'やすみのひは、てにすとかすいえいとかをしています。', 'Dam olish kunlari tennismi, suzishmi — shunday narsalar bilan shug\'ullanaman.'),
+    more: [
+      ex('日本で、すしとかラーメンとかを食べました。', 'にほんで、すしとからーめんとかをたべました。', "Yaponiyada sushimi, ramenmi yedim."),
+      ex('野菜とか果物とかをたくさん食べるようにしています。', 'やさいとかくだものとかをたくさんたべるようにしています。', "Sabzavotmi, mevami — ko'p yeyishga harakat qilaman."),
+    ],
+    synonyms: ['～や～[など]'], antonyms: [],
+    nuance: "Bir nechta misolni sanash: 「AとかBとか」. Minna I 10-darsdagi 「～や～[など]」 ga o'xshaydi, lekin og'zakiroq. Oxirgi 「とか」 tushib qolishi mumkin: 「テニスとか水泳をします」.",
+    compounds: [],
+    kanjiInfo: [],
+  }),
+  noun({
+    japaneseWord: 'タンゴ', hiragana: 'タンゴ', meaning: 'tango',
+    frequency: 'Boshqa', pitchAccent: '①',
+    example: ex('母は毎週タンゴを習っています。', 'はははまいしゅうたんごをならっています。', 'Onam har hafta tango o\'rganadi.'),
+    more: [
+      ex('タンゴが踊れるようになりたいです。', 'たんごがおどれるようになりたいです。', "Tango raqsga tusha oladigan bo'lishni istayman."),
+      ex('このごろ、タンゴの音楽をよく聞きます。', 'このごろ、たんごのおんがくをよくききます。', 'Keyingi paytda tango musiqasini ko\'p tinglayman.'),
+    ],
+    synonyms: [], antonyms: [],
+    nuance: "Argentinada paydo bo'lgan juftlikda ijro etiladigan raqs va musiqa: 「タンゴを踊ります」 (3-darsdagi 「踊ります」). Ruscha \"танго\" kabi o'zbek tilida ham \"tango\".",
+    compounds: [],
+    kanjiInfo: [],
+  }),
+  verb({
+    japaneseWord: 'チャレンジします', hiragana: 'チャレンジします', meaning: "urinib ko'rmoq, sinab ko'rmoq",
+    frequency: 'Top 2000', pitchAccent: '',
+    forms: ['チャレンジして', 'チャレンジした', 'チャレンジしない', 'チャレンジします'],
+    example: ex('新しいことにチャレンジするようにしています。', 'あたらしいことにちゃれんじするようにしています。', "Yangi narsalarni sinab ko'rishga harakat qilaman."),
+    more: [
+      ex('来年は富士山にチャレンジしようと思っています。', 'らいねんはふじさんにちゃれんじしようとおもっています。', "Kelasi yil Fudzi tog'iga chiqib ko'rmoqchiman."),
+      ex('難しい仕事ですが、チャレンジします。', 'むずかしいしごとですが、ちゃれんじします。', "Qiyin ish, lekin urinib ko'raman."),
+    ],
+    synonyms: [], antonyms: [],
+    nuance: "Ⅲ guruh: チャレンジして, チャレンジしない. Inglizcha challenge'dan — qiyin ishga jur'at bilan urinish. Nimaga — 「に」: 「新しいことにチャレンジします」. Odat — 「チャレンジするようにしています」.",
+    compounds: [c('チャレンジ', 'チャレンジ', "sinov, jur'at bilan urinish")],
+    kanjiInfo: [],
+  }),
+  noun({
+    japaneseWord: '気持ち', hiragana: 'きもち', meaning: "his-tuyg'u, kayfiyat",
+    frequency: 'Top 500', pitchAccent: '⓪',
+    example: ex('朝、泳ぐと、気持ちがいいです。', 'あさ、およぐと、きもちがいいです。', "Ertalab suzsangiz, juda yoqimli bo'ladi."),
+    more: [
+      ex('母の気持ちがよくわかります。', 'ははのきもちがよくわかります。', 'Onamning his-tuyg\'ularini yaxshi tushunaman.'),
+      ex('運動すると、気持ちが明るくなりますよ。', 'うんどうすると、きもちがあかるくなりますよ。', "Sport bilan shug'ullansangiz, kayfiyatingiz ko'tariladi."),
+    ],
+    synonyms: [], antonyms: [],
+    nuance: "Ichki his, kayfiyat: 「気持ちがいい」 — yoqimli, rohat; 「気持ちが悪い」 — ko'ngil ayniydi yoki jirkanch. 1-darsdagi 「気分」 — umumiy holat. Minna I 2-darsdagi 「ほんの気持ちです」.",
+    compounds: [c('気持ちがいい', 'きもちがいい', 'yoqimli, rohat'), c('気持ちが悪い', 'きもちがわるい', "ko'ngil aynigan; jirkanch")],
+    kanjiInfo: [k('気', 'ruh, kayfiyat', '-', 'ki, ke', 6), k('持', 'ushlamoq', 'mo(tsu)', 'ji', 9)],
+  }),
+  noun({
+    japaneseWord: '乗り物', hiragana: 'のりもの', meaning: 'transport vositasi',
+    frequency: 'Top 2000', pitchAccent: '⓪',
+    example: ex('子どもは乗り物が大好きです。', 'こどもはのりものがだいすきです。', 'Bolalar transport vositalarini juda yaxshi ko\'radi.'),
+    more: [
+      ex('東京ではどんな乗り物が便利ですか。', 'とうきょうではどんなのりものがべんりですか。', 'Tokioda qanday transport qulay?'),
+      ex('乗り物の歴史を調べています。', 'のりもののれきしをしらべています。', "Transport vositalari tarixini o'rganyapman."),
+    ],
+    synonyms: [], antonyms: [],
+    nuance: "「乗ります」 + 「物」 — odam minib yuradigan narsalarning umumiy nomi: 電車, バス, 飛行機, 船. Bog'lardagi attraksionlar ham 「乗り物」 deyiladi.",
+    compounds: [c('乗り場', 'のりば', "bekat, chiqish joyi (transportga)"), c('乗り換えます', 'のりかえます', "(boshqa transportga) o'tmoq")],
+    kanjiInfo: [k('乗', 'minmoq', 'no(ru), no(seru)', 'jou', 9), k('物', 'narsa', 'mono', 'butsu, motsu', 8)],
+  }),
+  noun({
+    japaneseWord: '歴史', hiragana: 'れきし', meaning: 'tarix',
+    frequency: 'Top 1000', pitchAccent: '⓪',
+    example: ex('日本の歴史を勉強しています。', 'にほんのれきしをべんきょうしています。', "Yaponiya tarixini o'rganyapman."),
+    more: [
+      ex('ここは歴史がある町です。', 'ここはれきしがあるまちです。', 'Bu tarixga ega shahar.'),
+      ex('歴史の授業はおもしろいです。', 'れきしのじゅぎょうはおもしろいです。', 'Tarix darsi qiziqarli.'),
+    ],
+    synonyms: [], antonyms: [],
+    nuance: "Mamlakat, shahar, narsa tarixi: 「日本の歴史」, 「乗り物の歴史」. 「歴史がある町」 — qadimiy, boy tarixli shahar. Fan sifatida ham: 「歴史を勉強します」.",
+    compounds: [c('歴史家', 'れきしか', 'tarixchi'), c('日本史', 'にほんし', 'Yaponiya tarixi (fan)')],
+    kanjiInfo: [k('歴', "o'tgan vaqt, ketma-ketlik", '-', 'reki', 14), k('史', 'tarix, yilnoma', '-', 'shi', 5)],
+  }),
+  suffix({
+    japaneseWord: '～世紀', hiragana: '～せいき', meaning: '～ asr',
+    frequency: 'Top 1000', pitchAccent: '',
+    example: ex('飛行機は20世紀にできました。', 'ひこうきはにじっせいきにできました。', 'Samolyot 20-asrda paydo bo\'ldi.'),
+    more: [
+      ex('今は21世紀です。', 'いまはにじゅういっせいきです。', 'Hozir 21-asr.'),
+      ex('これは19世紀の汽車です。', 'これはじゅうきゅうせいきのきしゃです。', 'Bu 19-asr parovozi.'),
+    ],
+    synonyms: [], antonyms: [],
+    nuance: "Son + 「世紀」: 「20世紀」, 「21世紀」; nechanchi asr — 「何世紀」. Yapon tilida asrlar arab raqami bilan yoziladi. 「20世紀」 「にじっせいき」 yoki 「にじゅっせいき」 deb o'qiladi.",
+    compounds: [c('世紀末', 'せいきまつ', 'asr oxiri')],
+    kanjiInfo: [k('世', 'dunyo; avlod', 'yo', 'se, sei', 5), k('紀', 'davr, yilnoma', '-', 'ki', 9)],
+  }),
+  noun({
+    japaneseWord: '遠く', hiragana: 'とおく', meaning: 'uzoq, uzoqda',
+    frequency: 'Top 1000', pitchAccent: '③',
+    example: ex('遠くに山が見えます。', 'とおくにやまがみえます。', "Uzoqda tog' ko'rinadi."),
+    more: [
+      ex('遠くから友達が来ました。', 'とおくからともだちがきました。', "Uzoqdan do'stim keldi."),
+      ex('子どもたちに「遠くへ行くな」と言いました。', 'こどもたちに「とおくへいくな」といいました。', "Bolalarga \"Uzoqqa ketmanglar\" dedim."),
+    ],
+    synonyms: [], antonyms: ['近く'],
+    nuance: "Minna I 12-darsdagi 「遠い」dan yasalgan ot — uzoq joy: 「遠くに」 (uzoqda), 「遠くから」, 「遠くへ」. Ziddi — Minna I 10-darsdagi 「近く」. 「遠くの国」 — uzoq mamlakat.",
+    compounds: [c('遠い', 'とおい', 'uzoq, olis')],
+    kanjiInfo: [TOO],
+  }),
+  noun({
+    japaneseWord: '汽車', hiragana: 'きしゃ', meaning: 'parovoz poyezdi',
+    frequency: 'Top 5000', pitchAccent: '②',
+    example: ex('昔は汽車で東京まで1日かかりました。', 'むかしはきしゃでとうきょうまでいちにちかかりました。', 'Ilgari parovozda Tokiogacha bir kun ketardi.'),
+    more: [
+      ex('子どものとき、汽車に乗ったことがあります。', 'こどものとき、きしゃにのったことがあります。', 'Bolaligimda parovozda yurganman.'),
+      ex('この町にはもう汽車は走っていません。', 'このまちにはもうきしゃははしっていません。', 'Bu shaharda endi parovoz yurmaydi.'),
+    ],
+    synonyms: [], antonyms: [],
+    nuance: "Bug' mashinasi tortadigan eski poyezd. Yaponiyada birinchi temir yo'l 1872-yilda ochilgan. Hozirgi elektr poyezdi — Minna I 「電車」; 「汽車」 asosan tarix va eslashlarda.",
+    compounds: [c('電車', 'でんしゃ', 'elektr poyezdi')],
+    kanjiInfo: [KI_STEAM, k('車', 'arava, mashina', 'kuruma', 'sha', 7)],
+  }),
+  noun({
+    japaneseWord: '汽船', hiragana: 'きせん', meaning: 'paroxod',
+    frequency: 'Boshqa', pitchAccent: '⓪',
+    example: ex('昔の人は汽船で外国へ行きました。', 'むかしのひとはきせんでがいこくへいきました。', 'Qadimgi odamlar chet elga paroxodda borgan.'),
+    more: [
+      ex('汽船ができてから、遠くの国へ早く行けるようになりました。', 'きせんができてから、とおくのくにへはやくいけるようになりました。', "Paroxod paydo bo'lgach, uzoq mamlakatlarga tez bora oladigan bo'lindi."),
+      ex('汽船は大勢の人や荷物を運びました。', 'きせんはおおぜいのひとやにもつをはこびました。', "Paroxodlar ko'p odam va yuk tashigan."),
+    ],
+    synonyms: [], antonyms: [],
+    nuance: "Bug' kuchi bilan yuradigan kema. Hozir oddiygina Minna I 「船」 deyiladi; 「汽船」 — asosan tarixga oid matnlarda, 「汽車」 bilan yonma-yon.",
+    compounds: [c('船', 'ふね', 'kema')],
+    kanjiInfo: [KI_STEAM, k('船', 'kema', 'fune, funa', 'sen', 11)],
+  }),
+  noun({
+    japaneseWord: '大勢の～', hiragana: 'おおぜいの～', meaning: "ko'p (odam) ～",
+    frequency: 'Top 2000', pitchAccent: '③',
+    example: ex('駅に大勢の人がいます。', 'えきにおおぜいのひとがいます。', "Bekatda ko'p odam bor."),
+    more: [
+      ex('パーティーに大勢の人が来ました。', 'ぱーてぃーにおおぜいのひとがきました。', "Kechaga ko'p odam keldi."),
+      ex('日曜日、公園で大勢の子どもが遊んでいました。', 'にちようび、こうえんでおおぜいのこどもがあそんでいました。', "Yakshanba kuni bog'da ko'p bolalar o'ynayotgan edi."),
+    ],
+    synonyms: [], antonyms: [],
+    nuance: "Faqat odamlar uchun: 「大勢の人」, 「大勢の子ども」. Narsalar uchun — Minna I 「たくさん」. Ravish sifatida ham: 「人が大勢います」.",
+    compounds: [c('大勢', 'おおぜい', "ko'pchilik (odamlar)")],
+    kanjiInfo: [k('大', 'katta', 'oo(kii)', 'dai, tai', 3), k('勢', "kuch; ko'pchilik", 'ikio(i)', 'sei', 13)],
+  }),
+  verb({
+    japaneseWord: '運びます', hiragana: 'はこびます', meaning: 'tashimoq',
+    frequency: 'Top 1000', pitchAccent: '⓪',
+    forms: ['運んで', '運んだ', '運ばない', '運びます'],
+    example: ex('この荷物を2階へ運んでください。', 'このにもつをにかいへはこんでください。', 'Bu yukni 2-qavatga olib chiqing.'),
+    more: [
+      ex('汽車ができてから、たくさんの荷物を速く運べるようになりました。', 'きしゃができてから、たくさんのにもつをはやくはこべるようになりました。', "Parovoz paydo bo'lgach, ko'p yukni tez tashiy oladigan bo'lindi."),
+      ex('落とさないように、ゆっくり運んでください。', 'おとさないように、ゆっくりはこんでください。', 'Tushirib yubormaslik uchun sekin olib boring.'),
+    ],
+    synonyms: [], antonyms: [],
+    nuance: "Ⅰ guruh, び → んで: 運んで, 運ばない; oddiy shakli 運ぶ. Narsa — 「を」, qayerga — 「へ／に／まで」. Potensial 「運べる」: 「速く運べるようになりました」; 「落とさないように、運びます」.",
+    compounds: [c('運転します', 'うんてんします', 'haydamoq (mashina)'), c('運動します', 'うんどうします', "sport bilan shug'ullanmoq")],
+    kanjiInfo: [k('運', 'tashimoq; omad', 'hako(bu)', 'un', 12)],
+  }),
+  fromLesson(27, '飛びます'),
+  naAdj({
+    japaneseWord: '安全[な]', hiragana: 'あんぜん[な]', meaning: 'xavfsiz',
+    frequency: 'Top 1000', pitchAccent: '⓪',
+    example: ex('飛行機は安全な乗り物です。', 'ひこうきはあんぜんなのりものです。', 'Samolyot — xavfsiz transport vositasi.'),
+    more: [
+      ex('子どもが安全に遊べるように、ここに車を止めないでください。', 'こどもがあんぜんにあそべるように、ここにくるまをとめないでください。', "Bolalar xavfsiz o'ynay olishi uchun bu yerga mashina qo'ymang."),
+      ex('この町は安全ですから、夜一人で歩いても大丈夫です。', 'このまちはあんぜんですから、よるひとりであるいてもだいじょうぶです。', "Bu shahar xavfsiz, kechasi yolg'iz yursangiz ham bo'laveradi."),
+    ],
+    synonyms: [], antonyms: ['危険'],
+    nuance: "Xavf yo'q holat: 「安全な町」, 「安全な乗り物」. Ravish — 「安全に」: 「安全に遊べます」. Minna I 17-darsdagi 「危ない」 va 「危険」 — ziddi. 「安全運転」 — ehtiyotkor haydash.",
+    compounds: [c('安全運転', 'あんぜんうんてん', 'xavfsiz haydash'), c('危険', 'きけん', 'xavf; xavfli')],
+    kanjiInfo: [k('安', 'tinch; arzon', 'yasu(i)', 'an', 6), k('全', "butun, to'liq", 'matta(ku), subete', 'zen', 6)],
+  }),
+  fromLesson(26, '宇宙'),
+  fromLesson(30, '地球'),
+  noun({
+    japaneseWord: 'ライト兄弟', hiragana: 'ライトきょうだい', meaning: 'aka-uka Raytlar (AQSh, samolyot ixtirochilari)',
+    frequency: 'Boshqa', pitchAccent: '',
+    example: ex('ライト兄弟は1903年に、初めて飛行機で空を飛びました。', 'らいときょうだいはせんきゅうひゃくさんねんに、はじめてひこうきでそらをとびました。', "Aka-uka Raytlar 1903-yilda birinchi marta samolyotda osmonga uchishdi."),
+    more: [
+      ex('ライト兄弟の飛行機ができてから、人は空を飛べるようになりました。', 'らいときょうだいのひこうきができてから、ひとはそらをとべるようになりました。', "Aka-uka Raytlarning samolyoti paydo bo'lgach, inson osmonda ucha oladigan bo'ldi."),
+      ex('ライト兄弟は自転車の店をしていました。', 'らいときょうだいはじてんしゃのみせをしていました。', "Aka-uka Raytlar velosiped do'konini yuritgan."),
+    ],
+    synonyms: [], antonyms: [],
+    nuance: "Uilbur va Orvil Rayt — amerikalik aka-uka. 1903-yil 17-dekabrda motorli samolyotda birinchi boshqariladigan parvozni amalga oshirishgan. 「兄弟」 — Minna I 11-darsdagi \"aka-uka\".",
+    compounds: [c('兄弟', 'きょうだい', 'aka-uka, opa-singil')],
+    kanjiInfo: [k('兄', 'aka', 'ani', 'kei, kyou', 5), k('弟', 'uka', 'otouto', 'tei, dai, de', 7)],
+  }),
+];

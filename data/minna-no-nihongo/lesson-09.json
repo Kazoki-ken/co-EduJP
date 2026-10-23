@@ -14,18 +14,28 @@
     "exampleSentence": "日本語がわかります。(にほんごがわかります。)",
     "exampleTranslation": "Yapon tilini tushunaman.",
     "additionalExamples": [
-      { "sentence": "この漢字がわかりません。(このかんじがわかりません。)", "translation": "Bu iyeroglifni tushunmayapman." },
-      { "sentence": "意味がよくわかりました。(いみがよくわかりました。)", "translation": "Ma'nosini yaxshi tushundim." }
+      {
+        "sentence": "この漢字がわかりません。(このかんじがわかりません。)",
+        "translation": "Bu iyeroglifni tushunmayapman."
+      },
+      {
+        "sentence": "意味がよくわかりました。(いみがよくわかりました。)",
+        "translation": "Ma'nosini yaxshi tushundim."
+      }
     ],
-    "synonyms": ["理解します"],
+    "synonyms": [
+      "理解します"
+    ],
     "antonyms": [],
-    "nuance": "Bu darsning asosiy qoidasi: 「わかります」 「を」 emas, **「が」** oladi — 「日本語**が**わかります」. 7-darsdagi 「わかりました」 shu fe'ldan; \"tushunyapman\" ma'nosida ham o'tgan zamon ishlatiladi.",
+    "nuance": "Bu darsning asosiy qoidasi: 「わかります」 「を」 emas, 「が」 oladi — 「日本語がわかります」. 6-darsdagi 「わかりました」 shu fe'ldan; \"tushundim\" ma'nosida ham, \"tushunyapman\" ma'nosida ham o'tgan zamon ishlatiladi. Kanji bilan 「分かります」 deb ham yoziladi, lekin darslikda kanada beriladi.",
     "compounds": [
-      { "word": "分かりやすい", "hiragana": "わかりやすい", "meaning": "tushunarli" }
+      {
+        "word": "分かりやすい",
+        "hiragana": "わかりやすい",
+        "meaning": "tushunarli"
+      }
     ],
-    "kanjiInfo": [
-      { "kanji": "分", "meaning": "bo'lmoq, tushunmoq", "kunReading": "wa", "onReading": "bun, fun", "strokes": 4 }
-    ]
+    "kanjiInfo": []
   },
   {
     "japaneseWord": "あります",
@@ -42,14 +52,28 @@
     "exampleSentence": "時間がありますか。(じかんがありますか。)",
     "exampleTranslation": "Vaqtingiz bormi?",
     "additionalExamples": [
-      { "sentence": "お金がありません。(おかねがありません。)", "translation": "Pulim yo'q." },
-      { "sentence": "あした約束があります。(あしたやくそくがあります。)", "translation": "Ertaga uchrashuvim bor." }
+      {
+        "sentence": "お金がありません。(おかねがありません。)",
+        "translation": "Pulim yo'q."
+      },
+      {
+        "sentence": "あした約束があります。(あしたやくそくがあります。)",
+        "translation": "Ertaga uchrashuvim bor."
+      }
     ],
-    "synonyms": ["ございます"],
-    "antonyms": ["ありません"],
-    "nuance": "「あります」 — jonsiz narsalar va voqealar uchun; jonli mavjudotlar uchun 「います」 ishlatiladi (10-darsda). Diqqat: inkori qoidasiz — 「あらない」 emas, **「ない」**. Hurmatli shakli 3-darsdagi 「ございます」.",
+    "synonyms": [
+      "ございます"
+    ],
+    "antonyms": [
+      "ありません"
+    ],
+    "nuance": "「あります」 — jonsiz narsalar va voqealar uchun; jonli mavjudotlar uchun 「います」 ishlatiladi (10-darsda). Diqqat: inkori qoidasiz — 「あらない」 emas, 「ない」. Hurmatli shakli 3-darsdagi 「ございます」.",
     "compounds": [
-      { "word": "ございます", "hiragana": "ございます", "meaning": "bor (hurmatli)" }
+      {
+        "word": "ございます",
+        "hiragana": "ございます",
+        "meaning": "bor (hurmatli)"
+      }
     ],
     "kanjiInfo": []
   },
@@ -64,17 +88,37 @@
     "exampleSentence": "音楽が好きです。(おんがくがすきです。)",
     "exampleTranslation": "Musiqani yaxshi ko'raman.",
     "additionalExamples": [
-      { "sentence": "どんな料理が好きですか。(どんなりょうりがすきですか。)", "translation": "Qanaqa taomlarni yoqtirasiz?" },
-      { "sentence": "好きな歌を歌います。(すきなうたをうたいます。)", "translation": "Sevimli qo'shig'imni aytaman." }
+      {
+        "sentence": "どんな料理が好きですか。(どんなりょうりがすきですか。)",
+        "translation": "Qanaqa taomlarni yoqtirasiz?"
+      },
+      {
+        "sentence": "好きな歌を歌います。(すきなうたをうたいます。)",
+        "translation": "Sevimli qo'shig'imni aytaman."
+      }
     ],
-    "synonyms": ["大好き"],
-    "antonyms": ["嫌い"],
-    "nuance": "Yoqtirilayotgan narsa **「が」** bilan keladi — 「音楽**が**好きです」, 「を」 emas. Bu darsdagi to'rt sifat (好き・嫌い・上手・下手) va 「わかります・あります」 hammasi 「が」 talab qiladi.",
+    "synonyms": [
+      "大好き"
+    ],
+    "antonyms": [
+      "嫌い"
+    ],
+    "nuance": "Yoqtirilayotgan narsa 「が」 bilan keladi — 「音楽が好きです」, 「を」 emas. Bu darsdagi to'rt sifat (好き・嫌い・上手・下手) va 「わかります・あります」 hammasi 「が」 talab qiladi.",
     "compounds": [
-      { "word": "大好き", "hiragana": "だいすき", "meaning": "juda yaxshi ko'raman" }
+      {
+        "word": "大好き",
+        "hiragana": "だいすき",
+        "meaning": "juda yaxshi ko'raman"
+      }
     ],
     "kanjiInfo": [
-      { "kanji": "好", "meaning": "yoqtirmoq, yaxshi ko'rmoq", "kunReading": "su, kono", "onReading": "kou", "strokes": 6 }
+      {
+        "kanji": "好",
+        "meaning": "yoqtirmoq, yaxshi ko'rmoq",
+        "kunReading": "su, kono",
+        "onReading": "kou",
+        "strokes": 6
+      }
     ]
   },
   {
@@ -88,17 +132,37 @@
     "exampleSentence": "私は納豆が嫌いです。(わたしはなっとうがきらいです。)",
     "exampleTranslation": "Men nattoni yoqtirmayman.",
     "additionalExamples": [
-      { "sentence": "勉強が嫌いです。(べんきょうがきらいです。)", "translation": "O'qishni yoqtirmayman." },
-      { "sentence": "嫌いな食べ物はありません。(きらいなたべものはありません。)", "translation": "Yoqtirmaydigan taomim yo'q." }
+      {
+        "sentence": "勉強が嫌いです。(べんきょうがきらいです。)",
+        "translation": "O'qishni yoqtirmayman."
+      },
+      {
+        "sentence": "嫌いな食べ物はありません。(きらいなたべものはありません。)",
+        "translation": "Yoqtirmaydigan taomim yo'q."
+      }
     ],
-    "synonyms": ["大嫌い"],
-    "antonyms": ["好き"],
-    "nuance": "Muhim tuzoq: 「嫌い」 「い」 bilan tugasa ham **na-sifat** — 8-darsdagi 「きれい」 kabi. 「嫌くない」 emas, 「嫌いじゃない」. Yaponlar to'g'ridan-to'g'ri 「嫌い」 deyishdan qochib, 「あまり好きじゃありません」 deyishni afzal ko'radi.",
+    "synonyms": [
+      "大嫌い"
+    ],
+    "antonyms": [
+      "好き"
+    ],
+    "nuance": "Muhim tuzoq: 「嫌い」 「い」 bilan tugasa ham na-sifat — 8-darsdagi 「きれい」 kabi. 「嫌くない」 emas, 「嫌いじゃない」. Yaponlar to'g'ridan-to'g'ri 「嫌い」 deyishdan qochib, 「あまり好きじゃありません」 deyishni afzal ko'radi.",
     "compounds": [
-      { "word": "大嫌い", "hiragana": "だいきらい", "meaning": "juda yomon ko'raman" }
+      {
+        "word": "大嫌い",
+        "hiragana": "だいきらい",
+        "meaning": "juda yomon ko'raman"
+      }
     ],
     "kanjiInfo": [
-      { "kanji": "嫌", "meaning": "yoqtirmaslik, nafrat", "kunReading": "kira, iya", "onReading": "ken", "strokes": 13 }
+      {
+        "kanji": "嫌",
+        "meaning": "yoqtirmaslik, nafrat",
+        "kunReading": "kira, iya",
+        "onReading": "ken",
+        "strokes": 13
+      }
     ]
   },
   {
@@ -112,19 +176,49 @@
     "exampleSentence": "ミラーさんは日本語が上手です。(みらーさんはにほんごがじょうずです。)",
     "exampleTranslation": "Janob Miller yapon tilida yaxshi gapiradi.",
     "additionalExamples": [
-      { "sentence": "料理が上手ですね。(りょうりがじょうずですね。)", "translation": "Ovqat pishirishga ustasiz-ku." },
-      { "sentence": "上手な絵ですね。(じょうずなえですね。)", "translation": "Chiroyli chizilgan rasm ekan." }
+      {
+        "sentence": "料理が上手ですね。(りょうりがじょうずですね。)",
+        "translation": "Ovqat pishirishga ustasiz-ku."
+      },
+      {
+        "sentence": "上手な絵ですね。(じょうずなえですね。)",
+        "translation": "Chiroyli chizilgan rasm ekan."
+      }
     ],
-    "synonyms": ["得意"],
-    "antonyms": ["下手"],
-    "nuance": "Muhim odob qoidasi: **o'zi haqida 「上手です」 deyilmaydi** — maqtanchoqlik hisoblanadi. O'z mahoratini aytish uchun 「得意（とくい）」 ishlatiladi. Boshqani maqtash uchun esa 「上手」 juda mos.",
+    "synonyms": [
+      "得意"
+    ],
+    "antonyms": [
+      "下手"
+    ],
+    "nuance": "Muhim odob qoidasi: o'zi haqida 「上手です」 deyilmaydi — maqtanchoqlik hisoblanadi. O'z mahoratini aytish uchun 「得意（とくい）」 ishlatiladi. Boshqani maqtash uchun esa 「上手」 juda mos.",
     "compounds": [
-      { "word": "得意", "hiragana": "とくい", "meaning": "usta (o'zi haqida)" },
-      { "word": "上手", "hiragana": "うわて", "meaning": "yuqori tomon (boshqa o'qilish)" }
+      {
+        "word": "得意",
+        "hiragana": "とくい",
+        "meaning": "usta (o'zi haqida)"
+      },
+      {
+        "word": "上手",
+        "hiragana": "うわて",
+        "meaning": "yuqori tomon (boshqa o'qilish)"
+      }
     ],
     "kanjiInfo": [
-      { "kanji": "上", "meaning": "yuqori, ust", "kunReading": "ue, a", "onReading": "jou", "strokes": 3 },
-      { "kanji": "手", "meaning": "qo'l", "kunReading": "te", "onReading": "shu", "strokes": 4 }
+      {
+        "kanji": "上",
+        "meaning": "yuqori, ust",
+        "kunReading": "ue, a",
+        "onReading": "jou",
+        "strokes": 3
+      },
+      {
+        "kanji": "手",
+        "meaning": "qo'l",
+        "kunReading": "te",
+        "onReading": "shu",
+        "strokes": 4
+      }
     ]
   },
   {
@@ -136,20 +230,46 @@
     "frequency": "Top 2000",
     "pitchAccent": "②",
     "exampleSentence": "私は歌が下手です。(わたしはうたがへたです。)",
-    "exampleTranslation": "Men qo'shiq aytishni bilmayman.",
+    "exampleTranslation": "Men qo'shiq aytishda epsizman.",
     "additionalExamples": [
-      { "sentence": "字が下手です。(じがへたです。)", "translation": "Xatim chiroyli emas." },
-      { "sentence": "下手ですが、好きです。(へたですが、すきです。)", "translation": "Uddalay olmayman-u, lekin yoqtiraman." }
+      {
+        "sentence": "字が下手です。(じがへたです。)",
+        "translation": "Xatim chiroyli emas."
+      },
+      {
+        "sentence": "下手ですが、好きです。(へたですが、すきです。)",
+        "translation": "Uddalay olmayman-u, lekin yoqtiraman."
+      }
     ],
-    "synonyms": ["苦手"],
-    "antonyms": ["上手"],
-    "nuance": "「上手」 ning aksi: **o'zi haqida aytish odobli**, boshqaga nisbatan aytish qo'pol. Boshqaning kamchiligini yumshoq aytish uchun 「あまり上手じゃありません」 deyiladi. 「苦手（にがて）」 — \"qiynalaman, yoqmaydi\" degan yumshoqroq shakl.",
+    "synonyms": [
+      "苦手"
+    ],
+    "antonyms": [
+      "上手"
+    ],
+    "nuance": "「上手」 ning aksi: o'zi haqida aytish odobli, boshqaga nisbatan aytish qo'pol. Boshqaning kamchiligini yumshoq aytish uchun 「あまり上手じゃありません」 deyiladi. 「苦手（にがて）」 — \"qiynalaman, yoqmaydi\" degan yumshoqroq shakl.",
     "compounds": [
-      { "word": "苦手", "hiragana": "にがて", "meaning": "qiynalaman, uddasidan chiqolmayman" }
+      {
+        "word": "苦手",
+        "hiragana": "にがて",
+        "meaning": "qiynalaman, uddasidan chiqolmayman"
+      }
     ],
     "kanjiInfo": [
-      { "kanji": "下", "meaning": "past, ost", "kunReading": "shita, sa", "onReading": "ka, ge", "strokes": 3 },
-      { "kanji": "手", "meaning": "qo'l", "kunReading": "te", "onReading": "shu", "strokes": 4 }
+      {
+        "kanji": "下",
+        "meaning": "past, ost",
+        "kunReading": "shita, sa",
+        "onReading": "ka, ge",
+        "strokes": 3
+      },
+      {
+        "kanji": "手",
+        "meaning": "qo'l",
+        "kunReading": "te",
+        "onReading": "shu",
+        "strokes": 4
+      }
     ]
   },
   {
@@ -163,19 +283,47 @@
     "exampleSentence": "日本料理が好きです。(にほんりょうりがすきです。)",
     "exampleTranslation": "Yapon taomlarini yaxshi ko'raman.",
     "additionalExamples": [
-      { "sentence": "母は料理が上手です。(ははは りょうりが じょうずです。)", "translation": "Onam ovqat pishirishga usta." },
-      { "sentence": "毎日料理をします。(まいにちりょうりをします。)", "translation": "Har kuni ovqat pishiraman." }
+      {
+        "sentence": "母は料理が上手です。(はははりょうりがじょうずです。)",
+        "translation": "Onam ovqat pishirishga usta."
+      },
+      {
+        "sentence": "毎日料理をします。(まいにちりょうりをします。)",
+        "translation": "Har kuni ovqat pishiraman."
+      }
     ],
-    "synonyms": ["食べ物"],
+    "synonyms": [
+      "食べ物"
+    ],
     "antonyms": [],
     "nuance": "8-darsdagi 「食べ物」 dan farqi: 「料理」 — tayyorlangan taom yoki pishirish jarayoni; 「食べ物」 — umuman yegulik. Milliy taom nomlarida: 日本料理, 中国料理, イタリア料理.",
     "compounds": [
-      { "word": "料理します", "hiragana": "りょうりします", "meaning": "ovqat pishirmoq" },
-      { "word": "手料理", "hiragana": "てりょうり", "meaning": "uy taomi" }
+      {
+        "word": "料理します",
+        "hiragana": "りょうりします",
+        "meaning": "ovqat pishirmoq"
+      },
+      {
+        "word": "手料理",
+        "hiragana": "てりょうり",
+        "meaning": "uy taomi"
+      }
     ],
     "kanjiInfo": [
-      { "kanji": "料", "meaning": "material, haq", "kunReading": "-", "onReading": "ryou", "strokes": 10 },
-      { "kanji": "理", "meaning": "mantiq, tartib", "kunReading": "-", "onReading": "ri", "strokes": 11 }
+      {
+        "kanji": "料",
+        "meaning": "material, haq",
+        "kunReading": "-",
+        "onReading": "ryou",
+        "strokes": 10
+      },
+      {
+        "kanji": "理",
+        "meaning": "mantiq, tartib",
+        "kunReading": "-",
+        "onReading": "ri",
+        "strokes": 11
+      }
     ]
   },
   {
@@ -189,18 +337,44 @@
     "exampleSentence": "冷たい飲み物が好きです。(つめたいのみものがすきです。)",
     "exampleTranslation": "Sovuq ichimliklarni yaxshi ko'raman.",
     "additionalExamples": [
-      { "sentence": "飲み物は何がいいですか。(のみものはなにがいいですか。)", "translation": "Ichimlikdan nima olasiz?" },
-      { "sentence": "飲み物を買いました。(のみものをかいました。)", "translation": "Ichimlik sotib oldim." }
+      {
+        "sentence": "飲み物は何がいいですか。(のみものはなにがいいですか。)",
+        "translation": "Ichimlikdan nima olasiz?"
+      },
+      {
+        "sentence": "飲み物を買いました。(のみものをかいました。)",
+        "translation": "Ichimlik sotib oldim."
+      }
     ],
-    "synonyms": ["ドリンク"],
-    "antonyms": ["食べ物"],
+    "synonyms": [
+      "ドリンク"
+    ],
+    "antonyms": [
+      "食べ物"
+    ],
     "nuance": "6-darsdagi 「飲みます」 dan yasalgan — masu-o'zagiga 「物」 qo'shiladi. 8-darsdagi 「食べ物」 bilan bir qolipda va doim juftlikda o'rganiladi.",
     "compounds": [
-      { "word": "食べ物", "hiragana": "たべもの", "meaning": "yegulik" }
+      {
+        "word": "食べ物",
+        "hiragana": "たべもの",
+        "meaning": "yegulik"
+      }
     ],
     "kanjiInfo": [
-      { "kanji": "飲", "meaning": "ichmoq", "kunReading": "no", "onReading": "in", "strokes": 12 },
-      { "kanji": "物", "meaning": "narsa, buyum", "kunReading": "mono", "onReading": "butsu", "strokes": 8 }
+      {
+        "kanji": "飲",
+        "meaning": "ichmoq",
+        "kunReading": "no",
+        "onReading": "in",
+        "strokes": 12
+      },
+      {
+        "kanji": "物",
+        "meaning": "narsa, buyum",
+        "kunReading": "mono",
+        "onReading": "butsu",
+        "strokes": 8
+      }
     ]
   },
   {
@@ -214,14 +388,26 @@
     "exampleSentence": "スポーツが好きです。(すぽーつがすきです。)",
     "exampleTranslation": "Sportni yaxshi ko'raman.",
     "additionalExamples": [
-      { "sentence": "どんなスポーツをしますか。(どんなすぽーつをしますか。)", "translation": "Qanaqa sport bilan shug'ullanasiz?" },
-      { "sentence": "スポーツは体にいいです。(すぽーつはからだにいいです。)", "translation": "Sport sog'liq uchun foydali." }
+      {
+        "sentence": "どんなスポーツをしますか。(どんなすぽーつをしますか。)",
+        "translation": "Qanaqa sport bilan shug'ullanasiz?"
+      },
+      {
+        "sentence": "スポーツは体にいいです。(すぽーつはからだにいいです。)",
+        "translation": "Sport sog'liq uchun foydali."
+      }
     ],
-    "synonyms": ["運動"],
+    "synonyms": [
+      "運動"
+    ],
     "antonyms": [],
     "nuance": "Yaponcha muqobili 「運動（うんどう）」 — u ko'proq \"jismoniy mashq\" ma'nosida. Musobaqa va o'yin turlari uchun 「スポーツ」 ishlatiladi.",
     "compounds": [
-      { "word": "スポーツをします", "hiragana": "スポーツをします", "meaning": "sport bilan shug'ullanmoq" }
+      {
+        "word": "スポーツをします",
+        "hiragana": "スポーツをします",
+        "meaning": "sport bilan shug'ullanmoq"
+      }
     ],
     "kanjiInfo": []
   },
@@ -236,18 +422,42 @@
     "exampleSentence": "野球が好きです。(やきゅうがすきです。)",
     "exampleTranslation": "Beysbolni yaxshi ko'raman.",
     "additionalExamples": [
-      { "sentence": "日曜日に野球をします。(にちようびにやきゅうをします。)", "translation": "Yakshanba kuni beysbol o'ynayman." },
-      { "sentence": "野球の試合を見ました。(やきゅうのしあいをみました。)", "translation": "Beysbol o'yinini ko'rdim." }
+      {
+        "sentence": "日曜日に野球をします。(にちようびにやきゅうをします。)",
+        "translation": "Yakshanba kuni beysbol o'ynayman."
+      },
+      {
+        "sentence": "野球の試合を見ました。(やきゅうのしあいをみました。)",
+        "translation": "Beysbol o'yinini ko'rdim."
+      }
     ],
-    "synonyms": ["ベースボール"],
+    "synonyms": [
+      "ベースボール"
+    ],
     "antonyms": [],
     "nuance": "「野（dala）」＋「球（to'p）」. Yaponiyaning eng mashhur sporti; 5-darsdagi 「甲子園」 aynan maktab beysbol chempionati o'tadigan stadion.",
     "compounds": [
-      { "word": "野球場", "hiragana": "やきゅうじょう", "meaning": "beysbol stadioni" }
+      {
+        "word": "野球場",
+        "hiragana": "やきゅうじょう",
+        "meaning": "beysbol stadioni"
+      }
     ],
     "kanjiInfo": [
-      { "kanji": "野", "meaning": "dala, yovvoyi", "kunReading": "no", "onReading": "ya", "strokes": 11 },
-      { "kanji": "球", "meaning": "to'p, shar", "kunReading": "tama", "onReading": "kyuu", "strokes": 11 }
+      {
+        "kanji": "野",
+        "meaning": "dala, yovvoyi",
+        "kunReading": "no",
+        "onReading": "ya",
+        "strokes": 11
+      },
+      {
+        "kanji": "球",
+        "meaning": "to'p, shar",
+        "kunReading": "tama",
+        "onReading": "kyuu",
+        "strokes": 11
+      }
     ]
   },
   {
@@ -261,14 +471,26 @@
     "exampleSentence": "ダンスが上手ですね。(だんすがじょうずですね。)",
     "exampleTranslation": "Raqsga ustasiz-ku.",
     "additionalExamples": [
-      { "sentence": "ダンスを習っています。(だんすをならっています。)", "translation": "Raqs o'rganyapman." },
-      { "sentence": "ダンスは下手です。(だんすはへたです。)", "translation": "Raqsga uddam yo'q." }
+      {
+        "sentence": "ダンスを習います。(だんすをならいます。)",
+        "translation": "Raqs o'rganaman."
+      },
+      {
+        "sentence": "ダンスは下手です。(だんすはへたです。)",
+        "translation": "Raqsga uddam yo'q."
+      }
     ],
-    "synonyms": ["踊り"],
+    "synonyms": [
+      "踊り"
+    ],
     "antonyms": [],
     "nuance": "Yaponcha muqobili 「踊り（おどり）」 — u ko'proq an'anaviy raqsni bildiradi; zamonaviy va bal raqslari uchun 「ダンス」.",
     "compounds": [
-      { "word": "ダンスをします", "hiragana": "ダンスをします", "meaning": "raqsga tushmoq" }
+      {
+        "word": "ダンスをします",
+        "hiragana": "ダンスをします",
+        "meaning": "raqsga tushmoq"
+      }
     ],
     "kanjiInfo": []
   },
@@ -283,18 +505,42 @@
     "exampleSentence": "音楽が好きです。(おんがくがすきです。)",
     "exampleTranslation": "Musiqani yaxshi ko'raman.",
     "additionalExamples": [
-      { "sentence": "毎晩音楽を聞きます。(まいばんおんがくをききます。)", "translation": "Har kecha musiqa tinglayman." },
-      { "sentence": "どんな音楽が好きですか。(どんなおんがくがすきですか。)", "translation": "Qanaqa musiqani yoqtirasiz?" }
+      {
+        "sentence": "毎晩音楽を聞きます。(まいばんおんがくをききます。)",
+        "translation": "Har kecha musiqa tinglayman."
+      },
+      {
+        "sentence": "どんな音楽が好きですか。(どんなおんがくがすきですか。)",
+        "translation": "Qanaqa musiqani yoqtirasiz?"
+      }
     ],
-    "synonyms": ["ミュージック"],
+    "synonyms": [
+      "ミュージック"
+    ],
     "antonyms": [],
     "nuance": "「音（tovush）」＋「楽（zavq）」. 8-darsdagi 「楽しい」 dagi 「楽」 shu belgidan — bu yerda 「がく」 deb o'qiladi.",
     "compounds": [
-      { "word": "音楽会", "hiragana": "おんがくかい", "meaning": "musiqa kechasi" }
+      {
+        "word": "音楽会",
+        "hiragana": "おんがくかい",
+        "meaning": "musiqa kechasi"
+      }
     ],
     "kanjiInfo": [
-      { "kanji": "音", "meaning": "tovush, ovoz", "kunReading": "oto", "onReading": "on", "strokes": 9 },
-      { "kanji": "楽", "meaning": "musiqa; zavq", "kunReading": "tano", "onReading": "gaku, raku", "strokes": 13 }
+      {
+        "kanji": "音",
+        "meaning": "tovush, ovoz",
+        "kunReading": "oto",
+        "onReading": "on",
+        "strokes": 9
+      },
+      {
+        "kanji": "楽",
+        "meaning": "musiqa; zavq",
+        "kunReading": "tano",
+        "onReading": "gaku, raku",
+        "strokes": 13
+      }
     ]
   },
   {
@@ -308,18 +554,40 @@
     "exampleSentence": "日本の歌が好きです。(にほんのうたがすきです。)",
     "exampleTranslation": "Yapon qo'shiqlarini yaxshi ko'raman.",
     "additionalExamples": [
-      { "sentence": "歌が上手ですね。(うたがじょうずですね。)", "translation": "Yaxshi kuylaysiz-ku." },
-      { "sentence": "カラオケで歌を歌いました。(からおけでうたをうたいました。)", "translation": "Karaokeda qo'shiq aytdim." }
+      {
+        "sentence": "歌が上手ですね。(うたがじょうずですね。)",
+        "translation": "Yaxshi kuylaysiz-ku."
+      },
+      {
+        "sentence": "カラオケで歌を歌いました。(からおけでうたをうたいました。)",
+        "translation": "Karaokeda qo'shiq aytdim."
+      }
     ],
-    "synonyms": ["ソング"],
+    "synonyms": [
+      "ソング"
+    ],
     "antonyms": [],
     "nuance": "Fe'li o'zak bilan bir xil: 「歌を歌う（うたをうたう）」 — \"qo'shiqni qo'shiq qilmoq\" kabi eshitiladi, lekin bu to'g'ri va odatiy ibora.",
     "compounds": [
-      { "word": "歌います", "hiragana": "うたいます", "meaning": "qo'shiq aytmoq" },
-      { "word": "歌手", "hiragana": "かしゅ", "meaning": "qo'shiqchi" }
+      {
+        "word": "歌います",
+        "hiragana": "うたいます",
+        "meaning": "qo'shiq aytmoq"
+      },
+      {
+        "word": "歌手",
+        "hiragana": "かしゅ",
+        "meaning": "qo'shiqchi"
+      }
     ],
     "kanjiInfo": [
-      { "kanji": "歌", "meaning": "qo'shiq, kuylamoq", "kunReading": "uta", "onReading": "ka", "strokes": 14 }
+      {
+        "kanji": "歌",
+        "meaning": "qo'shiq, kuylamoq",
+        "kunReading": "uta",
+        "onReading": "ka",
+        "strokes": 14
+      }
     ]
   },
   {
@@ -333,11 +601,21 @@
     "exampleSentence": "クラシックが好きです。(くらしっくがすきです。)",
     "exampleTranslation": "Klassik musiqani yaxshi ko'raman.",
     "additionalExamples": [
-      { "sentence": "クラシックのコンサートへ行きます。(くらしっくのこんさーとへいきます。)", "translation": "Klassik musiqa konsertiga boraman." },
-      { "sentence": "クラシック音楽を聞きます。(くらしっくおんがくをききます。)", "translation": "Klassik musiqa tinglayman." }
+      {
+        "sentence": "クラシックのコンサートへ行きます。(くらしっくのこんさーとへいきます。)",
+        "translation": "Klassik musiqa konsertiga boraman."
+      },
+      {
+        "sentence": "クラシック音楽を聞きます。(くらしっくおんがくをききます。)",
+        "translation": "Klassik musiqa tinglayman."
+      }
     ],
-    "synonyms": ["クラシック音楽"],
-    "antonyms": ["ポップス"],
+    "synonyms": [
+      "クラシック音楽"
+    ],
+    "antonyms": [
+      "ポップス"
+    ],
     "nuance": "Yaponchada 「クラシック」 yolg'iz o'zi \"klassik musiqa\" degani; to'liq shakli 「クラシック音楽」. Kiyimda esa \"klassik uslub\" ma'nosini beradi.",
     "compounds": [],
     "kanjiInfo": []
@@ -353,8 +631,14 @@
     "exampleSentence": "ジャズが好きですか。(じゃずがすきですか。)",
     "exampleTranslation": "Jazni yoqtirasizmi?",
     "additionalExamples": [
-      { "sentence": "ジャズのコンサートがあります。(じゃずのこんさーとがあります。)", "translation": "Jaz konserti bo'ladi." },
-      { "sentence": "ジャズはあまり聞きません。(じゃずはあまりききません。)", "translation": "Jazni kam tinglayman." }
+      {
+        "sentence": "ジャズのコンサートがあります。(じゃずのこんさーとがあります。)",
+        "translation": "Jaz konserti bo'ladi."
+      },
+      {
+        "sentence": "ジャズはあまり聞きません。(じゃずはあまりききません。)",
+        "translation": "Jazni kam tinglayman."
+      }
     ],
     "synonyms": [],
     "antonyms": [],
@@ -373,10 +657,18 @@
     "exampleSentence": "あしたコンサートがあります。(あしたこんさーとがあります。)",
     "exampleTranslation": "Ertaga konsert bo'ladi.",
     "additionalExamples": [
-      { "sentence": "コンサートのチケットを買いました。(こんさーとのちけっとをかいました。)", "translation": "Konsert chiptasini sotib oldim." },
-      { "sentence": "一緒にコンサートへ行きませんか。(いっしょにこんさーとへいきませんか。)", "translation": "Birga konsertga bormaymizmi?" }
+      {
+        "sentence": "コンサートのチケットを買いました。(こんさーとのちけっとをかいました。)",
+        "translation": "Konsert chiptasini sotib oldim."
+      },
+      {
+        "sentence": "一緒にコンサートへ行きませんか。(いっしょにこんさーとへいきませんか。)",
+        "translation": "Birga konsertga bormaymizmi?"
+      }
     ],
-    "synonyms": ["音楽会"],
+    "synonyms": [
+      "音楽会"
+    ],
     "antonyms": [],
     "nuance": "Yaponcha muqobili 「音楽会（おんがくかい）」 — u ko'proq klassik yoki maktab konsertiga nisbatan ishlatiladi.",
     "compounds": [],
@@ -393,14 +685,24 @@
     "exampleSentence": "カラオケが好きです。(からおけがすきです。)",
     "exampleTranslation": "Karaokeni yaxshi ko'raman.",
     "additionalExamples": [
-      { "sentence": "友達とカラオケへ行きました。(ともだちとからおけへいきました。)", "translation": "Do'stlarim bilan karaokega bordim." },
-      { "sentence": "カラオケで歌を歌います。(からおけでうたをうたいます。)", "translation": "Karaokeda qo'shiq aytaman." }
+      {
+        "sentence": "友達とカラオケへ行きました。(ともだちとからおけへいきました。)",
+        "translation": "Do'stlarim bilan karaokega bordim."
+      },
+      {
+        "sentence": "カラオケで歌を歌います。(からおけでうたをうたいます。)",
+        "translation": "Karaokeda qo'shiq aytaman."
+      }
     ],
     "synonyms": [],
     "antonyms": [],
     "nuance": "Yaponcha 「空（から — bo'sh）」＋ 「オーケストラ」 ning qisqartmasi 「オケ」 — ya'ni \"bo'sh orkestr\" (ovozsiz musiqa). Yaponiyada ixtiro qilingan va dunyoga tarqalgan so'z.",
     "compounds": [
-      { "word": "カラオケボックス", "hiragana": "カラオケボックス", "meaning": "karaoke xonasi" }
+      {
+        "word": "カラオケボックス",
+        "hiragana": "カラオケボックス",
+        "meaning": "karaoke xonasi"
+      }
     ],
     "kanjiInfo": []
   },
@@ -412,22 +714,50 @@
     "jlptLevel": "N5",
     "frequency": "Boshqa",
     "pitchAccent": "⓪",
-    "exampleSentence": "歌舞伎を見たいです。(かぶきをみたいです。)",
-    "exampleTranslation": "Kabuki tomosha qilmoqchiman.",
+    "exampleSentence": "歌舞伎が好きです。(かぶきがすきです。)",
+    "exampleTranslation": "Kabukini yaxshi ko'raman.",
     "additionalExamples": [
-      { "sentence": "歌舞伎はおもしろいですか。(かぶきはおもしろいですか。)", "translation": "Kabuki qiziqarlimi?" },
-      { "sentence": "歌舞伎のチケットは高いです。(かぶきのちけっとはたかいです。)", "translation": "Kabuki chiptasi qimmat." }
+      {
+        "sentence": "歌舞伎はおもしろいですか。(かぶきはおもしろいですか。)",
+        "translation": "Kabuki qiziqarlimi?"
+      },
+      {
+        "sentence": "歌舞伎のチケットは高いです。(かぶきのちけっとはたかいです。)",
+        "translation": "Kabuki chiptasi qimmat."
+      }
     ],
     "synonyms": [],
     "antonyms": [],
     "nuance": "「歌（qo'shiq）」＋「舞（raqs）」＋「伎（mahorat）」. XVII asrdan beri davom etadi; barcha rollarni, jumladan ayol rollarini ham (女形／おやま), erkaklar ijro etadi.",
     "compounds": [
-      { "word": "歌舞伎座", "hiragana": "かぶきざ", "meaning": "Kabukiza teatri (Tokio)" }
+      {
+        "word": "歌舞伎座",
+        "hiragana": "かぶきざ",
+        "meaning": "Kabukiza teatri (Tokio)"
+      }
     ],
     "kanjiInfo": [
-      { "kanji": "歌", "meaning": "qo'shiq", "kunReading": "uta", "onReading": "ka", "strokes": 14 },
-      { "kanji": "舞", "meaning": "raqs", "kunReading": "ma", "onReading": "bu", "strokes": 15 },
-      { "kanji": "伎", "meaning": "mahorat, san'at", "kunReading": "-", "onReading": "gi, ki", "strokes": 6 }
+      {
+        "kanji": "歌",
+        "meaning": "qo'shiq",
+        "kunReading": "uta",
+        "onReading": "ka",
+        "strokes": 14
+      },
+      {
+        "kanji": "舞",
+        "meaning": "raqs",
+        "kunReading": "ma",
+        "onReading": "bu",
+        "strokes": 15
+      },
+      {
+        "kanji": "伎",
+        "meaning": "mahorat, san'at",
+        "kunReading": "-",
+        "onReading": "gi, ki",
+        "strokes": 6
+      }
     ]
   },
   {
@@ -441,17 +771,37 @@
     "exampleSentence": "絵が上手ですね。(えがじょうずですね。)",
     "exampleTranslation": "Chiroyli chizasiz-ku.",
     "additionalExamples": [
-      { "sentence": "美術館で絵を見ました。(びじゅつかんでえをみました。)", "translation": "Muzeyda rasmlarni ko'rdim." },
-      { "sentence": "子どもの絵はおもしろいです。(こどものえはおもしろいです。)", "translation": "Bolalarning rasmi qiziq bo'ladi." }
+      {
+        "sentence": "美術館で絵を見ました。(びじゅつかんでえをみました。)",
+        "translation": "Muzeyda rasmlarni ko'rdim."
+      },
+      {
+        "sentence": "子どもの絵はおもしろいです。(こどものえはおもしろいです。)",
+        "translation": "Bolalarning rasmi qiziq bo'ladi."
+      }
     ],
-    "synonyms": ["絵画"],
-    "antonyms": ["写真"],
+    "synonyms": [
+      "絵画"
+    ],
+    "antonyms": [
+      "写真"
+    ],
     "nuance": "6-darsdagi 「写真」 dan farqi: 「絵」 — qo'lda chizilgan, 「写真」 — kamera bilan olingan. Rasm chizmoq — 「絵をかく」, bu yerda 「描く」 kanjisi ishlatiladi.",
     "compounds": [
-      { "word": "絵はがき", "hiragana": "えはがき", "meaning": "manzarali otkritka" }
+      {
+        "word": "絵はがき",
+        "hiragana": "えはがき",
+        "meaning": "manzarali otkritka"
+      }
     ],
     "kanjiInfo": [
-      { "kanji": "絵", "meaning": "rasm, tasvir", "kunReading": "-", "onReading": "e, kai", "strokes": 12 }
+      {
+        "kanji": "絵",
+        "meaning": "rasm, tasvir",
+        "kunReading": "-",
+        "onReading": "e, kai",
+        "strokes": 12
+      }
     ]
   },
   {
@@ -465,18 +815,40 @@
     "exampleSentence": "字が上手ですね。(じがじょうずですね。)",
     "exampleTranslation": "Xatingiz chiroyli ekan.",
     "additionalExamples": [
-      { "sentence": "この字が読めません。(このじがよめません。)", "translation": "Bu harfni o'qiy olmayman." },
-      { "sentence": "小さい字は見にくいです。(ちいさいじはみにくいです。)", "translation": "Mayda yozuvni ko'rish qiyin." }
+      {
+        "sentence": "この字が読めません。(このじがよめません。)",
+        "translation": "Bu harfni o'qiy olmayman."
+      },
+      {
+        "sentence": "この字は大きいです。(このじはおおきいです。)",
+        "translation": "Bu yozuv katta."
+      }
     ],
-    "synonyms": ["文字"],
+    "synonyms": [
+      "文字"
+    ],
     "antonyms": [],
-    "nuance": "「字が上手」 — qo'lyozma chiroyli degani (xattotlik ma'nosida). To'liq shakli 「文字（もじ）」 — u ko'proq yozuv tizimi ma'nosida ishlatiladi.",
+    "nuance": "「字が上手」 — qo'lyozma chiroyli degani (xattotlik ma'nosida). 「文字（もじ）」 — umuman yozuv belgisi, harf (masalan, yozuv tizimi haqida gapirilganda); 「字」 esa ko'proq yozilgan belgi, qo'lyozma ma'nosida ham keladi.",
     "compounds": [
-      { "word": "文字", "hiragana": "もじ", "meaning": "harf, yozuv belgisi" },
-      { "word": "名字", "hiragana": "みょうじ", "meaning": "familiya" }
+      {
+        "word": "文字",
+        "hiragana": "もじ",
+        "meaning": "harf, yozuv belgisi"
+      },
+      {
+        "word": "名字",
+        "hiragana": "みょうじ",
+        "meaning": "familiya"
+      }
     ],
     "kanjiInfo": [
-      { "kanji": "字", "meaning": "harf, belgi", "kunReading": "aza", "onReading": "ji", "strokes": 6 }
+      {
+        "kanji": "字",
+        "meaning": "harf, belgi",
+        "kunReading": "aza",
+        "onReading": "ji",
+        "strokes": 6
+      }
     ]
   },
   {
@@ -490,18 +862,43 @@
     "exampleSentence": "漢字は難しいです。(かんじはむずかしいです。)",
     "exampleTranslation": "Iyerogliflar qiyin.",
     "additionalExamples": [
-      { "sentence": "漢字が少しわかります。(かんじがすこしわかります。)", "translation": "Iyerogliflarni bir oz tushunaman." },
-      { "sentence": "毎日漢字を勉強します。(まいにちかんじをべんきょうします。)", "translation": "Har kuni iyeroglif o'rganaman." }
+      {
+        "sentence": "漢字が少しわかります。(かんじがすこしわかります。)",
+        "translation": "Iyerogliflarni bir oz tushunaman."
+      },
+      {
+        "sentence": "毎日漢字を勉強します。(まいにちかんじをべんきょうします。)",
+        "translation": "Har kuni iyeroglif o'rganaman."
+      }
     ],
     "synonyms": [],
-    "antonyms": ["ひらがな", "かたかな"],
+    "antonyms": [
+      "ひらがな",
+      "かたかな"
+    ],
     "nuance": "「漢（Xitoy, Xan sulolasi）」＋「字（belgi）」 — \"Xitoy belgilari\". Kundalik foydalanish uchun rasman 2136 ta belgi belgilangan (常用漢字).",
     "compounds": [
-      { "word": "漢字辞典", "hiragana": "かんじじてん", "meaning": "iyerogliflar lug'ati" }
+      {
+        "word": "漢字辞典",
+        "hiragana": "かんじじてん",
+        "meaning": "iyerogliflar lug'ati"
+      }
     ],
     "kanjiInfo": [
-      { "kanji": "漢", "meaning": "Xitoy (Xan)", "kunReading": "-", "onReading": "kan", "strokes": 13 },
-      { "kanji": "字", "meaning": "harf, belgi", "kunReading": "aza", "onReading": "ji", "strokes": 6 }
+      {
+        "kanji": "漢",
+        "meaning": "Xitoy (Xan)",
+        "kunReading": "-",
+        "onReading": "kan",
+        "strokes": 13
+      },
+      {
+        "kanji": "字",
+        "meaning": "harf, belgi",
+        "kunReading": "aza",
+        "onReading": "ji",
+        "strokes": 6
+      }
     ]
   },
   {
@@ -512,17 +909,29 @@
     "jlptLevel": "N5",
     "frequency": "Top 5000",
     "pitchAccent": "③",
-    "exampleSentence": "ひらがなで書いてください。(ひらがなでかいてください。)",
-    "exampleTranslation": "Hiraganada yozing.",
+    "exampleSentence": "ひらがなで書きます。(ひらがなでかきます。)",
+    "exampleTranslation": "Hiraganada yozaman.",
     "additionalExamples": [
-      { "sentence": "ひらがなはわかります。(ひらがなはわかります。)", "translation": "Hiraganani tushunaman." },
-      { "sentence": "子どもは ひらがなから習います。(こどもはひらがなからならいます。)", "translation": "Bolalar hiraganadan boshlab o'rganadi." }
+      {
+        "sentence": "ひらがなはわかります。(ひらがなはわかります。)",
+        "translation": "Hiraganani tushunaman."
+      },
+      {
+        "sentence": "子どもはひらがなから習います。(こどもはひらがなからならいます。)",
+        "translation": "Bolalar hiraganadan boshlab o'rganadi."
+      }
     ],
     "synonyms": [],
-    "antonyms": ["かたかな"],
+    "antonyms": [
+      "かたかな"
+    ],
     "nuance": "「平（oddiy, tekis）」＋「仮名（yordamchi belgi）」. Yumaloq shaklli, yaponcha so'zlar va grammatik qo'shimchalar uchun ishlatiladi.",
     "compounds": [
-      { "word": "仮名", "hiragana": "かな", "meaning": "kana (hiragana va katakana)" }
+      {
+        "word": "仮名",
+        "hiragana": "かな",
+        "meaning": "kana (hiragana va katakana)"
+      }
     ],
     "kanjiInfo": []
   },
@@ -537,11 +946,19 @@
     "exampleSentence": "名前をかたかなで書きます。(なまえをかたかなでかきます。)",
     "exampleTranslation": "Ismimni katakanada yozaman.",
     "additionalExamples": [
-      { "sentence": "かたかなは難しいです。(かたかなはむずかしいです。)", "translation": "Katakana qiyin." },
-      { "sentence": "外国の言葉はかたかなで書きます。(がいこくのことばはかたかなでかきます。)", "translation": "Chet so'zlari katakanada yoziladi." }
+      {
+        "sentence": "かたかなは難しいです。(かたかなはむずかしいです。)",
+        "translation": "Katakana qiyin."
+      },
+      {
+        "sentence": "外国の言葉はかたかなで書きます。(がいこくのことばはかたかなでかきます。)",
+        "translation": "Chet so'zlari katakanada yoziladi."
+      }
     ],
     "synonyms": [],
-    "antonyms": ["ひらがな"],
+    "antonyms": [
+      "ひらがな"
+    ],
     "nuance": "「片（yarim, bo'lak）」＋「仮名」 — belgilar iyerogliflarning bir bo'lagidan olingani uchun shunday atalgan. O'zlashma so'zlar, chet el nomlari va tovush taqlidlari uchun ishlatiladi.",
     "compounds": [],
     "kanjiInfo": []
@@ -554,18 +971,30 @@
     "jlptLevel": "N5",
     "frequency": "Boshqa",
     "pitchAccent": "⓪",
-    "exampleSentence": "ローマ字で書いてください。(ろーまじでかいてください。)",
-    "exampleTranslation": "Lotin harflarida yozing.",
+    "exampleSentence": "ローマ字で書きます。(ろーまじでかきます。)",
+    "exampleTranslation": "Lotin harflarida yozaman.",
     "additionalExamples": [
-      { "sentence": "ローマ字は読みやすいです。(ろーまじはよみやすいです。)", "translation": "Lotin yozuvini o'qish oson." },
-      { "sentence": "駅の名前はローマ字もあります。(えきのなまえはろーまじもあります。)", "translation": "Bekat nomlari lotin yozuvida ham bor." }
+      {
+        "sentence": "ローマ字はやさしいです。(ろーまじはやさしいです。)",
+        "translation": "Lotin yozuvi oson."
+      },
+      {
+        "sentence": "駅の名前はローマ字もあります。(えきのなまえはろーまじもあります。)",
+        "translation": "Bekat nomlari lotin yozuvida ham bor."
+      }
     ],
     "synonyms": [],
     "antonyms": [],
     "nuance": "「ローマ（Rim）」＋「字（belgi）」 — katakana va kanji aralash yoziladi. Yaponlar kompyuterda matn yozganda ham romaji orqali kiritadi.",
     "compounds": [],
     "kanjiInfo": [
-      { "kanji": "字", "meaning": "harf, belgi", "kunReading": "aza", "onReading": "ji", "strokes": 6 }
+      {
+        "kanji": "字",
+        "meaning": "harf, belgi",
+        "kunReading": "aza",
+        "onReading": "ji",
+        "strokes": 6
+      }
     ]
   },
   {
@@ -579,18 +1008,42 @@
     "exampleSentence": "細かいお金がありますか。(こまかいおかねがありますか。)",
     "exampleTranslation": "Mayda pulingiz bormi?",
     "additionalExamples": [
-      { "sentence": "すみません、細かいお金がありません。(すみません、こまかいおかねがありません。)", "translation": "Kechirasiz, maydam yo'q." },
-      { "sentence": "細かいお金に替えてください。(こまかいおかねにかえてください。)", "translation": "Maydalab bering." }
+      {
+        "sentence": "すみません、細かいお金がありません。(すみません、こまかいおかねがありません。)",
+        "translation": "Kechirasiz, maydam yo'q."
+      },
+      {
+        "sentence": "細かいお金が少しあります。(こまかいおかねがすこしあります。)",
+        "translation": "Ozgina maydam bor."
+      }
     ],
-    "synonyms": ["小銭"],
+    "synonyms": [
+      "小銭"
+    ],
     "antonyms": [],
     "nuance": "「細かい（mayda）」＋7-darsdagi 「お金」. Qisqa shakli 「小銭（こぜに）」. Yaponiyada naqd pul ko'p ishlatilgani uchun bu ibora kundalik nutqda tez-tez uchraydi.",
     "compounds": [
-      { "word": "小銭", "hiragana": "こぜに", "meaning": "chaqa, mayda pul" }
+      {
+        "word": "小銭",
+        "hiragana": "こぜに",
+        "meaning": "chaqa, mayda pul"
+      }
     ],
     "kanjiInfo": [
-      { "kanji": "細", "meaning": "ingichka, mayda", "kunReading": "hoso, koma", "onReading": "sai", "strokes": 11 },
-      { "kanji": "金", "meaning": "oltin, pul", "kunReading": "kane", "onReading": "kin", "strokes": 8 }
+      {
+        "kanji": "細",
+        "meaning": "ingichka, mayda",
+        "kunReading": "hoso, koma",
+        "onReading": "sai",
+        "strokes": 11
+      },
+      {
+        "kanji": "金",
+        "meaning": "oltin, pul",
+        "kunReading": "kane",
+        "onReading": "kin",
+        "strokes": 8
+      }
     ]
   },
   {
@@ -604,14 +1057,26 @@
     "exampleSentence": "コンサートのチケットがあります。(こんさーとのちけっとがあります。)",
     "exampleTranslation": "Konsert chiptam bor.",
     "additionalExamples": [
-      { "sentence": "チケットを二枚買いました。(ちけっとをにまいかいました。)", "translation": "Ikkita chipta sotib oldim." },
-      { "sentence": "チケットはいくらですか。(ちけっとはいくらですか。)", "translation": "Chipta qancha turadi?" }
+      {
+        "sentence": "チケットを買いました。(ちけっとをかいました。)",
+        "translation": "Chipta sotib oldim."
+      },
+      {
+        "sentence": "チケットはいくらですか。(ちけっとはいくらですか。)",
+        "translation": "Chipta qancha turadi?"
+      }
     ],
-    "synonyms": ["切符"],
+    "synonyms": [
+      "切符"
+    ],
     "antonyms": [],
     "nuance": "7-darsdagi 「切符」 dan farqi: 「切符」 — transport chiptasi, 「チケット」 — konsert, teatr, kino va samolyot chiptasi.",
     "compounds": [
-      { "word": "チケット売り場", "hiragana": "チケットうりば", "meaning": "chipta kassasi" }
+      {
+        "word": "チケット売り場",
+        "hiragana": "チケットうりば",
+        "meaning": "chipta kassasi"
+      }
     ],
     "kanjiInfo": []
   },
@@ -626,18 +1091,40 @@
     "exampleSentence": "時間がありませんから、行きません。(じかんがありませんから、いきません。)",
     "exampleTranslation": "Vaqtim yo'qligi uchun bormayman.",
     "additionalExamples": [
-      { "sentence": "時間がありますか。(じかんがありますか。)", "translation": "Vaqtingiz bormi?" },
-      { "sentence": "二時間かかりました。(にじかんかかりました。)", "translation": "Ikki soat vaqt oldi." }
+      {
+        "sentence": "時間がありますか。(じかんがありますか。)",
+        "translation": "Vaqtingiz bormi?"
+      },
+      {
+        "sentence": "今、時間がありません。(いま、じかんがありません。)",
+        "translation": "Hozir vaqtim yo'q."
+      }
     ],
     "synonyms": [],
     "antonyms": [],
     "nuance": "4-darsdagi 「～時（soat necha）」 dan farqi: 「時間」 — vaqtning o'zi yoki davomiyligi (necha soat). 「三時」 — soat uch, 「三時間」 — uch soat davomida.",
     "compounds": [
-      { "word": "時間割", "hiragana": "じかんわり", "meaning": "dars jadvali" }
+      {
+        "word": "時間割",
+        "hiragana": "じかんわり",
+        "meaning": "dars jadvali"
+      }
     ],
     "kanjiInfo": [
-      { "kanji": "時", "meaning": "vaqt, soat", "kunReading": "toki", "onReading": "ji", "strokes": 10 },
-      { "kanji": "間", "meaning": "oraliq, orasi", "kunReading": "aida, ma", "onReading": "kan", "strokes": 12 }
+      {
+        "kanji": "時",
+        "meaning": "vaqt, soat",
+        "kunReading": "toki",
+        "onReading": "ji",
+        "strokes": 10
+      },
+      {
+        "kanji": "間",
+        "meaning": "oraliq, orasi",
+        "kunReading": "aida, ma",
+        "onReading": "kan",
+        "strokes": 12
+      }
     ]
   },
   {
@@ -651,18 +1138,42 @@
     "exampleSentence": "あした用事がありますから、行きません。(あしたようじがありますから、いきません。)",
     "exampleTranslation": "Ertaga ishim borligi uchun bormayman.",
     "additionalExamples": [
-      { "sentence": "ちょっと用事があります。(ちょっとようじがあります。)", "translation": "Biroz ishim bor." },
-      { "sentence": "用事が終わりました。(ようじがおわりました。)", "translation": "Yumushim tugadi." }
+      {
+        "sentence": "ちょっと用事があります。(ちょっとようじがあります。)",
+        "translation": "Biroz ishim bor."
+      },
+      {
+        "sentence": "用事が終わりました。(ようじがおわりました。)",
+        "translation": "Yumushim tugadi."
+      }
     ],
-    "synonyms": ["仕事"],
+    "synonyms": [
+      "仕事"
+    ],
     "antonyms": [],
     "nuance": "「用事」 — kichik, shaxsiy yumush (bankka borish, kimnidir kutish). 8-darsdagi 「仕事」 esa kasbiy ish. Taklifni muloyim rad qilishda 「用事がありますから…」 juda ko'p ishlatiladi.",
     "compounds": [
-      { "word": "用", "hiragana": "よう", "meaning": "yumush, ehtiyoj" }
+      {
+        "word": "用",
+        "hiragana": "よう",
+        "meaning": "yumush, ehtiyoj"
+      }
     ],
     "kanjiInfo": [
-      { "kanji": "用", "meaning": "foydalanish, yumush", "kunReading": "mochi", "onReading": "you", "strokes": 5 },
-      { "kanji": "事", "meaning": "ish, hodisa", "kunReading": "koto", "onReading": "ji", "strokes": 8 }
+      {
+        "kanji": "用",
+        "meaning": "foydalanish, yumush",
+        "kunReading": "mochi",
+        "onReading": "you",
+        "strokes": 5
+      },
+      {
+        "kanji": "事",
+        "meaning": "ish, hodisa",
+        "kunReading": "koto",
+        "onReading": "ji",
+        "strokes": 8
+      }
     ]
   },
   {
@@ -676,18 +1187,42 @@
     "exampleSentence": "友達と約束があります。(ともだちとやくそくがあります。)",
     "exampleTranslation": "Do'stim bilan uchrashuvim bor.",
     "additionalExamples": [
-      { "sentence": "約束の時間に遅れました。(やくそくのじかんにおくれました。)", "translation": "Kelishilgan vaqtga kechikdim." },
-      { "sentence": "約束を守ります。(やくそくをまもります。)", "translation": "Va'damda turaman." }
+      {
+        "sentence": "約束の時間に遅れました。(やくそくのじかんにおくれました。)",
+        "translation": "Kelishilgan vaqtga kechikdim."
+      },
+      {
+        "sentence": "約束を守ります。(やくそくをまもります。)",
+        "translation": "Va'damda turaman."
+      }
     ],
-    "synonyms": ["アポイント"],
+    "synonyms": [
+      "アポイント"
+    ],
     "antonyms": [],
     "nuance": "Ikki ma'noli: bergan va'da va kimdir bilan kelishilgan uchrashuv. Fe'l shakli 「約束します」. Yaponiyada va'dani buzish juda jiddiy qabul qilinadi.",
     "compounds": [
-      { "word": "約束します", "hiragana": "やくそくします", "meaning": "va'da bermoq" }
+      {
+        "word": "約束します",
+        "hiragana": "やくそくします",
+        "meaning": "va'da bermoq"
+      }
     ],
     "kanjiInfo": [
-      { "kanji": "約", "meaning": "va'da, taxminan", "kunReading": "-", "onReading": "yaku", "strokes": 9 },
-      { "kanji": "束", "meaning": "bog'lam, bog'lamoq", "kunReading": "taba", "onReading": "soku", "strokes": 7 }
+      {
+        "kanji": "約",
+        "meaning": "va'da, taxminan",
+        "kunReading": "-",
+        "onReading": "yaku",
+        "strokes": 9
+      },
+      {
+        "kanji": "束",
+        "meaning": "bog'lam, bog'lamoq",
+        "kunReading": "taba",
+        "onReading": "soku",
+        "strokes": 7
+      }
     ]
   },
   {
@@ -701,16 +1236,36 @@
     "exampleSentence": "ご主人はお元気ですか。(ごしゅじんはおげんきですか。)",
     "exampleTranslation": "Eringiz yaxshi yuribdilarmi?",
     "additionalExamples": [
-      { "sentence": "ご主人のお仕事は何ですか。(ごしゅじんのおしごとはなんですか。)", "translation": "Eringizning kasbi nima?" },
-      { "sentence": "ご主人によろしく。(ごしゅじんによろしく。)", "translation": "Eringizga salom ayting." }
+      {
+        "sentence": "ご主人のお仕事は何ですか。(ごしゅじんのおしごとはなんですか。)",
+        "translation": "Eringizning kasbi nima?"
+      },
+      {
+        "sentence": "ご主人によろしく。(ごしゅじんによろしく。)",
+        "translation": "Eringizga salom ayting."
+      }
     ],
     "synonyms": [],
-    "antonyms": ["奥さん"],
+    "antonyms": [
+      "奥さん"
+    ],
     "nuance": "7-darsdagi 「父／お父さん」 qoidasining davomi: boshqaning eri — 「ご主人」, o'z eri — 「夫」 yoki 「主人」. 「ご主人」 ni o'z eriga nisbatan ishlatish xato.",
     "compounds": [],
     "kanjiInfo": [
-      { "kanji": "主", "meaning": "asosiy, xo'jayin", "kunReading": "nushi, omo", "onReading": "shu", "strokes": 5 },
-      { "kanji": "人", "meaning": "odam, kishi", "kunReading": "hito", "onReading": "jin, nin", "strokes": 2 }
+      {
+        "kanji": "主",
+        "meaning": "asosiy, xo'jayin",
+        "kunReading": "nushi, omo",
+        "onReading": "shu",
+        "strokes": 5
+      },
+      {
+        "kanji": "人",
+        "meaning": "odam, kishi",
+        "kunReading": "hito",
+        "onReading": "jin, nin",
+        "strokes": 2
+      }
     ]
   },
   {
@@ -724,17 +1279,37 @@
     "exampleSentence": "夫は会社員です。(おっとはかいしゃいんです。)",
     "exampleTranslation": "Erim firma xodimi.",
     "additionalExamples": [
-      { "sentence": "夫と一緒に行きます。(おっとといっしょにいきます。)", "translation": "Erim bilan birga boraman." },
-      { "sentence": "夫は料理が上手です。(おっとはりょうりがじょうずです。)", "translation": "Erim ovqat pishirishga usta." }
+      {
+        "sentence": "夫と一緒に行きます。(おっとといっしょにいきます。)",
+        "translation": "Erim bilan birga boraman."
+      },
+      {
+        "sentence": "夫は料理が上手です。(おっとはりょうりがじょうずです。)",
+        "translation": "Erim ovqat pishirishga usta."
+      }
     ],
-    "synonyms": ["主人"],
-    "antonyms": ["妻"],
+    "synonyms": [
+      "主人"
+    ],
+    "antonyms": [
+      "妻"
+    ],
     "nuance": "「夫」 — neytral va zamonaviy shakl, rasmiy hujjatlarda ham ishlatiladi. 「主人」 esa \"xo'jayin\" ma'nosidan kelib chiqqani uchun ba'zilar undan qochadi.",
     "compounds": [
-      { "word": "夫婦", "hiragana": "ふうふ", "meaning": "er-xotin" }
+      {
+        "word": "夫婦",
+        "hiragana": "ふうふ",
+        "meaning": "er-xotin"
+      }
     ],
     "kanjiInfo": [
-      { "kanji": "夫", "meaning": "er, erkak", "kunReading": "otto", "onReading": "fu", "strokes": 4 }
+      {
+        "kanji": "夫",
+        "meaning": "er, erkak",
+        "kunReading": "otto",
+        "onReading": "fu",
+        "strokes": 4
+      }
     ]
   },
   {
@@ -745,19 +1320,41 @@
     "jlptLevel": "N5",
     "frequency": "Top 2000",
     "pitchAccent": "①",
-    "exampleSentence": "主人は銀行で働いています。(しゅじんはぎんこうではたらいています。)",
-    "exampleTranslation": "Erim bankda ishlaydi.",
+    "exampleSentence": "主人は銀行員です。(しゅじんはぎんこういんです。)",
+    "exampleTranslation": "Erim bank xodimi.",
     "additionalExamples": [
-      { "sentence": "主人は今、家にいません。(しゅじんはいま、いえにいません。)", "translation": "Erim hozir uyda yo'q." },
-      { "sentence": "主人と旅行しました。(しゅじんとりょこうしました。)", "translation": "Erim bilan sayohat qildik." }
+      {
+        "sentence": "主人は日本語がわかりません。(しゅじんはにほんごがわかりません。)",
+        "translation": "Erim yapon tilini tushunmaydi."
+      },
+      {
+        "sentence": "主人と旅行しました。(しゅじんとりょこうしました。)",
+        "translation": "Erim bilan sayohat qildik."
+      }
     ],
-    "synonyms": ["夫"],
-    "antonyms": ["家内"],
+    "synonyms": [
+      "夫"
+    ],
+    "antonyms": [
+      "家内"
+    ],
     "nuance": "「夫」 bilan bir ma'no, lekin biroz an'anaviyroq ohangda. Diqqat: 「主人」 do'kon yoki restoran egasi ma'nosida ham keladi — 「店の主人」.",
     "compounds": [],
     "kanjiInfo": [
-      { "kanji": "主", "meaning": "asosiy, xo'jayin", "kunReading": "nushi, omo", "onReading": "shu", "strokes": 5 },
-      { "kanji": "人", "meaning": "odam, kishi", "kunReading": "hito", "onReading": "jin, nin", "strokes": 2 }
+      {
+        "kanji": "主",
+        "meaning": "asosiy, xo'jayin",
+        "kunReading": "nushi, omo",
+        "onReading": "shu",
+        "strokes": 5
+      },
+      {
+        "kanji": "人",
+        "meaning": "odam, kishi",
+        "kunReading": "hito",
+        "onReading": "jin, nin",
+        "strokes": 2
+      }
     ]
   },
   {
@@ -771,17 +1368,35 @@
     "exampleSentence": "奥さんはお元気ですか。(おくさんはおげんきですか。)",
     "exampleTranslation": "Xotiningiz yaxshi yuribdilarmi?",
     "additionalExamples": [
-      { "sentence": "奥さんは日本語が上手ですね。(おくさんはにほんごがじょうずですね。)", "translation": "Xotiningiz yapon tilida yaxshi gapiradi-ku." },
-      { "sentence": "奥さんによろしく。(おくさんによろしく。)", "translation": "Xotiningizga salom ayting." }
+      {
+        "sentence": "奥さんは日本語が上手ですね。(おくさんはにほんごがじょうずですね。)",
+        "translation": "Xotiningiz yapon tilida yaxshi gapiradi-ku."
+      },
+      {
+        "sentence": "奥さんによろしく。(おくさんによろしく。)",
+        "translation": "Xotiningizga salom ayting."
+      }
     ],
     "synonyms": [],
-    "antonyms": ["ご主人"],
+    "antonyms": [
+      "ご主人"
+    ],
     "nuance": "「奥（uyning ichkarisi）」 dan kelib chiqqan — qadimda ayol uyning ichki qismida bo'lgani uchun. O'z xotini haqida 「奥さん」 deyilmaydi, 「妻」 yoki 「家内」 ishlatiladi.",
     "compounds": [
-      { "word": "奥", "hiragana": "おく", "meaning": "ichkari, tub" }
+      {
+        "word": "奥",
+        "hiragana": "おく",
+        "meaning": "ichkari, tub"
+      }
     ],
     "kanjiInfo": [
-      { "kanji": "奥", "meaning": "ichkari, tub", "kunReading": "oku", "onReading": "ou", "strokes": 12 }
+      {
+        "kanji": "奥",
+        "meaning": "ichkari, tub",
+        "kunReading": "oku",
+        "onReading": "ou",
+        "strokes": 12
+      }
     ]
   },
   {
@@ -795,17 +1410,37 @@
     "exampleSentence": "妻は先生です。(つまはせんせいです。)",
     "exampleTranslation": "Xotinim o'qituvchi.",
     "additionalExamples": [
-      { "sentence": "妻と一緒に来ました。(つまといっしょにきました。)", "translation": "Xotinim bilan birga keldim." },
-      { "sentence": "妻は音楽が好きです。(つまはおんがくがすきです。)", "translation": "Xotinim musiqani yaxshi ko'radi." }
+      {
+        "sentence": "妻と一緒に来ました。(つまといっしょにきました。)",
+        "translation": "Xotinim bilan birga keldim."
+      },
+      {
+        "sentence": "妻は音楽が好きです。(つまはおんがくがすきです。)",
+        "translation": "Xotinim musiqani yaxshi ko'radi."
+      }
     ],
-    "synonyms": ["家内"],
-    "antonyms": ["夫"],
+    "synonyms": [
+      "家内"
+    ],
+    "antonyms": [
+      "夫"
+    ],
     "nuance": "「夫」 kabi neytral va rasmiy shakl — hujjatlarda ham shu ishlatiladi. Hozirgi yosh avlod 「家内」 dan ko'ra 「妻」 ni afzal ko'radi.",
     "compounds": [
-      { "word": "夫妻", "hiragana": "ふさい", "meaning": "er-xotin (rasmiy)" }
+      {
+        "word": "夫妻",
+        "hiragana": "ふさい",
+        "meaning": "er-xotin (rasmiy)"
+      }
     ],
     "kanjiInfo": [
-      { "kanji": "妻", "meaning": "xotin", "kunReading": "tsuma", "onReading": "sai", "strokes": 8 }
+      {
+        "kanji": "妻",
+        "meaning": "xotin",
+        "kunReading": "tsuma",
+        "onReading": "sai",
+        "strokes": 8
+      }
     ]
   },
   {
@@ -816,19 +1451,41 @@
     "jlptLevel": "N5",
     "frequency": "Top 5000",
     "pitchAccent": "①",
-    "exampleSentence": "家内は今、買い物に行っています。(かないはいま、かいものにいっています。)",
-    "exampleTranslation": "Xotinim hozir xarid qilgani ketgan.",
+    "exampleSentence": "家内は買い物が好きです。(かないはかいものがすきです。)",
+    "exampleTranslation": "Xotinim xarid qilishni yaxshi ko'radi.",
     "additionalExamples": [
-      { "sentence": "家内も一緒に行きます。(かないもいっしょにいきます。)", "translation": "Xotinim ham birga boradi." },
-      { "sentence": "家内は料理が好きです。(かないはりょうりがすきです。)", "translation": "Xotinim ovqat pishirishni yoqtiradi." }
+      {
+        "sentence": "家内も一緒に行きます。(かないもいっしょにいきます。)",
+        "translation": "Xotinim ham birga boradi."
+      },
+      {
+        "sentence": "家内は料理が好きです。(かないはりょうりがすきです。)",
+        "translation": "Xotinim ovqat pishirishni yoqtiradi."
+      }
     ],
-    "synonyms": ["妻"],
-    "antonyms": ["主人"],
+    "synonyms": [
+      "妻"
+    ],
+    "antonyms": [
+      "主人"
+    ],
     "nuance": "So'zma-so'z \"uy ichidagi\" — ayolning uyda bo'lishi tabiiy sanalgan davrdan qolgan. Shu sababli hozir eskirgan va ba'zan noo'rin hisoblanadi; 「妻」 xavfsizroq tanlov.",
     "compounds": [],
     "kanjiInfo": [
-      { "kanji": "家", "meaning": "uy, oila", "kunReading": "ie, ya", "onReading": "ka", "strokes": 10 },
-      { "kanji": "内", "meaning": "ichkari, ich", "kunReading": "uchi", "onReading": "nai", "strokes": 4 }
+      {
+        "kanji": "家",
+        "meaning": "uy, oila",
+        "kunReading": "ie, ya",
+        "onReading": "ka",
+        "strokes": 10
+      },
+      {
+        "kanji": "内",
+        "meaning": "ichkari, ich",
+        "kunReading": "uchi",
+        "onReading": "nai",
+        "strokes": 4
+      }
     ]
   },
   {
@@ -839,21 +1496,45 @@
     "jlptLevel": "N5",
     "frequency": "Top 500",
     "pitchAccent": "⓪",
-    "exampleSentence": "子どもが二人います。(こどもがふたりいます。)",
-    "exampleTranslation": "Ikkita farzandim bor.",
+    "exampleSentence": "子どもが好きです。(こどもがすきです。)",
+    "exampleTranslation": "Bolalarni yaxshi ko'raman.",
     "additionalExamples": [
-      { "sentence": "子どもは音楽が好きです。(こどもはおんがくがすきです。)", "translation": "Bolam musiqani yaxshi ko'radi." },
-      { "sentence": "子どもの時、よく遊びました。(こどものとき、よくあそびました。)", "translation": "Bolaligimda ko'p o'ynardim." }
+      {
+        "sentence": "子どもは音楽が好きです。(こどもはおんがくがすきです。)",
+        "translation": "Bolam musiqani yaxshi ko'radi."
+      },
+      {
+        "sentence": "子どもは日本語がわかります。(こどもはにほんごがわかります。)",
+        "translation": "Bola yapon tilini tushunadi."
+      }
     ],
-    "synonyms": ["お子さん"],
-    "antonyms": ["大人"],
+    "synonyms": [
+      "お子さん"
+    ],
+    "antonyms": [
+      "大人"
+    ],
     "nuance": "Boshqaning farzandi haqida hurmat bilan 「お子さん」 deyiladi — bu darsdagi 「ご主人／夫」 juftligi bilan bir qoida. Ziddi 「大人（おとな）」.",
     "compounds": [
-      { "word": "お子さん", "hiragana": "おこさん", "meaning": "farzandingiz (hurmat)" },
-      { "word": "子どもたち", "hiragana": "こどもたち", "meaning": "bolalar" }
+      {
+        "word": "お子さん",
+        "hiragana": "おこさん",
+        "meaning": "farzandingiz (hurmat)"
+      },
+      {
+        "word": "子どもたち",
+        "hiragana": "こどもたち",
+        "meaning": "bolalar"
+      }
     ],
     "kanjiInfo": [
-      { "kanji": "子", "meaning": "bola", "kunReading": "ko", "onReading": "shi, su", "strokes": 3 }
+      {
+        "kanji": "子",
+        "meaning": "bola",
+        "kunReading": "ko",
+        "onReading": "shi, su",
+        "strokes": 3
+      }
     ]
   },
   {
@@ -867,14 +1548,29 @@
     "exampleSentence": "よく映画を見ます。(よくえいがをみます。)",
     "exampleTranslation": "Tez-tez kino ko'raman.",
     "additionalExamples": [
-      { "sentence": "日本語がよくわかります。(にほんごがよくわかります。)", "translation": "Yapon tilini yaxshi tushunaman." },
-      { "sentence": "よく勉強しますね。(よくべんきょうしますね。)", "translation": "Ko'p o'qiysiz-ku." }
+      {
+        "sentence": "日本語がよくわかります。(にほんごがよくわかります。)",
+        "translation": "Yapon tilini yaxshi tushunaman."
+      },
+      {
+        "sentence": "よく勉強しますね。(よくべんきょうしますね。)",
+        "translation": "Ko'p o'qiysiz-ku."
+      }
     ],
-    "synonyms": ["しばしば"],
-    "antonyms": ["あまり", "全然"],
+    "synonyms": [
+      "しばしば"
+    ],
+    "antonyms": [
+      "あまり",
+      "全然"
+    ],
     "nuance": "Ikki ma'noli: chastota (\"tez-tez\") va daraja (\"yaxshi\"). 8-darsdagi 「いい」 ning ravish shakli ham shu — よい → よく. Chastota tartibi: いつも → よく → ときどき → あまり → 全然.",
     "compounds": [
-      { "word": "よくない", "hiragana": "よくない", "meaning": "yaxshi emas" }
+      {
+        "word": "よくない",
+        "hiragana": "よくない",
+        "meaning": "yaxshi emas"
+      }
     ],
     "kanjiInfo": []
   },
@@ -889,10 +1585,19 @@
     "exampleSentence": "日本語がだいたいわかります。(にほんごがだいたいわかります。)",
     "exampleTranslation": "Yapon tilini asosan tushunaman.",
     "additionalExamples": [
-      { "sentence": "宿題はだいたい終わりました。(しゅくだいはだいたいおわりました。)", "translation": "Uy vazifasi deyarli tugadi." },
-      { "sentence": "だいたい一時間かかります。(だいたいいちじかんかかります。)", "translation": "Taxminan bir soat vaqt oladi." }
+      {
+        "sentence": "宿題はだいたい終わりました。(しゅくだいはだいたいおわりました。)",
+        "translation": "Uy vazifasi deyarli tugadi."
+      },
+      {
+        "sentence": "だいたい毎日勉強します。(だいたいまいにちべんきょうします。)",
+        "translation": "Deyarli har kuni o'qiyman."
+      }
     ],
-    "synonyms": ["ほとんど", "約"],
+    "synonyms": [
+      "ほとんど",
+      "約"
+    ],
     "antonyms": [],
     "nuance": "Kanji shakli 「大体」 — \"katta tana, umumiy ko'rinish\". Miqdor oldida \"taxminan\" ma'nosini beradi: 「だいたい三十分」.",
     "compounds": [],
@@ -909,11 +1614,22 @@
     "exampleSentence": "漢字をたくさん習いました。(かんじをたくさんならいました。)",
     "exampleTranslation": "Ko'p iyeroglif o'rgandim.",
     "additionalExamples": [
-      { "sentence": "友達がたくさんいます。(ともだちがたくさんいます。)", "translation": "Do'stlarim ko'p." },
-      { "sentence": "たくさん食べてください。(たくさんたべてください。)", "translation": "Ko'proq yeng." }
+      {
+        "sentence": "友達がたくさんいます。(ともだちがたくさんいます。)",
+        "translation": "Do'stlarim ko'p."
+      },
+      {
+        "sentence": "たくさん食べます。(たくさんたべます。)",
+        "translation": "Ko'p yeyman."
+      }
     ],
-    "synonyms": ["いっぱい", "多く"],
-    "antonyms": ["少し"],
+    "synonyms": [
+      "いっぱい",
+      "多く"
+    ],
+    "antonyms": [
+      "少し"
+    ],
     "nuance": "「たくさん」 sanaladigan va sanalmaydigan narsalarga birdek ishlatiladi. Erkin nutqda 「いっぱい」 ham keladi — 8-darsdagi 「一杯（bir piyola）」 bilan bir so'z, lekin bu yerda \"to'la\" ma'nosida.",
     "compounds": [],
     "kanjiInfo": []
@@ -929,17 +1645,37 @@
     "exampleSentence": "日本語が少しわかります。(にほんごがすこしわかります。)",
     "exampleTranslation": "Yapon tilini bir oz tushunaman.",
     "additionalExamples": [
-      { "sentence": "少し休みましょう。(すこしやすみましょう。)", "translation": "Bir oz dam olaylik." },
-      { "sentence": "お金が少しあります。(おかねがすこしあります。)", "translation": "Bir oz pulim bor." }
+      {
+        "sentence": "少し休みましょう。(すこしやすみましょう。)",
+        "translation": "Bir oz dam olaylik."
+      },
+      {
+        "sentence": "お金が少しあります。(おかねがすこしあります。)",
+        "translation": "Bir oz pulim bor."
+      }
     ],
-    "synonyms": ["ちょっと"],
-    "antonyms": ["たくさん"],
+    "synonyms": [
+      "ちょっと"
+    ],
+    "antonyms": [
+      "たくさん"
+    ],
     "nuance": "6-darsdagi 「ちょっと」 dan farqi: 「少し」 neytral va rasmiyroq, 「ちょっと」 esa erkin nutqda va muloyim rad javobi sifatida ishlatiladi.",
     "compounds": [
-      { "word": "少ない", "hiragana": "すくない", "meaning": "kam, oz" }
+      {
+        "word": "少ない",
+        "hiragana": "すくない",
+        "meaning": "kam, oz"
+      }
     ],
     "kanjiInfo": [
-      { "kanji": "少", "meaning": "kam, oz", "kunReading": "suko, suku", "onReading": "shou", "strokes": 4 }
+      {
+        "kanji": "少",
+        "meaning": "kam, oz",
+        "kunReading": "suko, suku",
+        "onReading": "shou",
+        "strokes": 4
+      }
     ]
   },
   {
@@ -953,18 +1689,45 @@
     "exampleSentence": "英語が全然わかりません。(えいごがぜんぜんわかりません。)",
     "exampleTranslation": "Ingliz tilini umuman tushunmayman.",
     "additionalExamples": [
-      { "sentence": "お酒は全然飲みません。(おさけはぜんぜんのみません。)", "translation": "Ichkilikni umuman ichmayman." },
-      { "sentence": "時間が全然ありません。(じかんがぜんぜんありません。)", "translation": "Vaqtim umuman yo'q." }
+      {
+        "sentence": "お酒は全然飲みません。(おさけはぜんぜんのみません。)",
+        "translation": "Ichkilikni umuman ichmayman."
+      },
+      {
+        "sentence": "時間が全然ありません。(じかんがぜんぜんありません。)",
+        "translation": "Vaqtim umuman yo'q."
+      }
     ],
-    "synonyms": ["まったく"],
-    "antonyms": ["いつも", "よく"],
+    "synonyms": [
+      "まったく"
+    ],
+    "antonyms": [
+      "いつも",
+      "よく"
+    ],
     "nuance": "8-darsdagi 「あまり」 kabi doim INKOR bilan keladi, lekin kuchliroq: 「あまり」 — \"unchalik emas\", 「全然」 — \"umuman yo'q\". Chastota shkalasining eng quyi nuqtasi.",
     "compounds": [
-      { "word": "全部", "hiragana": "ぜんぶ", "meaning": "hammasi" }
+      {
+        "word": "全部",
+        "hiragana": "ぜんぶ",
+        "meaning": "hammasi"
+      }
     ],
     "kanjiInfo": [
-      { "kanji": "全", "meaning": "butun, hamma", "kunReading": "matta", "onReading": "zen", "strokes": 6 },
-      { "kanji": "然", "meaning": "shunday, holat", "kunReading": "-", "onReading": "zen, nen", "strokes": 12 }
+      {
+        "kanji": "全",
+        "meaning": "butun, hamma",
+        "kunReading": "matta",
+        "onReading": "zen",
+        "strokes": 6
+      },
+      {
+        "kanji": "然",
+        "meaning": "shunday, holat",
+        "kunReading": "-",
+        "onReading": "zen, nen",
+        "strokes": 12
+      }
     ]
   },
   {
@@ -978,18 +1741,40 @@
     "exampleSentence": "けさ早く起きました。(けさはやくおきました。)",
     "exampleTranslation": "Bugun ertalab erta turdim.",
     "additionalExamples": [
-      { "sentence": "早く寝てください。(はやくねてください。)", "translation": "Erta uxlang." },
-      { "sentence": "早く帰りたいです。(はやくかえりたいです。)", "translation": "Erta qaytmoqchiman." }
+      {
+        "sentence": "早く寝てください。(はやくねてください。)",
+        "translation": "Erta uxlang."
+      },
+      {
+        "sentence": "早く帰ります。(はやくかえります。)",
+        "translation": "Erta qaytaman."
+      }
     ],
     "synonyms": [],
-    "antonyms": ["遅く"],
+    "antonyms": [
+      "遅く"
+    ],
     "nuance": "「早い」 (erta) ning ravish shakli — VAQT haqida. Tezlik haqida esa boshqa kanji ishlatiladi: 「速く」. Ikkalasi 「はやく」 deb o'qiladi.",
     "compounds": [
-      { "word": "早い", "hiragana": "はやい", "meaning": "erta" },
-      { "word": "早起き", "hiragana": "はやおき", "meaning": "erta turish" }
+      {
+        "word": "早い",
+        "hiragana": "はやい",
+        "meaning": "erta"
+      },
+      {
+        "word": "早起き",
+        "hiragana": "はやおき",
+        "meaning": "erta turish"
+      }
     ],
     "kanjiInfo": [
-      { "kanji": "早", "meaning": "erta", "kunReading": "haya", "onReading": "sou", "strokes": 6 }
+      {
+        "kanji": "早",
+        "meaning": "erta",
+        "kunReading": "haya",
+        "onReading": "sou",
+        "strokes": 6
+      }
     ]
   },
   {
@@ -1003,24 +1788,46 @@
     "exampleSentence": "新幹線は速く走ります。(しんかんせんははやくはしります。)",
     "exampleTranslation": "Shinkansen tez yuradi.",
     "additionalExamples": [
-      { "sentence": "速く歩いてください。(はやくあるいてください。)", "translation": "Tezroq yuring." },
-      { "sentence": "彼は速く話します。(かれははやくはなします。)", "translation": "U tez gapiradi." }
+      {
+        "sentence": "速く歩きます。(はやくあるきます。)",
+        "translation": "Tez yuraman."
+      },
+      {
+        "sentence": "彼は速く話します。(かれははやくはなします。)",
+        "translation": "U tez gapiradi."
+      }
     ],
     "synonyms": [],
-    "antonyms": ["遅く"],
+    "antonyms": [
+      "遅く"
+    ],
     "nuance": "「早く」 bilan bir xil o'qiladi, lekin ma'nosi boshqa: 「早く」 — vaqt (erta), 「速く」 — tezlik (tez). 5-darsdagi 「特急」「急行」 tezlik ma'nosida shu tushunchaga bog'liq.",
     "compounds": [
-      { "word": "速い", "hiragana": "はやい", "meaning": "tez" },
-      { "word": "速度", "hiragana": "そくど", "meaning": "tezlik" }
+      {
+        "word": "速い",
+        "hiragana": "はやい",
+        "meaning": "tez"
+      },
+      {
+        "word": "速度",
+        "hiragana": "そくど",
+        "meaning": "tezlik"
+      }
     ],
     "kanjiInfo": [
-      { "kanji": "速", "meaning": "tez, shoshilinch", "kunReading": "haya", "onReading": "soku", "strokes": 10 }
+      {
+        "kanji": "速",
+        "meaning": "tez, shoshilinch",
+        "kunReading": "haya",
+        "onReading": "soku",
+        "strokes": 10
+      }
     ]
   },
   {
     "japaneseWord": "～から",
     "hiragana": "～から",
-    "meaning": "~ chunki, ~ligi uchun (sabab)",
+    "meaning": "~ ligi uchun, ~ganligi sababli (sabab)",
     "partOfSpeech": "bog'lovchi",
     "jlptLevel": "N5",
     "frequency": "Top 100",
@@ -1028,14 +1835,26 @@
     "exampleSentence": "時間がありませんから、行きません。(じかんがありませんから、いきません。)",
     "exampleTranslation": "Vaqtim yo'qligi uchun bormayman.",
     "additionalExamples": [
-      { "sentence": "きょうは忙しいですから、あしたにしましょう。(きょうはいそがしいですから、あしたにしましょう。)", "translation": "Bugun bandman, shuning uchun ertaga qilaylik." },
-      { "sentence": "どうして行きませんか。—用事がありますから。", "translation": "\"Nega bormaysiz?\" — \"Ishim borligi uchun.\"" }
+      {
+        "sentence": "きょうは忙しいですから、あしたにしましょう。(きょうはいそがしいですから、あしたにしましょう。)",
+        "translation": "Bugun bandman, shuning uchun ertaga qilaylik."
+      },
+      {
+        "sentence": "どうして行きませんか。—用事がありますから。(どうしていきませんか。—ようじがありますから。)",
+        "translation": "\"Nega bormaysiz?\" — \"Ishim borligi uchun.\""
+      }
     ],
-    "synonyms": ["ので"],
+    "synonyms": [
+      "ので"
+    ],
     "antonyms": [],
     "nuance": "4-darsda 「から」 \"~dan\" (boshlanish nuqtasi) edi; bu darsda SABAB bog'lovchisi. Sabab OLDIN, natija KEYIN keladi — o'zbek tilidagi tartib bilan bir xil. 「どうして」 savoliga javob ham 「～から」 bilan tugaydi.",
     "compounds": [
-      { "word": "ですから", "hiragana": "ですから", "meaning": "shuning uchun" }
+      {
+        "word": "ですから",
+        "hiragana": "ですから",
+        "meaning": "shuning uchun"
+      }
     ],
     "kanjiInfo": []
   },
@@ -1050,10 +1869,19 @@
     "exampleSentence": "どうして行きませんか。(どうしていきませんか。)",
     "exampleTranslation": "Nega bormaysiz?",
     "additionalExamples": [
-      { "sentence": "どうして日本語を勉強しますか。(どうしてにほんごをべんきょうしますか。)", "translation": "Nega yapon tilini o'rganyapsiz?" },
-      { "sentence": "どうしてですか。(どうしてですか。)", "translation": "Nima uchun?" }
+      {
+        "sentence": "どうして日本語を勉強しますか。(どうしてにほんごをべんきょうしますか。)",
+        "translation": "Nega yapon tilini o'rganyapsiz?"
+      },
+      {
+        "sentence": "どうしてですか。(どうしてですか。)",
+        "translation": "Nima uchun?"
+      }
     ],
-    "synonyms": ["なぜ", "なんで"],
+    "synonyms": [
+      "なぜ",
+      "なんで"
+    ],
     "antonyms": [],
     "nuance": "Uch shakl bor: 「どうして」 — neytral, 「なぜ」 — rasmiy va yozma, 「なんで」 — erkin nutq. Javob doim 「～から」 bilan tugaydi.",
     "compounds": [],
@@ -1067,27 +1895,51 @@
     "jlptLevel": "N5",
     "frequency": "Top 2000",
     "pitchAccent": "③",
-    "exampleSentence": "行けませんか。残念ですね。(いけませんか。ざんねんですね。)",
-    "exampleTranslation": "Bora olmaysizmi? Afsus.",
+    "exampleSentence": "「あしたはちょっと…。」「残念ですね。」(「あしたはちょっと…。」「ざんねんですね。」)",
+    "exampleTranslation": "\"Ertaga biroz qiyin...\" — \"Afsus.\"",
     "additionalExamples": [
-      { "sentence": "それは残念ですね。(それはざんねんですね。)", "translation": "Bu achinarli ekan." },
-      { "sentence": "残念ですが、行けません。(ざんねんですが、いけません。)", "translation": "Afsuski, bora olmayman." }
+      {
+        "sentence": "それは残念ですね。(それはざんねんですね。)",
+        "translation": "Bu achinarli ekan."
+      },
+      {
+        "sentence": "残念ですが、時間がありません。(ざんねんですが、じかんがありません。)",
+        "translation": "Afsuski, vaqtim yo'q."
+      }
     ],
-    "synonyms": ["惜しい"],
+    "synonyms": [
+      "惜しい"
+    ],
     "antonyms": [],
     "nuance": "Taklif rad etilganda javob sifatida ishlatiladi. O'zi rad etayotgan tomon esa 「残念ですが…」 deb boshlaydi — bu muloyimlikni oshiradi.",
     "compounds": [
-      { "word": "残念", "hiragana": "ざんねん", "meaning": "afsus, achinish" }
+      {
+        "word": "残念",
+        "hiragana": "ざんねん",
+        "meaning": "afsus, achinish"
+      }
     ],
     "kanjiInfo": [
-      { "kanji": "残", "meaning": "qolmoq, qoldiq", "kunReading": "noko", "onReading": "zan", "strokes": 10 },
-      { "kanji": "念", "meaning": "fikr, tuyg'u", "kunReading": "-", "onReading": "nen", "strokes": 8 }
+      {
+        "kanji": "残",
+        "meaning": "qolmoq, qoldiq",
+        "kunReading": "noko",
+        "onReading": "zan",
+        "strokes": 10
+      },
+      {
+        "kanji": "念",
+        "meaning": "fikr, tuyg'u",
+        "kunReading": "-",
+        "onReading": "nen",
+        "strokes": 8
+      }
     ]
   },
   {
     "japaneseWord": "すみません",
     "hiragana": "すみません",
-    "meaning": "Kechirasiz; rahmat (ovora bo'ldingiz)",
+    "meaning": "Kechirasiz (uzr so'rash; taklifni rad etishda)",
     "partOfSpeech": "ibora",
     "jlptLevel": "N5",
     "frequency": "Top 100",
@@ -1095,14 +1947,27 @@
     "exampleSentence": "すみません、時間がありませんから。(すみません、じかんがありませんから。)",
     "exampleTranslation": "Kechirasiz, vaqtim yo'qligi uchun (bora olmayman).",
     "additionalExamples": [
-      { "sentence": "すみません、また今度お願いします。(すみません、またこんどおねがいします。)", "translation": "Kechirasiz, boshqa safar bo'lsin." },
-      { "sentence": "どうもすみません。(どうもすみません。)", "translation": "Juda uzr so'rayman." }
+      {
+        "sentence": "すみません、また今度お願いします。(すみません、またこんどおねがいします。)",
+        "translation": "Kechirasiz, boshqa safar bo'lsin."
+      },
+      {
+        "sentence": "どうもすみません。(どうもすみません。)",
+        "translation": "Juda uzr so'rayman."
+      }
     ],
-    "synonyms": ["ごめんなさい", "失礼します"],
+    "synonyms": [
+      "ごめんなさい",
+      "失礼します"
+    ],
     "antonyms": [],
     "nuance": "3-darsda e'tibor tortish uchun o'rganilgan edi; bu darsda taklifni RAD ETISHDA uzr sifatida keladi. Rad javobi odatda uch qismdan iborat: 「すみません」＋ sabab (～から) ＋ 「また今度お願いします」.",
     "compounds": [
-      { "word": "どうもすみません", "hiragana": "どうもすみません", "meaning": "juda uzr so'rayman" }
+      {
+        "word": "どうもすみません",
+        "hiragana": "どうもすみません",
+        "meaning": "juda uzr so'rayman"
+      }
     ],
     "kanjiInfo": []
   },
@@ -1117,8 +1982,14 @@
     "exampleSentence": "もしもし、ミラーですが。(もしもし、みらーですが。)",
     "exampleTranslation": "Allo, men Millerman.",
     "additionalExamples": [
-      { "sentence": "もしもし、聞こえますか。(もしもし、きこえますか。)", "translation": "Allo, eshityapsizmi?" },
-      { "sentence": "もしもし、田中さんのお宅ですか。(もしもし、たなかさんのおたくですか。)", "translation": "Allo, Tanakalarning uyimi?" }
+      {
+        "sentence": "もしもし、ミラーさんですか。(もしもし、みらーさんですか。)",
+        "translation": "Allo, janob Millermisiz?"
+      },
+      {
+        "sentence": "もしもし、田中さんのお宅ですか。(もしもし、たなかさんのおたくですか。)",
+        "translation": "Allo, Tanakalarning uyimi?"
+      }
     ],
     "synonyms": [],
     "antonyms": [],
@@ -1137,10 +2008,18 @@
     "exampleSentence": "ああ、ミラーさんですか。(ああ、みらーさんですか。)",
     "exampleTranslation": "A, janob Millermisiz?",
     "additionalExamples": [
-      { "sentence": "ああ、そうですか。(ああ、そうですか。)", "translation": "A, shundaymi?" },
-      { "sentence": "ああ、わかりました。(ああ、わかりました。)", "translation": "A, tushundim." }
+      {
+        "sentence": "ああ、そうですか。(ああ、そうですか。)",
+        "translation": "A, shundaymi?"
+      },
+      {
+        "sentence": "ああ、わかりました。(ああ、わかりました。)",
+        "translation": "A, tushundim."
+      }
     ],
-    "synonyms": ["あ"],
+    "synonyms": [
+      "あ"
+    ],
     "antonyms": [],
     "nuance": "Tushunish, eslash yoki hayratni bildiradi. Qisqa 「あ」 — to'satdan payqash, cho'ziq 「ああ」 — tushunish yoki xotira.",
     "compounds": [],
@@ -1157,10 +2036,18 @@
     "exampleSentence": "あした、いっしょにいかがですか。(あした、いっしょにいかがですか。)",
     "exampleTranslation": "Ertaga birga borsak-chi?",
     "additionalExamples": [
-      { "sentence": "コンサートへ いっしょにいかがですか。(こんさーとへいっしょにいかがですか。)", "translation": "Konsertga birga bormaymizmi?" },
-      { "sentence": "食事、いっしょにいかがですか。(しょくじ、いっしょにいかがですか。)", "translation": "Birga ovqatlansak-chi?" }
+      {
+        "sentence": "コンサートへいっしょにいかがですか。(こんさーとへいっしょにいかがですか。)",
+        "translation": "Konsertga birga bormaymizmi?"
+      },
+      {
+        "sentence": "食事、いっしょにいかがですか。(しょくじ、いっしょにいかがですか。)",
+        "translation": "Birga ovqatlansak-chi?"
+      }
     ],
-    "synonyms": ["いっしょに行きませんか"],
+    "synonyms": [
+      "いっしょに行きませんか"
+    ],
     "antonyms": [],
     "nuance": "6-darsdagi 「一緒に」 ＋ 7-darsdagi 「いかがですか」. Taklifning eng muloyim shakli; 「～ませんか」 dan ham hurmatliroq eshitiladi.",
     "compounds": [],
@@ -1177,12 +2064,22 @@
     "exampleSentence": "あしたはちょっと…。(あしたはちょっと…。)",
     "exampleTranslation": "Ertaga biroz qiyin-da...",
     "additionalExamples": [
-      { "sentence": "その日はちょっと…。(そのひはちょっと…。)", "translation": "U kuni biroz noqulay..." },
-      { "sentence": "すみません、今日はちょっと…。(すみません、きょうはちょっと…。)", "translation": "Kechirasiz, bugun biroz..." }
+      {
+        "sentence": "その日はちょっと…。(そのひはちょっと…。)",
+        "translation": "U kuni biroz noqulay..."
+      },
+      {
+        "sentence": "すみません、今日はちょっと…。(すみません、きょうはちょっと…。)",
+        "translation": "Kechirasiz, bugun biroz..."
+      }
     ],
-    "synonyms": ["残念ですが"],
-    "antonyms": ["いいですね"],
-    "nuance": "Yapon muloqotining muhim xususiyati: **gap ataylab tugatilmaydi**. 「行きません」 deb ochiq rad etish qo'pol hisoblanadi, shuning uchun 「ちょっと…」 bilan to'xtaladi. Suhbatdosh buni aniq \"yo'q\" deb tushunadi.",
+    "synonyms": [
+      "残念ですが"
+    ],
+    "antonyms": [
+      "いいですね"
+    ],
+    "nuance": "Yapon muloqotining muhim xususiyati: gap ataylab tugatilmaydi. 「行きません」 deb ochiq rad etish qo'pol hisoblanadi, shuning uchun 「ちょっと…」 bilan to'xtaladi. Suhbatdosh buni aniq \"yo'q\" deb tushunadi.",
     "compounds": [],
     "kanjiInfo": []
   },
@@ -1194,17 +2091,31 @@
     "jlptLevel": "N5",
     "frequency": "Top 5000",
     "pitchAccent": "",
-    "exampleSentence": "あしたはちょっと…。—だめですか。",
+    "exampleSentence": "あしたはちょっと…。—だめですか。(あしたはちょっと…。—だめですか。)",
     "exampleTranslation": "\"Ertaga biroz qiyin...\" — \"Bo'lmaydimi?\"",
     "additionalExamples": [
-      { "sentence": "写真はだめですか。(しゃしんはだめですか。)", "translation": "Rasmga olish mumkin emasmi?" },
-      { "sentence": "だめです。(だめです。)", "translation": "Mumkin emas." }
+      {
+        "sentence": "写真はだめですか。(しゃしんはだめですか。)",
+        "translation": "Rasmga olish mumkin emasmi?"
+      },
+      {
+        "sentence": "だめです。(だめです。)",
+        "translation": "Mumkin emas."
+      }
     ],
-    "synonyms": ["いけませんか"],
-    "antonyms": ["いいですか"],
+    "synonyms": [
+      "いけませんか"
+    ],
+    "antonyms": [
+      "いいですか"
+    ],
     "nuance": "「だめ」 — \"yaramaydi, mumkin emas\". Rad javobidan keyin bir marta so'rash odatiy, lekin ikkinchi marta qistash qo'pol hisoblanadi.",
     "compounds": [
-      { "word": "だめ", "hiragana": "だめ", "meaning": "yaramaydi, mumkin emas" }
+      {
+        "word": "だめ",
+        "hiragana": "だめ",
+        "meaning": "yaramaydi, mumkin emas"
+      }
     ],
     "kanjiInfo": []
   },
@@ -1219,18 +2130,49 @@
     "exampleSentence": "残念ですが、また今度お願いします。(ざんねんですが、またこんどおねがいします。)",
     "exampleTranslation": "Afsuski, boshqa safar bo'lsin.",
     "additionalExamples": [
-      { "sentence": "きょうはちょっと…。また今度お願いします。", "translation": "Bugun biroz qiyin... Keyingi safar bo'lsin." },
-      { "sentence": "また今度誘ってください。(またこんどさそってください。)", "translation": "Keyingi safar ham taklif qiling." }
+      {
+        "sentence": "きょうはちょっと…。また今度お願いします。(きょうはちょっと…。またこんどおねがいします。)",
+        "translation": "Bugun biroz qiyin... Keyingi safar bo'lsin."
+      },
+      {
+        "sentence": "また今度いっしょに行きましょう。(またこんどいっしょにいきましょう。)",
+        "translation": "Keyingi safar birga boraylik."
+      }
     ],
-    "synonyms": ["また今度"],
+    "synonyms": [
+      "また今度"
+    ],
     "antonyms": [],
     "nuance": "Rad javobini yumshatuvchi ibora — \"bu safar yo'q, lekin munosabatimiz davom etsin\" degan ma'noni beradi. 「今度（こんど）」 ham \"bu safar\", ham \"keyingi safar\" degani; kontekst ajratadi.",
     "compounds": [
-      { "word": "今度", "hiragana": "こんど", "meaning": "bu safar; keyingi safar" }
+      {
+        "word": "今度",
+        "hiragana": "こんど",
+        "meaning": "bu safar; keyingi safar"
+      }
     ],
     "kanjiInfo": [
-      { "kanji": "今", "meaning": "hozir", "kunReading": "ima", "onReading": "kon", "strokes": 4 },
-      { "kanji": "度", "meaning": "marta, daraja", "kunReading": "tabi", "onReading": "do", "strokes": 9 }
+      {
+        "kanji": "今",
+        "meaning": "hozir",
+        "kunReading": "ima",
+        "onReading": "kon",
+        "strokes": 4
+      },
+      {
+        "kanji": "度",
+        "meaning": "marta, daraja",
+        "kunReading": "tabi",
+        "onReading": "do",
+        "strokes": 9
+      },
+      {
+        "kanji": "願",
+        "meaning": "so'ramoq, iltimos qilmoq",
+        "kunReading": "nega",
+        "onReading": "gan",
+        "strokes": 19
+      }
     ]
   },
   {
@@ -1244,15 +2186,54 @@
     "exampleSentence": "小沢征爾のコンサートへ行きました。(おざわせいじのこんさーとへいきました。)",
     "exampleTranslation": "Ozava Seyjining konsertiga bordim.",
     "additionalExamples": [
-      { "sentence": "小沢征爾は有名な音楽家です。(おざわせいじはゆうめいなおんがくかです。)", "translation": "Ozava Seyji — mashhur musiqachi." },
-      { "sentence": "小沢征爾を知っていますか。(おざわせいじをしっていますか。)", "translation": "Ozava Seyjini bilasizmi?" }
+      {
+        "sentence": "小沢征爾は有名な音楽家です。(おざわせいじはゆうめいなおんがくかです。)",
+        "translation": "Ozava Seyji — mashhur musiqachi."
+      },
+      {
+        "sentence": "小沢征爾は日本人です。(おざわせいじはにほんじんです。)",
+        "translation": "Ozava Seyji yapon."
+      }
     ],
     "synonyms": [],
     "antonyms": [],
     "nuance": "Boston simfonik orkestrini 29 yil boshqargan, Vena davlat operasi bosh dirijori bo'lgan. Yaponiyani jahon klassik musiqasida tanitgan shaxs.",
     "compounds": [
-      { "word": "音楽家", "hiragana": "おんがくか", "meaning": "musiqachi" }
+      {
+        "word": "音楽家",
+        "hiragana": "おんがくか",
+        "meaning": "musiqachi"
+      }
     ],
-    "kanjiInfo": []
+    "kanjiInfo": [
+      {
+        "kanji": "小",
+        "meaning": "kichik",
+        "kunReading": "chii, ko, o",
+        "onReading": "shou",
+        "strokes": 3
+      },
+      {
+        "kanji": "沢",
+        "meaning": "botqoq, soy",
+        "kunReading": "sawa",
+        "onReading": "taku",
+        "strokes": 7
+      },
+      {
+        "kanji": "征",
+        "meaning": "yurish, zabt etish",
+        "kunReading": "-",
+        "onReading": "sei",
+        "strokes": 8
+      },
+      {
+        "kanji": "爾",
+        "meaning": "sen; shunday (klassik)",
+        "kunReading": "nanji",
+        "onReading": "ji",
+        "strokes": 14
+      }
+    ]
   }
 ]

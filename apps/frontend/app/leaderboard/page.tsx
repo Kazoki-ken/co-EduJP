@@ -3,11 +3,12 @@
 import { Suspense, useEffect, useState } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
 import { motion } from 'framer-motion';
-import { Trophy, Flame, Zap } from 'lucide-react';
+import { Trophy, Flame, Zap, Medal, Globe, ChartColumn, Coins } from 'lucide-react';
 import api from '@/lib/api';
-import { cn, leagueColor, leagueIcon } from '@/lib/utils';
+import { cn, leagueColor } from '@/lib/utils';
 import { useAuth } from '@/context/AuthContext';
 import { PremiumMark } from '@/components/premium/PremiumBadge';
+import { LeagueIcon } from '@/components/ui/LeagueIcon';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -28,10 +29,10 @@ type LeagueFilter = 'ALL' | 'BRONZE' | 'SILVER' | 'GOLD' | 'PLATINUM' | 'DIAMOND
 
 const LEAGUES: LeagueFilter[] = ['ALL', 'BRONZE', 'SILVER', 'GOLD', 'PLATINUM', 'DIAMOND'];
 
-const RANK_STYLES: Record<number, { bg: string; text: string; icon: string }> = {
-  1: { bg: 'bg-yellow-500/20 border-yellow-500/50', text: 'text-yellow-400', icon: '🥇' },
-  2: { bg: 'bg-slate-400/20 border-slate-400/50',   text: 'text-slate-300',  icon: '🥈' },
-  3: { bg: 'bg-amber-600/20 border-amber-600/50',   text: 'text-amber-500',  icon: '🥉' },
+const RANK_STYLES: Record<number, { bg: string; text: string }> = {
+  1: { bg: 'bg-yellow-500/20 border-yellow-500/50', text: 'text-yellow-400' },
+  2: { bg: 'bg-slate-400/20 border-slate-400/50',   text: 'text-slate-300' },
+  3: { bg: 'bg-amber-600/20 border-amber-600/50',   text: 'text-amber-500' },
 };
 
 // ─── Inner (needs useSearchParams) ───────────────────────────────────────────
@@ -102,7 +103,10 @@ function LeaderboardInner() {
                 : 'border-border text-text-muted hover:border-primary/50 hover:text-text-secondary',
             )}
           >
-            {l === 'ALL' ? '🌐 Barcha ligalar' : `${leagueIcon(l)} ${LEAGUE_NAMES[l] ?? l}`}
+            <span className="inline-flex items-center gap-1.5">
+              {l === 'ALL' ? <Globe size={14} /> : <LeagueIcon league={l} className={league === l ? 'text-white' : undefined} />}
+              {l === 'ALL' ? 'Barcha ligalar' : LEAGUE_NAMES[l] ?? l}
+            </span>
           </button>
         ))}
       </div>
@@ -118,7 +122,7 @@ function LeaderboardInner() {
         <p className="text-center text-danger">{error}</p>
       ) : entries.length === 0 ? (
         <div className="text-center py-20">
-          <p className="text-5xl mb-4">📊</p>
+          <ChartColumn size={48} className="mx-auto mb-4 text-text-muted" />
           <p className="text-text-muted">{"Ushbu ligada hozircha o'yinchilar yo'q. Birinchisi bo'ling!"}</p>
         </div>
       ) : (
@@ -145,7 +149,9 @@ function LeaderboardInner() {
                 {/* Rank */}
                 <div className="w-10 text-center shrink-0">
                   {rankStyle ? (
-                    <span className="text-2xl">{rankStyle.icon}</span>
+                    <span className={cn('relative inline-flex items-center justify-center', rankStyle.text)}>
+                      <Medal size={26} aria-label={`${entry.rank}-o\'rin`} />
+                    </span>
                   ) : (
                     <span className={cn('text-lg font-bold tabular-nums', isMe ? 'text-primary' : 'text-text-muted')}>
                       #{entry.rank}
@@ -173,7 +179,7 @@ function LeaderboardInner() {
                     {entry.isPremium && <PremiumMark size={14} />}
                   </div>
                   <p className={cn('text-xs', leagueColor(entry.league))}>
-                    {leagueIcon(entry.league)}{' '}
+                    <LeagueIcon league={entry.league} size={12} />{' '}
                     {{
                       BRONZE: 'Bronza ligasi',
                       SILVER: 'Kumush ligasi',
@@ -193,7 +199,7 @@ function LeaderboardInner() {
                     <Zap size={12} className="text-primary" /> {entry.weeklyXp}
                   </span>
                   <span className="flex items-center gap-1 font-bold text-accent">
-                    🪙 {entry.weeklyCoins}
+                    <Coins size={14} /> {entry.weeklyCoins}
                   </span>
                 </div>
               </motion.div>

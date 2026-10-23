@@ -1,9 +1,9 @@
 'use client';
 
-import { useCallback, useState } from 'react';
-import { useRouter } from 'next/navigation';
+import { Suspense, useCallback, useEffect, useRef, useState } from 'react';
+import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
-import { ChevronLeft, Home, RotateCcw, Trophy, Zap } from 'lucide-react';
+import { ChevronLeft, Home, RotateCcw, Trophy, Zap, Blocks, Star } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { GameSetup } from '@/components/games/GameSetup';
 import { BlockBlastGame, type BlockStats } from '@/components/games/BlockBlastGame';
@@ -11,15 +11,26 @@ import { useGameSession } from '@/hooks/useGameSession';
 import { useGameSubmit } from '@/hooks/useGameSubmit';
 import { useAuth } from '@/context/AuthContext';
 import { cn } from '@/lib/utils';
+import { useGameReturn } from '@/lib/gameReturn';
+import { usePremiumGate } from '@/components/premium/PremiumSheet';
 import type { GameAnswer, GameType } from '@/lib/types';
 
 type Step = 'setup' | 'play' | 'results';
 
 export default function BlocksGamePage() {
+  return <Suspense fallback={null}><BlocksGameContent /></Suspense>;
+}
+
+function BlocksGameContent() {
   const GAME_TYPE: GameType = 'BLOCKS';
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const topicId = searchParams.get('topicId') || undefined;
+  const back = useGameReturn();
   const { user } = useAuth();
   const { session, isLoading: sessionLoading, error: sessionError, quotaExceeded, fetchSession, reset: resetSession } = useGameSession();
+  // Blok jumboq is Premium: free learners see it behind the paywall.
+  usePremiumGate('games');
   const { result, error: submitError, submit, reset: resetSubmit } = useGameSubmit();
   const [step, setStep] = useState<Step>('setup');
   const [stats, setStats] = useState<BlockStats | null>(null);
@@ -30,6 +41,14 @@ export default function BlocksGamePage() {
     const s = await fetchSession({ ...opts, limit: Math.min(opts.limit ?? 20, 30) });
     if (s) setStep('play');
   }, [fetchSession]);
+
+  // Opened from a topic, the topic is already chosen: start straight away, as the app does.
+  const autoStarted = useRef(false);
+  useEffect(() => {
+    if (!topicId || autoStarted.current) return;
+    autoStarted.current = true;
+    void handleStart({ gameType: GAME_TYPE, topicId, limit: 20, dueOnly: false });
+  }, [GAME_TYPE, handleStart, topicId]);
 
   const handleComplete = useCallback(async (answers: GameAnswer[], blockStats: BlockStats) => {
     setStats(blockStats);
@@ -43,13 +62,14 @@ export default function BlocksGamePage() {
     resetSession(); resetSubmit();
     setStats(null);
     setStep('setup');
-  }, [resetSession, resetSubmit]);
+    if (topicId) void handleStart({ gameType: GAME_TYPE, topicId, limit: 20, dueOnly: false });
+  }, [GAME_TYPE, handleStart, resetSession, resetSubmit, topicId]);
 
   return (
-    <div className="page-container py-10">
-      <Link href="/games" className="inline-flex items-center gap-1.5 text-sm text-text-muted
+    <div data-game-active={step === 'play' ? 'true' : undefined} className="page-container py-10">
+      <Link href={back.href} className="inline-flex items-center gap-1.5 text-sm text-text-muted
                                      hover:text-primary transition-colors mb-6">
-        <ChevronLeft size={14} /> O&rsquo;yinlarga qaytish
+        <ChevronLeft size={14} /> {back.label}
       </Link>
 
       {submitError && (
@@ -58,17 +78,21 @@ export default function BlocksGamePage() {
         </div>
       )}
 
-      {step === 'setup' ? (
-        <GameSetup gameType={GAME_TYPE} isLoading={sessionLoading} error={sessionError} quotaExceeded={quotaExceeded} onStart={handleStart} />
+      {step === 'setup' && topicId && !sessionError && !quotaExceeded ? (
+        <div className="flex items-center justify-center py-24 gap-3">
+          <div className="w-6 h-6 border-2 border-primary border-t-transparent rounded-full animate-spin" />
+          <span className="text-text-muted">O‘yin tayyorlanmoqda…</span>
+        </div>
+      ) : step === 'setup' ? (
+        <GameSetup gameType={GAME_TYPE} isLoading={sessionLoading} error={sessionError} quotaExceeded={quotaExceeded} defaultTopicId={topicId} onStart={handleStart} />
       ) : step === 'play' && session ? (
         <BlockBlastGame session={session} userId={user?.id} onComplete={handleComplete} />
       ) : step === 'results' && stats ? (
         <BlockResults
           stats={stats}
           xpEarned={result?.xpEarned ?? null}
-          coinsEarned={result?.coinsEarned ?? null}
           onPlayAgain={handlePlayAgain}
-          onGoHome={() => router.push('/games')}
+          onGoHome={() => router.push(back.href)}
         />
       ) : null}
     </div>
@@ -76,11 +100,10 @@ export default function BlocksGamePage() {
 }
 
 function BlockResults({
-  stats, xpEarned, coinsEarned, onPlayAgain, onGoHome,
+  stats, xpEarned, onPlayAgain, onGoHome,
 }: {
   stats: BlockStats;
   xpEarned: number | null;
-  coinsEarned: number | null;
   onPlayAgain: () => void;
   onGoHome: () => void;
 }) {
@@ -93,7 +116,9 @@ function BlockResults({
           transition={{ type: 'spring', stiffness: 220, damping: 16 }}
           className="text-6xl mb-3"
         >
-          {stats.isNewHighScore ? '🏆' : '🧱'}
+          {stats.isNewHighScore
+            ? <Trophy size={60} className="mx-auto text-accent" />
+            : <Blocks size={60} className="mx-auto text-primary" />}
         </motion.div>
         <h2 className="text-3xl font-extrabold text-text-primary">
           {stats.isNewHighScore ? 'Yangi rekord!' : "O'yin tugadi"}
@@ -111,7 +136,7 @@ function BlockResults({
         <p className="text-5xl font-black text-accent tabular-nums leading-none">{stats.score}</p>
         {stats.isNewHighScore && stats.prevHighScore > 0 && (
           <p className="text-xs text-accent font-bold mt-2">
-            ⭐ Avvalgi rekord: {stats.prevHighScore}
+            <Star size={12} className="inline-block align-[-0.125em] fill-current" /> Avvalgi rekord: {stats.prevHighScore}
           </p>
         )}
       </div>
@@ -140,9 +165,6 @@ function BlockResults({
         <div className="card-glass p-4 mb-5 flex items-center justify-center gap-6 text-sm">
           <span className="flex items-center gap-1.5 font-bold text-accent">
             <Zap size={15} /> +{xpEarned} XP
-          </span>
-          <span className="flex items-center gap-1.5 font-bold text-text-secondary">
-            🪙 +{coinsEarned}
           </span>
           <span className="text-xs text-text-muted">hisobingizga</span>
         </div>

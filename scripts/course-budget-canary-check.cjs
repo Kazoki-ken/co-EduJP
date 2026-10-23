@@ -1,0 +1,11 @@
+/** Authenticated owner check on our restored-DB canary, never a live login. */
+const fs=require('node:fs'),path=require('node:path');const {connect}=require('./lib/ssh');
+(async()=>{
+ const proof=JSON.parse(fs.readFileSync(path.resolve(__dirname,'../artifacts/course-platform/production/release.json')));if(proof.state!=='READY')throw new Error('Ready canary required');
+ const remote=String.raw`
+const fs=require('fs'),stage=__STAGE_JSON__,old='/var/www/vocabjp/apps/backend';const env=require(require.resolve('dotenv',{paths:[old]})).parse(fs.readFileSync(stage+'/apps/backend/.env'));
+const u=new URL(env.DATABASE_URL);if(!u.pathname.startsWith('/course_restore_')||env.PORT!=='7506')throw new Error('Restored canary only');Object.assign(process.env,env);
+(async()=>{const db=require(stage+'/apps/backend/dist/lib/prisma').default;try{const owner=await db.user.findFirstOrThrow({where:{username:'kazokiADMIN',role:'ADMIN'},select:{id:true,username:true,email:true,role:true}});const token=await require(stage+'/apps/backend/dist/services/single-session.service').issueSingleSession(owner);const r=await fetch('http://127.0.0.1:7506/api/courses/staff/billing',{headers:{Authorization:'Bearer '+token.accessToken}});const data=await r.json();process.stdout.write(JSON.stringify({checkedAt:new Date().toISOString(),passed:r.status===200&&data.status==='READY'&&data.source==='BUNNY_ACCOUNT'&&!data.stale,httpStatus:r.status,source:data.source,status:data.status,chargesUSD:data.chargesUSD,stale:data.stale,scope:'Restored-DB owner HTTP only. No production login or session change.'}));}finally{await db.$disconnect();}})().catch(()=>{process.stdout.write(JSON.stringify({passed:false,message:'Canary budget check failed; raw output suppressed.'}));process.exitCode=1;});
+`.replace('__STAGE_JSON__',()=>JSON.stringify(proof.stage));
+ const ssh=await connect();try{const r=await ssh.execCommand('node',{stdin:remote});if(!r.stdout.startsWith('{'))throw new Error('Canary report unavailable');const report=JSON.parse(r.stdout);fs.writeFileSync(path.resolve(__dirname,'../artifacts/course-platform/production/budget-canary.json'),JSON.stringify(report,null,2));console.log(JSON.stringify(report,null,2));if(!report.passed)process.exitCode=1;}finally{ssh.dispose();}
+})().catch(error=>{console.error(error.message);process.exitCode=1;});

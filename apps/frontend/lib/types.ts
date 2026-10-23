@@ -19,6 +19,8 @@ export interface Entitlements {
   premiumUntil: string | null;
   isPremium: boolean;
   limits: TierLimits;
+  /** Profile-pinned browser offset used for the daily quota rollover. */
+  quotaTimezoneOffset: number;
   usage: {
     gamesToday: number;
     aiMessagesToday: number;
@@ -83,6 +85,7 @@ export interface Book {
   createdAt: string;
   /** null for official content; a user id for learner-created books. */
   authorId?: string | null;
+  author?: { id: string; username: string } | null;
   isPublic?: boolean;
   isSaved?: boolean;
   _count: {
@@ -98,6 +101,7 @@ export interface Topic {
   book?: { id: string; title: string } | null;
   /** null for official content; a user id for learner-created topics. */
   authorId?: string | null;
+  author?: { id: string; username: string } | null;
   isPublic?: boolean;
   isSaved?: boolean;
   _count: {
@@ -119,6 +123,7 @@ export interface LibraryBook {
 export interface LibraryTopic {
   id: string;
   name: string;
+  description?: string | null;
   bookId: string | null;
   isPublic: boolean;
   book: { id: string; title: string } | null;
@@ -130,8 +135,11 @@ export interface LibraryWord {
   japaneseWord: string;
   hiragana: string | null;
   meaning: string;
+  imageUrl?: string | null;
   exampleSentence: string | null;
   exampleTranslation: string | null;
+  learningLevel?: number;
+  learningXp?: number;
 }
 
 export interface LibrarySummary {
@@ -217,6 +225,8 @@ export interface Word {
   hiragana: string;
   meaning: string;
   isSaved: boolean;
+  /** Card illustration (/api/word-media/<id>.webp); null for most words. */
+  imageUrl?: string | null;
   /** Absent on a `compact` listing, which sends only the four fields above. */
   exampleSentence?: string | null;
   exampleTranslation?: string | null;
@@ -258,7 +268,7 @@ export interface WordProgress {
 
 // ─── Game Types ──────────────────────────────────────────────────────────────
 
-export type GameType = 'TEST' | 'MATCH' | 'WRITE' | 'SHOOTER' | 'BLOCKS' | 'MIXED';
+export type GameType = 'FLASHCARD' | 'TEST' | 'MATCH' | 'WRITE' | 'SHOOTER' | 'BLOCKS' | 'MIXED';
 
 /** One round of a MIXED run. The server deals these; the client only renders. */
 export type MixedRoundKind = 'TEST' | 'MATCH' | 'WRITE';
@@ -285,11 +295,13 @@ export interface GameSession {
   gameType: GameType;
   expiresAt: string;
   words: SessionWord[];
+  reviewOnly?: boolean;
   /** Present only for MIXED — the server's fixed 20-round plan. */
   rounds?: MixedRound[];
 }
 
 export interface GameAnswer {
+  roundIndex?: number;
   wordId: string;
   answer: string;
   timeMs: number;
@@ -313,9 +325,9 @@ export interface EarnedBadge {
 export interface GameResult {
   sessionId: string;
   gameType: string;
-  /** Words the server put in the session — the denominator for `accuracy`. */
+  /** MIXED: TEST/WRITE rounds. Other modes: session words. */
   totalQuestions: number;
-  /** Words the player actually attempted (may be lower if they ran out of lives). */
+  /** Attempted scored rounds in MIXED; attempted words in other modes. */
   answeredCount?: number;
   totalCorrect: number;
   accuracy: number;

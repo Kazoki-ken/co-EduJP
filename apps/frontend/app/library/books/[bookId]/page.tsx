@@ -19,7 +19,6 @@ import {
   X,
 } from 'lucide-react';
 import api, { errorMessage, isQuotaError } from '@/lib/api';
-import { cn } from '@/lib/utils';
 import { useAuth } from '@/context/AuthContext';
 import { UpgradeNotice } from '@/components/premium/UpgradeNotice';
 import { VisibilityBadge, VisibilityToggle } from '@/components/library/Visibility';
@@ -171,15 +170,17 @@ export default function LibraryBookPage() {
 
       {/* ── Topics inside this book ─────────────────────────────────── */}
       <section className="mt-10">
-        <div className="flex items-center justify-between gap-4 border-b border-border/60 pb-3 mb-5">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-border/60 pb-3 mb-5">
           <h2 className="text-lg font-bold text-text-primary">Kitob ichidagi mavzular</h2>
-          <button
-            onClick={() => setAdding((v) => !v)}
-            className="btn-ghost flex items-center gap-2 text-sm py-2"
-          >
-            {adding ? <X size={14} /> : <FolderPlus size={14} />}
-            {adding ? 'Yopish' : 'Mavzu qo’shish'}
-          </button>
+          <div className="flex flex-wrap items-center gap-2">
+            <button onClick={() => setAdding((v) => !v)} className="btn-ghost flex items-center gap-2 text-sm py-2">
+              {adding ? <X size={14} /> : <FolderPlus size={14} />}
+              {adding ? 'Yopish' : 'Mavjudini ko‘chirish'}
+            </button>
+            <Link href={`/library/topics/new?bookId=${bookId}`} className="btn-primary inline-flex items-center gap-2 text-sm py-2">
+              <Plus size={14} /> Mavzu qo‘shish
+            </Link>
+          </div>
         </div>
 
         {adding && (
@@ -306,7 +307,7 @@ function BookEditForm({
   );
 }
 
-/** Create a topic straight into this book, or move an existing one in. */
+/** Open the full topic editor or move an existing topic into this book. */
 function AddTopicPanel({
   bookId, candidates, onDone, onClose,
 }: {
@@ -315,28 +316,9 @@ function AddTopicPanel({
   onDone: () => void;
   onClose: () => void;
 }) {
-  const [tab, setTab] = useState<'new' | 'existing'>(candidates.length > 0 ? 'existing' : 'new');
-  const [name, setName] = useState('');
-  const [saving, setSaving] = useState(false);
   const [movingId, setMovingId] = useState<string | null>(null);
   const [err, setErr] = useState<string | null>(null);
   const [quota, setQuota] = useState(false);
-
-  const createTopic = async () => {
-    if (!name.trim() || saving) return;
-    setSaving(true);
-    setErr(null);
-    try {
-      await api.post('/library/topics', { name: name.trim(), bookId, isPublic: false });
-      setName('');
-      onDone();
-    } catch (e: unknown) {
-      setQuota(isQuotaError(e));
-      setErr(errorMessage(e));
-    } finally {
-      setSaving(false);
-    }
-  };
 
   const moveIn = async (topicId: string) => {
     setMovingId(topicId);
@@ -355,12 +337,7 @@ function AddTopicPanel({
   return (
     <div className="card-glass p-5 mb-5">
       <div className="flex items-center gap-2 mb-4">
-        <TabButton active={tab === 'existing'} onClick={() => setTab('existing')}>
-          Mavjud mavzudan ({candidates.length})
-        </TabButton>
-        <TabButton active={tab === 'new'} onClick={() => setTab('new')}>
-          Yangi yaratish
-        </TabButton>
+        <h3 className="text-sm font-bold text-text-primary">Mavjud mavzudan tanlang ({candidates.length})</h3>
         <button onClick={onClose} className="ml-auto text-text-muted hover:text-text-primary">
           <X size={16} />
         </button>
@@ -370,28 +347,9 @@ function AddTopicPanel({
         ? <div className="mb-3"><UpgradeNotice message={err} /></div>
         : <p className="text-danger text-sm mb-3">{err}</p>)}
 
-      {tab === 'new' ? (
-        <div className="flex flex-col sm:flex-row gap-2">
-          <input
-            autoFocus
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            onKeyDown={(e) => e.key === 'Enter' && createTopic()}
-            placeholder="Mavzu nomi (masalan: Mevalar)"
-            className="input-field flex-1"
-          />
-          <button
-            onClick={createTopic}
-            disabled={!name.trim() || saving}
-            className="btn-primary text-sm disabled:opacity-50 flex items-center gap-2 justify-center"
-          >
-            {saving ? <Loader2 size={14} className="animate-spin" /> : <Plus size={14} />}
-            Yaratish
-          </button>
-        </div>
-      ) : candidates.length === 0 ? (
+      {candidates.length === 0 ? (
         <p className="text-sm text-text-muted py-2">
-          {"Ko'chirish uchun boshqa mavzuyingiz yo'q. «Yangi yaratish» bo'limidan foydalaning."}
+          Boshqa mavzu yo‘q. Yangi mavzu yaratish uchun yuqoridagi “Mavzu qo‘shish” tugmasini bosing.
         </p>
       ) : (
         <div className="space-y-2 max-h-72 overflow-y-auto">
@@ -424,28 +382,6 @@ function AddTopicPanel({
         </div>
       )}
     </div>
-  );
-}
-
-function TabButton({
-  active, onClick, children,
-}: {
-  active: boolean;
-  onClick: () => void;
-  children: React.ReactNode;
-}) {
-  return (
-    <button
-      onClick={onClick}
-      className={cn(
-        'text-xs font-bold px-3 py-1.5 rounded-lg border transition-colors',
-        active
-          ? 'bg-primary/15 text-primary border-primary/30'
-          : 'border-border text-text-muted hover:text-text-primary',
-      )}
-    >
-      {children}
-    </button>
   );
 }
 

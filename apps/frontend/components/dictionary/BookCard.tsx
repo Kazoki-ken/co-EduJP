@@ -6,6 +6,7 @@ import { BookOpen, Bookmark, BookmarkCheck, ChevronRight, Loader2 } from 'lucide
 import { cn } from '@/lib/utils';
 import api from '@/lib/api';
 import type { Book } from '@/lib/types';
+import { usePremiumSheet } from '@/components/premium/PremiumSheet';
 
 /**
  * One palette per card, cycled by index so a shelf of books reads as a shelf
@@ -63,7 +64,7 @@ const PALETTES: Palette[] = [
     text: 'text-amber-600 dark:text-amber-400',
     titleHover: 'group-hover:text-amber-600 dark:group-hover:text-amber-400',
     wash: 'from-amber-500/[0.09] to-transparent',
-    glow: 'hover:shadow-[0_0_26px_rgba(245,158,11,0.22)]',
+    glow: 'hover:shadow-[0_0_26px_rgba(160,181,75,0.22)]',
     border: 'hover:border-amber-500/40',
   },
   {
@@ -72,7 +73,7 @@ const PALETTES: Palette[] = [
     text: 'text-rose-600 dark:text-rose-400',
     titleHover: 'group-hover:text-rose-600 dark:group-hover:text-rose-400',
     wash: 'from-rose-500/[0.09] to-transparent',
-    glow: 'hover:shadow-[0_0_26px_rgba(244,63,94,0.22)]',
+    glow: 'hover:shadow-[0_0_26px_rgba(179,196,111,0.22)]',
     border: 'hover:border-rose-500/40',
   },
   {
@@ -98,6 +99,7 @@ export function BookCard({ book, index, isAuthenticated }: BookCardProps) {
   const [isSaved, setIsSaved] = useState(!!(book as any).isSaved);
   const [isSaving, setIsSaving] = useState(false);
 
+  const { handlePremiumError } = usePremiumSheet();
   const handleSave = useCallback(async (e: React.MouseEvent) => {
     e.preventDefault();  // prevent Link navigation
     e.stopPropagation();
@@ -107,12 +109,13 @@ export function BookCard({ book, index, isAuthenticated }: BookCardProps) {
     try {
       const { data } = await api.post<{ saved: boolean }>(`/books/${book.id}/save`);
       setIsSaved(data.saved);
-    } catch {
+    } catch (error) {
       setIsSaved(prev => !prev); // revert
+      handlePremiumError(error, 'library');
     } finally {
       setIsSaving(false);
     }
-  }, [isSaving, isAuthenticated, book.id]);
+  }, [isSaving, isAuthenticated, book.id, handlePremiumError]);
 
   return (
     <Link

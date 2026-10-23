@@ -86,7 +86,7 @@ function PremiumState({ e, className }: { e: Entitlements; className?: string })
         <Perk icon={Gamepad2} label="Cheksiz o'yin" />
         <Perk icon={MessageCircle} label={`Kuniga ${e.limits.dailyAiMessages ?? '∞'} AI xabar`} />
         <Perk icon={BookMarked} label="Cheksiz so'z" />
-        <Perk icon={Volume2} label="Cheksiz talaffuz" />
+        <Perk icon={Volume2} label="Cheksiz AI ovozli javob" />
       </div>
 
       {expiringSoon && (
@@ -127,6 +127,12 @@ function FreeState({ e, className }: { e: Entitlements; className?: string }) {
       label: 'Bugungi AI xabarlar',
       used: e.usage.aiMessagesToday,
       limit: e.limits.dailyAiMessages,
+    },
+    {
+      icon: Volume2,
+      label: 'Bugungi AI ovozli javoblar',
+      used: e.usage.ttsToday,
+      limit: e.limits.dailyTts,
     },
     {
       icon: BookMarked,

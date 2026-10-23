@@ -1,7 +1,7 @@
 import crypto from 'crypto';
 import prisma from '../lib/prisma';
 import { createError } from '../middleware/error.middleware';
-import { grantPremium } from './entitlement.service';
+import { grantPremiumInTransaction } from './entitlement.service';
 
 /**
  * Buying premium through the Telegram bot.
@@ -181,65 +181,92 @@ export const getRequest = async (id: string) =>
  *
  * Guarded against double approval: two admins tapping the button at the same
  * time, or Telegram delivering the same callback twice, must not stack two
- * grants onto one payment. The status check is what makes the operation
- * idempotent, so `alreadyDone` is a normal outcome rather than an error.
+ * grants onto one payment. A conditional status update and one database
+ * transaction make `alreadyDone` a normal outcome rather than an error.
  */
-export const approvePayment = async (id: string, reviewerId: string | null) => {
-  const request = await prisma.paymentRequest.findUnique({ where: { id } });
-  if (!request) throw createError("To'lov so'rovi topilmadi", 404);
+export const approvePayment = async (id: string, reviewerId: string | null) =>
+  prisma.$transaction(async (tx) => {
+    // This conditional write is the claim. Under PostgreSQL, a concurrent
+    // approve/reject waits for this row and then sees that it is no longer
+    // SUBMITTED, so exactly one decision can win.
+    const claimed = await tx.paymentRequest.updateMany({
+      where: { id, status: 'SUBMITTED' },
+      data: {
+        status: 'APPROVED',
+        reviewedById: reviewerId,
+        reviewedAt: new Date(),
+      },
+    });
 
-  if (request.status === 'APPROVED') {
-    return { alreadyDone: true as const, request };
-  }
-  if (request.status === 'REJECTED') {
-    throw createError("Bu so'rov allaqachon rad etilgan", 409);
-  }
+    if (claimed.count === 0) {
+      const decided = await tx.paymentRequest.findUnique({ where: { id } });
+      if (!decided) throw createError("To'lov so'rovi topilmadi", 404);
+      if (decided.status === 'APPROVED') {
+        return { alreadyDone: true as const, request: decided };
+      }
+      if (decided.status === 'REJECTED') {
+        throw createError("Bu so'rov allaqachon rad etilgan", 409);
+      }
+      throw createError("Faqat chek yuborilgan to'lovni tasdiqlash mumkin", 409);
+    }
 
-  const { grant } = await grantPremium({
-    userId: request.userId,
-    months: request.months,
-    source: 'TELEGRAM',
-    amount: request.amount,
-    note: `Telegram to'lov — ${PLAN_LABELS[request.plan as PlanId] ?? request.plan}`,
-    grantedById: reviewerId,
+    const request = await tx.paymentRequest.findUnique({ where: { id } });
+    if (!request) throw createError("To'lov so'rovi topilmadi", 404);
+    if (!request.userId) throw createError("Bu to'lov egasining hisobi o'chirilgan", 409);
+
+    const { grant } = await grantPremiumInTransaction(tx, {
+      userId: request.userId,
+      months: request.months,
+      source: 'TELEGRAM',
+      amount: request.amount,
+      externalId: `telegram-payment:${request.id}`,
+      note: `Telegram to'lov — ${PLAN_LABELS[request.plan as PlanId] ?? request.plan}`,
+      grantedById: reviewerId,
+    });
+
+    const updated = await tx.paymentRequest.update({
+      where: { id },
+      data: { grantId: grant.id },
+      include: { user: { select: { id: true, username: true } } },
+    });
+
+    return { alreadyDone: false as const, request: updated, grant };
   });
-
-  const updated = await prisma.paymentRequest.update({
-    where: { id },
-    data: {
-      status: 'APPROVED',
-      reviewedById: reviewerId,
-      reviewedAt: new Date(),
-      grantId: grant.id,
-    },
-    include: { user: { select: { id: true, username: true } } },
-  });
-
-  return { alreadyDone: false as const, request: updated, grant };
-};
 
 export const rejectPayment = async (
   id: string,
   reviewerId: string | null,
   reason?: string,
-) => {
-  const request = await prisma.paymentRequest.findUnique({ where: { id } });
-  if (!request) throw createError("To'lov so'rovi topilmadi", 404);
-  if (request.status === 'APPROVED') {
-    throw createError("Bu so'rov allaqachon tasdiqlangan", 409);
-  }
+) =>
+  prisma.$transaction(async (tx) => {
+    const rejected = await tx.paymentRequest.updateMany({
+      where: { id, status: 'SUBMITTED' },
+      data: {
+        status: 'REJECTED',
+        reviewedById: reviewerId,
+        reviewedAt: new Date(),
+        rejectReason: reason ?? null,
+      },
+    });
 
-  return prisma.paymentRequest.update({
-    where: { id },
-    data: {
-      status: 'REJECTED',
-      reviewedById: reviewerId,
-      reviewedAt: new Date(),
-      rejectReason: reason ?? null,
-    },
-    include: { user: { select: { id: true, username: true } } },
+    if (rejected.count === 0) {
+      const existing = await tx.paymentRequest.findUnique({ where: { id } });
+      if (!existing) throw createError("To'lov so'rovi topilmadi", 404);
+      if (existing.status === 'APPROVED') {
+        throw createError("Bu so'rov allaqachon tasdiqlangan", 409);
+      }
+      if (existing.status !== 'REJECTED') {
+        throw createError("Faqat chek yuborilgan to'lovni rad etish mumkin", 409);
+      }
+    }
+
+    const updated = await tx.paymentRequest.findUnique({
+      where: { id },
+      include: { user: { select: { id: true, username: true } } },
+    });
+    if (!updated) throw createError("To'lov so'rovi topilmadi", 404);
+    return updated;
   });
-};
 
 /** Purchases waiting on an admin, newest first — for the admin panel. */
 export const listPending = async () =>

@@ -11,7 +11,7 @@ import { GameType, League } from '@prisma/client';
 
 // ─── Validation Schemas ───────────────────────────────────────────────────────
 
-const GameTypeEnum = z.enum(['TEST', 'MATCH', 'WRITE', 'SHOOTER', 'BLOCKS', 'MIXED'] as const);
+const GameTypeEnum = z.enum(['FLASHCARD', 'TEST', 'MATCH', 'WRITE', 'SHOOTER', 'BLOCKS', 'MIXED'] as const);
 const LeagueEnum = z.enum(['BRONZE', 'SILVER', 'GOLD', 'PLATINUM', 'DIAMOND'] as const);
 
 const SessionQuerySchema = z.object({
@@ -28,6 +28,7 @@ const SessionQuerySchema = z.object({
 const AnswerSchema = z.object({
   wordId: z.string().cuid('Invalid wordId'),
   answer: z.string().min(0).max(500),
+  roundIndex: z.number().int().min(0).max(199).optional(),
 });
 
 /**
@@ -42,8 +43,8 @@ const SubmitSchema = z.object({
   sessionId: z.string().cuid('Invalid sessionId'),
   answers: z
     .array(AnswerSchema)
-    .min(1, 'At least one answer is required')
-    .max(MAX_ANSWERS, 'Too many answers submitted'),
+    .min(1, 'Kamida bitta javob yuboring.')
+    .max(MAX_ANSWERS, 'Javoblar soni juda ko‘p.'),
 });
 
 // ─── Controllers ──────────────────────────────────────────────────────────────
@@ -70,9 +71,8 @@ export const getGameSession = async (
     ? parseInt(req.headers['x-timezone-offset'] as string, 10)
     : 0;
 
-  // Every game type is open to every signed-in user now. What the free tier
-  // limits is HOW MANY sessions per day, not which modes — enforced inside
-  // generateSession so it cannot be skipped by calling the service elsewhere.
+  // Ordinary sessions spend the daily allowance; dueOnly is the unlimited SRS
+  // review flow. The service enforces both rules for every caller.
   const result = await generateSession({
     userId: req.user!.id,
     gameType: type as GameType,
@@ -90,7 +90,7 @@ export const getGameSession = async (
  * POST /api/games/submit
  *
  * Accepts answers for a previously generated session.
- * Grades answers, updates SRS, awards XP/coins, evaluates badges.
+ * Grades answers, updates SRS, awards arcade XP, evaluates badges.
  * Returns detailed result with per-word SRS updates.
  */
 export const postSubmitSession = async (
@@ -126,7 +126,7 @@ export const getLeaderboardHandler = async (
   );
 
   if (!leagueParsed.success) {
-    res.status(400).json({ error: 'Invalid league value' });
+    res.status(400).json({ error: 'Liga qiymati noto‘g‘ri.' });
     return;
   }
 

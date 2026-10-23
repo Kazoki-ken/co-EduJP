@@ -1,9 +1,12 @@
 import prisma from '../lib/prisma';
 import { createError } from '../middleware/error.middleware';
+import { assertOwnedCardImage as assertOwnedImage, removeUnusedCardImages } from './card-image.service';
 import {
   assertCanAddWord,
   assertCanCreateTopic,
+  assertCanSaveWords,
   assertCanShare,
+  getEntitlements,
 } from './entitlement.service';
 
 /**
@@ -25,6 +28,7 @@ export interface LibraryBookDto {
 
 export interface LibraryTopicDto {
   name: string;
+  description?: string | null;
   bookId?: string | null;
   isPublic?: boolean;
 }
@@ -33,8 +37,14 @@ export interface LibraryWordDto {
   japaneseWord: string;
   hiragana?: string | null;
   meaning: string;
+  imageUrl?: string | null;
   exampleSentence?: string | null;
   exampleTranslation?: string | null;
+}
+
+/** A card as the topic editor sends it; `id` marks one that already exists. */
+export interface LibraryEditorWordDto extends LibraryWordDto {
+  id?: string;
 }
 
 // ─── Ownership helpers ────────────────────────────────────────────────────────
@@ -124,6 +134,7 @@ export const createMyTopic = async (userId: string, dto: LibraryTopicDto) => {
   return prisma.topic.create({
     data: {
       name: dto.name,
+      description: dto.description ?? null,
       bookId: dto.bookId ?? null,
       isPublic: dto.isPublic ?? false,
       authorId: userId,
@@ -132,6 +143,73 @@ export const createMyTopic = async (userId: string, dto: LibraryTopicDto) => {
       _count: { select: { wordTopics: true } },
       book: { select: { id: true, title: true } },
     },
+  });
+};
+
+/** Create the set and its initial cards together, so a failed card never leaves a half-made topic. */
+export const createMyTopicWithWords = async (
+  userId: string,
+  dto: LibraryTopicDto & { words: LibraryWordDto[] },
+) => {
+  if (dto.bookId) await ownedBook(userId, dto.bookId);
+  await assertCanCreateTopic(userId);
+  if (dto.isPublic) await assertCanShare(userId);
+
+  const entitlements = await getEntitlements(userId);
+  const maxWords = entitlements.limits.maxWordsPerTopic;
+  if (maxWords !== null && dto.words.length > maxWords) {
+    throw createError(`Bepul tarifda mavzuga ko‘pi bilan ${maxWords} ta so‘z qo‘shish mumkin.`, 402);
+  }
+  if (!entitlements.isPremium && dto.words.some((word) => word.imageUrl)) {
+    throw createError('Kartaga rasm qo‘shish faqat Premium obunachilar uchun', 402);
+  }
+  dto.words.forEach((word) => assertOwnedImage(userId, word.imageUrl));
+  if (dto.words.length > 0) await assertCanSaveWords(userId, dto.words.length);
+
+  return prisma.$transaction(async (tx) => {
+    const created = await tx.topic.create({
+      data: {
+        name: dto.name,
+        description: dto.description ?? null,
+        bookId: dto.bookId ?? null,
+        isPublic: dto.isPublic ?? false,
+        authorId: userId,
+        wordTopics: {
+          create: dto.words.map((word, index) => ({
+            sortOrder: index + 1,
+            word: {
+              create: {
+                japaneseWord: word.japaneseWord,
+                hiragana: word.hiragana ?? null,
+                meaning: word.meaning,
+                imageUrl: word.imageUrl ?? null,
+                authorId: userId,
+                isUserCreated: true,
+              },
+            },
+          })),
+        },
+      },
+      include: {
+        _count: { select: { wordTopics: true } },
+        wordTopics: { select: { wordId: true } },
+      },
+    });
+
+    const wordIds = created.wordTopics.map((item) => item.wordId);
+    if (wordIds.length > 0) {
+      await tx.savedWord.createMany({
+        data: wordIds.map((wordId) => ({ userId, wordId })),
+        skipDuplicates: true,
+      });
+      await tx.userWordProgress.createMany({
+        data: wordIds.map((wordId) => ({ userId, wordId })),
+        skipDuplicates: true,
+      });
+    }
+
+    const { wordTopics, ...topic } = created;
+    return topic;
   });
 };
 
@@ -148,6 +226,7 @@ export const updateMyTopic = async (
     where: { id: topicId },
     data: {
       ...(dto.name !== undefined && { name: dto.name }),
+      ...(dto.description !== undefined && { description: dto.description }),
       ...(dto.bookId !== undefined && { bookId: dto.bookId }),
       ...(dto.isPublic !== undefined && { isPublic: dto.isPublic }),
     },
@@ -156,6 +235,136 @@ export const updateMyTopic = async (
       book: { select: { id: true, title: true } },
     },
   });
+};
+
+/**
+ * Save the topic editor in one go: the topic's details and its whole card
+ * list. Cards with an id are updated, cards without one are created, cards
+ * missing from the list are removed, and the list order becomes the topic
+ * order — all in one transaction, so a failed card never leaves a half-saved
+ * topic. Pictures no card uses any more are deleted afterwards.
+ */
+export const replaceMyTopicWithWords = async (
+  userId: string,
+  topicId: string,
+  dto: LibraryTopicDto & { words: LibraryEditorWordDto[] },
+) => {
+  const topic = await ownedTopic(userId, topicId);
+  if (dto.bookId) await ownedBook(userId, dto.bookId);
+  // Turning sharing on is the paid step; keeping a topic public that already is, is not.
+  if (dto.isPublic && !topic.isPublic) await assertCanShare(userId);
+
+  const links = await prisma.wordTopic.findMany({
+    where: { topicId },
+    select: {
+      wordId: true,
+      sortOrder: true,
+      word: { select: { japaneseWord: true, hiragana: true, meaning: true, imageUrl: true, authorId: true, isUserCreated: true } },
+    },
+  });
+  const current = new Map(links.map((link) => [link.wordId, link]));
+  // Official words linked into a user topic keep their content; only the link moves.
+  const editable = (wordId: string) => {
+    const word = current.get(wordId)?.word;
+    return !!word && word.isUserCreated && word.authorId === userId;
+  };
+
+  const kept = new Set<string>();
+  for (const word of dto.words) {
+    if (!word.id) continue;
+    if (!current.has(word.id) || kept.has(word.id)) {
+      throw createError('Kartochka topilmadi. Sahifani yangilab, qayta urinib ko‘ring.', 400);
+    }
+    kept.add(word.id);
+  }
+  const added = dto.words.filter((word) => !word.id);
+  const removed = links.map((link) => link.wordId).filter((wordId) => !kept.has(wordId));
+  const usedElsewhere = removed.length === 0 ? new Set<string>() : new Set(
+    (await prisma.wordTopic.findMany({
+      where: { wordId: { in: removed }, topicId: { not: topicId } },
+      select: { wordId: true },
+    })).map((link) => link.wordId),
+  );
+  const deletable = removed.filter((wordId) => editable(wordId) && !usedElsewhere.has(wordId));
+  const newImages = dto.words.filter((word) => word.imageUrl &&
+    (!word.id || (editable(word.id) && current.get(word.id)!.word.imageUrl !== word.imageUrl)));
+
+  const entitlements = await getEntitlements(userId);
+  const maxWords = entitlements.limits.maxWordsPerTopic;
+  if (maxWords !== null && dto.words.length > maxWords) {
+    throw createError(`Bepul tarifda mavzuga ko‘pi bilan ${maxWords} ta so‘z qo‘shish mumkin.`, 402);
+  }
+  if (!entitlements.isPremium && newImages.length > 0) {
+    throw createError('Kartaga rasm qo‘shish faqat Premium obunachilar uchun', 402);
+  }
+  newImages.forEach((word) => assertOwnedImage(userId, word.imageUrl));
+  // Deleted cards free their saved-word slot in the same save.
+  const growth = added.length - deletable.length;
+  if (growth > 0) await assertCanSaveWords(userId, growth);
+
+  const unusedImages: Array<string | null> = removed.map((wordId) => current.get(wordId)!.word.imageUrl);
+  const saved = await prisma.$transaction(async (tx) => {
+    if (removed.length > 0) {
+      await tx.wordTopic.deleteMany({ where: { topicId, wordId: { in: removed } } });
+    }
+    if (deletable.length > 0) {
+      await tx.word.deleteMany({ where: { id: { in: deletable }, authorId: userId, isUserCreated: true } });
+    }
+
+    const createdIds: string[] = [];
+    for (const [index, word] of dto.words.entries()) {
+      const sortOrder = index + 1;
+      const content = {
+        japaneseWord: word.japaneseWord,
+        hiragana: word.hiragana ?? null,
+        meaning: word.meaning,
+        imageUrl: word.imageUrl ?? null,
+      };
+      if (!word.id) {
+        const created = await tx.word.create({
+          data: { ...content, authorId: userId, isUserCreated: true, wordTopics: { create: { topicId, sortOrder } } },
+          select: { id: true },
+        });
+        createdIds.push(created.id);
+        continue;
+      }
+
+      const link = current.get(word.id)!;
+      if (editable(word.id)) {
+        const before = link.word;
+        if (before.japaneseWord !== content.japaneseWord || before.hiragana !== content.hiragana ||
+            before.meaning !== content.meaning || before.imageUrl !== content.imageUrl) {
+          await tx.word.update({ where: { id: word.id }, data: content });
+          if (before.imageUrl !== content.imageUrl) unusedImages.push(before.imageUrl);
+        }
+      }
+      if (link.sortOrder !== sortOrder) {
+        await tx.wordTopic.update({ where: { wordId_topicId: { wordId: word.id, topicId } }, data: { sortOrder } });
+      }
+    }
+
+    if (createdIds.length > 0) {
+      await tx.savedWord.createMany({ data: createdIds.map((wordId) => ({ userId, wordId })), skipDuplicates: true });
+      await tx.userWordProgress.createMany({ data: createdIds.map((wordId) => ({ userId, wordId })), skipDuplicates: true });
+    }
+
+    return tx.topic.update({
+      where: { id: topicId },
+      data: {
+        name: dto.name,
+        ...(dto.description !== undefined && { description: dto.description }),
+        ...(dto.bookId !== undefined && { bookId: dto.bookId }),
+        ...(dto.isPublic !== undefined && { isPublic: dto.isPublic }),
+      },
+      include: {
+        _count: { select: { wordTopics: true } },
+        book: { select: { id: true, title: true } },
+      },
+    });
+  }, { timeout: 20_000 });
+
+  await removeUnusedCardImages(userId, unusedImages);
+  return saved;
 };
 
 export const deleteMyTopic = async (userId: string, topicId: string) => {
@@ -167,7 +376,7 @@ export const deleteMyTopic = async (userId: string, topicId: string) => {
   // linked into a user topic are never touched.
   const links = await prisma.wordTopic.findMany({
     where: { topicId },
-    select: { wordId: true },
+    select: { wordId: true, word: { select: { imageUrl: true } } },
   });
   const wordIds = links.map((l) => l.wordId);
 
@@ -189,6 +398,9 @@ export const deleteMyTopic = async (userId: string, topicId: string) => {
       }
     }
   });
+
+  // Pictures of surviving words are still referenced and stay.
+  await removeUnusedCardImages(userId, links.map((link) => link.word.imageUrl));
 };
 
 // ─── Words ────────────────────────────────────────────────────────────────────
@@ -198,11 +410,28 @@ export const listMyTopicWords = async (userId: string, topicId: string) => {
 
   const links = await prisma.wordTopic.findMany({
     where: { topicId },
-    include: { word: true },
+    include: {
+      word: {
+        include: {
+          userProgress: {
+            where: { userId },
+            select: { level: true, xp: true },
+            take: 1,
+          },
+        },
+      },
+    },
     orderBy: [{ sortOrder: 'asc' }, { word: { createdAt: 'asc' } }],
   });
 
-  return links.map((l) => l.word);
+  return links.map((link) => {
+    const { userProgress, ...word } = link.word;
+    return {
+      ...word,
+      learningLevel: userProgress[0]?.level ?? 1,
+      learningXp: userProgress[0]?.xp ?? 0,
+    };
+  });
 };
 
 export const addWordToMyTopic = async (
@@ -212,24 +441,36 @@ export const addWordToMyTopic = async (
 ) => {
   await ownedTopic(userId, topicId);
   await assertCanAddWord(userId, topicId);
+  if (dto.imageUrl && !(await getEntitlements(userId)).isPremium) {
+    throw createError('Kartaga rasm qo‘shish faqat Premium obunachilar uchun', 402);
+  }
+  assertOwnedImage(userId, dto.imageUrl);
 
   // A hand-added word goes to the end of the topic, not the top.
   const last = await prisma.wordTopic.aggregate({
     where: { topicId },
     _max: { sortOrder: true },
   });
+  await assertCanSaveWords(userId, 1);
 
-  return prisma.word.create({
-    data: {
-      japaneseWord: dto.japaneseWord,
-      hiragana: dto.hiragana ?? null,
-      meaning: dto.meaning,
-      exampleSentence: dto.exampleSentence ?? null,
-      exampleTranslation: dto.exampleTranslation ?? null,
-      authorId: userId,
-      isUserCreated: true,
-      wordTopics: { create: { topicId, sortOrder: (last._max.sortOrder ?? 0) + 1 } },
-    },
+  return prisma.$transaction(async (tx) => {
+    const word = await tx.word.create({
+      data: {
+        japaneseWord: dto.japaneseWord,
+        hiragana: dto.hiragana ?? null,
+        meaning: dto.meaning,
+        imageUrl: dto.imageUrl ?? null,
+        exampleSentence: dto.exampleSentence ?? null,
+        exampleTranslation: dto.exampleTranslation ?? null,
+        authorId: userId,
+        isUserCreated: true,
+        wordTopics: { create: { topicId, sortOrder: (last._max.sortOrder ?? 0) + 1 } },
+      },
+    });
+
+    await tx.savedWord.create({ data: { userId, wordId: word.id } });
+    await tx.userWordProgress.create({ data: { userId, wordId: word.id } });
+    return word;
   });
 };
 
@@ -246,25 +487,34 @@ export const updateMyWord = async (
   wordId: string,
   dto: Partial<LibraryWordDto>,
 ) => {
-  await ownedWord(userId, wordId);
+  const before = await ownedWord(userId, wordId);
+  const imageChanged = dto.imageUrl !== undefined && (dto.imageUrl ?? null) !== before.imageUrl;
+  if (imageChanged && dto.imageUrl && !(await getEntitlements(userId)).isPremium) {
+    throw createError('Kartaga rasm qo‘shish faqat Premium obunachilar uchun', 402);
+  }
+  if (imageChanged) assertOwnedImage(userId, dto.imageUrl);
 
-  return prisma.word.update({
+  const updated = await prisma.word.update({
     where: { id: wordId },
     data: {
       ...(dto.japaneseWord !== undefined && { japaneseWord: dto.japaneseWord }),
       ...(dto.hiragana !== undefined && { hiragana: dto.hiragana }),
       ...(dto.meaning !== undefined && { meaning: dto.meaning }),
+      ...(dto.imageUrl !== undefined && { imageUrl: dto.imageUrl }),
       ...(dto.exampleSentence !== undefined && { exampleSentence: dto.exampleSentence }),
       ...(dto.exampleTranslation !== undefined && {
         exampleTranslation: dto.exampleTranslation,
       }),
     },
   });
+  if (imageChanged) await removeUnusedCardImages(userId, [before.imageUrl]);
+  return updated;
 };
 
 export const deleteMyWord = async (userId: string, wordId: string) => {
-  await ownedWord(userId, wordId);
+  const word = await ownedWord(userId, wordId);
   await prisma.word.delete({ where: { id: wordId } });
+  await removeUnusedCardImages(userId, [word.imageUrl]);
 };
 
 // ─── Summary (for the library landing screen) ────────────────────────────────

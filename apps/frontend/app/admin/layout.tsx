@@ -1,19 +1,22 @@
 import { AdminGuard } from '@/components/admin/AdminGuard';
-import { AdminNav } from '@/components/admin/AdminNav';
+import { AdminWorkspace } from '@/components/admin/AdminWorkspace';
+import './admin.css';
 
 export const metadata = {
-  title: 'Admin Panel — VocabJP',
+  title: 'Boshqaruv markazi',
+  robots: { index: false, follow: false },
 };
 
-export default function AdminLayout({ children }: { children: React.ReactNode }) {
+export default function AdminLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   return (
-    <AdminGuard>
-      <div className="page-container py-8">
-        <div className="flex gap-6 items-start">
-          <AdminNav />
-          <main className="flex-1 min-w-0">{children}</main>
-        </div>
-      </div>
-    </AdminGuard>
+    <div className="admin-workspace">
+      <AdminGuard>
+        <AdminWorkspace>{children}</AdminWorkspace>
+      </AdminGuard>
+    </div>
   );
 }

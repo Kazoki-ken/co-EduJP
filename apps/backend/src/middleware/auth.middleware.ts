@@ -1,6 +1,7 @@
 import { Request, Response, NextFunction } from 'express';
 import jwt from 'jsonwebtoken';
 import prisma from '../lib/prisma';
+import { assertLoginSession, singleSessionEnabled } from '../services/single-session.service';
 
 export interface AuthenticatedRequest extends Request {
   user?: {
@@ -8,6 +9,7 @@ export interface AuthenticatedRequest extends Request {
     email: string | null;
     username: string;
     role: string;
+    sessionId?: string;
   };
 }
 
@@ -22,7 +24,7 @@ export const authenticate = async (
       authHeader?.startsWith('Bearer ') ? authHeader.slice(7) : null;
 
     if (!token) {
-      res.status(401).json({ error: 'Authentication token required' });
+      res.status(401).json({ error: 'Avval tizimga kiring.' });
       return;
     }
 
@@ -31,6 +33,7 @@ export const authenticate = async (
 
     const decoded = jwt.verify(token, secret) as {
       id: string;
+      sid?: string;
       email: string;
       username: string;
       role: string;
@@ -43,19 +46,20 @@ export const authenticate = async (
     });
 
     if (!user) {
-      res.status(401).json({ error: 'User not found' });
+      res.status(401).json({ error: 'Foydalanuvchi topilmadi.' });
       return;
     }
 
-    req.user = user;
+    if (singleSessionEnabled()) await assertLoginSession(user.id, decoded.sid);
+    req.user = { ...user, sessionId: decoded.sid };
     next();
   } catch (err) {
     if (err instanceof jwt.TokenExpiredError) {
-      res.status(401).json({ error: 'Token expired' });
+      res.status(401).json({ error: 'Sessiya muddati tugadi. Qayta kiring.' });
       return;
     }
     if (err instanceof jwt.JsonWebTokenError) {
-      res.status(401).json({ error: 'Invalid token' });
+      res.status(401).json({ error: 'Sessiya yaroqsiz. Qayta kiring.' });
       return;
     }
     next(err);
@@ -82,6 +86,7 @@ export const optionalAuth = async (
       if (secret) {
         const decoded = jwt.verify(token, secret) as {
           id: string;
+          sid?: string;
           email: string;
           username: string;
           role: string;
@@ -93,7 +98,8 @@ export const optionalAuth = async (
         });
 
         if (user) {
-          req.user = user;
+          if (singleSessionEnabled()) await assertLoginSession(user.id, decoded.sid);
+          req.user = { ...user, sessionId: decoded.sid };
         }
       }
     }

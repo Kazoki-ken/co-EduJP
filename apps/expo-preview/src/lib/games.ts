@@ -1,0 +1,51 @@
+export type GameType = 'FLASHCARD' | 'TEST' | 'MATCH' | 'WRITE' | 'SHOOTER' | 'BLOCKS' | 'MIXED';
+
+/** Kosmik is temporarily available only to administrators during testing. */
+export const isGameLocked = (type: string, role?: string): boolean => type === 'SHOOTER' && role !== 'ADMIN';
+/** Arcade games need Premium; the learning games are free (backend game-access.service.ts). */
+export const isPremiumGame = (type: string): boolean => type === 'BLOCKS' || type === 'SHOOTER';
+
+export interface SessionWord {
+  id: string;
+  japaneseWord: string;
+  hiragana: string;
+  meaning: string;
+  exampleSentence?: string | null;
+  exampleTranslation?: string | null;
+}
+
+export interface GameSession {
+  sessionId: string;
+  gameType: GameType;
+  expiresAt: string;
+  words: SessionWord[];
+  reviewOnly?: boolean;
+  rounds?: { index: number; kind: 'TEST' | 'MATCH' | 'WRITE'; wordIds: string[] }[];
+}
+
+export interface GameAnswer { wordId: string; answer: string; timeMs: number; roundIndex?: number }
+
+/** The current API grades odd BLOCKS positions as Japanese answers.
+ * Keep choice-only questions compatible with that existing session contract.
+ */
+export function blocksAnswerPayload(word: SessionWord, wordIndex: number, choice: string, correct: boolean): string {
+  if (!correct) return '';
+  return wordIndex % 2 === 0 ? choice : word.japaneseWord;
+}
+
+export interface ArcadeSummary { score: number; detail: string; maxCombo?: number }
+
+export interface GameResult {
+  coursePassed?: boolean;
+  courseLessonId?: string;
+  answerStats?: { total: number; correct: number; wrong: number; accuracy: number };
+  sessionId: string;
+  gameType: GameType;
+  totalQuestions: number;
+  answeredCount?: number;
+  totalCorrect: number;
+  accuracy: number;
+  xpEarned: number;
+  coinsEarned: number;
+  badgesEarned: { id: string; name: string; icon?: string | null }[];
+}

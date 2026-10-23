@@ -14,6 +14,7 @@ import Link from 'next/link';
 import { ArrowLeft, Check, Globe } from 'lucide-react';
 import { LEVELS, SECTIONS, getSection, type LevelId } from '@/lib/jlpt';
 import { PremiumGateNotice, StartAction } from '@/components/jlpt/StartAction';
+import { nextTest, testsInSection, useJlptLevelTests } from '@/lib/useJlptLevelTests';
 import { cn } from '@/lib/utils';
 
 export default function JlptSectionPage({ params }: { params: { section: string } }) {
@@ -24,6 +25,9 @@ export default function JlptSectionPage({ params }: { params: { section: string 
   const levelParam = searchParams.get('level');
   const level: LevelId = (LEVELS.find((l) => l.id === levelParam)?.id ?? 'N5') as LevelId;
   const stats = section.byLevel[level];
+  const { tests: live, loaded } = useJlptLevelTests(level);
+  const sectionTests = testsInSection(live, section.id);
+  const firstTest = nextTest(sectionTests);
 
   return (
     <div className="page-container py-8 animate-fade-in max-w-3xl">
@@ -77,7 +81,7 @@ export default function JlptSectionPage({ params }: { params: { section: string 
           <div className="grid grid-cols-3 gap-3">
             <Stat value={`${stats.minutes} daq`} label="Vaqt" tile={section.tile} text={section.text} />
             <Stat value={`~${stats.questions}`} label="Savol" tile={section.tile} text={section.text} />
-            <Stat value={String(stats.tests)} label="Test" tile={section.tile} text={section.text} />
+            <Stat value={loaded ? String(sectionTests.length) : '…'} label="Test" tile={section.tile} text={section.text} />
           </div>
 
           {/* ── Format ─────────────────────────────────────────────────── */}
@@ -112,7 +116,10 @@ export default function JlptSectionPage({ params }: { params: { section: string 
 
           <PremiumGateNotice />
 
-          <StartAction label={`${section.title} testini boshlash`} />
+          <StartAction
+            label={`${section.title} testini boshlash`}
+            href={firstTest && `/jlpt/test/${firstTest.id}`}
+          />
 
           {/* ── Level switcher ─────────────────────────────────────────── */}
           <div>
@@ -162,7 +169,7 @@ export default function JlptSectionPage({ params }: { params: { section: string 
             </span>
             <span className="min-w-0">
               <span className="block text-sm font-bold text-text-primary truncate">{s.label}</span>
-              <span className="block text-xs text-text-muted">{s.byLevel[level].tests} ta test</span>
+              <span className="block text-xs text-text-muted">{testsInSection(live, s.id).length} ta test</span>
             </span>
           </Link>
         ))}

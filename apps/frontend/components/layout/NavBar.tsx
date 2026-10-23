@@ -15,11 +15,14 @@ import {
   LogOut,
   Settings,
   Flame,
+  Coins,
 } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
-import { cn, leagueIcon } from '@/lib/utils';
+import { cn } from '@/lib/utils';
 import { useSiteName } from '@/lib/siteConfig';
 import { ThemeToggleButton } from '@/components/layout/ThemeToggle';
+import { BrandMark } from '@/components/ui/BrandMark';
+import { LeagueIcon } from '@/components/ui/LeagueIcon';
 
 // ─── Nav Items ────────────────────────────────────────────────────────────────
 
@@ -61,7 +64,7 @@ export function NavBar() {
 
         {/* ── Logo ─────────────────────────────────────────────────── */}
         <Link href="/" className="flex items-center gap-2 shrink-0 group">
-          <span className="text-2xl select-none">🎌</span>
+          <BrandMark size={28} />
           <span className="font-extrabold text-lg tracking-tight
                            bg-gradient-to-r from-primary to-diamond bg-clip-text text-transparent
                            group-hover:opacity-90 transition-opacity">
@@ -117,7 +120,7 @@ export function NavBar() {
 
               {/* ── Coins Pill ──────────────────────────── */}
               <div className="stat-pill hidden sm:flex">
-                <span className="text-accent">🪙</span>
+                <Coins size={14} className="text-accent" />
                 <span className="text-text-primary font-semibold">
                   {(user.profile?.coins ?? 0).toLocaleString()}
                 </span>
@@ -142,7 +145,7 @@ export function NavBar() {
                       {user.username}
                     </p>
                     <p className="text-xs text-text-muted mt-0.5">
-                      {leagueIcon(user.profile?.league ?? 'BRONZE')}{' '}
+                      <LeagueIcon league={user.profile?.league ?? 'BRONZE'} size={12} />{' '}
                       {{
                         BRONZE: 'Bronza',
                         SILVER: 'Kumush',
@@ -281,7 +284,7 @@ export function NavBar() {
                 <span className="text-text-primary font-semibold">{user.profile?.streak ?? 0}</span>
               </div>
               <div className="stat-pill flex-1 justify-center">
-                <span>🪙</span>
+                <Coins size={14} className="text-accent" />
                 <span className="text-text-primary font-semibold">
                   {(user.profile?.coins ?? 0).toLocaleString()}
                 </span>

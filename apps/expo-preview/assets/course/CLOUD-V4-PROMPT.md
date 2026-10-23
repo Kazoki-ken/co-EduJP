@@ -1,0 +1,8 @@
+# Chapter cloud redesign — 2026-10-08
+
+Mode: built-in image generation, imagegen skill. New asset: study-clouds-v4.png (1080×360 RGBA), exported by resizing only; original generated PNG preserved in Codex generated_images. Existing map backgrounds and lesson landing anchors are preserved. Chapter cards share a 176px-high cloud container with vertical centring, including titles that wrap on small screens. Intermediate clouds sit across the scene join.
+
+## Final prompt
+
+Use case: stylized-concept. Asset type: transparent cloud separator behind a chapter title card in a colorful educational mobile game map. Create ONE wide horizontal cloud bank, aspect ratio 3:1, with a SIMPLE POLISHED CARTOON / HAND-PAINTED GAME style. Large clean rounded puffs, ivory-white tops, soft very pale mint undersides, smooth soft cel shading, matching a rounded isometric storybook game garden. Replace photographic cumulus texture with calm, deliberate illustrated shapes. The silhouette is vertically SYMMETRIC around image center: equal amount of cloud above and below the horizontal middle, so a UI card can sit at EXACT CENTER. Dense broad opaque cloud belt fills the middle 60% of image height from y20% to y80%, running all the way to both left and right edges, NO transparent holes through this central belt. Upper and lower edges use large irregular rounded scallops with just a little soft fading to actual transparent background. Cloud bank must touch left and right borders but not top or bottom. No detached wisps, no thin smoke, no tiny bubbles, no noisy texture, no checkerboard, no blue sky, no landscape, no text, no card, no symbols, no border. Genuine transparent alpha, clean production game asset.
+

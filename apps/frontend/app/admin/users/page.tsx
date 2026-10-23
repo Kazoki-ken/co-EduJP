@@ -2,19 +2,21 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Search, Shield, ShieldOff, Trash2, ChevronDown, AlertCircle, UserCheck, Crown } from 'lucide-react';
+import { Search, Shield, ShieldOff, Trash2, ChevronDown, AlertCircle, UserCheck, Crown, Download, RefreshCw, ArrowUpRight } from 'lucide-react';
 import api, { errorMessage } from '@/lib/api';
 import { useAuth } from '@/context/AuthContext';
-import { cn, leagueIcon, formatDate } from '@/lib/utils';
+import { cn, formatDate } from '@/lib/utils';
 import { Pagination } from '@/components/ui/Pagination';
 import type { PremiumGrant } from '@/lib/types';
+import { LeagueIcon } from '@/components/ui/LeagueIcon';
+import { UserDetails, type CRMUser } from '@/components/admin/UserDetails';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
-interface AdminUser {
+interface AdminUser extends CRMUser {
   id: string;
   username: string;
-  email: string;
+  email: string | null;
   role: 'USER' | 'ADMIN';
   createdAt: string;
   /** Stored tier. A past `premiumUntil` still reads PREMIUM here — the server
@@ -130,7 +132,7 @@ function PremiumDialog({
           </span>
           <div className="min-w-0">
             <h2 className="font-bold text-text-primary">{user.username}</h2>
-            <p className="text-xs text-text-muted truncate">{user.email}</p>
+            <p className="text-xs text-text-muted truncate">{user.email ?? user.phone}</p>
             <p className="text-xs mt-1">
               {isPremiumNow(user) ? (
                 <span className="text-accent font-semibold">
@@ -253,12 +255,12 @@ function ConfirmDialog({
           <p className="text-sm text-text-secondary leading-relaxed">{message}</p>
         </div>
         <div className="flex gap-3">
-          <button onClick={onCancel} className="btn-ghost flex-1 py-2 text-sm">Cancel</button>
+          <button onClick={onCancel} className="btn-ghost flex-1 py-2 text-sm">Qaytish</button>
           <button
             onClick={onConfirm}
             className="flex-1 py-2 rounded-lg text-sm font-semibold bg-danger text-white hover:bg-danger/80 transition-colors"
           >
-            Confirm
+            Tasdiqlash
           </button>
         </div>
       </motion.div>
@@ -268,38 +270,53 @@ function ConfirmDialog({
 
 // ─── Users Page ───────────────────────────────────────────────────────────────
 
-export default function AdminUsersPage() {
+export default function AdminUsersPage({ searchParams }: { searchParams?: { search?: string } }) {
   const { user: me } = useAuth();
   const [users,     setUsers]     = useState<AdminUser[]>([]);
   const [meta,      setMeta]      = useState<UsersResponse['meta'] | null>(null);
   const [loading,   setLoading]   = useState(true);
   const [error,     setError]     = useState<string | null>(null);
   const [page,      setPage]      = useState(1);
-  const [search,    setSearch]    = useState('');
+  const [search,    setSearch]    = useState(searchParams?.search ?? '');
   const [roleFilter, setRoleFilter] = useState<RoleFilter>('');
   const [premiumFor, setPremiumFor] = useState<AdminUser | null>(null);
   const [confirm,   setConfirm]   = useState<{ message: string; onConfirm: () => void } | null>(null);
   const [actionMsg, setActionMsg] = useState<string | null>(null);
-  const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [selected, setSelected] = useState<AdminUser | null>(null);
+  const requestId = useRef(0);
 
-  const fetchUsers = useCallback(async (pg = page) => {
+  useEffect(() => { setSearch(searchParams?.search ?? ''); setPage(1); }, [searchParams?.search]);
+
+  const fetchUsers = useCallback(async (pg = page, signal?: AbortSignal) => {
+    const id = ++requestId.current;
     setLoading(true); setError(null);
     try {
       const { data } = await api.get<UsersResponse>('/admin/users', {
+        signal,
         params: { page: pg, limit: 20, ...(search && { search }), ...(roleFilter && { role: roleFilter }) },
       });
+      if (id !== requestId.current || signal?.aborted) return;
+      if (pg > Math.max(1, data.meta.totalPages)) { setPage(Math.max(1, data.meta.totalPages)); return; }
       setUsers(data.data);
       setMeta(data.meta);
-    } catch { setError('Failed to load users.'); }
-    finally { setLoading(false); }
+    } catch (err) { if (id === requestId.current && !signal?.aborted) setError(errorMessage(err, 'Foydalanuvchilarni yuklab bo‘lmadi.')); }
+    finally { if (id === requestId.current && !signal?.aborted) setLoading(false); }
   }, [page, search, roleFilter]);
 
   useEffect(() => {
-    if (debounceRef.current) clearTimeout(debounceRef.current);
-    debounceRef.current = setTimeout(() => fetchUsers(1), search ? 350 : 0);
-  }, [search, roleFilter]); // eslint-disable-line
+    const controller = new AbortController();
+    setLoading(true);
+    const timer = setTimeout(() => { void fetchUsers(undefined, controller.signal); }, search ? 300 : 0);
+    return () => { clearTimeout(timer); controller.abort(); };
+  }, [fetchUsers, search]);
 
-  useEffect(() => { fetchUsers(); }, [page]); // eslint-disable-line
+  const exportPage = () => {
+    const cell = (value: string) => `"${(/^[=+\-@\t\r\n]/.test(value) ? `'${value}` : value).replace(/"/g, '""')}"`;
+    const rows = [['Ism', 'Email', 'Telefon', 'Rol', 'Tarif', 'Ro‘yxatdan o‘tgan'], ...users.map(u => [u.username, u.email ?? '', u.phone ?? '', u.role, isPremiumNow(u) ? 'Premium' : 'Bepul', u.createdAt])];
+    const url = URL.createObjectURL(new Blob(['\uFEFF' + rows.map(row => row.map(cell).join(',')).join('\r\n')], { type: 'text/csv;charset=utf-8' }));
+    const anchor = document.createElement('a'); anchor.href = url; anchor.download = `foydalanuvchilar-sahifa-${page}.csv`; anchor.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
 
   const toast = (msg: string) => {
     setActionMsg(msg);
@@ -308,30 +325,30 @@ export default function AdminUsersPage() {
 
   const changeRole = (userId: string, newRole: 'USER' | 'ADMIN') => {
     setConfirm({
-      message: `Change this user's role to ${newRole}?`,
+      message: `Foydalanuvchi rolini ${newRole === 'ADMIN' ? 'administrator' : 'o‘quvchi'} qilib o‘zgartirasizmi?`,
       onConfirm: async () => {
         setConfirm(null);
         try {
           await api.put(`/admin/users/${userId}/role`, { role: newRole });
-          toast(`Role updated to ${newRole}`);
+          toast('Foydalanuvchi roli yangilandi.');
           fetchUsers();
-        } catch { toast('Failed to update role.'); }
+        } catch { toast('Rolni yangilab bo‘lmadi.'); }
       },
     });
   };
 
   const deleteUser = (userId: string, username: string) => {
     setConfirm({
-      message: `Permanently delete user "${username}" and all their data? This cannot be undone.`,
+      message: `“${username}” hisobi va barcha ma’lumotlari butunlay o‘chiriladi. Bu amalni qaytarib bo‘lmaydi. Tasdiqlaysizmi?`,
       onConfirm: async () => {
         setConfirm(null);
         try {
           await api.delete(`/admin/users/${userId}`);
-          toast('User deleted.');
+          toast('Foydalanuvchi o‘chirildi.');
           fetchUsers();
         } catch (err: unknown) {
           const msg = (err as { response?: { data?: { error?: string } } })?.response?.data?.error;
-          toast(msg ?? 'Failed to delete user.');
+          toast(msg ?? 'Foydalanuvchini o‘chirib bo‘lmadi.');
         }
       },
     });
@@ -339,36 +356,41 @@ export default function AdminUsersPage() {
 
   return (
     <div className="space-y-6 animate-fade-in">
-      <div>
-        <h1 className="text-2xl font-extrabold text-text-primary mb-1">User Management</h1>
-        <p className="text-text-muted text-sm">Manage roles and accounts for all registered users.</p>
+      <div className="admin-page-heading">
+        <div><span className="admin-section-label">FOYDALANUVCHILAR BAZASI</span><h1 className="mt-2">Foydalanuvchilar</h1>
+        <p>Hisoblar, faollik, Premium va ruxsatlarni boshqaring.</p></div>
+        <div className="flex gap-2"><button onClick={() => fetchUsers()} disabled={loading} className="btn-ghost flex items-center gap-2 text-xs" aria-label="Ro‘yxatni yangilash"><RefreshCw size={14} /></button><button onClick={exportPage} disabled={loading || !!error || !users.length} className="btn-ghost flex items-center gap-2 text-xs"><Download size={14} /> Joriy sahifa CSV</button></div>
       </div>
 
       {/* ── Filters ─────────────────────────────────────────────── */}
-      <div className="flex gap-3">
+      <div className="flex flex-wrap gap-3">
         <div className="relative flex-1">
           <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-text-muted pointer-events-none" />
           <input
             type="text"
             value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search username or email…"
+            onChange={(e) => { setSearch(e.target.value); setPage(1); }}
+            aria-label="Ism yoki email bo‘yicha qidirish"
+            placeholder="Ism, email yoki telefon bo‘yicha qidirish…"
             className="input-field pl-9 text-sm"
           />
         </div>
         <div className="relative">
           <select
             value={roleFilter}
-            onChange={(e) => setRoleFilter(e.target.value as RoleFilter)}
+            onChange={(e) => { setRoleFilter(e.target.value as RoleFilter); setPage(1); }}
+            aria-label="Rol bo‘yicha saralash"
             className="input-field pr-8 appearance-none cursor-pointer text-sm"
           >
-            <option value="">All Roles</option>
-            <option value="USER">USER</option>
-            <option value="ADMIN">ADMIN</option>
+            <option value="">Barcha rollar</option>
+            <option value="USER">O‘quvchilar</option>
+            <option value="ADMIN">Administratorlar</option>
           </select>
           <ChevronDown size={12} className="absolute right-3 top-1/2 -translate-y-1/2 text-text-muted pointer-events-none" />
         </div>
       </div>
+
+      {meta && !loading && !error && <p className="text-xs text-text-muted">{meta.total.toLocaleString('uz-UZ')} ta foydalanuvchi topildi · Tafsilotlar uchun ismni bosing</p>}
 
       {/* ── Toast ───────────────────────────────────────────────── */}
       <AnimatePresence>
@@ -398,15 +420,16 @@ export default function AdminUsersPage() {
               <table className="w-full text-sm">
                 <thead>
                   <tr className="border-b border-border">
-                    <th className="text-left px-4 py-3 text-xs font-semibold text-text-muted uppercase tracking-wider">User</th>
-                    <th className="text-left px-4 py-3 text-xs font-semibold text-text-muted uppercase tracking-wider hidden sm:table-cell">League</th>
-                    <th className="text-left px-4 py-3 text-xs font-semibold text-text-muted uppercase tracking-wider hidden md:table-cell">Joined</th>
-                    <th className="text-left px-4 py-3 text-xs font-semibold text-text-muted uppercase tracking-wider">Role</th>
+                    <th className="text-left px-4 py-3 text-xs font-semibold text-text-muted uppercase tracking-wider">Foydalanuvchi</th>
+                    <th className="text-left px-4 py-3 text-xs font-semibold text-text-muted uppercase tracking-wider hidden sm:table-cell">Liga</th>
+                    <th className="text-left px-4 py-3 text-xs font-semibold text-text-muted uppercase tracking-wider hidden md:table-cell">Qo‘shilgan sana</th>
+                    <th className="text-left px-4 py-3 text-xs font-semibold text-text-muted uppercase tracking-wider">Rol</th>
                     <th className="text-left px-4 py-3 text-xs font-semibold text-text-muted uppercase tracking-wider">Tarif</th>
-                    <th className="text-right px-4 py-3 text-xs font-semibold text-text-muted uppercase tracking-wider">Actions</th>
+                    <th className="text-right px-4 py-3 text-xs font-semibold text-text-muted uppercase tracking-wider">Amallar</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-border/50">
+                  {!users.length && <tr><td colSpan={6} className="px-4 py-14 text-center"><Search size={28} className="mx-auto text-text-muted" /><p className="mt-3 font-semibold">Foydalanuvchi topilmadi</p><p className="mt-1 text-xs text-text-muted">Qidiruv yoki rol filtrini o‘zgartirib ko‘ring.</p><button className="btn-ghost mt-4 text-xs" onClick={() => { setSearch(''); setRoleFilter(''); setPage(1); }}>Filtrlarni tozalash</button></td></tr>}
                   {users.map((u) => (
                     <tr key={u.id} className="hover:bg-surface-2/40 transition-colors">
                       <td className="px-4 py-3">
@@ -416,17 +439,17 @@ export default function AdminUsersPage() {
                             {u.username[0]?.toUpperCase()}
                           </div>
                           <div>
-                            <p className="font-medium text-text-primary">
+                            <button onClick={() => setSelected(u)} className="flex items-center gap-1.5 text-left font-semibold text-text-primary hover:text-primary">
                               {u.username}
-                              {u.id === me?.id && <span className="ml-1.5 text-xs text-primary">(you)</span>}
-                            </p>
-                            <p className="text-xs text-text-muted">{u.email}</p>
+                              {u.id === me?.id && <span className="ml-1.5 text-xs text-primary">(siz)</span>}<ArrowUpRight size={12} />
+                            </button>
+                            <p className="text-xs text-text-muted">{u.email ?? u.phone}</p>
                           </div>
                         </div>
                       </td>
                       <td className="px-4 py-3 hidden sm:table-cell">
                         <span className="text-sm">
-                          {leagueIcon(u.profile?.league ?? 'BRONZE')} {u.profile?.league ?? '—'}
+                          <span className="inline-flex items-center gap-1"><LeagueIcon league={u.profile?.league ?? 'BRONZE'} size={12} /> {u.profile?.league ?? '—'}</span>
                         </span>
                       </td>
                       <td className="px-4 py-3 hidden md:table-cell text-text-muted">
@@ -439,7 +462,7 @@ export default function AdminUsersPage() {
                             ? 'bg-primary/20 text-primary border border-primary/30'
                             : 'bg-surface-2 text-text-muted border border-border',
                         )}>
-                          {u.role}
+                          {u.role === 'ADMIN' ? 'Admin' : 'O‘quvchi'}
                         </span>
                       </td>
                       <td className="px-4 py-3">
@@ -474,7 +497,7 @@ export default function AdminUsersPage() {
                             <>
                               <button
                                 onClick={() => changeRole(u.id, u.role === 'ADMIN' ? 'USER' : 'ADMIN')}
-                                title={u.role === 'ADMIN' ? 'Demote to USER' : 'Promote to ADMIN'}
+                                title={u.role === 'ADMIN' ? 'O‘quvchi qilish' : 'Admin qilish'}
                                 className={cn(
                                   'p-1.5 rounded-lg transition-colors',
                                   u.role === 'ADMIN'
@@ -486,7 +509,7 @@ export default function AdminUsersPage() {
                               </button>
                               <button
                                 onClick={() => deleteUser(u.id, u.username)}
-                                title="Delete user"
+                                title="Foydalanuvchini o‘chirish"
                                 className="p-1.5 rounded-lg text-text-muted hover:text-danger hover:bg-danger/10 transition-colors"
                               >
                                 <Trash2 size={14} />
@@ -515,6 +538,7 @@ export default function AdminUsersPage() {
       )}
 
       {/* ── Confirm Dialog ──────────────────────────────────────── */}
+      {selected && <UserDetails key={selected.id} user={selected} onClose={() => setSelected(null)} onPremium={() => { setPremiumFor(selected); setSelected(null); }} onChanged={enabled => { setUsers(current => current.map(u => u.id === selected.id ? { ...u, profileGifEnabled: enabled } : u)); setSelected(current => current ? { ...current, profileGifEnabled: enabled } : null); }} />}
       <AnimatePresence>
         {confirm && (
           <ConfirmDialog

@@ -1,25 +1,38 @@
-
 import TelegramBot from 'node-telegram-bot-api';
 import prisma from '../lib/prisma';
 import bcrypt from 'bcryptjs';
+import crypto from 'node:crypto';
+import { revokeAllUserTokens } from './auth.service';
+
+/**
+ * The sign-in bot. The app opens it with `?start=<token>`; the learner shares
+ * their phone contact, which proves they own the number. Then:
+ *   - LOGIN session, new number  → pick a password here; the username is chosen
+ *     in the app afterwards, on the same screen Google and Apple sign-ups use.
+ *   - LOGIN session, known number → signed in right away; the shared contact
+ *     already proves the number, so no password is asked.
+ *   - RESET session              → type a new password here.
+ * On success the session turns VERIFIED and the app, which polls it, signs in.
+ */
 
 let bot: TelegramBot | null = null;
 const token = process.env.TELEGRAM_BOT_TOKEN;
 
-// Vaqtinchalik kesh: chat_id -> session_token
+/** chat id → session token waiting for the contact. */
 const pendingAuthCache = new Map<number, string>();
 
 interface RegState {
   token: string;
   phone: string;
-  step: 'WAITING_USERNAME' | 'WAITING_PASSWORD';
-  username?: string;
-  /** For the sweep below — these maps used to grow for the process's lifetime. */
+  step: 'WAITING_PASSWORD' | 'WAITING_NEW_PASSWORD';
+  /** Set for a password reset: whose password is being replaced. */
+  userId?: string;
+  /** For the sweep below. */
   startedAt: number;
 }
 const regCache = new Map<number, RegState>();
 
-/** How long a half-finished registration stays in memory. */
+/** How long a half-finished conversation stays in memory. */
 const REG_TTL_MS = 20 * 60 * 1000;
 
 setInterval(() => {
@@ -32,321 +45,265 @@ setInterval(() => {
   }
 }, 5 * 60 * 1000).unref();
 
-/** Branding, so the bot does not hardcode a name the admin panel can change. */
-const SITE_NAME = process.env.SITE_NAME || 'EduJP';
+const SITE_NAME = process.env.SITE_NAME || 'KitsuGO';
 const SITE_URL = process.env.SITE_URL || 'https://edujp.uz';
+const html = { parse_mode: 'HTML' as const };
+const backToApp = {
+  parse_mode: 'HTML' as const,
+  reply_markup: { inline_keyboard: [[{ text: '⬅️ Ilovaga qaytish', url: SITE_URL }]] },
+};
 
-// Faqat bitta PM2 instanceda botni ishga tushirish (Conflict oldini olish uchun)
+/*
+ * Learners used to confirm the number, read "Raqam tasdiqlandi" and go back
+ * to the app without seeing the next message. So every step is now a single
+ * short message that says which step it is and, until the last one, that the
+ * app is not ready yet.
+ */
+const WAIT = '⚠️ <b>Ilovaga hali qaytmang!</b>';
+
+// Only one PM2 instance may poll Telegram, or the bot gets a 409 conflict.
 const isPrimaryInstance = process.env.NODE_APP_INSTANCE === '0' || !process.env.NODE_APP_INSTANCE;
 
-console.log('--- BOT SERVICE LOADED ---');
-console.log('TOKEN EXISTS:', !!token);
-console.log('NODE_APP_INSTANCE:', process.env.NODE_APP_INSTANCE);
-console.log('IS_PRIMARY:', isPrimaryInstance);
+const digits = (value: string) => value.replace(/\D/g, '');
+
+/** A session token that is still waiting, or null after telling the user why not. */
+async function pendingSession(chatId: number, sessionToken: string) {
+  const session = await prisma.authSession.findUnique({ where: { token: sessionToken } });
+  if (!session || session.status !== 'PENDING') {
+    await bot!.sendMessage(chatId, '⌛ Havola eskirgan. Ilovada qaytadan boshlang.');
+    return null;
+  }
+  if (new Date() > session.expiresAt) {
+    await prisma.authSession.update({ where: { id: session.id }, data: { status: 'EXPIRED' } });
+    await bot!.sendMessage(chatId, '⌛ Havola vaqti tugagan. Ilovada qaytadan boshlang.');
+    return null;
+  }
+  return session;
+}
+
+/** Ends the conversation without creating or changing anything. */
+async function stop(chatId: number, sessionToken: string, text: string) {
+  await prisma.authSession.update({ where: { token: sessionToken }, data: { status: 'EXPIRED' } }).catch(() => {});
+  pendingAuthCache.delete(chatId);
+  regCache.delete(chatId);
+  await bot!.sendMessage(chatId, text, { ...html, reply_markup: { remove_keyboard: true } });
+}
 
 if (token && isPrimaryInstance) {
   bot = new TelegramBot(token, { polling: true });
+  console.log('Telegram bot started on instance', process.env.NODE_APP_INSTANCE || 'single');
 
-  console.log('Telegram Bot is starting on instance', process.env.NODE_APP_INSTANCE || 'single');
-
-  // /start komandasini ushlash (token bilan yoki tokensiz)
+  // 1. /start, with or without a session token
   bot.onText(/^\/start(?: (.+))?/, async (msg, match) => {
     const chatId = msg.chat.id;
-    const sessionToken = match && match[1] ? match[1] : null;
+    const sessionToken = match?.[1] ?? null;
 
-    // A bare `/start` also matches this pattern, so this branch is the only
-    // greeting. The separate `/^\/start$/` handler that used to sit at the
-    // bottom of this file fired *as well*, sending two messages every time.
     if (!sessionToken) {
-      bot?.sendMessage(
+      bot!.sendMessage(
         chatId,
-        `🌸 <b>${SITE_NAME} botiga xush kelibsiz!</b>\n\n` +
-        `Bu bot orqali saytga xavfsiz ro'yxatdan o'tasiz.\n\n` +
-        `Boshlash uchun saytga o'ting va <b>«Boshlash» → «Telefon»</b> tugmasini bosing — ` +
-        `shundan keyin bu yerga qaytasiz.`,
-        {
-          parse_mode: 'HTML',
-          reply_markup: {
-            inline_keyboard: [[{ text: "🌐 Saytga o'tish", url: SITE_URL }]],
-          },
-        },
+        `👋 <b>${SITE_NAME}</b> kirish boti.\n\nIlovada telefon raqamingizni kiriting — keyin shu yerga qaytasiz.`,
+        backToApp,
       );
       return;
     }
 
-    // Sessiyani bazadan tekshirish
-    const session = await prisma.authSession.findUnique({
-      where: { token: sessionToken },
-    });
+    const session = await pendingSession(chatId, sessionToken);
+    if (!session) return;
 
-    if (!session || session.status !== 'PENDING') {
-      bot!.sendMessage(chatId, "❌ Ushbu kirish havolasi eskirgan yoki noto'g'ri. Iltimos saytdan qaytadan urinib ko'ring.");
-      return;
-    }
-
-    if (new Date() > session.expiresAt) {
-      await prisma.authSession.update({ where: { id: session.id }, data: { status: 'EXPIRED' } });
-      bot!.sendMessage(chatId, "⏳ Havola vaqti tugagan. Qaytadan raqam kiritib ko'ring.");
-      return;
-    }
-
-    // Saqlab qo'yamiz va Kontakt so'raymiz
     pendingAuthCache.set(chatId, sessionToken);
-
-    bot!.sendMessage(
-      chatId,
-      `🎌 <b>Xush kelibsiz, Nihongo O'rganuvchi!</b>\n\n` +
-      `Siz <b>${SITE_NAME}</b> tizimiga kirish arafasidasiz.\n` +
-      `Xavfsizlikni ta'minlash maqsadida, iltimos pastdagi <b>📱 Raqamni yuborish</b> tugmasini bosing.\n\n` +
-      `<i>⚠️ Eslatma: Telegramdagi raqamingiz saytda kiritilgan raqam bilan bir xil bo'lishi shart!</i>`,
-      {
-        parse_mode: 'HTML',
-        reply_markup: {
-          keyboard: [
-            [
-              {
-                text: '📱 Raqamni yuborish (Tasdiqlash)',
-                request_contact: true,
-              },
-            ],
-          ],
-          resize_keyboard: true,
-          one_time_keyboard: true,
-        },
-      }
-    );
+    const intro = session.purpose === 'RESET'
+      ? '🔑 <b>Parolni tiklash</b>\n\n<b>1-qadam / 2</b>\n👇 Pastdagi <b>«📱 Raqamni yuborish»</b> tugmasini bosing.'
+      : `👋 <b>${SITE_NAME}</b>\n\n<b>1-qadam / 2</b>\n👇 Pastdagi <b>«📱 Raqamni yuborish»</b> tugmasini bosing.`;
+    bot!.sendMessage(chatId, intro, {
+      ...html,
+      reply_markup: {
+        keyboard: [[{ text: '📱 Raqamni yuborish', request_contact: true }]],
+        resize_keyboard: true,
+        one_time_keyboard: true,
+      },
+    });
   });
 
-  // 2. Foydalanuvchi kontakt jo'natganda
+  // 2. The contact proves the number belongs to this Telegram account
   bot.on('contact', async (msg) => {
     const chatId = msg.chat.id;
     const contact = msg.contact;
-
     if (!contact) return;
 
     const sessionToken = pendingAuthCache.get(chatId);
     if (!sessionToken) {
-      bot!.sendMessage(chatId, "❌ <b>Kechirasiz, tasdiqlash vaqti tugagan yoki xato!</b>\n\nIltimos, saytga qaytib havolani yangilang va qaytadan bosing.", { parse_mode: 'HTML' });
+      bot!.sendMessage(chatId, '⌛ Havola eskirgan. Ilovada qaytadan boshlang.');
       return;
     }
-
-    // Xavfsizlik: Bu kontakt rostdan shu odamnikimi?
     if (contact.user_id !== msg.from?.id) {
-      bot!.sendMessage(chatId, "⛔ <b>Xatolik!</b>\nIltimos, boshqaning emas, faqat o'zingizning raqamingizni yuboring!", { parse_mode: 'HTML' });
+      bot!.sendMessage(chatId, "❌ Faqat o'zingizning raqamingizni yuboring — pastdagi tugma orqali.");
       return;
     }
 
-    const session = await prisma.authSession.findUnique({
-      where: { token: sessionToken },
-    });
+    const session = await pendingSession(chatId, sessionToken);
+    if (!session) return;
 
-    if (!session || session.status !== 'PENDING') return;
-
-    // Raqamlardagi ortiqcha belgilarni tozalab solishtiramiz
-    const cleanContactPhone = contact.phone_number.replace(/\D/g, '');
-    const cleanSessionPhone = session.phone.replace(/\D/g, '');
-
-    if (!cleanContactPhone.includes(cleanSessionPhone) && !cleanSessionPhone.includes(cleanContactPhone)) {
-      bot!.sendMessage(chatId, `🚫 <b>Raqamlar mos kelmadi!</b>\n\nSaytga kiritilgan raqam: <code>${session.phone}</code>\nSizning raqamingiz esa mos emas.`, { parse_mode: 'HTML' });
-      return;
-    }
-
-    // Check if the user already exists in DB
-    const phoneToSearch = cleanContactPhone.startsWith('998') ? `+${cleanContactPhone}` : `+${cleanContactPhone}`;
-    const existingUser = await prisma.user.findUnique({
-      where: { phone: phoneToSearch }
-    });
-
-    if (existingUser) {
-      // User is already registered - fail/expire session and redirect them to login in the app
-      await prisma.authSession.update({
-        where: { token: sessionToken },
-        data: { status: 'EXPIRED' }
-      });
-      pendingAuthCache.delete(chatId);
-      
-      await bot!.sendMessage(chatId, "❌ <b>Siz allaqachon ro'yxatdan o'tgansiz!</b>\n\nIltimos, ilovaga/saytga qaytib kirish uchun parolingizni kiriting.", {
-        parse_mode: 'HTML',
-        reply_markup: { remove_keyboard: true }
-      });
-      return;
-    }
-
-    // One Telegram account cannot hold two site accounts — the column is
-    // unique, so without this check the create below throws a raw P2002 and
-    // the user only sees "Xatolik yuz berdi".
-    const telegramOwner = await prisma.user.findUnique({
-      where: { telegramId: String(msg.from?.id) },
-    });
-
-    if (telegramOwner) {
-      await prisma.authSession.update({
-        where: { token: sessionToken },
-        data: { status: 'EXPIRED' },
-      });
-      pendingAuthCache.delete(chatId);
-
-      await bot!.sendMessage(
+    const contactPhone = digits(contact.phone_number);
+    const sessionPhone = digits(session.phone);
+    if (contactPhone !== sessionPhone) {
+      bot!.sendMessage(
         chatId,
-        `❌ <b>Bu Telegram hisobi allaqachon band!</b>\n\n` +
-        `U <code>${telegramOwner.username}</code> nomli hisobga bog'langan. ` +
-        `Saytga o'sha hisob bilan kiring.`,
-        { parse_mode: 'HTML', reply_markup: { remove_keyboard: true } },
+        `❌ Raqamlar mos kelmadi.\n\nIlovaga kiritilgan raqam: <code>${session.phone}</code>\nTelegram'ingiz shu raqamda bo'lishi kerak.`,
+        html,
       );
       return;
     }
 
-    /**
-     * The web session lives 5 minutes, which is enough to open Telegram but
-     * not enough to also pick a username and a password — people were being
-     * timed out mid-typing and the site stopped polling. The phone is verified
-     * at this point, so extend the window.
-     */
+    const phone = `+${contactPhone}`;
+    const telegramId = String(msg.from?.id);
+    const existingUser = await prisma.user.findUnique({ where: { phone } });
+
+    // ── Password reset ─────────────────────────────────────────────────────
+    if (session.purpose === 'RESET') {
+      if (!existingUser) {
+        await stop(chatId, sessionToken, "❌ Bu raqamga hisob topilmadi. Ilovada ro'yxatdan o'ting.");
+        return;
+      }
+      // The Telegram account that opened the account is the one that may reset it.
+      if (existingUser.telegramId && existingUser.telegramId !== telegramId) {
+        await stop(chatId, sessionToken, "❌ Bu hisob boshqa Telegram akkauntiga bog'langan. Parolni o'sha akkauntdan tiklang.");
+        return;
+      }
+      await prisma.authSession.update({
+        where: { token: sessionToken },
+        data: { expiresAt: new Date(Date.now() + 15 * 60 * 1000) },
+      });
+      regCache.set(chatId, { token: sessionToken, phone, step: 'WAITING_NEW_PASSWORD', userId: existingUser.id, startedAt: Date.now() });
+      await bot!.sendMessage(
+        chatId,
+        `✅ Raqam tasdiqlandi.\n\n${WAIT}\n\n<b>2-qadam / 2</b>\n🔑 <b>Yangi parol</b> yozing 👇\n<i>Kamida 8 ta belgi</i>`,
+        { ...html, reply_markup: { remove_keyboard: true } },
+      );
+      return;
+    }
+
+    // ── Sign in / sign up ──────────────────────────────────────────────────
+    if (existingUser) {
+      // The Telegram account that opened the account is the one that may sign in.
+      if (existingUser.telegramId && existingUser.telegramId !== telegramId) {
+        await stop(chatId, sessionToken, "❌ Bu hisob boshqa Telegram akkauntiga bog'langan. O'sha akkauntdan tasdiqlang.");
+        return;
+      }
+      if (!existingUser.telegramId) {
+        const telegramOwner = await prisma.user.findUnique({ where: { telegramId } });
+        if (telegramOwner && telegramOwner.id !== existingUser.id) {
+          await stop(chatId, sessionToken, `❌ Bu Telegram akkaunti <code>${telegramOwner.username}</code> hisobiga bog'langan.`);
+          return;
+        }
+      }
+      await prisma.$transaction([
+        prisma.user.update({ where: { id: existingUser.id }, data: { telegramId } }),
+        prisma.authSession.update({ where: { token: sessionToken }, data: { status: 'VERIFIED', telegramId, userId: existingUser.id } }),
+      ]);
+      pendingAuthCache.delete(chatId);
+      await bot!.sendMessage(chatId, "✅ <b>Kirish tasdiqlandi!</b>\n\nEndi ilovaga qayting — o'zi kiradi.", { ...html, reply_markup: { remove_keyboard: true } });
+      return;
+    }
+
+    // One Telegram account cannot hold two site accounts (the column is unique).
+    const telegramOwner = await prisma.user.findUnique({ where: { telegramId } });
+    if (telegramOwner) {
+      await stop(chatId, sessionToken, `ℹ️ Bu Telegram akkaunti <code>${telegramOwner.username}</code> hisobiga bog'langan. O'sha hisob bilan kiring.`);
+      return;
+    }
+
+    // Thinking of a password can take longer than the app's 5 minutes.
     await prisma.authSession.update({
       where: { token: sessionToken },
       data: { expiresAt: new Date(Date.now() + 15 * 60 * 1000) },
     });
-
-    // User does not exist, start the registration steps
-    regCache.set(chatId, {
-      token: sessionToken,
-      phone: phoneToSearch,
-      step: 'WAITING_USERNAME',
-      startedAt: Date.now(),
-    });
-
-    await bot!.sendMessage(chatId, "Telefon raqamingiz muvaffaqiyatli tasdiqlandi! ✅", {
-      reply_markup: { remove_keyboard: true }
-    });
-
-    bot!.sendMessage(
+    regCache.set(chatId, { token: sessionToken, phone, step: 'WAITING_PASSWORD', startedAt: Date.now() });
+    await bot!.sendMessage(
       chatId,
-      "🎌 <b>Yangi foydalanuvchi!</b>\n\nRo'yxatdan o'tishni yakunlash uchun o'zingizga <b>foydalanuvchi nomi (username)</b> tanlang:\n\n<i>(Faqat ingliz harflari, raqamlar va tag chiziq, 3-30 ta belgi)</i>",
-      { parse_mode: 'HTML' }
+      `✅ Raqam tasdiqlandi.\n\n${WAIT}\n\n<b>2-qadam / 2</b>\n🔑 <b>Parol</b> o'ylab yozing 👇\n<i>Kamida 8 ta belgi. Uni eslab qoling!</i>`,
+      { ...html, reply_markup: { remove_keyboard: true } },
     );
   });
 
-  // 3. Matnli xabarlar bilan ro'yxatdan o'tish qadamlarini boshqarish
+  // 3. Typed answers: password, new password
   bot.on('message', async (msg) => {
     const chatId = msg.chat.id;
     const text = msg.text?.trim();
-
     if (!text || text.startsWith('/')) return;
 
     const state = regCache.get(chatId);
     if (!state) return;
 
-    if (state.step === 'WAITING_USERNAME') {
-      const usernameRegex = /^[a-zA-Z0-9_]{3,30}$/;
-      if (!usernameRegex.test(text)) {
-        bot!.sendMessage(chatId, "❌ <b>Foydalanuvchi nomi xato!</b>\n\nFoydalanuvchi nomi 3 dan 30 gacha belgidan iborat bo'lishi va faqat lotin harflari, raqamlar va tag chiziqdan (_) tashkil topishi kerak.\n\nIltimos, boshqa nom kiritib ko'ring:", { parse_mode: 'HTML' });
-        return;
-      }
+    if (state.step !== 'WAITING_PASSWORD' && state.step !== 'WAITING_NEW_PASSWORD') return;
 
-      // Check username uniqueness in DB
-      const existingUser = await prisma.user.findUnique({
-        where: { username: text }
-      });
-      if (existingUser) {
-        bot!.sendMessage(chatId, "❌ <b>Bu foydalanuvchi nomi allaqachon band!</b>\n\nIltimos, boshqa foydalanuvchi nomini kiriting:", { parse_mode: 'HTML' });
-        return;
-      }
-
-      state.username = text;
-      state.step = 'WAITING_PASSWORD';
-      regCache.set(chatId, state);
-
-      bot!.sendMessage(chatId, "✅ <b>Foydalanuvchi nomi qabul qilindi!</b>\n\nEndi tizimga kirish uchun <b>parol</b> kiriting (kamida 8 ta belgi bo'lishi shart):", { parse_mode: 'HTML' });
+    if (text.length < 8) {
+      bot!.sendMessage(chatId, '❌ Parol juda qisqa — kamida 8 ta belgi. Qaytadan yozing 👇');
       return;
     }
+    // The password should not stay in the chat history.
+    try { await bot!.deleteMessage(chatId, msg.message_id); } catch { /* older than 48h */ }
 
-    if (state.step === 'WAITING_PASSWORD') {
-      if (text.length < 8) {
-        bot!.sendMessage(chatId, "❌ <b>Parol juda qisqa!</b>\n\nParol kamida 8 ta belgidan iborat bo'lishi kerak. Iltimos, qaytadan kiriting:", { parse_mode: 'HTML' });
-        return;
-      }
-
-      // The password is now sitting in the chat history in plain text. Bots may
-      // delete incoming messages in private chats, so remove it immediately.
-      try {
-        await bot!.deleteMessage(chatId, msg.message_id);
-      } catch {
-        // Older than 48h or deletion disabled — not worth failing signup over.
-      }
-
-      try {
-        // The site stops polling once the session lapses, so creating the
-        // account here would leave the browser stuck on "kutilmoqda" with a
-        // user that silently exists.
-        const session = await prisma.authSession.findUnique({ where: { token: state.token } });
-        if (!session || session.status !== 'PENDING' || new Date() > session.expiresAt) {
-          regCache.delete(chatId);
-          pendingAuthCache.delete(chatId);
-          bot!.sendMessage(
-            chatId,
-            "⏳ <b>Havola vaqti tugagan.</b>\n\nHisob yaratilmadi. Iltimos, saytga qaytib raqamingizni qaytadan kiriting.",
-            { parse_mode: 'HTML', reply_markup: { inline_keyboard: [[{ text: "🌐 Saytga o'tish", url: SITE_URL }]] } },
-          );
-          return;
-        }
-
-        const passwordHash = await bcrypt.hash(text, 12);
-
-        // Create the user
-        const user = await prisma.user.create({
-          data: {
-            username: state.username!,
-            phone: state.phone,
-            telegramId: String(msg.from?.id),
-            passwordHash,
-            profile: {
-              create: {
-                streak: 0,
-                lastLoginDate: new Date(),
-              }
-            }
-          }
-        });
-
-        // Set session status to VERIFIED and link user
-        await prisma.authSession.update({
-          where: { token: state.token },
-          data: {
-            status: 'VERIFIED',
-            telegramId: String(msg.from?.id),
-            userId: user.id
-          }
-        });
-
+    try {
+      // The app stops polling once the session lapses; finishing after that
+      // would leave it waiting for an account that silently exists.
+      const session = await prisma.authSession.findUnique({ where: { token: state.token } });
+      if (!session || session.status !== 'PENDING' || new Date() > session.expiresAt) {
         regCache.delete(chatId);
         pendingAuthCache.delete(chatId);
-
-        bot!.sendMessage(
-          chatId,
-          `🎉 <b>Tabriklaymiz! Ro'yxatdan muvaffaqiyatli o'tdingiz.</b>\n\n` +
-          `Endi <b>${SITE_NAME}</b> saytiga qayting — tizimga avtomatik kirasiz.\n\n` +
-          `<i>Yapon tilini o'rganishda omad!</i> 🌸`,
-          {
-            parse_mode: 'HTML',
-            reply_markup: {
-              inline_keyboard: [
-                [
-                  { text: "🌐 Saytga qaytish", url: SITE_URL }
-                ]
-              ]
-            }
-          }
-        );
-      } catch (err) {
-        console.error('Error in bot registration creation:', err);
-        bot!.sendMessage(chatId, "❌ <b>Xatolik yuz berdi!</b>\n\nRo'yxatdan o'tish jarayonida xatolik yuz berdi. Iltimos, saytdan qaytadan urinib ko'ring.");
-        regCache.delete(chatId);
+        bot!.sendMessage(chatId, '⌛ Havola vaqti tugagan, hech narsa saqlanmadi. Ilovada qaytadan boshlang.', backToApp);
+        return;
       }
-      return;
+
+      const passwordHash = await bcrypt.hash(text, 12);
+      const telegramId = String(msg.from?.id);
+      let userId: string;
+
+      if (state.step === 'WAITING_NEW_PASSWORD') {
+        const user = await prisma.user.update({
+          where: { id: state.userId! },
+          // Link the Telegram account if the number was registered without one.
+          data: { passwordHash, telegramId },
+        });
+        // Every device signed in with the old password is signed out.
+        await revokeAllUserTokens(user.id);
+        userId = user.id;
+      } else {
+        // A placeholder name until the learner picks one in the app; the
+        // pending flag keeps them on the "choose a name" screen until then.
+        const user = await prisma.user.create({
+          data: {
+            username: 'user_' + crypto.randomBytes(10).toString('hex'),
+            googleProfilePending: true,
+            phone: state.phone,
+            telegramId,
+            passwordHash,
+            profile: { create: { streak: 0, lastLoginDate: new Date() } },
+          },
+        });
+        userId = user.id;
+      }
+
+      await prisma.authSession.update({
+        where: { token: state.token },
+        data: { status: 'VERIFIED', telegramId, userId },
+      });
+      regCache.delete(chatId);
+      pendingAuthCache.delete(chatId);
+
+      bot!.sendMessage(
+        chatId,
+        state.step === 'WAITING_NEW_PASSWORD'
+          ? "🎉 <b>Parol yangilandi!</b>\n\nEndi ilovaga qayting — o'zi kiradi."
+          : "🎉 <b>Tayyor! Hisob ochildi.</b>\n\nEndi ilovaga qayting — u yerda o'zingizga nom tanlaysiz.",
+        backToApp,
+      );
+    } catch (err) {
+      console.error('Telegram bot sign-in failed:', err);
+      regCache.delete(chatId);
+      bot!.sendMessage(chatId, '❌ Xatolik yuz berdi. Ilovada qaytadan boshlang.');
     }
   });
-
-} else {
+} else if (!token) {
   console.warn('TELEGRAM_BOT_TOKEN is not set. Auth bot is disabled.');
 }
 

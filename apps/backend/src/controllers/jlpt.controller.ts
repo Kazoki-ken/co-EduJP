@@ -1,4 +1,6 @@
 import { Response } from 'express';
+import { recordStudyDay } from '../services/streak.service';
+import { timezoneOffsetOf } from '../utils/timezone';
 import { z } from 'zod';
 import { JlptLevel } from '@prisma/client';
 import { AuthenticatedRequest } from '../middleware/auth.middleware';
@@ -120,7 +122,20 @@ const answersSchema = z.object({
         chosen: z.number().int().min(1).max(4).nullable(),
       }),
     )
-    .max(200),
+    .max(200)
+    .superRefine((answers, ctx) => {
+      const ids = answers.map((answer) => answer.questionId);
+      if (new Set(ids).size !== ids.length) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          message: 'Bitta savolga bitta javob yuboring',
+        });
+      }
+    }),
+});
+
+const finishSchema = z.object({
+  answers: answersSchema.shape.answers.optional(),
 });
 
 /**
@@ -144,6 +159,9 @@ export const getReviewPaper = async (req: AuthenticatedRequest, res: Response) =
 
 /** POST /api/jlpt/attempts/:id/finish — close and score. */
 export const postFinish = async (req: AuthenticatedRequest, res: Response) => {
-  const attempt = await finishAttempt(req.user!.id, req.params.id);
+  const { answers = [] } = finishSchema.parse(req.body ?? {});
+  const attempt = await finishAttempt(req.user!.id, req.params.id, answers);
+  // A finished JLPT test counts as a study day for the streak.
+  await recordStudyDay(req.user!.id, timezoneOffsetOf(req));
   res.json(attempt);
 };

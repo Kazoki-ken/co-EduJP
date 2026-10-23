@@ -14,18 +14,40 @@
     "exampleSentence": "ナイフでパンを切ります。(ないふでぱんをきります。)",
     "exampleTranslation": "Pichoq bilan nonni kesaman.",
     "additionalExamples": [
-      { "sentence": "はさみで紙を切りました。(はさみでかみをきりました。)", "translation": "Qaychi bilan qog'ozni qirqdim." },
-      { "sentence": "野菜を小さく切ってください。(やさいをちいさくきってください。)", "translation": "Sabzavotni mayda qilib to'g'rang." }
+      {
+        "sentence": "はさみで紙を切りました。(はさみでかみをきりました。)",
+        "translation": "Qaychi bilan qog'ozni qirqdim."
+      },
+      {
+        "sentence": "ナイフでりんごを切りました。(ないふでりんごをきりました。)",
+        "translation": "Pichoq bilan olmani kesdim."
+      }
     ],
-    "synonyms": ["カットする"],
+    "synonyms": [
+      "カットする"
+    ],
     "antonyms": [],
     "nuance": "Bu darsda 「で」 yuklamasining yangi vazifasi kiritiladi — vosita, ya'ni nima bilan qilinishi: 「ナイフで切ります」. Diqqat: 「切る」 ko'rinishi 「-る」 bilan tugasa ham, birinchi guruh fe'li (切ります, 切って).",
     "compounds": [
-      { "word": "切符", "hiragana": "きっぷ", "meaning": "chipta" },
-      { "word": "大切", "hiragana": "たいせつ", "meaning": "muhim, qadrli" }
+      {
+        "word": "切符",
+        "hiragana": "きっぷ",
+        "meaning": "chipta"
+      },
+      {
+        "word": "大切",
+        "hiragana": "たいせつ",
+        "meaning": "muhim, qadrli"
+      }
     ],
     "kanjiInfo": [
-      { "kanji": "切", "meaning": "kesmoq", "kunReading": "ki", "onReading": "setsu, sai", "strokes": 4 }
+      {
+        "kanji": "切",
+        "meaning": "kesmoq",
+        "kunReading": "ki",
+        "onReading": "setsu, sai",
+        "strokes": 4
+      }
     ]
   },
   {
@@ -43,18 +65,42 @@
     "exampleSentence": "友達に手紙を送ります。(ともだちにてがみをおくります。)",
     "exampleTranslation": "Do'stimga xat jo'nataman.",
     "additionalExamples": [
-      { "sentence": "国へ荷物を送りました。(くにへにもつをおくりました。)", "translation": "Vatanimga yuk jo'natdim." },
-      { "sentence": "メールで写真を送ります。(めーるでしゃしんをおくります。)", "translation": "Rasmni pochta orqali yuboraman." }
+      {
+        "sentence": "国へ荷物を送りました。(くにへにもつをおくりました。)",
+        "translation": "Vatanimga yuk jo'natdim."
+      },
+      {
+        "sentence": "メールで写真を送ります。(めーるでしゃしんをおくります。)",
+        "translation": "Rasmni pochta orqali yuboraman."
+      }
     ],
-    "synonyms": ["出します"],
-    "antonyms": ["もらいます"],
+    "synonyms": [
+      "出します"
+    ],
+    "antonyms": [
+      "もらいます"
+    ],
     "nuance": "Kimga — 「に」, qayerga — 「へ」, nima orqali — 「で」. Ikkinchi ma'nosi ham bor: mehmonni kuzatib qo'ymoq (「駅まで送ります」).",
     "compounds": [
-      { "word": "見送り", "hiragana": "みおくり", "meaning": "kuzatib qo'yish" },
-      { "word": "送料", "hiragana": "そうりょう", "meaning": "yetkazib berish haqi" }
+      {
+        "word": "見送り",
+        "hiragana": "みおくり",
+        "meaning": "kuzatib qo'yish"
+      },
+      {
+        "word": "送料",
+        "hiragana": "そうりょう",
+        "meaning": "yetkazib berish haqi"
+      }
     ],
     "kanjiInfo": [
-      { "kanji": "送", "meaning": "jo'natmoq, kuzatmoq", "kunReading": "oku", "onReading": "sou", "strokes": 9 }
+      {
+        "kanji": "送",
+        "meaning": "jo'natmoq, kuzatmoq",
+        "kunReading": "oku",
+        "onReading": "sou",
+        "strokes": 9
+      }
     ]
   },
   {
@@ -72,14 +118,28 @@
     "exampleSentence": "友達に花をあげます。(ともだちにはなをあげます。)",
     "exampleTranslation": "Do'stimga gul beraman.",
     "additionalExamples": [
-      { "sentence": "母にプレゼントをあげました。(ははにぷれぜんとをあげました。)", "translation": "Onamga sovg'a berdim." },
-      { "sentence": "だれにあげますか。(だれにあげますか。)", "translation": "Kimga berasiz?" }
+      {
+        "sentence": "母にプレゼントをあげました。(ははにぷれぜんとをあげました。)",
+        "translation": "Onamga sovg'a berdim."
+      },
+      {
+        "sentence": "だれにあげますか。(だれにあげますか。)",
+        "translation": "Kimga berasiz?"
+      }
     ],
-    "synonyms": ["差し上げます"],
-    "antonyms": ["もらいます"],
-    "nuance": "Muhim cheklov: 「あげます」 faqat MEN yoki men tomonimdan boshqaga berilganda ishlatiladi. Kimdir MENGA bergan bo'lsa 「あげます」 emas, 「くれます」 deyiladi (keyingi darsda). Hurmatli shakli — 「差し上げます」.",
+    "synonyms": [
+      "差し上げます"
+    ],
+    "antonyms": [
+      "もらいます"
+    ],
+    "nuance": "Muhim cheklov: 「あげます」 asosan MEN (yoki o'z doiram) boshqaga bergan paytda ishlatiladi: 「私は友達に花をあげます」. Boshqa kishi MENGA bersa, 「くれます」 ishlatiladi (bu fe'l keyinroq, 24-darsda o'rganiladi); hozircha bunday vaziyatda 「もらいます」 (men olaman) deyiladi: 「友達に花をもらいました」. Hurmatli shakli — 「差し上げます」.",
     "compounds": [
-      { "word": "差し上げます", "hiragana": "さしあげます", "meaning": "bermoq (hurmatli)" }
+      {
+        "word": "差し上げます",
+        "hiragana": "さしあげます",
+        "meaning": "bermoq (hurmatli)"
+      }
     ],
     "kanjiInfo": []
   },
@@ -98,14 +158,28 @@
     "exampleSentence": "友達に花をもらいました。(ともだちにはなをもらいました。)",
     "exampleTranslation": "Do'stimdan gul oldim.",
     "additionalExamples": [
-      { "sentence": "誕生日にプレゼントをもらいました。(たんじょうびにぷれぜんとをもらいました。)", "translation": "Tug'ilgan kunimda sovg'a oldim." },
-      { "sentence": "だれにもらいましたか。(だれにもらいましたか。)", "translation": "Kimdan oldingiz?" }
+      {
+        "sentence": "誕生日にプレゼントをもらいました。(たんじょうびにぷれぜんとをもらいました。)",
+        "translation": "Tug'ilgan kunimda sovg'a oldim."
+      },
+      {
+        "sentence": "だれにもらいましたか。(だれにもらいましたか。)",
+        "translation": "Kimdan oldingiz?"
+      }
     ],
-    "synonyms": ["いただきます"],
-    "antonyms": ["あげます"],
-    "nuance": "Kimdan olingani 「に」 bilan beriladi — o'zbekchadagi \"-dan\" ga aldanmang: 「友達**に**もらいました」. 「から」 ham mumkin, ayniqsa tashkilotdan olinganda. Kamtarona shakli — 「いただきます」.",
+    "synonyms": [
+      "いただきます"
+    ],
+    "antonyms": [
+      "あげます"
+    ],
+    "nuance": "Kimdan olingani 「に」 bilan beriladi — o'zbekchadagi \"-dan\" ga aldanmang: 「友達にもらいました」. 「から」 ham mumkin, ayniqsa tashkilotdan olinganda. Kamtarona shakli — 「いただきます」.",
     "compounds": [
-      { "word": "いただきます", "hiragana": "いただきます", "meaning": "olmoq (kamtarona)" }
+      {
+        "word": "いただきます",
+        "hiragana": "いただきます",
+        "meaning": "olmoq (kamtarona)"
+      }
     ],
     "kanjiInfo": []
   },
@@ -124,17 +198,35 @@
     "exampleSentence": "友達にお金を貸しました。(ともだちにおかねをかしました。)",
     "exampleTranslation": "Do'stimga pul qarz berdim.",
     "additionalExamples": [
-      { "sentence": "傘を貸してください。(かさをかしてください。)", "translation": "Soyaboningizni berib turing." },
-      { "sentence": "辞書を貸しましょうか。(じしょをかしましょうか。)", "translation": "Lug'atimni berib turaymi?" }
+      {
+        "sentence": "田中さんにかさを貸しました。(たなかさんにかさをかしました。)",
+        "translation": "Tanaka-sanga soyabonimni berib turdim."
+      },
+      {
+        "sentence": "辞書を貸しましょうか。(じしょをかしましょうか。)",
+        "translation": "Lug'atimni berib turaymi?"
+      }
     ],
     "synonyms": [],
-    "antonyms": ["借ります"],
-    "nuance": "Bu darsdagi eng chalkash juftlik: 「貸します」 — MEN beraman, 「借ります」 — MEN olaman. Yodlash usuli: 貸す — 「か**し**ます」 va \"shu menda edi\"; 借りる — 「か**り**ます」 va \"menga keldi\".",
+    "antonyms": [
+      "借ります"
+    ],
+    "nuance": "Bu darsdagi eng chalkash juftlik: 「貸します」 — MEN beraman, 「借ります」 — MEN olaman. Yodlash usuli: 貸す — narsa o'zingizdan chiqib, boshqaga ketadi; 借りる — narsa boshqadan sizga keladi.",
     "compounds": [
-      { "word": "貸し出し", "hiragana": "かしだし", "meaning": "ijaraga berish, kitob berish" }
+      {
+        "word": "貸し出し",
+        "hiragana": "かしだし",
+        "meaning": "ijaraga berish, kitob berish"
+      }
     ],
     "kanjiInfo": [
-      { "kanji": "貸", "meaning": "qarzga bermoq", "kunReading": "ka", "onReading": "tai", "strokes": 12 }
+      {
+        "kanji": "貸",
+        "meaning": "qarzga bermoq",
+        "kunReading": "ka",
+        "onReading": "tai",
+        "strokes": 12
+      }
     ]
   },
   {
@@ -152,17 +244,37 @@
     "exampleSentence": "図書館で本を借りました。(としょかんでほんをかりました。)",
     "exampleTranslation": "Kutubxonadan kitob oldim.",
     "additionalExamples": [
-      { "sentence": "銀行にお金を借ります。(ぎんこうにおかねをかります。)", "translation": "Bankdan qarz olaman." },
-      { "sentence": "トイレを借りてもいいですか。(といれをかりてもいいですか。)", "translation": "Hojatxonangizdan foydalansam bo'ladimi?" }
+      {
+        "sentence": "銀行にお金を借ります。(ぎんこうにおかねをかります。)",
+        "translation": "Bankdan qarz olaman."
+      },
+      {
+        "sentence": "友達に辞書を借りました。(ともだちにじしょをかりました。)",
+        "translation": "Do'stimdan lug'at qarzga oldim."
+      }
     ],
-    "synonyms": ["レンタルする"],
-    "antonyms": ["貸します"],
+    "synonyms": [
+      "レンタルする"
+    ],
+    "antonyms": [
+      "貸します"
+    ],
     "nuance": "「貸します」ning ziddi. Diqqat: bu ikkinchi guruh fe'li (借りる → 借ります, 借りて), 「切る」 dan farqli. Kimdan olingani 「に」 yoki 「から」 bilan.",
     "compounds": [
-      { "word": "借り", "hiragana": "かり", "meaning": "qarz, minnatdorchilik" }
+      {
+        "word": "借り",
+        "hiragana": "かり",
+        "meaning": "qarz, minnatdorchilik"
+      }
     ],
     "kanjiInfo": [
-      { "kanji": "借", "meaning": "qarzga olmoq", "kunReading": "ka", "onReading": "shaku", "strokes": 10 }
+      {
+        "kanji": "借",
+        "meaning": "qarzga olmoq",
+        "kunReading": "ka",
+        "onReading": "shaku",
+        "strokes": 10
+      }
     ]
   },
   {
@@ -180,18 +292,40 @@
     "exampleSentence": "先生は日本語を教えます。(せんせいはにほんごをおしえます。)",
     "exampleTranslation": "Ustoz yapon tilidan dars beradi.",
     "additionalExamples": [
-      { "sentence": "電話番号を教えてください。(でんわばんごうをおしえてください。)", "translation": "Telefon raqamingizni ayting." },
-      { "sentence": "友達に漢字を教えました。(ともだちにかんじをおしえました。)", "translation": "Do'stimga iyeroglif o'rgatdim." }
+      {
+        "sentence": "友達に電話番号を教えます。(ともだちにでんわばんごうをおしえます。)",
+        "translation": "Do'stimga telefon raqamini aytaman."
+      },
+      {
+        "sentence": "友達に漢字を教えました。(ともだちにかんじをおしえました。)",
+        "translation": "Do'stimga iyeroglif o'rgatdim."
+      }
     ],
     "synonyms": [],
-    "antonyms": ["習います"],
+    "antonyms": [
+      "習います"
+    ],
     "nuance": "Ikki ma'noli: dars bermoq va shunchaki ma'lumot aytib bermoq (「道を教えてください」 — yo'lni ko'rsating). 1-darsdagi 「教師」 va 3-darsdagi 「教室」 shu ildizdan.",
     "compounds": [
-      { "word": "教室", "hiragana": "きょうしつ", "meaning": "sinfxona" },
-      { "word": "教師", "hiragana": "きょうし", "meaning": "o'qituvchi" }
+      {
+        "word": "教室",
+        "hiragana": "きょうしつ",
+        "meaning": "sinfxona"
+      },
+      {
+        "word": "教師",
+        "hiragana": "きょうし",
+        "meaning": "o'qituvchi"
+      }
     ],
     "kanjiInfo": [
-      { "kanji": "教", "meaning": "o'rgatmoq", "kunReading": "oshi, oso", "onReading": "kyou", "strokes": 11 }
+      {
+        "kanji": "教",
+        "meaning": "o'rgatmoq",
+        "kunReading": "oshi, oso",
+        "onReading": "kyou",
+        "strokes": 11
+      }
     ]
   },
   {
@@ -209,18 +343,42 @@
     "exampleSentence": "先生に日本語を習います。(せんせいににほんごをならいます。)",
     "exampleTranslation": "Ustozdan yapon tilini o'rganaman.",
     "additionalExamples": [
-      { "sentence": "ピアノを習っています。(ぴあのをならっています。)", "translation": "Pianino o'rganyapman." },
-      { "sentence": "だれに習いましたか。(だれにならいましたか。)", "translation": "Kimdan o'rgandingiz?" }
+      {
+        "sentence": "友達にピアノを習います。(ともだちにぴあのをならいます。)",
+        "translation": "Do'stimdan pianino o'rganaman."
+      },
+      {
+        "sentence": "だれに習いましたか。(だれにならいましたか。)",
+        "translation": "Kimdan o'rgandingiz?"
+      }
     ],
-    "synonyms": ["学びます"],
-    "antonyms": ["教えます"],
+    "synonyms": [
+      "学びます"
+    ],
+    "antonyms": [
+      "教えます"
+    ],
     "nuance": "4-darsdagi 「勉強します」 dan farqi: 「習う」 — USTOZDAN o'rganish (kimdan — 「に」), 「勉強する」 — mustaqil o'qish. Shuning uchun 「独学で習う」 deyilmaydi.",
     "compounds": [
-      { "word": "習慣", "hiragana": "しゅうかん", "meaning": "odat, urf" },
-      { "word": "練習", "hiragana": "れんしゅう", "meaning": "mashq" }
+      {
+        "word": "習慣",
+        "hiragana": "しゅうかん",
+        "meaning": "odat, urf"
+      },
+      {
+        "word": "練習",
+        "hiragana": "れんしゅう",
+        "meaning": "mashq"
+      }
     ],
     "kanjiInfo": [
-      { "kanji": "習", "meaning": "o'rganmoq, mashq qilmoq", "kunReading": "nara", "onReading": "shuu", "strokes": 11 }
+      {
+        "kanji": "習",
+        "meaning": "o'rganmoq, mashq qilmoq",
+        "kunReading": "nara",
+        "onReading": "shuu",
+        "strokes": 11
+      }
     ]
   },
   {
@@ -238,14 +396,26 @@
     "exampleSentence": "友達に電話をかけます。(ともだちにでんわをかけます。)",
     "exampleTranslation": "Do'stimga qo'ng'iroq qilaman.",
     "additionalExamples": [
-      { "sentence": "国に電話をかけました。(くににでんわをかけました。)", "translation": "Vatanimga qo'ng'iroq qildim." },
-      { "sentence": "あとで電話をかけます。(あとででんわをかけます。)", "translation": "Keyinroq qo'ng'iroq qilaman." }
+      {
+        "sentence": "国に電話をかけました。(くににでんわをかけました。)",
+        "translation": "Vatanimga qo'ng'iroq qildim."
+      },
+      {
+        "sentence": "あとで電話をかけます。(あとででんわをかけます。)",
+        "translation": "Keyinroq qo'ng'iroq qilaman."
+      }
     ],
-    "synonyms": ["電話します"],
+    "synonyms": [
+      "電話します"
+    ],
     "antonyms": [],
     "nuance": "「かける」 juda ko'p ma'noli fe'l: 電話をかける (qo'ng'iroq), めがねをかける (ko'zoynak taqmoq), 音楽をかける (musiqa qo'ymoq), 時間をかける (vaqt sarflamoq). Bu darsda faqat telefon ma'nosi.",
     "compounds": [
-      { "word": "電話", "hiragana": "でんわ", "meaning": "telefon" }
+      {
+        "word": "電話",
+        "hiragana": "でんわ",
+        "meaning": "telefon"
+      }
     ],
     "kanjiInfo": []
   },
@@ -260,18 +430,40 @@
     "exampleSentence": "手で食べます。(てでたべます。)",
     "exampleTranslation": "Qo'l bilan yeyman.",
     "additionalExamples": [
-      { "sentence": "手を洗ってください。(てをあらってください。)", "translation": "Qo'lingizni yuving." },
-      { "sentence": "手が大きいですね。(てがおおきいですね。)", "translation": "Qo'lingiz katta ekan." }
+      {
+        "sentence": "手を洗います。(てをあらいます。)",
+        "translation": "Qo'limni yuvaman."
+      },
+      {
+        "sentence": "これは父の手です。(これはちちのてです。)",
+        "translation": "Bu otamning qo'li."
+      }
     ],
     "synonyms": [],
-    "antonyms": ["足"],
-    "nuance": "「手」 yaponchada kaftdan yelkagacha bo'lgan qismni bildiradi — o'zbekchadagi \"qo'l\" bilan bir xil. 3-darsdagi 「お手洗い」 va 6-darsdagi 「手紙」 shu belgidan.",
+    "antonyms": [
+      "足"
+    ],
+    "nuance": "Yaponchada 「手」 asosan bilakkacha bo'lgan qismni (kaft va barmoqlar) bildiradi; yelkadan bilakkacha bo'lgan qismi esa 「腕（うで）」 deyiladi. O'zbekchadagi \"qo'l\" esa ikkalasini ham o'z ichiga oladi. 3-darsdagi 「お手洗い」 va 6-darsdagi 「手紙」 shu belgidan.",
     "compounds": [
-      { "word": "手紙", "hiragana": "てがみ", "meaning": "xat" },
-      { "word": "上手", "hiragana": "じょうず", "meaning": "mohir, ustasi" }
+      {
+        "word": "手紙",
+        "hiragana": "てがみ",
+        "meaning": "xat"
+      },
+      {
+        "word": "上手",
+        "hiragana": "じょうず",
+        "meaning": "mohir, ustasi"
+      }
     ],
     "kanjiInfo": [
-      { "kanji": "手", "meaning": "qo'l", "kunReading": "te", "onReading": "shu", "strokes": 4 }
+      {
+        "kanji": "手",
+        "meaning": "qo'l",
+        "kunReading": "te",
+        "onReading": "shu",
+        "strokes": 4
+      }
     ]
   },
   {
@@ -285,14 +477,24 @@
     "exampleSentence": "はしでごはんを食べます。(はしでごはんをたべます。)",
     "exampleTranslation": "Hashi bilan ovqat yeyman.",
     "additionalExamples": [
-      { "sentence": "はしを使えますか。(はしをつかえますか。)", "translation": "Hashidan foydalana olasizmi?" },
-      { "sentence": "はしをください。(はしをください。)", "translation": "Hashi bering." }
+      {
+        "sentence": "はしはどこですか。(はしはどこですか。)",
+        "translation": "Hashi qayerda?"
+      },
+      {
+        "sentence": "はしをください。(はしをください。)",
+        "translation": "Hashi bering."
+      }
     ],
     "synonyms": [],
     "antonyms": [],
     "nuance": "Uchta omonim bor, faqat ohang bilan farqlanadi: 箸（はし①） — ovqat cho'pi, 橋（はし②） — ko'prik, 端（はし⓪） — chekka. Odob: hashini guruchga tik sanchish taqiqlanadi — bu dafn marosimini eslatadi.",
     "compounds": [
-      { "word": "わりばし", "hiragana": "わりばし", "meaning": "bir martalik hashi" }
+      {
+        "word": "わりばし",
+        "hiragana": "わりばし",
+        "meaning": "bir martalik hashi"
+      }
     ],
     "kanjiInfo": []
   },
@@ -307,14 +509,26 @@
     "exampleSentence": "スプーンでスープを飲みます。(すぷーんですーぷをのみます。)",
     "exampleTranslation": "Qoshiq bilan sup ichaman.",
     "additionalExamples": [
-      { "sentence": "スプーンをください。(すぷーんをください。)", "translation": "Qoshiq bering." },
-      { "sentence": "スプーンで食べてもいいです。(すぷーんでたべてもいいです。)", "translation": "Qoshiqda yesangiz ham bo'ladi." }
+      {
+        "sentence": "スプーンをください。(すぷーんをください。)",
+        "translation": "Qoshiq bering."
+      },
+      {
+        "sentence": "スプーンでごはんを食べます。(すぷーんでごはんをたべます。)",
+        "translation": "Qoshiq bilan ovqat yeyman."
+      }
     ],
-    "synonyms": ["さじ"],
+    "synonyms": [
+      "さじ"
+    ],
     "antonyms": [],
     "nuance": "Eski yaponcha nomi 「さじ」 hozir asosan o'lchov ma'nosida qoladi: 「大さじ」 (osh qoshiq), 「小さじ」 (choy qoshiq) — retseptlarda uchraydi.",
     "compounds": [
-      { "word": "大さじ", "hiragana": "おおさじ", "meaning": "osh qoshiq (o'lchov)" }
+      {
+        "word": "大さじ",
+        "hiragana": "おおさじ",
+        "meaning": "osh qoshiq (o'lchov)"
+      }
     ],
     "kanjiInfo": []
   },
@@ -329,14 +543,26 @@
     "exampleSentence": "ナイフでパンを切ります。(ないふでぱんをきります。)",
     "exampleTranslation": "Pichoq bilan nonni kesaman.",
     "additionalExamples": [
-      { "sentence": "ナイフとフォークで食べます。(ないふとふぉーくでたべます。)", "translation": "Pichoq va vilka bilan yeyman." },
-      { "sentence": "このナイフはよく切れます。(このないふはよくきれます。)", "translation": "Bu pichoq yaxshi kesadi." }
+      {
+        "sentence": "ナイフとフォークで食べます。(ないふとふぉーくでたべます。)",
+        "translation": "Pichoq va vilka bilan yeyman."
+      },
+      {
+        "sentence": "このナイフは私のです。(このないふはわたしのです。)",
+        "translation": "Bu pichoq meniki."
+      }
     ],
-    "synonyms": ["包丁"],
+    "synonyms": [
+      "包丁"
+    ],
     "antonyms": [],
     "nuance": "Stol pichog'i — 「ナイフ」, oshxonadagi katta pichoq esa 「包丁（ほうちょう）」 deyiladi; ikkalasi almashtirilmaydi.",
     "compounds": [
-      { "word": "包丁", "hiragana": "ほうちょう", "meaning": "oshxona pichog'i" }
+      {
+        "word": "包丁",
+        "hiragana": "ほうちょう",
+        "meaning": "oshxona pichog'i"
+      }
     ],
     "kanjiInfo": []
   },
@@ -351,8 +577,14 @@
     "exampleSentence": "フォークでサラダを食べます。(ふぉーくでさらだをたべます。)",
     "exampleTranslation": "Vilka bilan salat yeyman.",
     "additionalExamples": [
-      { "sentence": "フォークをください。(ふぉーくをください。)", "translation": "Vilka bering." },
-      { "sentence": "スプーンとフォークがあります。(すぷーんとふぉーくがあります。)", "translation": "Qoshiq va vilka bor." }
+      {
+        "sentence": "フォークをください。(ふぉーくをください。)",
+        "translation": "Vilka bering."
+      },
+      {
+        "sentence": "スプーンとフォークがあります。(すぷーんとふぉーくがあります。)",
+        "translation": "Qoshiq va vilka bor."
+      }
     ],
     "synonyms": [],
     "antonyms": [],
@@ -371,8 +603,14 @@
     "exampleSentence": "はさみで紙を切ります。(はさみでかみをきります。)",
     "exampleTranslation": "Qaychi bilan qog'ozni qirqaman.",
     "additionalExamples": [
-      { "sentence": "はさみを貸してください。(はさみをかしてください。)", "translation": "Qaychingizni berib turing." },
-      { "sentence": "はさみはどこですか。(はさみはどこですか。)", "translation": "Qaychi qayerda?" }
+      {
+        "sentence": "友達にはさみを貸しました。(ともだちにはさみをかしました。)",
+        "translation": "Do'stimga qaychimni berib turdim."
+      },
+      {
+        "sentence": "はさみはどこですか。(はさみはどこですか。)",
+        "translation": "Qaychi qayerda?"
+      }
     ],
     "synonyms": [],
     "antonyms": [],
@@ -391,10 +629,18 @@
     "exampleSentence": "ファクスで書類を送ります。(ふぁくすでしょるいをおくります。)",
     "exampleTranslation": "Hujjatni faks orqali jo'nataman.",
     "additionalExamples": [
-      { "sentence": "ファクスをもらいました。(ふぁくすをもらいました。)", "translation": "Faks oldim." },
-      { "sentence": "ファクス番号を教えてください。(ふぁくすばんごうをおしえてください。)", "translation": "Faks raqamingizni ayting." }
+      {
+        "sentence": "ファクスをもらいました。(ふぁくすをもらいました。)",
+        "translation": "Faks oldim."
+      },
+      {
+        "sentence": "友達にファクス番号を教えました。(ともだちにふぁくすばんごうをおしえました。)",
+        "translation": "Do'stimga faks raqamini aytdim."
+      }
     ],
-    "synonyms": ["ＦＡＸ"],
+    "synonyms": [
+      "ＦＡＸ"
+    ],
     "antonyms": [],
     "nuance": "「ファックス」 shaklida ham yoziladi. Yaponiyada faks boshqa mamlakatlarga qaraganda ancha uzoq saqlanib qoldi — idoralarda hozir ham ishlatiladi.",
     "compounds": [],
@@ -411,10 +657,18 @@
     "exampleSentence": "ワープロでレポートを書きます。(わーぷろでれぽーとをかきます。)",
     "exampleTranslation": "Hisobotni matn protsessorida yozaman.",
     "additionalExamples": [
-      { "sentence": "ワープロを使いますか。(わーぷろをつかいますか。)", "translation": "Matn protsessoridan foydalanasizmi?" },
-      { "sentence": "ワープロで手紙を書きました。(わーぷろでてがみをかきました。)", "translation": "Xatni matn protsessorida yozdim." }
+      {
+        "sentence": "ワープロはどこですか。(わーぷろはどこですか。)",
+        "translation": "Matn protsessori qayerda?"
+      },
+      {
+        "sentence": "ワープロで手紙を書きました。(わーぷろでてがみをかきました。)",
+        "translation": "Xatni matn protsessorida yozdim."
+      }
     ],
-    "synonyms": ["パソコン"],
+    "synonyms": [
+      "パソコン"
+    ],
     "antonyms": [],
     "nuance": "「ワードプロセッサー」 dan qisqargan. 1980–90-yillarda keng tarqalgan alohida qurilma edi; hozir kompyuter bilan almashtirilgan, shuning uchun so'z ham eskirgan.",
     "compounds": [],
@@ -431,14 +685,26 @@
     "exampleSentence": "パソコンでレポートを書きます。(ぱそこんでれぽーとをかきます。)",
     "exampleTranslation": "Hisobotni kompyuterda yozaman.",
     "additionalExamples": [
-      { "sentence": "新しいパソコンを買いました。(あたらしいぱそこんをかいました。)", "translation": "Yangi kompyuter sotib oldim." },
-      { "sentence": "パソコンで映画を見ます。(ぱそこんでえいがをみます。)", "translation": "Kompyuterda kino ko'raman." }
+      {
+        "sentence": "友達にパソコンを貸しました。(ともだちにぱそこんをかしました。)",
+        "translation": "Do'stimga kompyuterimni berib turdim."
+      },
+      {
+        "sentence": "パソコンで映画を見ます。(ぱそこんでえいがをみます。)",
+        "translation": "Kompyuterda kino ko'raman."
+      }
     ],
-    "synonyms": ["コンピューター"],
+    "synonyms": [
+      "コンピューター"
+    ],
     "antonyms": [],
     "nuance": "「パーソナルコンピューター」 dan qisqargan — yaponcha qisqartirish odatiga yaxshi misol (uzun o'zlashmaning har qismidan ikki bo'g'in olinadi). 2-darsdagi 「コンピューター」 dan kundalik nutqda ko'proq ishlatiladi.",
     "compounds": [
-      { "word": "ノートパソコン", "hiragana": "ノートパソコン", "meaning": "noutbuk" }
+      {
+        "word": "ノートパソコン",
+        "hiragana": "ノートパソコン",
+        "meaning": "noutbuk"
+      }
     ],
     "kanjiInfo": []
   },
@@ -450,13 +716,21 @@
     "jlptLevel": "N5",
     "frequency": "Boshqa",
     "pitchAccent": "①",
-    "exampleSentence": "パンチで紙に穴を開けます。(ぱんちでかみにあなをあけます。)",
-    "exampleTranslation": "Perforator bilan qog'ozga teshik ochaman.",
+    "exampleSentence": "パンチは事務所にあります。(ぱんちはじむしょにあります。)",
+    "exampleTranslation": "Perforator ofisda.",
     "additionalExamples": [
-      { "sentence": "パンチを貸してください。(ぱんちをかしてください。)", "translation": "Perforatoringizni berib turing." },
-      { "sentence": "パンチは事務所にあります。(ぱんちはじむしょにあります。)", "translation": "Perforator ofisda." }
+      {
+        "sentence": "友達にパンチを貸します。(ともだちにぱんちをかします。)",
+        "translation": "Do'stimga perforator berib turaman."
+      },
+      {
+        "sentence": "パンチは事務所にあります。(ぱんちはじむしょにあります。)",
+        "translation": "Perforator ofisda."
+      }
     ],
-    "synonyms": ["穴あけパンチ"],
+    "synonyms": [
+      "穴あけパンチ"
+    ],
     "antonyms": [],
     "nuance": "Aniqroq nomi 「穴あけパンチ」. Diqqat: 「パンチ」 boks zarbasi ma'nosida ham keladi — kontekst ajratadi.",
     "compounds": [],
@@ -470,13 +744,21 @@
     "jlptLevel": "N5",
     "frequency": "Boshqa",
     "pitchAccent": "①",
-    "exampleSentence": "ホッチキスで紙を留めます。(ほっちきすでかみをとめます。)",
-    "exampleTranslation": "Stepler bilan qog'ozlarni biriktiraman.",
+    "exampleSentence": "ホッチキスは事務所にあります。(ほっちきすはじむしょにあります。)",
+    "exampleTranslation": "Stepler ofisda.",
     "additionalExamples": [
-      { "sentence": "ホッチキスはありますか。(ほっちきすはありますか。)", "translation": "Stepler bormi?" },
-      { "sentence": "ホッチキスで留めてください。(ほっちきすでとめてください。)", "translation": "Stepler bilan biriktiring." }
+      {
+        "sentence": "ホッチキスはありますか。(ほっちきすはありますか。)",
+        "translation": "Stepler bormi?"
+      },
+      {
+        "sentence": "友達にホッチキスを借りました。(ともだちにほっちきすをかりました。)",
+        "translation": "Do'stimdan stepler qarzga oldim."
+      }
     ],
-    "synonyms": ["ステープラー"],
+    "synonyms": [
+      "ステープラー"
+    ],
     "antonyms": [],
     "nuance": "Yaponiyaga birinchi steplerni olib kelgan amerika firmasi \"Hotchkiss\" nomidan olingan — inglizchada bunday so'z yo'q, u yerda \"stapler\" deyiladi.",
     "compounds": [],
@@ -490,13 +772,21 @@
     "jlptLevel": "N5",
     "frequency": "Boshqa",
     "pitchAccent": "③",
-    "exampleSentence": "セロテープで紙を貼ります。(せろてーぷでかみをはります。)",
-    "exampleTranslation": "Skoch bilan qog'ozni yopishtiraman.",
+    "exampleSentence": "セロテープはありますか。(せろてーぷはありますか。)",
+    "exampleTranslation": "Skoch bormi?",
     "additionalExamples": [
-      { "sentence": "セロテープを貸してください。(せろてーぷをかしてください。)", "translation": "Skochingizni berib turing." },
-      { "sentence": "セロテープで留めました。(せろてーぷでとめました。)", "translation": "Skoch bilan yopishtirdim." }
+      {
+        "sentence": "友達にセロテープを貸します。(ともだちにせろてーぷをかします。)",
+        "translation": "Do'stimga skoch berib turaman."
+      },
+      {
+        "sentence": "セロテープをください。(せろてーぷをください。)",
+        "translation": "Skoch bering."
+      }
     ],
-    "synonyms": ["テープ"],
+    "synonyms": [
+      "テープ"
+    ],
     "antonyms": [],
     "nuance": "\"Cellophane tape\" dan. 2-darsdagi 「テープ」 (audio tasma) bilan bir so'zdan, lekin bu yerda yopishqoq lenta ma'nosida.",
     "compounds": [],
@@ -510,20 +800,38 @@
     "jlptLevel": "N5",
     "frequency": "Top 5000",
     "pitchAccent": "⓪",
-    "exampleSentence": "消しゴムで消します。(けしごむでけします。)",
-    "exampleTranslation": "O'chirg'ich bilan o'chiraman.",
+    "exampleSentence": "友達に消しゴムを借りました。(ともだちにけしごむをかりました。)",
+    "exampleTranslation": "Do'stimdan o'chirg'ich qarzga oldim.",
     "additionalExamples": [
-      { "sentence": "消しゴムを貸してください。(けしごむをかしてください。)", "translation": "O'chirg'ichingizni berib turing." },
-      { "sentence": "消しゴムはどこですか。(けしごむはどこですか。)", "translation": "O'chirg'ich qayerda?" }
+      {
+        "sentence": "消しゴムをください。(けしごむをください。)",
+        "translation": "O'chirg'ich bering."
+      },
+      {
+        "sentence": "消しゴムはどこですか。(けしごむはどこですか。)",
+        "translation": "O'chirg'ich qayerda?"
+      }
     ],
-    "synonyms": ["イレーサー"],
+    "synonyms": [
+      "イレーサー"
+    ],
     "antonyms": [],
     "nuance": "「消す（o'chirmoq）」＋「ゴム（rezina）」 — kanji va katakana aralash yoziladi. Yaponiyada o'chirg'ichlar sifati bilan mashhur.",
     "compounds": [
-      { "word": "消します", "hiragana": "けします", "meaning": "o'chirmoq" }
+      {
+        "word": "消します",
+        "hiragana": "けします",
+        "meaning": "o'chirmoq"
+      }
     ],
     "kanjiInfo": [
-      { "kanji": "消", "meaning": "o'chirmoq, yo'q qilmoq", "kunReading": "ke, kie", "onReading": "shou", "strokes": 10 }
+      {
+        "kanji": "消",
+        "meaning": "o'chirmoq, yo'q qilmoq",
+        "kunReading": "ke, kie",
+        "onReading": "shou",
+        "strokes": 10
+      }
     ]
   },
   {
@@ -537,18 +845,38 @@
     "exampleSentence": "はさみで紙を切ります。(はさみでかみをきります。)",
     "exampleTranslation": "Qaychi bilan qog'ozni qirqaman.",
     "additionalExamples": [
-      { "sentence": "紙に名前を書いてください。(かみになまえをかいてください。)", "translation": "Qog'ozga ismingizni yozing." },
-      { "sentence": "紙をください。(かみをください。)", "translation": "Qog'oz bering." }
+      {
+        "sentence": "紙に名前を書きます。(かみになまえをかきます。)",
+        "translation": "Qog'ozga ismimni yozaman."
+      },
+      {
+        "sentence": "紙をください。(かみをください。)",
+        "translation": "Qog'oz bering."
+      }
     ],
     "synonyms": [],
     "antonyms": [],
     "nuance": "Omonimlarga e'tibor bering: 紙（かみ②） — qog'oz, 髪（かみ②） — soch, 神（かみ①） — xudo. Yapon qog'ozi — 「和紙（わし）」.",
     "compounds": [
-      { "word": "手紙", "hiragana": "てがみ", "meaning": "xat" },
-      { "word": "折り紙", "hiragana": "おりがみ", "meaning": "origami" }
+      {
+        "word": "手紙",
+        "hiragana": "てがみ",
+        "meaning": "xat"
+      },
+      {
+        "word": "折り紙",
+        "hiragana": "おりがみ",
+        "meaning": "origami"
+      }
     ],
     "kanjiInfo": [
-      { "kanji": "紙", "meaning": "qog'oz", "kunReading": "kami", "onReading": "shi", "strokes": 10 }
+      {
+        "kanji": "紙",
+        "meaning": "qog'oz",
+        "kunReading": "kami",
+        "onReading": "shi",
+        "strokes": 10
+      }
     ]
   },
   {
@@ -562,24 +890,46 @@
     "exampleSentence": "母に花をあげました。(ははにはなをあげました。)",
     "exampleTranslation": "Onamga gul berdim.",
     "additionalExamples": [
-      { "sentence": "庭に花がたくさんあります。(にわにはながたくさんあります。)", "translation": "Hovlida gul ko'p." },
-      { "sentence": "花をもらいました。(はなをもらいました。)", "translation": "Gul sovg'a qilishdi." }
+      {
+        "sentence": "庭に花がたくさんあります。(にわにはながたくさんあります。)",
+        "translation": "Hovlida gul ko'p."
+      },
+      {
+        "sentence": "花をもらいました。(はなをもらいました。)",
+        "translation": "Gul oldim."
+      }
     ],
-    "synonyms": ["フラワー"],
+    "synonyms": [
+      "フラワー"
+    ],
     "antonyms": [],
     "nuance": "Omonim: 花（はな②） — gul, 鼻（はな⓪） — burun. 6-darsdagi 「お花見」 da 「花」 doim sakurani anglatadi.",
     "compounds": [
-      { "word": "花見", "hiragana": "はなみ", "meaning": "sakura tomoshasi" },
-      { "word": "花火", "hiragana": "はなび", "meaning": "mushakbozlik" }
+      {
+        "word": "花見",
+        "hiragana": "はなみ",
+        "meaning": "sakura tomoshasi"
+      },
+      {
+        "word": "花火",
+        "hiragana": "はなび",
+        "meaning": "mushakbozlik"
+      }
     ],
     "kanjiInfo": [
-      { "kanji": "花", "meaning": "gul", "kunReading": "hana", "onReading": "ka", "strokes": 7 }
+      {
+        "kanji": "花",
+        "meaning": "gul",
+        "kunReading": "hana",
+        "onReading": "ka",
+        "strokes": 7
+      }
     ]
   },
   {
     "japaneseWord": "シャツ",
     "hiragana": "シャツ",
-    "meaning": "ko'ylak (erkaklar ko'ylagi)",
+    "meaning": "ko'ylak",
     "partOfSpeech": "ot",
     "jlptLevel": "N5",
     "frequency": "Top 5000",
@@ -587,15 +937,31 @@
     "exampleSentence": "父にシャツをあげます。(ちちにしゃつをあげます。)",
     "exampleTranslation": "Otamga ko'ylak sovg'a qilaman.",
     "additionalExamples": [
-      { "sentence": "白いシャツを買いました。(しろいしゃつをかいました。)", "translation": "Oq ko'ylak sotib oldim." },
-      { "sentence": "このシャツはいくらですか。(このしゃつはいくらですか。)", "translation": "Bu ko'ylak qancha turadi?" }
+      {
+        "sentence": "このシャツを買いました。(このしゃつをかいました。)",
+        "translation": "Bu ko'ylakni sotib oldim."
+      },
+      {
+        "sentence": "このシャツはいくらですか。(このしゃつはいくらですか。)",
+        "translation": "Bu ko'ylak qancha turadi?"
+      }
     ],
-    "synonyms": ["ワイシャツ"],
+    "synonyms": [
+      "ワイシャツ"
+    ],
     "antonyms": [],
     "nuance": "Rasmiy oq ko'ylak 「ワイシャツ」 deyiladi — bu \"white shirt\" ning yaponcha talaffuzidan kelib chiqqan, \"Y-shirt\" dan emas. Futbolka esa 「Tシャツ」.",
     "compounds": [
-      { "word": "ワイシャツ", "hiragana": "ワイシャツ", "meaning": "rasmiy oq ko'ylak" },
-      { "word": "Ｔシャツ", "hiragana": "ティーシャツ", "meaning": "futbolka" }
+      {
+        "word": "ワイシャツ",
+        "hiragana": "ワイシャツ",
+        "meaning": "rasmiy oq ko'ylak"
+      },
+      {
+        "word": "Ｔシャツ",
+        "hiragana": "ティーシャツ",
+        "meaning": "futbolka"
+      }
     ],
     "kanjiInfo": []
   },
@@ -610,14 +976,26 @@
     "exampleSentence": "誕生日にプレゼントをもらいました。(たんじょうびにぷれぜんとをもらいました。)",
     "exampleTranslation": "Tug'ilgan kunimda sovg'a oldim.",
     "additionalExamples": [
-      { "sentence": "母にプレゼントをあげます。(ははにぷれぜんとをあげます。)", "translation": "Onamga sovg'a beraman." },
-      { "sentence": "クリスマスのプレゼントを買いました。(くりすますのぷれぜんとをかいました。)", "translation": "Rojdestvo sovg'asini sotib oldim." }
+      {
+        "sentence": "母にプレゼントをあげます。(ははにぷれぜんとをあげます。)",
+        "translation": "Onamga sovg'a beraman."
+      },
+      {
+        "sentence": "クリスマスのプレゼントを買いました。(くりすますのぷれぜんとをかいました。)",
+        "translation": "Rojdestvo sovg'asini sotib oldim."
+      }
     ],
-    "synonyms": ["贈り物", "お土産"],
+    "synonyms": [
+      "贈り物"
+    ],
     "antonyms": [],
     "nuance": "「プレゼント」 — tug'ilgan kun va bayram sovg'asi. 「お土産」 esa aynan safardan olib kelinadigan sovg'a — ikkalasi almashtirilmaydi.",
     "compounds": [
-      { "word": "贈り物", "hiragana": "おくりもの", "meaning": "sovg'a (rasmiy)" }
+      {
+        "word": "贈り物",
+        "hiragana": "おくりもの",
+        "meaning": "sovg'a (rasmiy)"
+      }
     ],
     "kanjiInfo": []
   },
@@ -632,18 +1010,42 @@
     "exampleSentence": "国へ荷物を送ります。(くにへにもつをおくります。)",
     "exampleTranslation": "Vatanimga yuk jo'nataman.",
     "additionalExamples": [
-      { "sentence": "荷物が重いです。(にもつがおもいです。)", "translation": "Yuk og'ir." },
-      { "sentence": "荷物を持ちましょうか。(にもつをもちましょうか。)", "translation": "Yukingizni ko'tarishaymi?" }
+      {
+        "sentence": "これは私の荷物です。(これはわたしのにもつです。)",
+        "translation": "Bu mening yukim."
+      },
+      {
+        "sentence": "荷物はどこですか。(にもつはどこですか。)",
+        "translation": "Yuk qayerda?"
+      }
     ],
-    "synonyms": ["バゲージ"],
+    "synonyms": [
+      "バゲージ"
+    ],
     "antonyms": [],
     "nuance": "「荷（yuk）」＋「物（narsa）」. Qo'l yuki ham, pochta posilkasi ham, sayohat chamadoni ham — hammasi 「荷物」.",
     "compounds": [
-      { "word": "手荷物", "hiragana": "てにもつ", "meaning": "qo'l yuki" }
+      {
+        "word": "手荷物",
+        "hiragana": "てにもつ",
+        "meaning": "qo'l yuki"
+      }
     ],
     "kanjiInfo": [
-      { "kanji": "荷", "meaning": "yuk", "kunReading": "ni", "onReading": "ka", "strokes": 10 },
-      { "kanji": "物", "meaning": "narsa, buyum", "kunReading": "mono", "onReading": "butsu", "strokes": 8 }
+      {
+        "kanji": "荷",
+        "meaning": "yuk",
+        "kunReading": "ni",
+        "onReading": "ka",
+        "strokes": 10
+      },
+      {
+        "kanji": "物",
+        "meaning": "narsa, buyum",
+        "kunReading": "mono",
+        "onReading": "butsu",
+        "strokes": 8
+      }
     ]
   },
   {
@@ -657,18 +1059,40 @@
     "exampleSentence": "友達にお金を貸しました。(ともだちにおかねをかしました。)",
     "exampleTranslation": "Do'stimga pul qarz berdim.",
     "additionalExamples": [
-      { "sentence": "お金がありません。(おかねがありません。)", "translation": "Pulim yo'q." },
-      { "sentence": "銀行でお金を借ります。(ぎんこうでおかねをかります。)", "translation": "Bankdan qarz olaman." }
+      {
+        "sentence": "お金がありません。(おかねがありません。)",
+        "translation": "Pulim yo'q."
+      },
+      {
+        "sentence": "銀行でお金を借ります。(ぎんこうでおかねをかります。)",
+        "translation": "Bankdan qarz olaman."
+      }
     ],
-    "synonyms": ["現金"],
+    "synonyms": [
+      "現金"
+    ],
     "antonyms": [],
     "nuance": "Oldidagi 「お」 shu so'zdan deyarli ajralmas — 「金（かね）」 yolg'iz ishlatilsa qo'polroq eshitiladi. 4-darsdagi 「金曜日」 dagi 「金」 esa 「きん」 (oltin) deb o'qiladi.",
     "compounds": [
-      { "word": "金曜日", "hiragana": "きんようび", "meaning": "juma" },
-      { "word": "お金持ち", "hiragana": "おかねもち", "meaning": "boy odam" }
+      {
+        "word": "金曜日",
+        "hiragana": "きんようび",
+        "meaning": "juma"
+      },
+      {
+        "word": "お金持ち",
+        "hiragana": "おかねもち",
+        "meaning": "boy odam"
+      }
     ],
     "kanjiInfo": [
-      { "kanji": "金", "meaning": "oltin, pul", "kunReading": "kane", "onReading": "kin", "strokes": 8 }
+      {
+        "kanji": "金",
+        "meaning": "oltin, pul",
+        "kunReading": "kane",
+        "onReading": "kin",
+        "strokes": 8
+      }
     ]
   },
   {
@@ -682,18 +1106,42 @@
     "exampleSentence": "駅で切符を買います。(えきできっぷをかいます。)",
     "exampleTranslation": "Bekatdan chipta sotib olaman.",
     "additionalExamples": [
-      { "sentence": "切符を見せてください。(きっぷをみせてください。)", "translation": "Chiptangizni ko'rsating." },
-      { "sentence": "新幹線の切符をもらいました。(しんかんせんのきっぷをもらいました。)", "translation": "Shinkansen chiptasini oldim." }
+      {
+        "sentence": "切符を買いました。(きっぷをかいました。)",
+        "translation": "Chipta sotib oldim."
+      },
+      {
+        "sentence": "新幹線の切符をもらいました。(しんかんせんのきっぷをもらいました。)",
+        "translation": "Shinkansen chiptasini oldim."
+      }
     ],
-    "synonyms": ["チケット"],
+    "synonyms": [
+      "チケット"
+    ],
     "antonyms": [],
     "nuance": "「切符」 asosan transport chiptasi. Konsert yoki kino chiptasi uchun 「チケット」 ishlatiladi. 3-darsdagi 「切符売り場」 — kassa.",
     "compounds": [
-      { "word": "切符売り場", "hiragana": "きっぷうりば", "meaning": "chipta kassasi" }
+      {
+        "word": "切符売り場",
+        "hiragana": "きっぷうりば",
+        "meaning": "chipta kassasi"
+      }
     ],
     "kanjiInfo": [
-      { "kanji": "切", "meaning": "kesmoq", "kunReading": "ki", "onReading": "setsu", "strokes": 4 },
-      { "kanji": "符", "meaning": "belgi, tamg'a", "kunReading": "-", "onReading": "fu", "strokes": 11 }
+      {
+        "kanji": "切",
+        "meaning": "kesmoq",
+        "kunReading": "ki",
+        "onReading": "setsu",
+        "strokes": 4
+      },
+      {
+        "kanji": "符",
+        "meaning": "belgi, tamg'a",
+        "kunReading": "-",
+        "onReading": "fu",
+        "strokes": 11
+      }
     ]
   },
   {
@@ -707,14 +1155,24 @@
     "exampleSentence": "クリスマスにプレゼントをもらいました。(くりすますにぷれぜんとをもらいました。)",
     "exampleTranslation": "Rojdestvoda sovg'a oldim.",
     "additionalExamples": [
-      { "sentence": "クリスマスは十二月二十五日です。(くりすますはじゅうにがつにじゅうごにちです。)", "translation": "Rojdestvo — yigirma beshinchi dekabr." },
-      { "sentence": "クリスマスカードを送ります。(くりすますかーどをおくります。)", "translation": "Rojdestvo tabrigini yuboraman." }
+      {
+        "sentence": "クリスマスは十二月二十五日です。(くりすますはじゅうにがつにじゅうごにちです。)",
+        "translation": "Rojdestvo — yigirma beshinchi dekabr."
+      },
+      {
+        "sentence": "クリスマスカードを送ります。(くりすますかーどをおくります。)",
+        "translation": "Rojdestvo tabrigini yuboraman."
+      }
     ],
     "synonyms": [],
     "antonyms": [],
     "nuance": "Yaponiyada diniy emas, ko'ngilochar bayram sifatida nishonlanadi va ko'proq juftliklar uchun romantik kun hisoblanadi. Oilaviy bayram esa Yangi yil — 「お正月」.",
     "compounds": [
-      { "word": "クリスマスイブ", "hiragana": "クリスマスイブ", "meaning": "Rojdestvo arafasi" }
+      {
+        "word": "クリスマスイブ",
+        "hiragana": "クリスマスイブ",
+        "meaning": "Rojdestvo arafasi"
+      }
     ],
     "kanjiInfo": []
   },
@@ -729,18 +1187,42 @@
     "exampleSentence": "父は銀行員です。(ちちはぎんこういんです。)",
     "exampleTranslation": "Otam bank xodimi.",
     "additionalExamples": [
-      { "sentence": "父にシャツをあげました。(ちちにしゃつをあげました。)", "translation": "Otamga ko'ylak sovg'a qildim." },
-      { "sentence": "父は五十歳です。(ちちはごじゅっさいです。)", "translation": "Otam ellik yoshda." }
+      {
+        "sentence": "父にシャツをあげました。(ちちにしゃつをあげました。)",
+        "translation": "Otamga ko'ylak sovg'a qildim."
+      },
+      {
+        "sentence": "父は五十歳です。(ちちはごじゅっさいです。)",
+        "translation": "Otam ellik yoshda."
+      }
     ],
-    "synonyms": ["お父さん"],
-    "antonyms": ["母"],
+    "synonyms": [
+      "お父さん"
+    ],
+    "antonyms": [
+      "母"
+    ],
     "nuance": "Muhim qoida: BOSHQAGA o'z otasi haqida gapirganda 「父」, otasining o'ziga murojaat qilganda va boshqaning otasi haqida 「お父さん」 deyiladi. Bu yapon tilidagi \"ichki/tashqi\" (uchi/soto) tushunchasining asosi.",
     "compounds": [
-      { "word": "父母", "hiragana": "ふぼ", "meaning": "ota-ona (rasmiy)" },
-      { "word": "祖父", "hiragana": "そふ", "meaning": "bobom" }
+      {
+        "word": "父母",
+        "hiragana": "ふぼ",
+        "meaning": "ota-ona (rasmiy)"
+      },
+      {
+        "word": "祖父",
+        "hiragana": "そふ",
+        "meaning": "bobom"
+      }
     ],
     "kanjiInfo": [
-      { "kanji": "父", "meaning": "ota", "kunReading": "chichi", "onReading": "fu", "strokes": 4 }
+      {
+        "kanji": "父",
+        "meaning": "ota",
+        "kunReading": "chichi",
+        "onReading": "fu",
+        "strokes": 4
+      }
     ]
   },
   {
@@ -751,21 +1233,45 @@
     "jlptLevel": "N5",
     "frequency": "Top 500",
     "pitchAccent": "①",
-    "exampleSentence": "母は病院で働いています。(はははびょういんではたらいています。)",
-    "exampleTranslation": "Onam shifoxonada ishlaydi.",
+    "exampleSentence": "母は先生です。(はははせんせいです。)",
+    "exampleTranslation": "Onam o'qituvchi.",
     "additionalExamples": [
-      { "sentence": "母に花をあげます。(ははにはなをあげます。)", "translation": "Onamga gul beraman." },
-      { "sentence": "母から手紙をもらいました。(ははからてがみをもらいました。)", "translation": "Onamdan xat oldim." }
+      {
+        "sentence": "母に花をあげます。(ははにはなをあげます。)",
+        "translation": "Onamga gul beraman."
+      },
+      {
+        "sentence": "母から手紙をもらいました。(ははからてがみをもらいました。)",
+        "translation": "Onamdan xat oldim."
+      }
     ],
-    "synonyms": ["お母さん"],
-    "antonyms": ["父"],
+    "synonyms": [
+      "お母さん"
+    ],
+    "antonyms": [
+      "父"
+    ],
     "nuance": "「父」 bilan bir qoida: o'z onasi haqida boshqaga aytganda 「母」. Diqqat: 「母は」 deyilganda uchta 「は」 ketma-ket keladi — 「ははは」, bu to'g'ri.",
     "compounds": [
-      { "word": "母国語", "hiragana": "ぼこくご", "meaning": "ona tili" },
-      { "word": "祖母", "hiragana": "そぼ", "meaning": "buvim" }
+      {
+        "word": "母国語",
+        "hiragana": "ぼこくご",
+        "meaning": "ona tili"
+      },
+      {
+        "word": "祖母",
+        "hiragana": "そぼ",
+        "meaning": "buvim"
+      }
     ],
     "kanjiInfo": [
-      { "kanji": "母", "meaning": "ona", "kunReading": "haha", "onReading": "bo", "strokes": 5 }
+      {
+        "kanji": "母",
+        "meaning": "ona",
+        "kunReading": "haha",
+        "onReading": "bo",
+        "strokes": 5
+      }
     ]
   },
   {
@@ -779,17 +1285,37 @@
     "exampleSentence": "お父さんはお元気ですか。(おとうさんはおげんきですか。)",
     "exampleTranslation": "Otangiz yaxshi yuribdilarmi?",
     "additionalExamples": [
-      { "sentence": "お父さん、いってきます。(おとうさん、いってきます。)", "translation": "Dada, men ketdim." },
-      { "sentence": "ミラーさんのお父さんは医者です。(みらーさんのおとうさんはいしゃです。)", "translation": "Janob Millerning otasi shifokor." }
+      {
+        "sentence": "お父さん、おはようございます。(おとうさん、おはようございます。)",
+        "translation": "Dada, xayrli tong."
+      },
+      {
+        "sentence": "ミラーさんのお父さんは医者です。(みらーさんのおとうさんはいしゃです。)",
+        "translation": "Janob Millerning otasi shifokor."
+      }
     ],
-    "synonyms": ["父"],
-    "antonyms": ["お母さん"],
+    "synonyms": [
+      "父"
+    ],
+    "antonyms": [
+      "お母さん"
+    ],
     "nuance": "Ikki holatda ishlatiladi: boshqaning otasi haqida va o'z otasiga murojaat qilganda. Lekin boshqaga o'z otasi haqida gapirganda 「お父さん」 emas, 「父」 deyiladi.",
     "compounds": [
-      { "word": "おじいさん", "hiragana": "おじいさん", "meaning": "bobo" }
+      {
+        "word": "おじいさん",
+        "hiragana": "おじいさん",
+        "meaning": "bobo"
+      }
     ],
     "kanjiInfo": [
-      { "kanji": "父", "meaning": "ota", "kunReading": "chichi, tou", "onReading": "fu", "strokes": 4 }
+      {
+        "kanji": "父",
+        "meaning": "ota",
+        "kunReading": "chichi, tou",
+        "onReading": "fu",
+        "strokes": 4
+      }
     ]
   },
   {
@@ -803,17 +1329,37 @@
     "exampleSentence": "お母さんはおいくつですか。(おかあさんはおいくつですか。)",
     "exampleTranslation": "Onangiz necha yoshdalar?",
     "additionalExamples": [
-      { "sentence": "お母さん、ごはんは何ですか。(おかあさん、ごはんはなんですか。)", "translation": "Oyi, ovqatga nima bor?" },
-      { "sentence": "田中さんのお母さんに会いました。(たなかさんのおかあさんにあいました。)", "translation": "Tanaka-sanning onasi bilan uchrashdim." }
+      {
+        "sentence": "お母さん、ごはんは何ですか。(おかあさん、ごはんはなんですか。)",
+        "translation": "Oyi, ovqatga nima bor?"
+      },
+      {
+        "sentence": "田中さんのお母さんに会いました。(たなかさんのおかあさんにあいました。)",
+        "translation": "Tanaka-sanning onasi bilan uchrashdim."
+      }
     ],
-    "synonyms": ["母"],
-    "antonyms": ["お父さん"],
+    "synonyms": [
+      "母"
+    ],
+    "antonyms": [
+      "お父さん"
+    ],
     "nuance": "「お父さん」 bilan bir qoida. Oila a'zolari uchun ikki qatorli tizim bor: 父／お父さん, 母／お母さん, 兄／お兄さん — birinchisi o'zi haqida, ikkinchisi hurmat bilan.",
     "compounds": [
-      { "word": "おばあさん", "hiragana": "おばあさん", "meaning": "buvi" }
+      {
+        "word": "おばあさん",
+        "hiragana": "おばあさん",
+        "meaning": "buvi"
+      }
     ],
     "kanjiInfo": [
-      { "kanji": "母", "meaning": "ona", "kunReading": "haha, kaa", "onReading": "bo", "strokes": 5 }
+      {
+        "kanji": "母",
+        "meaning": "ona",
+        "kunReading": "haha, kaa",
+        "onReading": "bo",
+        "strokes": 5
+      }
     ]
   },
   {
@@ -827,14 +1373,28 @@
     "exampleSentence": "もう昼ごはんを食べましたか。(もうひるごはんをたべましたか。)",
     "exampleTranslation": "Tushlik qilib bo'ldingizmi?",
     "additionalExamples": [
-      { "sentence": "はい、もう食べました。(はい、もうたべました。)", "translation": "Ha, yeb bo'ldim." },
-      { "sentence": "もう九時ですね。(もうくじですね。)", "translation": "Soat to'qqiz bo'libdi-ku." }
+      {
+        "sentence": "はい、もう食べました。(はい、もうたべました。)",
+        "translation": "Ha, yeb bo'ldim."
+      },
+      {
+        "sentence": "もう九時ですね。(もうくじですね。)",
+        "translation": "Soat to'qqiz bo'libdi-ku."
+      }
     ],
-    "synonyms": ["すでに"],
-    "antonyms": ["まだ"],
-    "nuance": "「もう」 doim O'TGAN zamon bilan: 「もう食べました」. Inkor javobi esa 「もう食べませんでした」 EMAS, balki 「いいえ、まだです」 bo'ladi — bu darsning eng ko'p xato qilinadigan joyi.",
+    "synonyms": [
+      "すでに"
+    ],
+    "antonyms": [
+      "まだ"
+    ],
+    "nuance": "「もう」 savolda va tasdiq javobda asosan O'TGAN zamon bilan keladi: 「もう食べました」. Inkor javobi esa 「もう食べませんでした」 EMAS, balki 「いいえ、まだです」 bo'ladi — bu darsning eng ko'p xato qilinadigan joyi.",
     "compounds": [
-      { "word": "もう一度", "hiragana": "もういちど", "meaning": "yana bir marta" }
+      {
+        "word": "もう一度",
+        "hiragana": "もういちど",
+        "meaning": "yana bir marta"
+      }
     ],
     "kanjiInfo": []
   },
@@ -849,14 +1409,26 @@
     "exampleSentence": "いいえ、まだです。(いいえ、まだです。)",
     "exampleTranslation": "Yo'q, hali yo'q.",
     "additionalExamples": [
-      { "sentence": "まだ宿題をしていません。(まだしゅくだいをしていません。)", "translation": "Hali uy vazifasini qilmadim." },
-      { "sentence": "バスはまだ来ません。(ばすはまだきません。)", "translation": "Avtobus hali kelmadi." }
+      {
+        "sentence": "まだ九時です。(まだくじです。)",
+        "translation": "Hali soat to'qqiz."
+      },
+      {
+        "sentence": "バスはまだ来ません。(ばすはまだきません。)",
+        "translation": "Avtobus hali kelmadi."
+      }
     ],
     "synonyms": [],
-    "antonyms": ["もう"],
-    "nuance": "「もう」 ning ziddi va doim INKOR bilan keladi. Qisqa javobi 「まだです」 — juda ko'p ishlatiladi. Ijobiy gapda esa \"hanuz, hamon\" ma'nosini beradi: 「まだ雨が降っています」.",
+    "antonyms": [
+      "もう"
+    ],
+    "nuance": "「もう」 ning ziddi; bu darsda asosan inkor javobida ishlatiladi: 「いいえ、まだです」 (hali yo'q) — juda ko'p ishlatiladigan qisqa javob. Ijobiy gapda \"hali ham, hanuz\" ma'nosini ham beradi: 「まだ九時です」.",
     "compounds": [
-      { "word": "まだまだ", "hiragana": "まだまだ", "meaning": "hali ancha, hali erta" }
+      {
+        "word": "まだまだ",
+        "hiragana": "まだまだ",
+        "meaning": "hali ancha, hali erta"
+      }
     ],
     "kanjiInfo": []
   },
@@ -871,12 +1443,22 @@
     "exampleSentence": "これから昼ごはんを食べます。(これからひるごはんをたべます。)",
     "exampleTranslation": "Endi tushlik qilaman.",
     "additionalExamples": [
-      { "sentence": "これから会議があります。(これからかいぎがあります。)", "translation": "Hozir yig'ilish boshlanadi." },
-      { "sentence": "これからもよろしくお願いします。(これからもよろしくおねがいします。)", "translation": "Bundan keyin ham hamkorligimiz davom etsin." }
+      {
+        "sentence": "これから会議があります。(これからかいぎがあります。)",
+        "translation": "Hozir yig'ilish boshlanadi."
+      },
+      {
+        "sentence": "これからもよろしくお願いします。(これからもよろしくおねがいします。)",
+        "translation": "Bundan keyin ham hamkorligimiz davom etsin."
+      }
     ],
-    "synonyms": ["今から"],
-    "antonyms": ["今まで"],
-    "nuance": "2-darsdagi 「これ」＋4-darsdagi 「から」. 1-darsdagi 「これからお世話になります」 shu so'zdan. Ikki ma'noli: \"hoziroq\" va \"kelajakda\".",
+    "synonyms": [
+      "今から"
+    ],
+    "antonyms": [
+      "今まで"
+    ],
+    "nuance": "2-darsdagi 「これ」＋4-darsdagi 「から」. 2-darsdagi 「これからお世話になります」 shu so'zdan. Ikki ma'noli: \"hoziroq\" va \"kelajakda\".",
     "compounds": [],
     "kanjiInfo": []
   },
@@ -891,14 +1473,27 @@
     "exampleSentence": "そのシャツ、すてきですね。(そのしゃつ、すてきですね。)",
     "exampleTranslation": "Bu ko'ylagingiz juda chiroyli ekan!",
     "additionalExamples": [
-      { "sentence": "すてきな庭ですね。(すてきなにわですね。)", "translation": "Qanday chiroyli hovli!" },
-      { "sentence": "そのかばん、すてきですね。(そのかばん、すてきですね。)", "translation": "Bu sumkangiz zo'r ekan." }
+      {
+        "sentence": "すてきな庭ですね。(すてきなにわですね。)",
+        "translation": "Qanday chiroyli hovli!"
+      },
+      {
+        "sentence": "そのかばん、すてきですね。(そのかばん、すてきですね。)",
+        "translation": "Bu sumkangiz zo'r ekan."
+      }
     ],
-    "synonyms": ["きれいですね", "いいですね"],
+    "synonyms": [
+      "きれいですね",
+      "いいですね"
+    ],
     "antonyms": [],
     "nuance": "Maqtov iborasi — mehmon uy egasining narsalarini maqtaganda ishlatiladi. 「きれい」 ko'zga chiroyli, 「すてき」 esa did va uslubga qoyil qolishni bildiradi.",
     "compounds": [
-      { "word": "すてき", "hiragana": "すてき", "meaning": "ajoyib, chiroyli" }
+      {
+        "word": "すてき",
+        "hiragana": "すてき",
+        "meaning": "ajoyib, chiroyli"
+      }
     ],
     "kanjiInfo": []
   },
@@ -910,13 +1505,21 @@
     "jlptLevel": "N5",
     "frequency": "Boshqa",
     "pitchAccent": "",
-    "exampleSentence": "ごめんください。—はい、どなたですか。",
+    "exampleSentence": "「ごめんください。」「はい、どなたですか。」(「ごめんください。」「はい、どなたですか。」)",
     "exampleTranslation": "\"Hoy, kim bor?\" — \"Ha, kim bo'lasiz?\"",
     "additionalExamples": [
-      { "sentence": "ごめんください。ミラーです。(ごめんください。みらーです。)", "translation": "Uydamisizlar? Men Millerman." },
-      { "sentence": "ごめんください。—いらっしゃい。", "translation": "\"Kim bor?\" — \"Xush kelibsiz.\"" }
+      {
+        "sentence": "ごめんください。ミラーです。(ごめんください。みらーです。)",
+        "translation": "Uydamisizlar? Men Millerman."
+      },
+      {
+        "sentence": "「ごめんください。」「いらっしゃい。」(「ごめんください。」「いらっしゃい。」)",
+        "translation": "\"Kim bor?\" — \"Xush kelibsiz.\""
+      }
     ],
-    "synonyms": ["すみません"],
+    "synonyms": [
+      "すみません"
+    ],
     "antonyms": [],
     "nuance": "Eshik oldida turib, uy egasini chaqirish uchun. 「ごめんなさい」 (kechirasiz) bilan adashtirmang — o'xshash bo'lsa ham, ma'nosi butunlay boshqa.",
     "compounds": [],
@@ -930,17 +1533,29 @@
     "jlptLevel": "N5",
     "frequency": "Top 5000",
     "pitchAccent": "",
-    "exampleSentence": "いらっしゃい。どうぞお上がりください。",
+    "exampleSentence": "いらっしゃい。どうぞお上がりください。(いらっしゃい。どうぞおあがりください。)",
     "exampleTranslation": "Xush kelibsiz. Ichkariga marhamat.",
     "additionalExamples": [
-      { "sentence": "いらっしゃい。よく来ましたね。(いらっしゃい。よくきましたね。)", "translation": "Xush kelibsiz. Kelganingiz yaxshi bo'ldi." },
-      { "sentence": "いらっしゃいませ。(いらっしゃいませ。)", "translation": "Xush kelibsiz (do'konda)." }
+      {
+        "sentence": "いらっしゃい。よく来ましたね。(いらっしゃい。よくきましたね。)",
+        "translation": "Xush kelibsiz. Kelganingiz yaxshi bo'ldi."
+      },
+      {
+        "sentence": "いらっしゃいませ。(いらっしゃいませ。)",
+        "translation": "Xush kelibsiz (do'konda)."
+      }
     ],
-    "synonyms": ["ようこそ"],
+    "synonyms": [
+      "ようこそ"
+    ],
     "antonyms": [],
     "nuance": "Uy egasining mehmonga aytadigan so'zi. Do'kon va restoranlarda esa to'liq shakli 「いらっしゃいませ」 ishlatiladi — u mijozga aytiladi va javob talab qilmaydi.",
     "compounds": [
-      { "word": "いらっしゃいませ", "hiragana": "いらっしゃいませ", "meaning": "xush kelibsiz (do'konda)" }
+      {
+        "word": "いらっしゃいませ",
+        "hiragana": "いらっしゃいませ",
+        "meaning": "xush kelibsiz (do'konda)"
+      }
     ],
     "kanjiInfo": []
   },
@@ -955,17 +1570,35 @@
     "exampleSentence": "どうぞお上がりください。(どうぞおあがりください。)",
     "exampleTranslation": "Marhamat, ichkariga kiring.",
     "additionalExamples": [
-      { "sentence": "さあ、どうぞお上がりください。(さあ、どうぞおあがりください。)", "translation": "Qani, marhamat, kiring." },
-      { "sentence": "どうぞお上がりください。—失礼します。", "translation": "\"Marhamat, kiring.\" — \"Bezovta qildim.\"" }
+      {
+        "sentence": "さあ、どうぞお上がりください。(さあ、どうぞおあがりください。)",
+        "translation": "Qani, marhamat, kiring."
+      },
+      {
+        "sentence": "「どうぞお上がりください。」「失礼します。」(「どうぞおあがりください。」「しつれいします。」)",
+        "translation": "\"Marhamat, kiring.\" — \"Bezovta qildim.\""
+      }
     ],
-    "synonyms": ["どうぞお入りください"],
+    "synonyms": [
+      "どうぞお入りください"
+    ],
     "antonyms": [],
     "nuance": "「上がる」 — \"ko'tarilmoq\" degani. Yapon uyida kiraverish (玄関) past, yashash qismi baland bo'ladi va u yerga poyafzalsiz \"ko'tarilinadi\" — shuning uchun 「入る」 emas, 「上がる」 ishlatiladi.",
     "compounds": [
-      { "word": "玄関", "hiragana": "げんかん", "meaning": "uyning kiraverishi" }
+      {
+        "word": "玄関",
+        "hiragana": "げんかん",
+        "meaning": "uyning kiraverishi"
+      }
     ],
     "kanjiInfo": [
-      { "kanji": "上", "meaning": "yuqori, ust", "kunReading": "ue, a, nobo", "onReading": "jou", "strokes": 3 }
+      {
+        "kanji": "上",
+        "meaning": "yuqori, ust",
+        "kunReading": "ue, a, nobo",
+        "onReading": "jou",
+        "strokes": 3
+      }
     ]
   },
   {
@@ -979,18 +1612,42 @@
     "exampleSentence": "失礼します。(しつれいします。)",
     "exampleTranslation": "Ruxsat bersangiz (kiraman).",
     "additionalExamples": [
-      { "sentence": "お先に失礼します。(おさきにしつれいします。)", "translation": "Sizdan oldin ketaman (ishdan chiqayotganda)." },
-      { "sentence": "では、失礼します。(では、しつれいします。)", "translation": "Xo'p, men boray." }
+      {
+        "sentence": "お先に失礼します。(おさきにしつれいします。)",
+        "translation": "Sizdan oldin ketaman (ishdan chiqayotganda)."
+      },
+      {
+        "sentence": "では、失礼します。(では、しつれいします。)",
+        "translation": "Xo'p, men boray."
+      }
     ],
-    "synonyms": ["おじゃまします"],
+    "synonyms": [
+      "おじゃまします"
+    ],
     "antonyms": [],
     "nuance": "1-darsdagi 「失礼ですが」 bilan bir ildizdan. Uch holatda: xonaga kirganda, chiqib ketayotganda va telefonni tugatishda. Mehmon uyga kirayotganda 「おじゃまします」 ham deydi.",
     "compounds": [
-      { "word": "お先に失礼します", "hiragana": "おさきにしつれいします", "meaning": "sizdan oldin ketaman" }
+      {
+        "word": "お先に失礼します",
+        "hiragana": "おさきにしつれいします",
+        "meaning": "sizdan oldin ketaman"
+      }
     ],
     "kanjiInfo": [
-      { "kanji": "失", "meaning": "yo'qotmoq", "kunReading": "ushina", "onReading": "shitsu", "strokes": 5 },
-      { "kanji": "礼", "meaning": "odob, ta'zim", "kunReading": "-", "onReading": "rei", "strokes": 5 }
+      {
+        "kanji": "失",
+        "meaning": "yo'qotmoq",
+        "kunReading": "ushina",
+        "onReading": "shitsu",
+        "strokes": 5
+      },
+      {
+        "kanji": "礼",
+        "meaning": "odob, ta'zim",
+        "kunReading": "-",
+        "onReading": "rei",
+        "strokes": 5
+      }
     ]
   },
   {
@@ -1004,14 +1661,26 @@
     "exampleSentence": "コーヒーはいかがですか。(こーひーはいかがですか。)",
     "exampleTranslation": "Qahva olasizmi?",
     "additionalExamples": [
-      { "sentence": "お茶はいかがですか。(おちゃはいかがですか。)", "translation": "Choy ichasizmi?" },
-      { "sentence": "もう一杯いかがですか。(もういっぱいいかがですか。)", "translation": "Yana bir piyola olasizmi?" }
+      {
+        "sentence": "お茶はいかがですか。(おちゃはいかがですか。)",
+        "translation": "Choy ichasizmi?"
+      },
+      {
+        "sentence": "もう一杯いかがですか。(もういっぱいいかがですか。)",
+        "translation": "Yana bir piyola olasizmi?"
+      }
     ],
-    "synonyms": ["どうですか"],
+    "synonyms": [
+      "どうですか"
+    ],
     "antonyms": [],
     "nuance": "「どうですか」 ning hurmatli shakli. Mehmonga taom yoki ichimlik taklif qilishda ishlatiladi. Javob: 「はい、いただきます」 yoki muloyim rad — 「いいえ、けっこうです」.",
     "compounds": [
-      { "word": "いかが", "hiragana": "いかが", "meaning": "qanday (hurmatli)" }
+      {
+        "word": "いかが",
+        "hiragana": "いかが",
+        "meaning": "qanday (hurmatli)"
+      }
     ],
     "kanjiInfo": []
   },
@@ -1024,16 +1693,30 @@
     "frequency": "Top 1000",
     "pitchAccent": "",
     "exampleSentence": "いただきます。(いただきます。)",
-    "exampleTranslation": "Bismillo (ovqat oldidan).",
+    "exampleTranslation": "Boshlaymiz (ovqat oldidan aytiladigan ibora).",
     "additionalExamples": [
-      { "sentence": "じゃ、いただきます。(じゃ、いただきます。)", "translation": "Unda, boshlaymiz." },
-      { "sentence": "コーヒーをいただきます。(こーひーをいただきます。)", "translation": "Qahva olsam (bo'ladimi)." }
+      {
+        "sentence": "じゃ、いただきます。(じゃ、いただきます。)",
+        "translation": "Unda, boshlaymiz."
+      },
+      {
+        "sentence": "コーヒーをいただきます。(こーひーをいただきます。)",
+        "translation": "Qahvani olaman (kamtarona)."
+      }
     ],
-    "synonyms": ["もらいます"],
-    "antonyms": ["ごちそうさまでした"],
+    "synonyms": [
+      "もらいます"
+    ],
+    "antonyms": [
+      "ごちそうさまでした"
+    ],
     "nuance": "So'zma-so'z \"kamtarlik bilan qabul qilaman\" — nafaqat oshpazga, balki jonning o'ziga ham minnatdorchilik. Ovqatdan keyin esa 「ごちそうさまでした」 deyiladi. 「もらいます」ning kamtarona shakli sifatida ham ishlatiladi.",
     "compounds": [
-      { "word": "ごちそうさまでした", "hiragana": "ごちそうさまでした", "meaning": "rahmat (ovqatdan keyin)" }
+      {
+        "word": "ごちそうさまでした",
+        "hiragana": "ごちそうさまでした",
+        "meaning": "rahmat (ovqatdan keyin)"
+      }
     ],
     "kanjiInfo": []
   },
@@ -1048,19 +1731,48 @@
     "exampleSentence": "来月ヨーロッパを旅行します。(らいげつよーろっぱをりょこうします。)",
     "exampleTranslation": "Kelasi oy Yevropaga sayohat qilaman.",
     "additionalExamples": [
-      { "sentence": "旅行はどうでしたか。(りょこうはどうでしたか。)", "translation": "Sayohat qanday o'tdi?" },
-      { "sentence": "家族と旅行しました。(かぞくとりょこうしました。)", "translation": "Oilam bilan sayohat qildim." }
+      {
+        "sentence": "旅行はどうでしたか。(りょこうはどうでしたか。)",
+        "translation": "Sayohat qanday o'tdi?"
+      },
+      {
+        "sentence": "家族と旅行しました。(かぞくとりょこうしました。)",
+        "translation": "Oilam bilan sayohat qildim."
+      }
     ],
-    "synonyms": ["トラベル", "旅"],
+    "synonyms": [
+      "トラベル",
+      "旅"
+    ],
     "antonyms": [],
     "nuance": "「旅（たび）」 dan farqi: 「旅行」 — rejalashtirilgan, aniq maqsadli safar; 「旅」 esa she'riyroq, sarguzashtli sayohat. 5-darsdagi 「行きます」 dagi 「行」 shu yerda ham bor.",
     "compounds": [
-      { "word": "旅行会社", "hiragana": "りょこうがいしゃ", "meaning": "sayohat agentligi" },
-      { "word": "新婚旅行", "hiragana": "しんこんりょこう", "meaning": "asal oyi safari" }
+      {
+        "word": "旅行会社",
+        "hiragana": "りょこうがいしゃ",
+        "meaning": "sayohat agentligi"
+      },
+      {
+        "word": "新婚旅行",
+        "hiragana": "しんこんりょこう",
+        "meaning": "asal oyi safari"
+      }
     ],
     "kanjiInfo": [
-      { "kanji": "旅", "meaning": "safar, sayohat", "kunReading": "tabi", "onReading": "ryo", "strokes": 10 },
-      { "kanji": "行", "meaning": "bormoq, yurmoq", "kunReading": "i, yu", "onReading": "kou", "strokes": 6 }
+      {
+        "kanji": "旅",
+        "meaning": "safar, sayohat",
+        "kunReading": "tabi",
+        "onReading": "ryo",
+        "strokes": 10
+      },
+      {
+        "kanji": "行",
+        "meaning": "bormoq, yurmoq",
+        "kunReading": "i, yu",
+        "onReading": "kou",
+        "strokes": 6
+      }
     ]
   },
   {
@@ -1074,18 +1786,42 @@
     "exampleSentence": "これは京都のお土産です。(これはきょうとのおみやげです。)",
     "exampleTranslation": "Bu — Kiotodan olib kelgan sovg'am.",
     "additionalExamples": [
-      { "sentence": "旅行のお土産を買いました。(りょこうのおみやげをかいました。)", "translation": "Sayohatdan sovg'a sotib oldim." },
-      { "sentence": "お土産をどうぞ。(おみやげをどうぞ。)", "translation": "Marhamat, sovg'ani oling." }
+      {
+        "sentence": "旅行のお土産を買いました。(りょこうのおみやげをかいました。)",
+        "translation": "Sayohatdan sovg'a sotib oldim."
+      },
+      {
+        "sentence": "お土産をどうぞ。(おみやげをどうぞ。)",
+        "translation": "Marhamat, sovg'ani oling."
+      }
     ],
-    "synonyms": ["プレゼント"],
+    "synonyms": [
+      "プレゼント"
+    ],
     "antonyms": [],
     "nuance": "Maxsus o'qilish: 「どさん」 emas, 「みやげ」. Yaponiyada safardan qaytgach hamkasblarga 「お土産」 (odatda mahalliy shirinlik) olib kelish deyarli majburiy odob hisoblanadi.",
     "compounds": [
-      { "word": "土産物屋", "hiragana": "みやげものや", "meaning": "sovg'alar do'koni" }
+      {
+        "word": "土産物屋",
+        "hiragana": "みやげものや",
+        "meaning": "sovg'alar do'koni"
+      }
     ],
     "kanjiInfo": [
-      { "kanji": "土", "meaning": "tuproq, yer", "kunReading": "tsuchi", "onReading": "do", "strokes": 3 },
-      { "kanji": "産", "meaning": "ishlab chiqarish, tug'ilish", "kunReading": "u", "onReading": "san", "strokes": 11 }
+      {
+        "kanji": "土",
+        "meaning": "tuproq, yer",
+        "kunReading": "tsuchi",
+        "onReading": "do",
+        "strokes": 3
+      },
+      {
+        "kanji": "産",
+        "meaning": "ishlab chiqarish, tug'ilish",
+        "kunReading": "u",
+        "onReading": "san",
+        "strokes": 11
+      }
     ]
   },
   {
@@ -1099,14 +1835,26 @@
     "exampleSentence": "来月ヨーロッパへ行きます。(らいげつよーろっぱへいきます。)",
     "exampleTranslation": "Kelasi oy Yevropaga boraman.",
     "additionalExamples": [
-      { "sentence": "ヨーロッパを旅行しました。(よーろっぱをりょこうしました。)", "translation": "Yevropa bo'ylab sayohat qildim." },
-      { "sentence": "ヨーロッパのお土産です。(よーろっぱのおみやげです。)", "translation": "Bu — Yevropadan olib kelgan sovg'a." }
+      {
+        "sentence": "ヨーロッパを旅行しました。(よーろっぱをりょこうしました。)",
+        "translation": "Yevropa bo'ylab sayohat qildim."
+      },
+      {
+        "sentence": "ヨーロッパのお土産です。(よーろっぱのおみやげです。)",
+        "translation": "Bu — Yevropadan olib kelgan sovg'a."
+      }
     ],
-    "synonyms": ["欧州"],
-    "antonyms": ["アジア"],
+    "synonyms": [
+      "欧州"
+    ],
+    "antonyms": [],
     "nuance": "Portugalcha \"Europa\" dan o'zlashgan. Rasmiy va gazeta tilida 「欧州（おうしゅう）」 ishlatiladi.",
     "compounds": [
-      { "word": "アジア", "hiragana": "アジア", "meaning": "Osiyo" }
+      {
+        "word": "アジア",
+        "hiragana": "アジア",
+        "meaning": "Osiyo"
+      }
     ],
     "kanjiInfo": []
   },
@@ -1121,14 +1869,24 @@
     "exampleSentence": "スペインへ旅行しました。(すぺいんへりょこうしました。)",
     "exampleTranslation": "Ispaniyaga sayohat qildim.",
     "additionalExamples": [
-      { "sentence": "スペイン語を習っています。(すぺいんごをならっています。)", "translation": "Ispan tilini o'rganyapman." },
-      { "sentence": "これはスペインのワインです。(これはすぺいんのわいんです。)", "translation": "Bu — Ispaniya sharobi." }
+      {
+        "sentence": "スペイン語を習っています。(すぺいんごをならっています。)",
+        "translation": "Ispan tilini o'rganyapman."
+      },
+      {
+        "sentence": "これはスペインのワインです。(これはすぺいんのわいんです。)",
+        "translation": "Bu — Ispaniya sharobi."
+      }
     ],
     "synonyms": [],
     "antonyms": [],
     "nuance": "2-darsdagi 「～語」 qolipida: 「スペイン語」 — ispan tili. Qisqartmalarda 「西（せい）」 belgisi ishlatiladi.",
     "compounds": [
-      { "word": "スペイン語", "hiragana": "スペインご", "meaning": "ispan tili" }
+      {
+        "word": "スペイン語",
+        "hiragana": "スペインご",
+        "meaning": "ispan tili"
+      }
     ],
     "kanjiInfo": []
   }

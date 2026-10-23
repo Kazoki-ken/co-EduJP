@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { buildMixedPlan, askedWordIds, MIXED_ROUNDS } from './mixedPlan';
+import { buildMixedPlan, buildReviewPlan, askedWordIds, MIXED_ROUNDS, MAX_MATCH_ROUNDS } from './mixedPlan';
 
 /**
  * The MIXED plan is rebuilt from scratch at grading time, from the stored word
@@ -10,10 +10,38 @@ import { buildMixedPlan, askedWordIds, MIXED_ROUNDS } from './mixedPlan';
 
 const pool = (n: number) => Array.from({ length: n }, (_, i) => `w${i}`);
 
+describe('matching round limit', () => {
+  it.each([buildMixedPlan, buildReviewPlan])('caps matching rounds across different pools', (buildPlan) => {
+    expect(MAX_MATCH_ROUNDS).toBe(3);
+    for (const size of [1, 2, 4, 20, 40, 200]) {
+      for (let seed = 0; seed < 30; seed++) {
+        const ids = pool(size).map(id => `${seed}-${id}`);
+        const plan = buildPlan(ids);
+        expect(plan.rounds.filter(round => round.kind === 'MATCH').length).toBeLessThanOrEqual(3);
+        plan.rounds.forEach((round, index) => {
+          if (round.kind === 'MATCH') expect(plan.rounds[index - 1]?.kind).not.toBe('MATCH');
+        });
+        if (buildPlan === buildMixedPlan && size > 4) {
+          const matching = plan.rounds.filter(round => round.kind === 'MATCH');
+          for (let i = 1; i < matching.length; i++) expect(new Set(matching[i].wordIds)).not.toEqual(new Set(matching[i - 1].wordIds));
+        }
+        expect(plan).toEqual(buildPlan(ids));
+        if (buildPlan === buildReviewPlan) {
+          const asked = plan.rounds.filter(round => round.kind !== 'MATCH').flatMap(round => round.wordIds);
+          expect(asked).toHaveLength(size);
+          expect(new Set(asked)).toEqual(new Set(ids));
+        } else {
+          expect(plan.rounds).toHaveLength(Math.min(size, MIXED_ROUNDS));
+        }
+      }
+    }
+  });
+});
+
 describe('buildMixedPlan', () => {
-  it('always deals exactly MIXED_ROUNDS rounds', () => {
-    for (const size of [4, 8, 20, 40, 200]) {
-      expect(buildMixedPlan(pool(size)).rounds).toHaveLength(MIXED_ROUNDS);
+  it('deals one round per saved word up to twenty rounds', () => {
+    for (const size of [1, 2, 4, 6, 8, 19, 20, 21, 40, 200]) {
+      expect(buildMixedPlan(pool(size)).rounds).toHaveLength(Math.min(size, MIXED_ROUNDS));
     }
   });
 
@@ -63,7 +91,7 @@ describe('buildMixedPlan', () => {
 
   it('survives the four-word minimum a learner can start with', () => {
     const plan = buildMixedPlan(pool(4));
-    expect(plan.rounds).toHaveLength(MIXED_ROUNDS);
+    expect(plan.rounds).toHaveLength(4);
     expect(plan.rounds.every((r) => r.wordIds.length > 0)).toBe(true);
   });
 
@@ -85,5 +113,26 @@ describe('askedWordIds', () => {
     expect(asked).toEqual(fromRounds);
     // A 20-round run cannot reach more words than a 40-word pool holds.
     expect(asked.size).toBeLessThanOrEqual(40);
+  });
+});
+
+describe('buildReviewPlan', () => {
+  it('asks every due word in a scored round exactly once and is reproducible', () => {
+    for (const size of [1, 2, 3, 7, 20]) {
+      const ids = pool(size);
+      const first = buildReviewPlan(ids);
+      expect(first).toEqual(buildReviewPlan(ids));
+      const asked = first.rounds.filter(round => round.kind !== 'MATCH').flatMap((round) => round.wordIds);
+      expect(asked).toHaveLength(ids.length);
+      expect(new Set(asked)).toEqual(new Set(ids));
+      expect(first.rounds.length).toBeLessThanOrEqual(20);
+      for (const round of first.rounds.filter(round => round.kind === 'MATCH')) {
+        for (const id of round.wordIds) expect(first.rounds.some(recall => recall.kind === 'TEST' && recall.wordIds.includes(id))).toBe(true);
+      }
+    }
+  });
+
+  it('returns no rounds for an empty queue', () => {
+    expect(buildReviewPlan([])).toEqual({ rounds: [], writeWordIds: [] });
   });
 });

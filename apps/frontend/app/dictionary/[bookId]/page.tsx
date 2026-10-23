@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { AlertCircle, BookOpen, ChevronRight, Search, CheckCircle2 } from 'lucide-react';
+import { AlertCircle, BookOpen, ChevronRight, Search, CheckCircle2, FolderOpen } from 'lucide-react';
 import Link from 'next/link';
 import api from '@/lib/api';
 import { useTopics } from '@/hooks/useTopics';
@@ -129,7 +129,7 @@ export default function BookTopicsPage({ params }: Props) {
 function EmptyState({ bookId }: { bookId: string }) {
   return (
     <div className="flex flex-col items-center justify-center py-24 text-center">
-      <div className="text-5xl mb-4">📂</div>
+      <FolderOpen size={48} className="mx-auto mb-4 text-text-muted" />
       <h3 className="text-xl font-bold text-text-primary mb-2">Mavzular mavjud emas</h3>
       <p className="text-text-muted mb-6 max-w-xs">
         {"Ushbu kitobda mavzular yo'q. Baribir undagi barcha so'zlarni ko'rishingiz mumkin."}

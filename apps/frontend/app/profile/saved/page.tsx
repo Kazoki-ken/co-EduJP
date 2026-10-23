@@ -6,6 +6,7 @@ import Link from 'next/link';
 import {
   ChevronLeft, ChevronRight, Volume2, ChevronDown, ChevronUp,
   Bookmark, BookmarkCheck, Library, BookOpen,
+  NotebookPen,
 } from 'lucide-react';
 import api from '@/lib/api';
 import { cn } from '@/lib/utils';
@@ -14,7 +15,6 @@ import type { Word, Book, PaginatedResponse } from '@/lib/types';
 import { WordCard } from '@/components/dictionary/WordCard';
 
 const PAGE_SIZE = 40;
-const API_BASE = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:4000/api';
 
 function SavedItemsInner() {
   const router = useRouter();
@@ -28,6 +28,8 @@ function SavedItemsInner() {
   const [totalPages, setTotalPages] = useState(1);
   const [totalItems, setTotalItems] = useState(0);
   const [loading, setLoading] = useState(true);
+  /** Shown to the learner; a failed request used to leave the page silently empty. */
+  const [error, setError] = useState('');
   const [expandedWordIds, setExpandedWordIds] = useState<Set<string>>(new Set());
 
   const fetchItems = useCallback(async () => {
@@ -40,8 +42,10 @@ function SavedItemsInner() {
       setItems(data.data);
       setTotalPages(data.meta.totalPages);
       setTotalItems(data.meta.total);
+      setError('');
     } catch (err) {
-      console.error('Failed to fetch saved items', err);
+      console.error('Saqlanganlar yuklanmadi', err);
+      setError("Saqlanganlarni yuklab bo'lmadi. Sahifani yangilab ko'ring.");
     } finally {
       setLoading(false);
     }
@@ -79,7 +83,8 @@ function SavedItemsInner() {
       setItems((prev) => prev.filter((item) => item.id !== wordId));
       setTotalItems((prev) => Math.max(0, prev - 1));
     } catch (err) {
-      console.error('Failed to toggle save status', err);
+      console.error('Saqlash holati o‘zgarmadi', err);
+      setError("So'zni saqlanganlardan olib bo'lmadi. Qayta urinib ko'ring.");
     }
   };
 
@@ -189,6 +194,9 @@ function SavedItemsInner() {
       </div>
 
       {/* Main Content Card */}
+      {error && (
+        <p role="alert" className="mb-4 rounded-xl border border-danger/30 bg-danger/10 px-4 py-3 text-sm text-danger">{error}</p>
+      )}
       {loading ? (
         <div className="space-y-4">
           {[...Array(6)].map((_, i) => (
@@ -201,7 +209,7 @@ function SavedItemsInner() {
             "w-16 h-16 rounded-2xl flex items-center justify-center text-3xl",
             type === 'words' ? "bg-primary/10 text-primary" : "bg-accent/10 text-accent"
           )}>
-            {type === 'words' ? "📝" : "📚"}
+            {type === 'words' ? <NotebookPen size={30} /> : <Library size={30} />}
           </div>
           <p className="text-text-secondary max-w-sm">
             {type === 'words'

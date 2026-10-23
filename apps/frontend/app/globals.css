@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -12,72 +10,77 @@
   --font-inter: 'Inter', system-ui, sans-serif;
   --nav-height: 64px;
 
-  /* ── Light theme — washi paper ─────────────────────────────── */
-  --c-background:     250 247 242;   /* Washi / warm paper       */
-  --c-surface:        255 255 255;   /* Card white               */
-  --c-surface-2:      243 238 230;   /* Soft sand                */
-  --c-border:         224 215 202;   /* Warm stone border        */
+  /* ── Light theme — white ───────────────────────────────────── */
+  --c-background:     255 255 255;   /* White               */
+  --c-surface:        255 255 255;   /* White               */
+  --c-surface-2:      222 218 210;   /* Neutral secondary surface */
+  --c-border:         203 197 186;   /* Neutral border           */
 
-  --c-primary:        209 43 28;     /* Shu-iro, darkened for AA */
-  --c-primary-hover:  184 34 22;
-  --c-primary-glow:   rgba(209, 43, 28, 0.22);
+  --c-on-primary:     32 40 23;
+  --c-primary-text:   88 102 37;
+  --c-accent-text:    88 102 37;
+  --c-primary:        154 174 71;      /* Matcha Green                */
+  --c-primary-hover:  133 152 61;
+  --c-primary-glow:   rgba(158,179,73, 0.22);
 
-  --c-accent:         176 118 0;     /* Yamabuki, darkened       */
-  --c-accent-hover:   146 97 0;
-  --c-accent-glow:    rgba(176, 118, 0, 0.2);
+  --c-accent:         154 174 71;
+  --c-accent-hover:   133 152 61;
+  --c-accent-glow:    rgba(158,179,73, 0.2);
 
   --c-success:        31 107 58;
-  --c-warning:        180 83 9;
+  --c-warning:        154 174 71;
   --c-danger:         179 43 31;
 
-  --c-bronze:         168 100 31;
+  --c-bronze:         133 152 61;
   --c-silver:         110 116 124;
-  --c-gold:           176 129 8;
+  --c-gold:           154 174 71;
   --c-platinum:       122 134 148;
   --c-diamond:        14 116 144;
 
-  --c-text-primary:   28 25 23;      /* Sumi ink                 */
-  --c-text-secondary: 87 83 78;
-  --c-text-muted:     138 129 119;
+  --c-text-primary:   17 24 39;
+  --c-text-secondary: 75 85 99;
+  --c-text-muted:     107 114 128;
 
-  --shadow-glow:        0 0 20px rgba(209, 43, 28, 0.22);
-  --shadow-glow-sm:     0 0 10px rgba(209, 43, 28, 0.16);
-  --shadow-glow-accent: 0 0 20px rgba(176, 118, 0, 0.22);
-  --shadow-glass:       0 8px 28px rgba(80, 60, 45, 0.12);
+  --shadow-glow:        0 0 20px rgba(158,179,73, 0.22);
+  --shadow-glow-sm:     0 0 10px rgba(158,179,73, 0.16);
+  --shadow-glow-accent: 0 0 20px rgba(158,179,73, 0.22);
+  --shadow-glass:       0 8px 28px rgba(17, 24, 39, 0.08);
 
-  --gradient-space:   radial-gradient(ellipse at top, #fdeee9 0%, #faf7f2 60%);
-  --gradient-primary: linear-gradient(135deg, #d12b1c 0%, #a81f13 100%);
-  --gradient-accent:  linear-gradient(135deg, #b07600 0%, #8a5c00 100%);
-  --gradient-card:    linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(243,238,230,0.75) 100%);
+  --gradient-space:   none;
+  --gradient-primary: linear-gradient(135deg, #9aae47 0%, #85983d 100%);
+  --gradient-accent: linear-gradient(135deg, #9aae47 0%, #85983d 100%);
+  --gradient-card:    linear-gradient(135deg, #ffffff 0%, #ffffff 100%);
 
-  --c-scrollbar-track: #f0eae1;
-  --c-skeleton-base:   #ece5da;
-  --c-skeleton-shine:  #f8f4ee;
-  --c-selection-text:  #1c1917;
+  --c-scrollbar-track: #ffffff;
+  --c-skeleton-base:   #d2cec5;
+  --c-skeleton-shine:  #edeae5;
+  --c-selection-text:  #111827;
 }
 
 /* ── Dark theme — sumi charcoal (the original palette) ───────── */
 .dark {
+  --c-primary-text:   195 211 131;
+  --c-accent-text:    195 211 131;
   --c-background:     22 21 20;
   --c-surface:        31 29 28;
   --c-surface-2:      42 39 37;
   --c-border:         58 53 50;
 
-  --c-primary:        232 57 41;
-  --c-primary-hover:  240 90 79;
-  --c-primary-glow:   rgba(232, 57, 41, 0.35);
+  --c-primary:        154 174 71;
+  --c-primary-hover:  133 152 61;
+  --c-primary-glow:   rgba(158,179,73, 0.35);
 
-  --c-accent:         242 169 0;
-  --c-accent-hover:   255 193 7;
-  --c-accent-glow:    rgba(242, 169, 0, 0.3);
+  --c-accent:         195 211 131;
+  --c-accent-hover:   211 221 167;
+  --c-accent-glow:    rgba(158,179,73, 0.3);
 
   --c-success:        45 122 71;
-  --c-warning:        230 126 34;
+  --c-warning:        195 211 131;
   --c-danger:         192 57 43;
 
-  --c-bronze:         205 127 50;
+  --c-bronze:         154 174 71;
   --c-silver:         192 192 192;
-  --c-gold:           255 215 0;
+  --c-gold:           195 211 131;
   --c-platinum:       229 228 226;
   --c-diamond:        185 242 255;
 
@@ -85,20 +88,20 @@
   --c-text-secondary: 179 171 162;
   --c-text-muted:     115 108 100;
 
-  --shadow-glow:        0 0 20px rgba(232, 57, 41, 0.4);
-  --shadow-glow-sm:     0 0 10px rgba(232, 57, 41, 0.3);
-  --shadow-glow-accent: 0 0 20px rgba(242, 169, 0, 0.4);
+  --shadow-glow:        0 0 20px rgba(158,179,73, 0.4);
+  --shadow-glow-sm:     0 0 10px rgba(158,179,73, 0.3);
+  --shadow-glow-accent: 0 0 20px rgba(158,179,73, 0.4);
   --shadow-glass:       0 8px 32px rgba(0, 0, 8, 0.5);
 
-  --gradient-space:   radial-gradient(ellipse at top, #3c1e1e 0%, #161514 60%);
-  --gradient-primary: linear-gradient(135deg, #e83929 0%, #b82216 100%);
-  --gradient-accent:  linear-gradient(135deg, #f2a900 0%, #c48200 100%);
+  --gradient-space:   radial-gradient(ellipse at top, #363C1E 0%, #161514 60%);
+  --gradient-primary: linear-gradient(135deg, #9aae47 0%, #85983d 100%);
+  --gradient-accent: linear-gradient(135deg, #9aae47 0%, #85983d 100%);
   --gradient-card:    linear-gradient(135deg, rgba(31,29,28,0.9) 0%, rgba(42,39,37,0.6) 100%);
 
   --c-scrollbar-track: #161514;
   --c-skeleton-base:   #1f1d1c;
   --c-skeleton-shine:  #3a3532;
-  --c-selection-text:  #faf9f6;
+  --c-selection-text:  #F9FAF6;
 }
 
 /* The browser's own widgets (form controls, scrollbars) follow this. */
@@ -155,7 +158,8 @@
 
   /* Glowing primary button */
   .btn-primary {
-    @apply bg-primary hover:bg-primary-hover text-white font-semibold px-5 py-2.5
+    color: rgb(var(--c-on-primary));
+    @apply bg-primary hover:bg-primary-hover font-semibold px-5 py-2.5
            rounded-lg transition-all duration-200 hover:shadow-glow active:scale-95;
   }
 
@@ -189,10 +193,40 @@
   .page-container {
     @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
   }
+
+  /* The dictionary keeps a spacious desktop hero, but on a phone the search
+     and tabs must stay above the fold. `!important` intentionally overrides
+     the desktop min-height that is calculated inline from result state. */
+  @media (max-width: 639px) {
+    .mobile-dictionary-hero {
+      min-height: 0 !important;
+    }
+  }
+
+  /* An active game owns the phone screen. Setup and result screens keep the
+     app navigation, but the bottom bar gets out of the way during play. */
+  @media (max-width: 1023px) {
+    .app-layout-shell:has([data-game-active='true']) .mobile-bottom-navigation {
+      display: none !important;
+    }
+
+    .app-layout-shell:has([data-game-active='true']) .app-content-column {
+      padding-bottom: 0 !important;
+    }
+  }
 }
 
 /* ── Animations ──────────────────────────────────────────────── */
 @layer utilities {
+  .bg-primary.text-white,
+  .bg-accent.text-white,
+  .bg-primary-gradient.text-white,
+  .bg-accent-gradient.text-white,
+  .from-primary.text-white,
+  .from-accent.text-white {
+    color: rgb(var(--c-on-primary));
+  }
+
   .animate-in {
     animation: fadeIn 0.4s ease-out both;
   }
@@ -224,7 +258,7 @@
     position: absolute;
     top: -8%;
     display: block;
-    background: linear-gradient(135deg, #ffd9e4 0%, #f7a8c0 55%, #e8879f 100%);
+    background: linear-gradient(135deg, #F1F4E4 0%, #DBE3BC 55%, #CAD699 100%);
     border-radius: 100% 0 100% 0;
     animation-name: sakuraFall;
     animation-timing-function: linear;
@@ -269,3 +303,89 @@
     .sakura-petal { display: none; }
   }
 }
+
+
+/* Premium retains its original palette independently of the app theme. */
+.premium-original {
+  --font-inter: 'Inter', system-ui, sans-serif;
+  --nav-height: 64px;
+  --c-background:     250 247 242;   /* Washi / warm paper       */
+  --c-surface:        255 255 255;   /* Card white               */
+  --c-surface-2:      243 238 230;   /* Soft sand                */
+  --c-border:         224 215 202;   /* Warm stone border        */
+  --c-primary:        209 43 28;     /* Shu-iro, darkened for AA */
+  --c-primary-hover:  184 34 22;
+  --c-primary-glow:   rgba(209, 43, 28, 0.22);
+  --c-accent:         176 118 0;     /* Yamabuki, darkened       */
+  --c-accent-hover:   146 97 0;
+  --c-accent-glow:    rgba(176, 118, 0, 0.2);
+  --c-success:        31 107 58;
+  --c-warning:        180 83 9;
+  --c-danger:         179 43 31;
+  --c-bronze:         168 100 31;
+  --c-silver:         110 116 124;
+  --c-gold:           176 129 8;
+  --c-platinum:       122 134 148;
+  --c-diamond:        14 116 144;
+  --c-text-primary:   28 25 23;      /* Sumi ink                 */
+  --c-text-secondary: 87 83 78;
+  --c-text-muted:     138 129 119;
+  --shadow-glow:        0 0 20px rgba(209, 43, 28, 0.22);
+  --shadow-glow-sm:     0 0 10px rgba(209, 43, 28, 0.16);
+  --shadow-glow-accent: 0 0 20px rgba(176, 118, 0, 0.22);
+  --shadow-glass:       0 8px 28px rgba(80, 60, 45, 0.12);
+  --gradient-space:   radial-gradient(ellipse at top, #fdeee9 0%, #faf7f2 60%);
+  --gradient-primary: linear-gradient(135deg, #d12b1c 0%, #a81f13 100%);
+  --gradient-accent:  linear-gradient(135deg, #b07600 0%, #8a5c00 100%);
+  --gradient-card:    linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(243,238,230,0.75) 100%);
+  --c-scrollbar-track: #f0eae1;
+  --c-skeleton-base:   #ece5da;
+  --c-skeleton-shine:  #f8f4ee;
+  --c-selection-text:  #1c1917;
+  --c-on-primary: 255 255 255;
+  --c-primary-text: var(--c-primary);
+  --c-accent-text: var(--c-accent);
+  background: rgb(var(--c-background));
+  min-height: calc(100dvh - 64px);
+}
+.dark .premium-original {
+  --c-background:     22 21 20;
+  --c-surface:        31 29 28;
+  --c-surface-2:      42 39 37;
+  --c-border:         58 53 50;
+  --c-primary:        232 57 41;
+  --c-primary-hover:  240 90 79;
+  --c-primary-glow:   rgba(232, 57, 41, 0.35);
+  --c-accent:         242 169 0;
+  --c-accent-hover:   255 193 7;
+  --c-accent-glow:    rgba(242, 169, 0, 0.3);
+  --c-success:        45 122 71;
+  --c-warning:        230 126 34;
+  --c-danger:         192 57 43;
+  --c-bronze:         205 127 50;
+  --c-silver:         192 192 192;
+  --c-gold:           255 215 0;
+  --c-platinum:       229 228 226;
+  --c-diamond:        185 242 255;
+  --c-text-primary:   250 249 246;
+  --c-text-secondary: 179 171 162;
+  --c-text-muted:     115 108 100;
+  --shadow-glow:        0 0 20px rgba(232, 57, 41, 0.4);
+  --shadow-glow-sm:     0 0 10px rgba(232, 57, 41, 0.3);
+  --shadow-glow-accent: 0 0 20px rgba(242, 169, 0, 0.4);
+  --shadow-glass:       0 8px 32px rgba(0, 0, 8, 0.5);
+  --gradient-space:   radial-gradient(ellipse at top, #3c1e1e 0%, #161514 60%);
+  --gradient-primary: linear-gradient(135deg, #e83929 0%, #b82216 100%);
+  --gradient-accent:  linear-gradient(135deg, #f2a900 0%, #c48200 100%);
+  --gradient-card:    linear-gradient(135deg, rgba(31,29,28,0.9) 0%, rgba(42,39,37,0.6) 100%);
+  --c-scrollbar-track: #161514;
+  --c-skeleton-base:   #1f1d1c;
+  --c-skeleton-shine:  #3a3532;
+  --c-selection-text:  #faf9f6;
+}
+
+/* Signed-in-last-time browsers: while the sign-in check runs, public pages
+   show the spinner instead of their guest version (see AppLayoutShell). */
+[data-session-spinner] { display: none; }
+html[data-session] [data-guest-shell] { display: none; }
+html[data-session] [data-session-spinner] { display: block; }

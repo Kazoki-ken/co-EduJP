@@ -1,11 +1,9 @@
 'use client';
 
 import { useState } from 'react';
-import { Volume2, Lightbulb } from 'lucide-react';
+import { Volume2, Lightbulb, Languages } from 'lucide-react';
 import { speak } from '@/lib/speak';
 import { cn } from '@/lib/utils';
-
-const API_BASE = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:4000/api';
 
 // ─── Data ─────────────────────────────────────────────────────────────────────
 
@@ -99,9 +97,9 @@ export default function AlifboPage() {
     <div className="page-container py-10 animate-fade-in">
       {/* Header */}
       <div className="text-center mb-8">
-        <h1 className="text-3xl font-extrabold text-text-primary mb-2">🈳 Kana Reference</h1>
+        <h1 className="text-3xl font-extrabold text-text-primary mb-2"><span className="inline-flex items-center gap-2"><Languages size={28} className="text-primary" />Kana jadvali</span></h1>
         <p className="text-text-muted max-w-md mx-auto text-sm">
-          Click any character to hear its pronunciation. Master hiragana and katakana!
+          Belgini bossangiz, talaffuzini eshitasiz. Hiragana va katakanani yod oling!
         </p>
       </div>
 
@@ -118,7 +116,7 @@ export default function AlifboPage() {
                 : 'border-border text-text-muted hover:border-primary/50',
             )}
           >
-            {t === 'hiragana' ? 'Hiragana (あ)' : t === 'katakana' ? 'Katakana (ア)' : 'Both'}
+            {t === 'hiragana' ? 'Hiragana (あ)' : t === 'katakana' ? 'Katakana (ア)' : 'Ikkalasi'}
           </button>
         ))}
       </div>
@@ -169,8 +167,8 @@ export default function AlifboPage() {
         <p className="text-sm text-text-muted inline-flex items-start gap-2 text-left">
           <Lightbulb size={15} className="text-accent shrink-0 mt-0.5" />
           <span>
-          Click any cell to hear the <span className="text-primary font-medium">natural Japanese pronunciation</span>{' '}
-          via Microsoft Edge TTS. Each syllable is cached for instant playback.
+          Istalgan katakchani bossangiz, <span className="text-primary font-medium">tabiiy yapon talaffuzini</span> eshitasiz.
+          Bir marta tinglangan bo‘g‘in keyingi safar darhol yangraydi.
           </span>
         </p>
       </div>

@@ -1,0 +1,1089 @@
+[
+  {
+    "japaneseWord": "着ます",
+    "hiragana": "きます",
+    "meaning": "kiymoq (ko'ylak, palto — beldan yuqori yoki butun tanaga) [シャツを～]",
+    "partOfSpeech": "fe'l",
+    "jlptLevel": "N5",
+    "frequency": "Top 500",
+    "pitchAccent": "⓪",
+    "teForm": "着て",
+    "taForm": "着た",
+    "naiForm": "着ない",
+    "masuForm": "着ます",
+    "exampleSentence": "寒いですから、セーターを着ます。(さむいですから、せーたーをきます。)",
+    "exampleTranslation": "Sovuq, shuning uchun sviter kiyaman.",
+    "additionalExamples": [
+      {
+        "sentence": "白いシャツを着ている人はミラーさんです。(しろいしゃつをきているひとはみらーさんです。)",
+        "translation": "Oq ko'ylak kiygan kishi — Miller."
+      },
+      {
+        "sentence": "きのう買ったコートを着て、出かけました。(きのうかったこーとをきて、でかけました。)",
+        "translation": "Kecha sotib olgan paltomni kiyib, tashqariga chiqdim."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [
+      "脱ぎます"
+    ],
+    "nuance": "Ⅱ guruh: 着て, 着た, 着ない; oddiy shakli 着る. Yaponchada \"kiymoq\" bitta emas: beldan yuqori yoki butun tanaga — 「着ます」 (シャツ, コート, 着物). 「着ています」 — hozir kiyib turibdi. 5-darsdagi 「来ます」 ham きます, きて, lekin 来ない — こない, 着ない — きない.",
+    "compounds": [
+      {
+        "word": "上着",
+        "hiragana": "うわぎ",
+        "meaning": "ustki kiyim, kurtka"
+      },
+      {
+        "word": "着物",
+        "hiragana": "きもの",
+        "meaning": "kimono"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "着",
+        "meaning": "kiymoq; yetib kelmoq",
+        "kunReading": "ki(ru), tsu(ku)",
+        "onReading": "chaku",
+        "strokes": 12
+      }
+    ]
+  },
+  {
+    "japaneseWord": "はきます",
+    "hiragana": "はきます",
+    "meaning": "kiymoq (shim, poyabzal — beldan past) [靴を～]",
+    "partOfSpeech": "fe'l",
+    "jlptLevel": "N5",
+    "frequency": "Top 2000",
+    "pitchAccent": "⓪",
+    "teForm": "はいて",
+    "taForm": "はいた",
+    "naiForm": "はかない",
+    "masuForm": "はきます",
+    "exampleSentence": "ここで靴をはいてください。(ここでくつをはいてください。)",
+    "exampleTranslation": "Poyabzalni shu yerda kiying.",
+    "additionalExamples": [
+      {
+        "sentence": "黒い靴をはいている人がわたしの兄です。(くろいくつをはいているひとがわたしのあにです。)",
+        "translation": "Qora tufli kiygan kishi — mening akam."
+      },
+      {
+        "sentence": "この靴は小さいですから、はくことができません。(このくつはちいさいですから、はくことができません。)",
+        "translation": "Bu poyabzal kichik, shuning uchun kiya olmayman."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [
+      "脱ぎます"
+    ],
+    "nuance": "Ⅰ guruh, き → いて: はいて, はいた, はかない; oddiy shakli はく. Beldan pastga va oyoqqa kiyiladigan narsa: 「ズボン」 (shim), 「スカート」 (yubka), 「靴下」 (paypoq), 3-darsdagi 「靴」. 「はいています」 — hozir kiyib turibdi. Yechish — 17-darsdagi 「脱ぎます」.",
+    "compounds": [
+      {
+        "word": "靴下",
+        "hiragana": "くつした",
+        "meaning": "paypoq"
+      },
+      {
+        "word": "ズボン",
+        "hiragana": "ズボン",
+        "meaning": "shim"
+      }
+    ],
+    "kanjiInfo": []
+  },
+  {
+    "japaneseWord": "かぶります",
+    "hiragana": "かぶります",
+    "meaning": "kiymoq (bosh kiyim) [帽子を～]",
+    "partOfSpeech": "fe'l",
+    "jlptLevel": "N5",
+    "frequency": "Top 5000",
+    "pitchAccent": "②",
+    "teForm": "かぶって",
+    "taForm": "かぶった",
+    "naiForm": "かぶらない",
+    "masuForm": "かぶります",
+    "exampleSentence": "外は暑いですから、帽子をかぶってください。(そとはあついですから、ぼうしをかぶってください。)",
+    "exampleTranslation": "Tashqarida issiq, bosh kiyim kiying.",
+    "additionalExamples": [
+      {
+        "sentence": "あの赤い帽子をかぶっている女の子はだれですか。(あのあかいぼうしをかぶっているおんなのこはだれですか。)",
+        "translation": "Anavi qizil bosh kiyim kiygan qizcha kim?"
+      },
+      {
+        "sentence": "教室で帽子をかぶらないでください。(きょうしつでぼうしをかぶらないでください。)",
+        "translation": "Sinfxonada bosh kiyim kiymang."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [
+      "脱ぎます"
+    ],
+    "nuance": "Ⅰ guruh, り → って: かぶって, かぶった, かぶらない; oddiy shakli かぶる. Boshga kiyiladigan narsa: 「帽子をかぶります」. Kiyim — 「着ます」, ko'zoynak — 「かけます」. 「かぶっています」 — boshida bor. Yechish — 17-darsdagi 「脱ぎます」 yoki 14-darsdagi 「取ります」.",
+    "compounds": [
+      {
+        "word": "帽子",
+        "hiragana": "ぼうし",
+        "meaning": "bosh kiyim"
+      },
+      {
+        "word": "ヘルメット",
+        "hiragana": "ヘルメット",
+        "meaning": "kaska, dubulg'a"
+      }
+    ],
+    "kanjiInfo": []
+  },
+  {
+    "japaneseWord": "かけます",
+    "hiragana": "かけます",
+    "meaning": "taqmoq (ko'zoynak) [眼鏡を～]",
+    "partOfSpeech": "fe'l",
+    "jlptLevel": "N5",
+    "frequency": "Top 1000",
+    "pitchAccent": "②",
+    "teForm": "かけて",
+    "taForm": "かけた",
+    "naiForm": "かけない",
+    "masuForm": "かけます",
+    "exampleSentence": "眼鏡をかけて、新聞を読みます。(めがねをかけて、しんぶんをよみます。)",
+    "exampleTranslation": "Ko'zoynak taqib, gazeta o'qiyman.",
+    "additionalExamples": [
+      {
+        "sentence": "父はいつも眼鏡をかけています。(ちちはいつもめがねをかけています。)",
+        "translation": "Otam doim ko'zoynak taqib yuradi."
+      },
+      {
+        "sentence": "運転しますから、眼鏡をかけます。(うんてんしますから、めがねをかけます。)",
+        "translation": "Mashina haydayman, shuning uchun ko'zoynak taqaman."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "Ⅱ guruh: かけて, かけた, かけない; oddiy shakli かける. 7-darsdagi 「電話をかけます」 bilan bir fe'l, bu yerda — ko'zoynak taqish: 「眼鏡をかけます」. Kiyim — 「着ます」, bosh kiyim — 「かぶります」. 「かけています」 — taqib yuribdi. Yechish — 14-darsdagi 「取ります」.",
+    "compounds": [
+      {
+        "word": "眼鏡",
+        "hiragana": "めがね",
+        "meaning": "ko'zoynak"
+      },
+      {
+        "word": "サングラス",
+        "hiragana": "サングラス",
+        "meaning": "quyosh ko'zoynagi"
+      }
+    ],
+    "kanjiInfo": []
+  },
+  {
+    "japaneseWord": "生まれます",
+    "hiragana": "うまれます",
+    "meaning": "tug'ilmoq",
+    "partOfSpeech": "fe'l",
+    "jlptLevel": "N5",
+    "frequency": "Top 500",
+    "pitchAccent": "⓪",
+    "teForm": "生まれて",
+    "taForm": "生まれた",
+    "naiForm": "生まれない",
+    "masuForm": "生まれます",
+    "exampleSentence": "わたしは大阪で生まれました。(わたしはおおさかでうまれました。)",
+    "exampleTranslation": "Men Osakada tug'ilganman.",
+    "additionalExamples": [
+      {
+        "sentence": "ここはわたしが生まれた町です。(ここはわたしがうまれたまちです。)",
+        "translation": "Bu yer — men tug'ilgan shaharcha."
+      },
+      {
+        "sentence": "姉に子どもが生まれました。(あねにこどもがうまれました。)",
+        "translation": "Opamning farzandi tug'ildi."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "Ⅱ guruh: 生まれて, 生まれた, 生まれない; oddiy shakli 生まれる. Joy 「で」, vaqt 「に」 bilan: 「大阪で生まれました」. Ot oldida た-shakl: 「わたしが生まれた町」. 5-darsdagi 「誕生日」 — tug'ilgan kun.",
+    "compounds": [
+      {
+        "word": "生まれ",
+        "hiragana": "うまれ",
+        "meaning": "tug'ilgan joy (yoki vaqt)"
+      },
+      {
+        "word": "誕生日",
+        "hiragana": "たんじょうび",
+        "meaning": "tug'ilgan kun"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "生",
+        "meaning": "hayot; tug'ilmoq",
+        "kunReading": "u(mareru), i(kiru), nama",
+        "onReading": "sei, shou",
+        "strokes": 5
+      }
+    ]
+  },
+  {
+    "japaneseWord": "コート",
+    "hiragana": "コート",
+    "meaning": "palto",
+    "partOfSpeech": "ot",
+    "jlptLevel": "N5",
+    "frequency": "Top 2000",
+    "pitchAccent": "①",
+    "exampleSentence": "寒いですから、コートを着て出かけます。(さむいですから、こーとをきてでかけます。)",
+    "exampleTranslation": "Sovuq, shuning uchun palto kiyib chiqaman.",
+    "additionalExamples": [
+      {
+        "sentence": "これは母にもらったコートです。(これはははにもらったこーとです。)",
+        "translation": "Bu onam sovg'a qilgan palto."
+      },
+      {
+        "sentence": "部屋に入る前に、コートを脱ぎます。(へやにはいるまえに、こーとをぬぎます。)",
+        "translation": "Xonaga kirishdan oldin paltoni yechaman."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "Hamma kiyimning ustidan kiyiladigan uzun issiq kiyim — palto, plash. Kiyish — 「着ます」, yechish — 17-darsdagi 「脱ぎます」. Yaponiyada mehmonga yoki idoraga kirishdan oldin paltoni yechib, qo'lda ushlab turish odob hisoblanadi.",
+    "compounds": [
+      {
+        "word": "レインコート",
+        "hiragana": "レインコート",
+        "meaning": "yomg'irpo'sh"
+      },
+      {
+        "word": "上着",
+        "hiragana": "うわぎ",
+        "meaning": "ustki kiyim, kurtka"
+      }
+    ],
+    "kanjiInfo": [],
+    "newCard": true
+  },
+  {
+    "japaneseWord": "スーツ",
+    "hiragana": "スーツ",
+    "meaning": "kostyum",
+    "partOfSpeech": "ot",
+    "jlptLevel": "N5",
+    "frequency": "Top 2000",
+    "pitchAccent": "①",
+    "exampleSentence": "父は毎日スーツを着て、会社へ行きます。(ちちはまいにちすーつをきて、かいしゃへいきます。)",
+    "exampleTranslation": "Otam har kuni kostyum kiyib ishga boradi.",
+    "additionalExamples": [
+      {
+        "sentence": "黒いスーツを着ている人はだれですか。(くろいすーつをきているひとはだれですか。)",
+        "translation": "Qora kostyum kiygan kishi kim?"
+      },
+      {
+        "sentence": "パーティーに着るスーツがありません。(ぱーてぃーにきるすーつがありません。)",
+        "translation": "Ziyofatga kiyadigan kostyumim yo'q."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "Bir xil matodan tikilgan pidjak va shim (yoki yubka) to'plami. Kiyish — 「着ます」. Yaponiyada idora xodimlari, ayniqsa 20-darsdagi 「サラリーマン」 lar ishga kostyum va 3-darsdagi 「ネクタイ」 bilan boradi.",
+    "compounds": [
+      {
+        "word": "ネクタイ",
+        "hiragana": "ネクタイ",
+        "meaning": "bo'yinbog', galstuk"
+      },
+      {
+        "word": "ワイシャツ",
+        "hiragana": "ワイシャツ",
+        "meaning": "rasmiy oq ko'ylak"
+      }
+    ],
+    "kanjiInfo": []
+  },
+  {
+    "japaneseWord": "セーター",
+    "hiragana": "セーター",
+    "meaning": "sviter",
+    "partOfSpeech": "ot",
+    "jlptLevel": "N5",
+    "frequency": "Top 5000",
+    "pitchAccent": "①",
+    "exampleSentence": "寒いですから、セーターを着ています。(さむいですから、せーたーをきています。)",
+    "exampleTranslation": "Sovuq, shuning uchun sviter kiyib olganman.",
+    "additionalExamples": [
+      {
+        "sentence": "これは母が作ったセーターです。(これはははがつくったせーたーです。)",
+        "translation": "Bu onam to'qigan sviter."
+      },
+      {
+        "sentence": "「そのセーター、すてきですね。」「ありがとうございます。パリで買いました。」(「そのせーたー、すてきですね。」「ありがとうございます。ぱりでかいました。」)",
+        "translation": "\"Sviteringiz chiroyli ekan.\" — \"Rahmat. Parijdan sotib olganman.\""
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "Ko'pincha jundan to'qilgan issiq kiyim, ko'ylak ustidan kiyiladi; inglizcha \"sweater\" dan. Beldan yuqori kiyim bo'lgani uchun — 「着ます」: 「セーターを着ます」. Yechish — 17-darsdagi 「脱ぎます」. Kuz va qish kiyimi.",
+    "compounds": [
+      {
+        "word": "毛糸",
+        "hiragana": "けいと",
+        "meaning": "jun ip"
+      },
+      {
+        "word": "カーディガン",
+        "hiragana": "カーディガン",
+        "meaning": "kardigan (tugmali sviter)"
+      }
+    ],
+    "kanjiInfo": []
+  },
+  {
+    "japaneseWord": "帽子",
+    "hiragana": "ぼうし",
+    "meaning": "bosh kiyim, shlyapa",
+    "partOfSpeech": "ot",
+    "jlptLevel": "N5",
+    "frequency": "Top 2000",
+    "pitchAccent": "⓪",
+    "exampleSentence": "夏は帽子をかぶって、散歩します。(なつはぼうしをかぶって、さんぽします。)",
+    "exampleTranslation": "Yozda bosh kiyim kiyib sayr qilaman.",
+    "additionalExamples": [
+      {
+        "sentence": "この帽子はだれのですか。(このぼうしはだれのですか。)",
+        "translation": "Bu bosh kiyim kimniki?"
+      },
+      {
+        "sentence": "きのう買った帽子をなくしました。(きのうかったぼうしをなくしました。)",
+        "translation": "Kecha sotib olgan bosh kiyimimni yo'qotib qo'ydim."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "Har qanday bosh kiyim: shlyapa, kepka, do'ppi. Fe'li — 「かぶります」 (着ます emas): 「帽子をかぶります」. Yechish — 「帽子を取ります」 yoki 「脱ぎます」. Ichkarida, ayniqsa sinfxonada, bosh kiyimni yechish odob.",
+    "compounds": [
+      {
+        "word": "野球帽",
+        "hiragana": "やきゅうぼう",
+        "meaning": "beysbol kepkasi"
+      },
+      {
+        "word": "麦わら帽子",
+        "hiragana": "むぎわらぼうし",
+        "meaning": "somon shlyapa"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "帽",
+        "meaning": "bosh kiyim",
+        "kunReading": "-",
+        "onReading": "bou",
+        "strokes": 12
+      },
+      {
+        "kanji": "子",
+        "meaning": "bola (bu yerda — qo'shimcha)",
+        "kunReading": "ko",
+        "onReading": "shi, su",
+        "strokes": 3
+      }
+    ]
+  },
+  {
+    "japaneseWord": "眼鏡",
+    "hiragana": "めがね",
+    "meaning": "ko'zoynak",
+    "partOfSpeech": "ot",
+    "jlptLevel": "N5",
+    "frequency": "Top 2000",
+    "pitchAccent": "①",
+    "exampleSentence": "眼鏡をかけている人がミラーさんです。(めがねをかけているひとがみらーさんです。)",
+    "exampleTranslation": "Ko'zoynak taqqan kishi — Miller.",
+    "additionalExamples": [
+      {
+        "sentence": "眼鏡を忘れましたから、新聞を読むことができません。(めがねをわすれましたから、しんぶんをよむことができません。)",
+        "translation": "Ko'zoynagimni unutib qoldirdim, shuning uchun gazeta o'qiy olmayman."
+      },
+      {
+        "sentence": "新しい眼鏡を作りました。(あたらしいめがねをつくりました。)",
+        "translation": "Yangi ko'zoynak qildirdim."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "Fe'li — 「かけます」 (7-darsdagi 「電話をかけます」 bilan bir fe'l): 「眼鏡をかけます」; yechish — 「眼鏡を取ります」. O'qilishi maxsus, kanjilarning odatiy o'qishidan kelmaydi; ko'pincha kana bilan 「めがね」 yoziladi. Ko'zoynak buyurtma qilish — 「眼鏡を作ります」.",
+    "compounds": [
+      {
+        "word": "サングラス",
+        "hiragana": "サングラス",
+        "meaning": "quyosh ko'zoynagi"
+      },
+      {
+        "word": "眼鏡屋",
+        "hiragana": "めがねや",
+        "meaning": "optika do'koni"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "眼",
+        "meaning": "ko'z",
+        "kunReading": "me, manako",
+        "onReading": "gan, gen",
+        "strokes": 11
+      },
+      {
+        "kanji": "鏡",
+        "meaning": "oyna, ko'zgu",
+        "kunReading": "kagami",
+        "onReading": "kyou",
+        "strokes": 19
+      }
+    ]
+  },
+  {
+    "japaneseWord": "よく",
+    "hiragana": "よく",
+    "meaning": "tez-tez, ko'p; yaxshi",
+    "partOfSpeech": "ravish",
+    "jlptLevel": "N5",
+    "frequency": "Top 500",
+    "pitchAccent": "①",
+    "exampleSentence": "よく映画を見ます。(よくえいがをみます。)",
+    "exampleTranslation": "Tez-tez kino ko'raman.",
+    "additionalExamples": [
+      {
+        "sentence": "日本語がよくわかります。(にほんごがよくわかります。)",
+        "translation": "Yapon tilini yaxshi tushunaman."
+      },
+      {
+        "sentence": "よく勉強しますね。(よくべんきょうしますね。)",
+        "translation": "Ko'p o'qiysiz-ku."
+      }
+    ],
+    "synonyms": [
+      "しばしば"
+    ],
+    "antonyms": [
+      "あまり",
+      "全然"
+    ],
+    "nuance": "Ikki ma'noli: chastota (\"tez-tez\") va daraja (\"yaxshi\"). 8-darsdagi 「いい」 ning ravish shakli ham shu — よい → よく. Chastota tartibi: いつも → よく → ときどき → あまり → 全然.",
+    "compounds": [
+      {
+        "word": "よくない",
+        "hiragana": "よくない",
+        "meaning": "yaxshi emas"
+      }
+    ],
+    "kanjiInfo": []
+  },
+  {
+    "japaneseWord": "おめでとうございます",
+    "hiragana": "おめでとうございます",
+    "meaning": "Tabriklayman!",
+    "partOfSpeech": "ibora",
+    "jlptLevel": "N5",
+    "frequency": "Top 1000",
+    "pitchAccent": "",
+    "exampleSentence": "「お誕生日おめでとうございます。」「ありがとうございます。」(「おたんじょうびおめでとうございます。」「ありがとうございます。」)",
+    "exampleTranslation": "\"Tug'ilgan kuningiz bilan!\" — \"Rahmat.\"",
+    "additionalExamples": [
+      {
+        "sentence": "ご結婚おめでとうございます。(ごけっこんおめでとうございます。)",
+        "translation": "Turmush qurganingiz bilan tabriklayman!"
+      },
+      {
+        "sentence": "「子どもが生まれました。」「それはおめでとうございます。」(「こどもがうまれました。」「それはおめでとうございます。」)",
+        "translation": "\"Farzandim tug'ildi.\" — \"Muborak bo'lsin!\""
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "Tug'ilgan kun, to'y, farzand tug'ilishi kabi quvonchli voqeada aytiladi. Voqea nomi oldidan: 「お誕生日おめでとうございます」 (5-darsdagi 「誕生日」). Do'stlarga qisqasi — 「おめでとう」. Javobi — 「ありがとうございます」.",
+    "compounds": [
+      {
+        "word": "おめでとう",
+        "hiragana": "おめでとう",
+        "meaning": "tabriklayman (og'zaki)"
+      },
+      {
+        "word": "明けましておめでとうございます",
+        "hiragana": "あけましておめでとうございます",
+        "meaning": "Yangi yil muborak!"
+      }
+    ],
+    "kanjiInfo": []
+  },
+  {
+    "japaneseWord": "こちら",
+    "hiragana": "こちら",
+    "meaning": "bu (「これ」ning hurmat shakli)",
+    "partOfSpeech": "olmosh",
+    "jlptLevel": "N5",
+    "frequency": "Top 1000",
+    "pitchAccent": "⓪",
+    "exampleSentence": "「こちらはいかがですか。」「広くていいですね。」(「こちらはいかがですか。」「ひろくていいですね。」)",
+    "exampleTranslation": "\"Bunisi qanday?\" — \"Keng ekan, yaxshi.\"",
+    "additionalExamples": [
+      {
+        "sentence": "こちらは家賃が八万円です。(こちらはやちんがはちまんえんです。)",
+        "translation": "Bunisining ijara haqi sakson ming iyen."
+      },
+      {
+        "sentence": "こちらは新しいパソコンです。とても軽いですよ。(こちらはあたらしいぱそこんです。とてもかるいですよ。)",
+        "translation": "Bu yangi kompyuter. Juda yengil."
+      }
+    ],
+    "synonyms": [
+      "これ"
+    ],
+    "antonyms": [],
+    "nuance": "3-darsdagi 「こちら」 joy va tomonni bildirardi; bu darsda — narsani, 「これ」 ning hurmat shakli. Sotuvchi yoki makler mijozga narsa ko'rsatganda: 「こちらはいかがですか」. 1-darsdagi 「こちらは～さんです」 da esa odamni tanishtiradi.",
+    "compounds": [
+      {
+        "word": "こちらはいかがですか",
+        "hiragana": "こちらはいかがですか",
+        "meaning": "Bunisi qanday? (muloyim)"
+      },
+      {
+        "word": "そちら",
+        "hiragana": "そちら",
+        "meaning": "o'sha (「それ」ning hurmat shakli)"
+      }
+    ],
+    "kanjiInfo": []
+  },
+  {
+    "japaneseWord": "家賃",
+    "hiragana": "やちん",
+    "meaning": "ijara haqi (uy uchun)",
+    "partOfSpeech": "ot",
+    "jlptLevel": "N5",
+    "frequency": "Top 5000",
+    "pitchAccent": "①",
+    "exampleSentence": "このアパートの家賃は一か月六万円です。(このあぱーとのやちんはいっかげつろくまんえんです。)",
+    "exampleTranslation": "Bu kvartiraning ijara haqi oyiga oltmish ming iyen.",
+    "additionalExamples": [
+      {
+        "sentence": "東京は家賃が高いです。(とうきょうはやちんがたかいです。)",
+        "translation": "Tokioda ijara haqi qimmat."
+      },
+      {
+        "sentence": "家賃が安くて、駅に近いアパートがいいです。(やちんがやすくて、えきにちかいあぱーとがいいです。)",
+        "translation": "Ijarasi arzon, bekatga yaqin kvartira bo'lsa yaxshi."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "Uy yoki kvartira uchun har oy to'lanadigan ijara puli: 「家賃を払います」 (17-darsdagi 「払います」). 「家」 bu yerda や deb o'qiladi. Yaponiyada ijaraga kirishda ko'pincha bir necha oylik pul oldindan to'lanadi.",
+    "compounds": [
+      {
+        "word": "部屋代",
+        "hiragana": "へやだい",
+        "meaning": "xona ijarasi"
+      },
+      {
+        "word": "電車賃",
+        "hiragana": "でんしゃちん",
+        "meaning": "poyezd yo'l haqi"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "家",
+        "meaning": "uy, oila",
+        "kunReading": "ie, ya",
+        "onReading": "ka, ke",
+        "strokes": 10
+      },
+      {
+        "kanji": "賃",
+        "meaning": "haq, to'lov",
+        "kunReading": "-",
+        "onReading": "chin",
+        "strokes": 13
+      }
+    ]
+  },
+  {
+    "japaneseWord": "うーん",
+    "hiragana": "うーん",
+    "meaning": "Hmm… (o'ylanib qolganda)",
+    "partOfSpeech": "undov",
+    "jlptLevel": "N5",
+    "frequency": "Top 1000",
+    "pitchAccent": "",
+    "exampleSentence": "「このアパート、どうですか。」「うーん、ちょっと高いですね。」(「このあぱーと、どうですか。」「うーん、ちょっとたかいですね。」)",
+    "exampleTranslation": "\"Bu kvartira qanday?\" — \"Hmm, biroz qimmat ekan.\"",
+    "additionalExamples": [
+      {
+        "sentence": "「あした、映画に行きませんか。」「うーん、あしたはちょっと…。」(「あした、えいがにいきませんか。」「うーん、あしたはちょっと…。」)",
+        "translation": "\"Ertaga kinoga bormaymizmi?\" — \"Hmm, ertaga sal...\""
+      },
+      {
+        "sentence": "「この漢字の読み方、わかりますか。」「うーん、わかりません。」(「このかんじのよみかた、わかりますか。」「うーん、わかりません。」)",
+        "translation": "\"Bu kanjining o'qilishini bilasizmi?\" — \"Hmm, bilmayman.\""
+      }
+    ],
+    "synonyms": [
+      "えーと"
+    ],
+    "antonyms": [],
+    "nuance": "O'ylanib qolganda, ikkilanganda chiqadigan tovush — \"Hmm…\". Ko'pincha rozi emaslik yoki rad javobidan oldin keladi. Bu \"ha\" emas: \"ha\" — 20-darsdagi 「うん」, \"yo'q\" — 「ううん」. 4-darsdagi 「えーと」 ga yaqin, cho'zib aytiladi.",
+    "compounds": [],
+    "kanjiInfo": []
+  },
+  {
+    "japaneseWord": "ダイニングキッチン",
+    "hiragana": "ダイニングキッチン",
+    "meaning": "oshxona-yemakxona (birlashgan xona)",
+    "partOfSpeech": "ot",
+    "jlptLevel": "N5",
+    "frequency": "Boshqa",
+    "pitchAccent": "",
+    "exampleSentence": "このアパートには和室とダイニングキッチンがあります。(このあぱーとにはわしつとだいにんぐきっちんがあります。)",
+    "exampleTranslation": "Bu kvartirada yapon uslubidagi xona va oshxona-yemakxona bor.",
+    "additionalExamples": [
+      {
+        "sentence": "ダイニングキッチンで家族と晩ごはんを食べます。(だいにんぐきっちんでかぞくとばんごはんをたべます。)",
+        "translation": "Oila bilan oshxona-yemakxonada kechki ovqat yeymiz."
+      },
+      {
+        "sentence": "広いダイニングキッチンがあるアパートがいいです。(ひろいだいにんぐきっちんがあるあぱーとがいいです。)",
+        "translation": "Keng oshxona-yemakxonasi bor kvartira bo'lsa yaxshi."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "Ingliz so'zlaridan Yaponiyada yasalgan nom: ovqat pishiriladigan joy va ovqatlanish stoli bitta xonada. Uy e'lonlarida qisqacha 「DK」: 「2DK」 — ikki xona va oshxona-yemakxona. Alohida oshxona — 「台所」 yoki 「キッチン」.",
+    "compounds": [
+      {
+        "word": "DK",
+        "hiragana": "ディーケー",
+        "meaning": "oshxona-yemakxona (e'londa)"
+      },
+      {
+        "word": "台所",
+        "hiragana": "だいどころ",
+        "meaning": "oshxona"
+      }
+    ],
+    "kanjiInfo": []
+  },
+  {
+    "japaneseWord": "和室",
+    "hiragana": "わしつ",
+    "meaning": "yapon uslubidagi xona (tatami to'shalgan)",
+    "partOfSpeech": "ot",
+    "jlptLevel": "N5",
+    "frequency": "Top 5000",
+    "pitchAccent": "⓪",
+    "exampleSentence": "わたしのアパートには和室があります。(わたしのあぱーとにはわしつがあります。)",
+    "exampleTranslation": "Mening kvartiramda yapon uslubidagi xona bor.",
+    "additionalExamples": [
+      {
+        "sentence": "和室では布団で寝ます。(わしつではふとんでねます。)",
+        "translation": "Yapon uslubidagi xonada futonda uxlanadi."
+      },
+      {
+        "sentence": "和室がないアパートが多いです。(わしつがないあぱーとがおおいです。)",
+        "translation": "Yapon uslubidagi xonasi yo'q kvartiralar ko'p."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "Poliga 「畳（たたみ）」 to'shalgan an'anaviy yapon xonasi. Ichkariga paypoqda kiriladi, kechasi 「布団」 to'shab uxlanadi. 「和」 — \"yaponcha\": 「和食」 — yapon taomi. G'arbcha xona — 「洋室」.",
+    "compounds": [
+      {
+        "word": "畳",
+        "hiragana": "たたみ",
+        "meaning": "tatami (somon to'shama)"
+      },
+      {
+        "word": "洋室",
+        "hiragana": "ようしつ",
+        "meaning": "g'arbcha xona"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "和",
+        "meaning": "Yaponiya; tinchlik",
+        "kunReading": "yawa(ragu)",
+        "onReading": "wa, o",
+        "strokes": 8
+      },
+      {
+        "kanji": "室",
+        "meaning": "xona",
+        "kunReading": "muro",
+        "onReading": "shitsu",
+        "strokes": 9
+      }
+    ]
+  },
+  {
+    "japaneseWord": "押し入れ",
+    "hiragana": "おしいれ",
+    "meaning": "devorga o'rnatilgan shkaf (ko'rpa-to'shak uchun)",
+    "partOfSpeech": "ot",
+    "jlptLevel": "N5",
+    "frequency": "Top 5000",
+    "pitchAccent": "⓪",
+    "exampleSentence": "布団は押し入れに入れます。(ふとんはおしいれにいれます。)",
+    "exampleTranslation": "Futon devor shkafiga solinadi.",
+    "additionalExamples": [
+      {
+        "sentence": "押し入れに古い写真がありました。(おしいれにふるいしゃしんがありました。)",
+        "translation": "Devor shkafida eski suratlar bor ekan."
+      },
+      {
+        "sentence": "この部屋は押し入れが大きくて、便利です。(このへやはおしいれがおおきくて、べんりです。)",
+        "translation": "Bu xonaning devor shkafi katta, qulay."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "Yapon xonasidagi surma eshikli devor shkafi: kunduzi 「布団」 shu yerga yig'iladi. 16-darsdagi 「押します」 (itarmoq) va 「入れます」 (solmoq) dan yasalgan. Kiyim osiladigan shkaf — 「クローゼット」.",
+    "compounds": [
+      {
+        "word": "布団",
+        "hiragana": "ふとん",
+        "meaning": "futon (ko'rpa-to'shak)"
+      },
+      {
+        "word": "クローゼット",
+        "hiragana": "クローゼット",
+        "meaning": "kiyim shkafi"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "押",
+        "meaning": "bosmoq, itarmoq",
+        "kunReading": "o(su)",
+        "onReading": "ou",
+        "strokes": 8
+      },
+      {
+        "kanji": "入",
+        "meaning": "kirmoq; solmoq",
+        "kunReading": "hai(ru), i(reru)",
+        "onReading": "nyuu",
+        "strokes": 2
+      }
+    ]
+  },
+  {
+    "japaneseWord": "布団",
+    "hiragana": "ふとん",
+    "meaning": "futon — yerga to'shaladigan ko'rpa-to'shak",
+    "partOfSpeech": "ot",
+    "jlptLevel": "N5",
+    "frequency": "Top 2000",
+    "pitchAccent": "⓪",
+    "exampleSentence": "わたしはベッドで寝ません。布団で寝ます。(わたしはべっどでねません。ふとんでねます。)",
+    "exampleTranslation": "Men karavotda uxlamayman. Futonda uxlayman.",
+    "additionalExamples": [
+      {
+        "sentence": "寒いですから、布団をもう一枚ください。(さむいですから、ふとんをもういちまいください。)",
+        "translation": "Sovuq, yana bitta ko'rpa bering."
+      },
+      {
+        "sentence": "押し入れから布団を出して、寝ます。(おしいれからふとんをだして、ねます。)",
+        "translation": "Devor shkafidan futonni chiqarib, uxlayman."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "Polga to'shab uxlanadigan yapon ko'rpa-to'shagi: ostiga 「敷き布団」, ustiga 「掛け布団」. Kechqurun 「和室」 ga to'shaladi, ertalab 「押し入れ」 ga yig'iladi — 10-darsdagi 「ベッド」 dan farqli, kunduzi xona bo'sh qoladi.",
+    "compounds": [
+      {
+        "word": "敷き布団",
+        "hiragana": "しきぶとん",
+        "meaning": "ostki to'shak"
+      },
+      {
+        "word": "掛け布団",
+        "hiragana": "かけぶとん",
+        "meaning": "ustki ko'rpa"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "布",
+        "meaning": "mato, gazmol",
+        "kunReading": "nuno",
+        "onReading": "fu",
+        "strokes": 5
+      },
+      {
+        "kanji": "団",
+        "meaning": "guruh; yumaloq",
+        "kunReading": "-",
+        "onReading": "dan, ton",
+        "strokes": 6
+      }
+    ]
+  },
+  {
+    "japaneseWord": "アパート",
+    "hiragana": "アパート",
+    "meaning": "ko'p xonadonli uydagi kvartira (ijara)",
+    "partOfSpeech": "ot",
+    "jlptLevel": "N5",
+    "frequency": "Top 2000",
+    "pitchAccent": "②",
+    "exampleSentence": "駅の近くのアパートに住んでいます。(えきのちかくのあぱーとにすんでいます。)",
+    "exampleTranslation": "Bekat yaqinidagi kvartirada yashayman.",
+    "additionalExamples": [
+      {
+        "sentence": "これはわたしが住んでいるアパートです。(これはわたしがすんでいるあぱーとです。)",
+        "translation": "Bu men yashaydigan kvartira."
+      },
+      {
+        "sentence": "「新しいアパートはどうですか。」「狭いですが、家賃が安いです。」(「あたらしいあぱーとはどうですか。」「せまいですが、やちんがやすいです。」)",
+        "translation": "\"Yangi kvartirangiz qanday?\" — \"Tor, lekin ijarasi arzon.\""
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "Inglizcha \"apartment\" dan qisqargan. Yaponiyada 「アパート」 — 2–3 qavatli oddiyroq ijara uy yoki undagi xonadon; baland, mustahkam binodagi kvartira — 「マンション」. Ijara puli — 「家賃」; yashamoq — 15-darsdagi 「住みます」.",
+    "compounds": [
+      {
+        "word": "マンション",
+        "hiragana": "マンション",
+        "meaning": "zamonaviy ko'p qavatli uydagi kvartira"
+      },
+      {
+        "word": "家賃",
+        "hiragana": "やちん",
+        "meaning": "ijara haqi"
+      }
+    ],
+    "kanjiInfo": []
+  },
+  {
+    "japaneseWord": "パリ",
+    "hiragana": "パリ",
+    "meaning": "Parij",
+    "partOfSpeech": "ot",
+    "jlptLevel": "N5",
+    "frequency": "Top 5000",
+    "pitchAccent": "①",
+    "exampleSentence": "これはパリで撮った写真です。(これはぱりでとったしゃしんです。)",
+    "exampleTranslation": "Bu Parijda olgan suratim.",
+    "additionalExamples": [
+      {
+        "sentence": "パリに住んでいる友達がいます。(ぱりにすんでいるともだちがいます。)",
+        "translation": "Parijda yashaydigan do'stim bor."
+      },
+      {
+        "sentence": "パリへ行ったことがありますか。(ぱりへいったことがありますか。)",
+        "translation": "Parijga borganmisiz?"
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "Fransiya poytaxti — 1-darsdagi 「フランス」. Yaponchada fransuzcha talaffuzga yaqin, oxirgi \"s\" siz: 「パリ」. Mashhur joylari: 「エッフェル塔」 (Eyfel minorasi), 「ルーブル美術館」 — 4-darsdagi 「美術館」 so'zi bilan.",
+    "compounds": [
+      {
+        "word": "フランス",
+        "hiragana": "フランス",
+        "meaning": "Fransiya"
+      },
+      {
+        "word": "エッフェル塔",
+        "hiragana": "エッフェルとう",
+        "meaning": "Eyfel minorasi"
+      }
+    ],
+    "kanjiInfo": []
+  },
+  {
+    "japaneseWord": "万里の長城",
+    "hiragana": "ばんりのちょうじょう",
+    "meaning": "Buyuk Xitoy devori",
+    "partOfSpeech": "ot",
+    "jlptLevel": "N5",
+    "frequency": "Boshqa",
+    "pitchAccent": "",
+    "exampleSentence": "去年、中国で万里の長城に登りました。(きょねん、ちゅうごくでばんりのちょうじょうにのぼりました。)",
+    "exampleTranslation": "O'tgan yili Xitoyda Buyuk Xitoy devoriga chiqdim.",
+    "additionalExamples": [
+      {
+        "sentence": "万里の長城を見たことがありますか。(ばんりのちょうじょうをみたことがありますか。)",
+        "translation": "Buyuk Xitoy devorini ko'rganmisiz?"
+      },
+      {
+        "sentence": "万里の長城はとても長いです。(ばんりのちょうじょうはとてもながいです。)",
+        "translation": "Buyuk Xitoy devori juda uzun."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "Xitoy shimolidagi qadimiy mudofaa devori (1-darsdagi 「中国」). 「万里」 — \"o'n ming ri\" (ri — qadimiy uzunlik o'lchovi), ya'ni \"cheksiz uzun\"; 「長城」 — \"uzun qal'a devori\". 「万」 bu yerda まん emas, ばん deb o'qiladi.",
+    "compounds": [
+      {
+        "word": "中国",
+        "hiragana": "ちゅうごく",
+        "meaning": "Xitoy"
+      },
+      {
+        "word": "城",
+        "hiragana": "しろ",
+        "meaning": "qal'a"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "万",
+        "meaning": "o'n ming; son-sanoqsiz",
+        "kunReading": "yorozu",
+        "onReading": "man, ban",
+        "strokes": 3
+      },
+      {
+        "kanji": "里",
+        "meaning": "qishloq; ri (uzunlik o'lchovi)",
+        "kunReading": "sato",
+        "onReading": "ri",
+        "strokes": 7
+      },
+      {
+        "kanji": "長",
+        "meaning": "uzun; boshliq",
+        "kunReading": "naga(i)",
+        "onReading": "chou",
+        "strokes": 8
+      },
+      {
+        "kanji": "城",
+        "meaning": "qal'a",
+        "kunReading": "shiro",
+        "onReading": "jou",
+        "strokes": 9
+      }
+    ]
+  },
+  {
+    "japaneseWord": "余暇開発センター",
+    "hiragana": "よかかいはつセンター",
+    "meaning": "Bo'sh vaqtni rivojlantirish markazi (Yaponiyadagi tashkilot)",
+    "partOfSpeech": "ot",
+    "jlptLevel": "N5",
+    "frequency": "Boshqa",
+    "pitchAccent": "",
+    "exampleSentence": "余暇開発センターが作ったレジャー白書を読みました。(よかかいはつせんたーがつくったれじゃーはくしょをよみました。)",
+    "exampleTranslation": "Bo'sh vaqtni rivojlantirish markazi tayyorlagan \"Bo'sh vaqt oq kitobi\"ni o'qidim.",
+    "additionalExamples": [
+      {
+        "sentence": "余暇開発センターは日本人の休みの日の生活を調べました。(よかかいはつせんたーはにほんじんのやすみのひのせいかつをしらべました。)",
+        "translation": "Bo'sh vaqtni rivojlantirish markazi yaponlarning dam olish kunlaridagi hayotini o'rgangan."
+      },
+      {
+        "sentence": "「余暇」は仕事がない時間です。(「よか」はしごとがないじかんです。)",
+        "translation": "\"Yoka\" — ishdan bo'sh vaqt."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "「余暇」 — ishdan bo'sh vaqt, 「開発」 — rivojlantirish, 「センター」 — markaz. Yaponiyada dam olish va bo'sh vaqt masalalarini o'rgangan tashkilot; yillik 「レジャー白書」 ni chiqargan. Darslikda manba nomi sifatida keladi.",
+    "compounds": [
+      {
+        "word": "余暇",
+        "hiragana": "よか",
+        "meaning": "bo'sh vaqt (rasmiy)"
+      },
+      {
+        "word": "開発",
+        "hiragana": "かいはつ",
+        "meaning": "rivojlantirish, ishlab chiqish"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "余",
+        "meaning": "ortiqcha, qoldiq",
+        "kunReading": "ama(ru)",
+        "onReading": "yo",
+        "strokes": 7
+      },
+      {
+        "kanji": "暇",
+        "meaning": "bo'sh vaqt",
+        "kunReading": "hima",
+        "onReading": "ka",
+        "strokes": 13
+      },
+      {
+        "kanji": "開",
+        "meaning": "ochmoq",
+        "kunReading": "a(keru), hira(ku)",
+        "onReading": "kai",
+        "strokes": 12
+      },
+      {
+        "kanji": "発",
+        "meaning": "jo'namoq; boshlamoq",
+        "kunReading": "ta(tsu)",
+        "onReading": "hatsu, hotsu",
+        "strokes": 9
+      }
+    ]
+  },
+  {
+    "japaneseWord": "レジャー白書",
+    "hiragana": "レジャーはくしょ",
+    "meaning": "\"Bo'sh vaqt oq kitobi\" — dam olish odatlari haqidagi yillik hisobot",
+    "partOfSpeech": "ot",
+    "jlptLevel": "N5",
+    "frequency": "Boshqa",
+    "pitchAccent": "",
+    "exampleSentence": "レジャー白書で日本人の趣味を調べました。(れじゃーはくしょでにほんじんのしゅみをしらべました。)",
+    "exampleTranslation": "\"Bo'sh vaqt oq kitobi\"dan yaponlarning qiziqishlarini o'rgandim.",
+    "additionalExamples": [
+      {
+        "sentence": "レジャー白書は一年に一回出ます。(れじゃーはくしょはいちねんにいっかいでます。)",
+        "translation": "\"Bo'sh vaqt oq kitobi\" yiliga bir marta chiqadi."
+      },
+      {
+        "sentence": "父が読んでいる本はレジャー白書です。(ちちがよんでいるほんはれじゃーはくしょです。)",
+        "translation": "Otam o'qiyotgan kitob — \"Bo'sh vaqt oq kitobi\"."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "「白書」 — davlat yoki tashkilot chiqaradigan rasmiy yillik hisobot (inglizcha \"white paper\"). 「レジャー」 — dam olish, hordiq. Yaponlarning sport, sayohat, o'yin kabi mashg'ulotlari haqida ma'lumot beradi. Darslikda manba nomi.",
+    "compounds": [
+      {
+        "word": "白書",
+        "hiragana": "はくしょ",
+        "meaning": "rasmiy hisobot (oq kitob)"
+      },
+      {
+        "word": "レジャー",
+        "hiragana": "レジャー",
+        "meaning": "dam olish, hordiq"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "白",
+        "meaning": "oq",
+        "kunReading": "shiro",
+        "onReading": "haku, byaku",
+        "strokes": 5
+      },
+      {
+        "kanji": "書",
+        "meaning": "yozmoq; kitob",
+        "kunReading": "ka(ku)",
+        "onReading": "sho",
+        "strokes": 10
+      }
+    ]
+  }
+]

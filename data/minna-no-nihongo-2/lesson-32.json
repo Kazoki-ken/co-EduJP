@@ -1,0 +1,2739 @@
+[
+  {
+    "japaneseWord": "運動します",
+    "hiragana": "うんどうします",
+    "meaning": "jismoniy mashq qilmoq",
+    "partOfSpeech": "fe'l",
+    "jlptLevel": "N4",
+    "frequency": "Top 1000",
+    "pitchAccent": "⓪",
+    "teForm": "運動して",
+    "taForm": "運動した",
+    "naiForm": "運動しない",
+    "masuForm": "運動します",
+    "exampleSentence": "毎日少し運動したほうがいいですよ。(まいにちすこしうんどうしたほうがいいですよ。)",
+    "exampleTranslation": "Har kuni ozgina jismoniy mashq qilganingiz ma'qul.",
+    "additionalExamples": [
+      {
+        "sentence": "食べてすぐ運動しないほうがいいです。(たべてすぐうんどうしないほうがいいです。)",
+        "translation": "Ovqatdan keyin darhol mashq qilmagan ma'qul."
+      },
+      {
+        "sentence": "週末は公園を走ったり、プールで泳いだりして、運動しています。(しゅうまつはこうえんをはしったり、ぷーるでおよいだりして、うんどうしています。)",
+        "translation": "Dam olish kunlari bog'da yugurib, basseynda suzib, mashq qilaman."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "Ⅲ guruh: 運動して, 運動しない. Maslahat: 「運動したほうがいいです」, 「運動しないほうがいいです」. Sport, yugurish, gimnastika — tana uchun harakat. 1-darsdagi 「運動会」 — maktab sport bayrami. Minna I 19-darsdagi 「体にいい」 bilan ko'p keladi.",
+    "compounds": [
+      {
+        "word": "運動不足",
+        "hiragana": "うんどうぶそく",
+        "meaning": "harakatsizlik, kam harakat qilish"
+      },
+      {
+        "word": "運動会",
+        "hiragana": "うんどうかい",
+        "meaning": "sport bayrami (maktabda)"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "運",
+        "meaning": "tashimoq; omad",
+        "kunReading": "hako(bu)",
+        "onReading": "un",
+        "strokes": 12
+      },
+      {
+        "kanji": "動",
+        "meaning": "harakat qilmoq",
+        "kunReading": "ugo(ku)",
+        "onReading": "dou",
+        "strokes": 11
+      }
+    ]
+  },
+  {
+    "japaneseWord": "成功します",
+    "hiragana": "せいこうします",
+    "meaning": "muvaffaqiyatga erishmoq",
+    "partOfSpeech": "fe'l",
+    "jlptLevel": "N4",
+    "frequency": "Top 2000",
+    "pitchAccent": "⓪",
+    "teForm": "成功して",
+    "taForm": "成功した",
+    "naiForm": "成功しない",
+    "masuForm": "成功します",
+    "exampleSentence": "新しい仕事はきっと成功するでしょう。(あたらしいしごとはきっとせいこうするでしょう。)",
+    "exampleTranslation": "Yangi ishingiz albatta muvaffaqiyatli bo'ladi.",
+    "additionalExamples": [
+      {
+        "sentence": "何回も練習しましたから、パーティーのスピーチは成功しました。(なんかいもれんしゅうしましたから、ぱーてぃーのすぴーちはせいこうしました。)",
+        "translation": "Ko'p marta mashq qilganim uchun ziyofatdagi nutqim muvaffaqiyatli o'tdi."
+      },
+      {
+        "sentence": "1969年、アメリカの宇宙船が月へ行くことに成功しました。(せんきゅうひゃくろくじゅうきゅうねん、あめりかのうちゅうせんがつきへいくことにせいこうしました。)",
+        "translation": "1969-yilda Amerika kosmik kemasi Oyga borishga muvaffaq bo'ldi."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [
+      "失敗します"
+    ],
+    "nuance": "Ⅲ guruh: 成功して, 成功しない. Ish, reja yaxshi natija berishi: 「仕事が成功します」, 「～ことに成功します」. Natija irodaga bog'liq emas — 「～ほうがいい」 o'rniga taxmin: 「きっと成功するでしょう」. Ziddi — 「失敗します」.",
+    "compounds": [
+      {
+        "word": "大成功",
+        "hiragana": "だいせいこう",
+        "meaning": "katta muvaffaqiyat"
+      },
+      {
+        "word": "成功者",
+        "hiragana": "せいこうしゃ",
+        "meaning": "muvaffaqiyat qozongan odam"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "成",
+        "meaning": "bo'lmoq, amalga oshmoq",
+        "kunReading": "na(ru)",
+        "onReading": "sei, jou",
+        "strokes": 6
+      },
+      {
+        "kanji": "功",
+        "meaning": "xizmat, yutuq",
+        "kunReading": "-",
+        "onReading": "kou, ku",
+        "strokes": 5
+      }
+    ]
+  },
+  {
+    "japaneseWord": "失敗します",
+    "hiragana": "しっぱいします",
+    "meaning": "muvaffaqiyatsizlikka uchramoq [試験に～]",
+    "partOfSpeech": "fe'l",
+    "jlptLevel": "N4",
+    "frequency": "Top 2000",
+    "pitchAccent": "⓪",
+    "teForm": "失敗して",
+    "taForm": "失敗した",
+    "naiForm": "失敗しない",
+    "masuForm": "失敗します",
+    "exampleSentence": "試験に失敗しましたが、来年また頑張ります。(しけんにしっぱいしましたが、らいねんまたがんばります。)",
+    "exampleTranslation": "Imtihondan yiqildim, lekin kelasi yil yana harakat qilaman.",
+    "additionalExamples": [
+      {
+        "sentence": "失敗してもいいですよ。だれでも初めは失敗します。(しっぱいしてもいいですよ。だれでもはじめはしっぱいします。)",
+        "translation": "Muvaffaqiyatsiz bo'lsangiz ham mayli. Har kim boshida xato qiladi."
+      },
+      {
+        "sentence": "準備をしないと、失敗するかもしれません。(じゅんびをしないと、しっぱいするかもしれません。)",
+        "translation": "Tayyorgarlik ko'rmasangiz, muvaffaqiyatsiz bo'lishingiz mumkin."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [
+      "成功します"
+    ],
+    "nuance": "Ⅲ guruh: 失敗して, 失敗しない. Urinish natija bermasligi; imtihon — 「試験に失敗します」 (に). Natija irodaga bog'liq emas — 「～ほうがいい」 o'rniga 「失敗するかもしれません」. Ziddi — 「成功します」, imtihondan o'tish — 「合格します」.",
+    "compounds": [
+      {
+        "word": "大失敗",
+        "hiragana": "だいしっぱい",
+        "meaning": "katta muvaffaqiyatsizlik"
+      },
+      {
+        "word": "失敗作",
+        "hiragana": "しっぱいさく",
+        "meaning": "chiqmay qolgan ish (asar)"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "失",
+        "meaning": "yo'qotmoq",
+        "kunReading": "ushina(u)",
+        "onReading": "shitsu",
+        "strokes": 5
+      },
+      {
+        "kanji": "敗",
+        "meaning": "yengilmoq",
+        "kunReading": "yabu(reru)",
+        "onReading": "hai",
+        "strokes": 11
+      }
+    ]
+  },
+  {
+    "japaneseWord": "合格します",
+    "hiragana": "ごうかくします",
+    "meaning": "(imtihondan) o'tmoq [試験に～]",
+    "partOfSpeech": "fe'l",
+    "jlptLevel": "N4",
+    "frequency": "Top 2000",
+    "pitchAccent": "⓪",
+    "teForm": "合格して",
+    "taForm": "合格した",
+    "naiForm": "合格しない",
+    "masuForm": "合格します",
+    "exampleSentence": "たくさん勉強しましたから、きっと合格するでしょう。(たくさんべんきょうしましたから、きっとごうかくするでしょう。)",
+    "exampleTranslation": "Ko'p o'qidingiz, albatta imtihondan o'tasiz.",
+    "additionalExamples": [
+      {
+        "sentence": "日本の大学に合格しました。(にほんのだいがくにごうかくしました。)",
+        "translation": "Yaponiyadagi universitetning kirish imtihonidan o'tdim."
+      },
+      {
+        "sentence": "試験に合格したら、みんなでパーティーをしましょう。(しけんにごうかくしたら、みんなでぱーてぃーをしましょう。)",
+        "translation": "Imtihondan o'tsangiz, hammamiz ziyofat qilaylik."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "Ⅲ guruh: 合格して, 合格しない. Imtihon, tanlovdan o'tish: 「試験に合格します」, 「大学に合格します」 (に). Natija irodaga bog'liq emas — 「～ほうがいい」 o'rniga 「きっと合格するでしょう」. Ziddi — 「試験に失敗します」.",
+    "compounds": [
+      {
+        "word": "合格者",
+        "hiragana": "ごうかくしゃ",
+        "meaning": "imtihondan o'tgan kishi"
+      },
+      {
+        "word": "不合格",
+        "hiragana": "ふごうかく",
+        "meaning": "imtihondan o'tmaslik"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "合",
+        "meaning": "mos kelmoq, qo'shilmoq",
+        "kunReading": "a(u)",
+        "onReading": "gou, gatsu",
+        "strokes": 6
+      },
+      {
+        "kanji": "格",
+        "meaning": "daraja, maqom",
+        "kunReading": "-",
+        "onReading": "kaku, kou",
+        "strokes": 10
+      }
+    ]
+  },
+  {
+    "japaneseWord": "戻ります",
+    "hiragana": "もどります",
+    "meaning": "qaytmoq",
+    "partOfSpeech": "fe'l",
+    "jlptLevel": "N4",
+    "frequency": "Top 500",
+    "pitchAccent": "②",
+    "teForm": "戻って",
+    "taForm": "戻った",
+    "naiForm": "戻らない",
+    "masuForm": "戻ります",
+    "exampleSentence": "部長は3時に戻ります。(ぶちょうはさんじにもどります。)",
+    "exampleTranslation": "Boshliq soat 3 da qaytadi.",
+    "additionalExamples": [
+      {
+        "sentence": "雨が降るかもしれませんから、早く戻ったほうがいいですよ。(あめがふるかもしれませんから、はやくもどったほうがいいですよ。)",
+        "translation": "Yomg'ir yog'ishi mumkin, tezroq qaytganingiz ma'qul."
+      },
+      {
+        "sentence": "忘れ物をしましたから、うちへ戻りました。(わすれものをしましたから、うちへもどりました。)",
+        "translation": "Narsamni unutib qoldirganim uchun uyga qaytdim."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "Ⅰ guruh, り → って: 戻って, 戻らない. Maslahat — 「早く戻ったほうがいいです」. Avvalgi joyga, holatga qaytish: 「会社に戻ります」. O'timli jufti — 5-darsdagi 「戻します」. Uyga, vatanga qaytish — Minna I 5-darsdagi 「帰ります」.",
+    "compounds": [
+      {
+        "word": "元に戻ります",
+        "hiragana": "もとにもどります",
+        "meaning": "asl holiga qaytmoq"
+      },
+      {
+        "word": "取り戻します",
+        "hiragana": "とりもどします",
+        "meaning": "qaytarib olmoq"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "戻",
+        "meaning": "qaytmoq, qaytarmoq",
+        "kunReading": "modo(ru), modo(su)",
+        "onReading": "rei",
+        "strokes": 7
+      }
+    ]
+  },
+  {
+    "japaneseWord": "やみます",
+    "hiragana": "やみます",
+    "meaning": "tinmoq [雨が～]",
+    "partOfSpeech": "fe'l",
+    "jlptLevel": "N4",
+    "frequency": "Top 2000",
+    "pitchAccent": "⓪",
+    "teForm": "やんで",
+    "taForm": "やんだ",
+    "naiForm": "やまない",
+    "masuForm": "やみます",
+    "exampleSentence": "雨は夕方にはやむでしょう。(あめはゆうがたにはやむでしょう。)",
+    "exampleTranslation": "Yomg'ir kechqurunga borib tinsa kerak.",
+    "additionalExamples": [
+      {
+        "sentence": "雨がやんでから、出かけたほうがいいですよ。(あめがやんでから、でかけたほうがいいですよ。)",
+        "translation": "Yomg'ir tingandan keyin chiqqaningiz ma'qul."
+      },
+      {
+        "sentence": "雪はもうやみましたか。――いいえ、まだ降っています。(ゆきはもうやみましたか。――いいえ、まだふっています。)",
+        "translation": "Qor tindimi? — Yo'q, hali ham yog'yapti."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "Ⅰ guruh, み → んで: やんで, やまない. Yomg'ir, qor, shamol to'xtashi — 「雨がやみます」 (が). Irodasiz fe'l: 「～ほうがいい」 emas, taxmin — 「やむでしょう」, 「やまないかもしれません」. Kanjida 「止みます」.",
+    "compounds": [
+      {
+        "word": "雨上がり",
+        "hiragana": "あめあがり",
+        "meaning": "yomg'irdan keyingi payt"
+      },
+      {
+        "word": "雨がやみます",
+        "hiragana": "あめがやみます",
+        "meaning": "yomg'ir tinmoq"
+      }
+    ],
+    "kanjiInfo": []
+  },
+  {
+    "japaneseWord": "晴れます",
+    "hiragana": "はれます",
+    "meaning": "havo ochilmoq",
+    "partOfSpeech": "fe'l",
+    "jlptLevel": "N4",
+    "frequency": "Top 1000",
+    "pitchAccent": "②",
+    "teForm": "晴れて",
+    "taForm": "晴れた",
+    "naiForm": "晴れない",
+    "masuForm": "晴れます",
+    "exampleSentence": "あしたは晴れるでしょう。(あしたははれるでしょう。)",
+    "exampleTranslation": "Ertaga havo ochiq bo'lsa kerak.",
+    "additionalExamples": [
+      {
+        "sentence": "午後は晴れるかもしれません。(ごごははれるかもしれません。)",
+        "translation": "Tushdan keyin havo ochilishi mumkin."
+      },
+      {
+        "sentence": "晴れた日には、ここから富士山が見えます。(はれたひには、ここからふじさんがみえます。)",
+        "translation": "Havo ochiq kunlari bu yerdan Fuji tog'i ko'rinadi."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [
+      "曇ります"
+    ],
+    "nuance": "Ⅱ guruh: 晴れて, 晴れない. Bulut tarqalib, quyosh chiqishi. Irodasiz fe'l: 「～ほうがいい」 emas, taxmin — 「あしたは晴れるでしょう」. Ot — 「晴れ」 (ochiq havo). Ziddi — bu darsdagi 「曇ります」.",
+    "compounds": [
+      {
+        "word": "晴れ",
+        "hiragana": "はれ",
+        "meaning": "ochiq havo"
+      },
+      {
+        "word": "晴天",
+        "hiragana": "せいてん",
+        "meaning": "musaffo osmon"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "晴",
+        "meaning": "ochiq (havo)",
+        "kunReading": "ha(reru)",
+        "onReading": "sei",
+        "strokes": 12
+      }
+    ]
+  },
+  {
+    "japaneseWord": "曇ります",
+    "hiragana": "くもります",
+    "meaning": "havo bulutlanmoq",
+    "partOfSpeech": "fe'l",
+    "jlptLevel": "N4",
+    "frequency": "Top 2000",
+    "pitchAccent": "②",
+    "teForm": "曇って",
+    "taForm": "曇った",
+    "naiForm": "曇らない",
+    "masuForm": "曇ります",
+    "exampleSentence": "午後から曇るでしょう。(ごごからくもるでしょう。)",
+    "exampleTranslation": "Tushdan keyin havo bulutlansa kerak.",
+    "additionalExamples": [
+      {
+        "sentence": "空が曇っていますから、星が見えません。(そらがくもっていますから、ほしがみえません。)",
+        "translation": "Osmon bulutli, yulduzlar ko'rinmayapti."
+      },
+      {
+        "sentence": "きのうは朝から曇っていました。(きのうはあさからくもっていました。)",
+        "translation": "Kecha ertalabdan havo bulutli edi."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [
+      "晴れます"
+    ],
+    "nuance": "Ⅰ guruh, り → って: 曇って, 曇らない. Osmonni bulut qoplashi; holat — 「曇っています」. Irodasiz fe'l: 「～ほうがいい」 emas, taxmin — 「曇るでしょう」. Ot — Minna I 12-darsdagi 「曇り」. Ziddi — 「晴れます」.",
+    "compounds": [
+      {
+        "word": "曇り",
+        "hiragana": "くもり",
+        "meaning": "bulutli havo"
+      },
+      {
+        "word": "曇り空",
+        "hiragana": "くもりぞら",
+        "meaning": "bulutli osmon"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "曇",
+        "meaning": "bulutli",
+        "kunReading": "kumo(ru)",
+        "onReading": "don",
+        "strokes": 16
+      }
+    ]
+  },
+  {
+    "japaneseWord": "吹きます",
+    "hiragana": "ふきます",
+    "meaning": "esmoq [風が～]",
+    "partOfSpeech": "fe'l",
+    "jlptLevel": "N4",
+    "frequency": "Top 1000",
+    "pitchAccent": "①",
+    "teForm": "吹いて",
+    "taForm": "吹いた",
+    "naiForm": "吹かない",
+    "masuForm": "吹きます",
+    "exampleSentence": "今夜は強い風が吹くでしょう。(こんやはつよいかぜがふくでしょう。)",
+    "exampleTranslation": "Bugun kechasi kuchli shamol essa kerak.",
+    "additionalExamples": [
+      {
+        "sentence": "風が強く吹いていますから、窓を閉めたほうがいいです。(かぜがつよくふいていますから、まどをしめたほうがいいです。)",
+        "translation": "Shamol kuchli esyapti, derazani yopganingiz ma'qul."
+      },
+      {
+        "sentence": "春になると、暖かい風が吹きます。(はるになると、あたたかいかぜがふきます。)",
+        "translation": "Bahor kelsa, iliq shamol esadi."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "Ⅰ guruh, き → いて: 吹いて, 吹かない. Shamol esishi — 「風が吹きます」 (が). Bu ma'noda irodasiz: 「～ほうがいい」 emas, 「吹くでしょう」. Puflash, nay chalish ham 「吹きます」: 「笛を吹きます」.",
+    "compounds": [
+      {
+        "word": "吹雪",
+        "hiragana": "ふぶき",
+        "meaning": "qor bo'roni"
+      },
+      {
+        "word": "笛を吹きます",
+        "hiragana": "ふえをふきます",
+        "meaning": "nay chalmoq"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "吹",
+        "meaning": "esmoq, puflamoq",
+        "kunReading": "fu(ku)",
+        "onReading": "sui",
+        "strokes": 7
+      }
+    ]
+  },
+  {
+    "japaneseWord": "治ります",
+    "hiragana": "なおります",
+    "meaning": "tuzalmoq (kasallik) [病気が～]",
+    "partOfSpeech": "fe'l",
+    "jlptLevel": "N4",
+    "frequency": "Top 1000",
+    "pitchAccent": "②",
+    "teForm": "治って",
+    "taForm": "治った",
+    "naiForm": "治らない",
+    "masuForm": "治ります",
+    "exampleSentence": "薬を飲んで、ゆっくり休んだら、すぐ治るでしょう。(くすりをのんで、ゆっくりやすんだら、すぐなおるでしょう。)",
+    "exampleTranslation": "Dori ichib, yaxshilab dam olsangiz, tez tuzalasiz.",
+    "additionalExamples": [
+      {
+        "sentence": "風邪はもう治りましたか。(かぜはもうなおりましたか。)",
+        "translation": "Shamollashingiz tuzaldimi?"
+      },
+      {
+        "sentence": "けががまだ治っていませんから、運動しないほうがいいです。(けががまだなおっていませんから、うんどうしないほうがいいです。)",
+        "translation": "Jarohatingiz hali tuzalmagan, mashq qilmaganingiz ma'qul."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "Ⅰ guruh, り → って: 治って, 治らない. Kasallik, jarohat tuzalishi — 「病気が治ります」 (が). Irodasiz fe'l: 「～ほうがいい」 emas, 「すぐ治るでしょう」. Buzuq narsa tuzalishi — bu darsdagi 「直ります」 (o'qilishi bir xil).",
+    "compounds": [
+      {
+        "word": "治します",
+        "hiragana": "なおします",
+        "meaning": "davolamoq"
+      },
+      {
+        "word": "治療",
+        "hiragana": "ちりょう",
+        "meaning": "davolash"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "治",
+        "meaning": "davolamoq; boshqarmoq",
+        "kunReading": "nao(ru), osa(meru)",
+        "onReading": "ji, chi",
+        "strokes": 8
+      }
+    ]
+  },
+  {
+    "japaneseWord": "直ります",
+    "hiragana": "なおります",
+    "meaning": "tuzalmoq, tuzatilmoq (buzuq narsa) [故障が～]",
+    "partOfSpeech": "fe'l",
+    "jlptLevel": "N4",
+    "frequency": "Top 1000",
+    "pitchAccent": "②",
+    "teForm": "直って",
+    "taForm": "直った",
+    "naiForm": "直らない",
+    "masuForm": "直ります",
+    "exampleSentence": "車の故障はあしたまでに直るでしょう。(くるまのこしょうはあしたまでになおるでしょう。)",
+    "exampleTranslation": "Mashinaning nosozligi ertagacha tuzalsa kerak.",
+    "additionalExamples": [
+      {
+        "sentence": "パソコンはもう直りましたか。――いいえ、まだ直っていません。(ぱそこんはもうなおりましたか。――いいえ、まだなおっていません。)",
+        "translation": "Kompyuter tuzaldimi? — Yo'q, hali tuzalmadi."
+      },
+      {
+        "sentence": "このテレビは古いですから、直らないかもしれません。(このてれびはふるいですから、なおらないかもしれません。)",
+        "translation": "Bu televizor eski, tuzalmasligi mumkin."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "Ⅰ guruh, り → って: 直って, 直らない. Buzilgan narsa tuzalishi — 「故障が直ります」 (が). Irodasiz fe'l: 「～ほうがいい」 emas, 「直るでしょう」. O'timli jufti — Minna I 20-darsdagi 「直します」. Kasallik uchun — 「治ります」.",
+    "compounds": [
+      {
+        "word": "直します",
+        "hiragana": "なおします",
+        "meaning": "tuzatmoq"
+      },
+      {
+        "word": "修理します",
+        "hiragana": "しゅうりします",
+        "meaning": "ta'mirlamoq"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "直",
+        "meaning": "to'g'ri; tuzatmoq",
+        "kunReading": "nao(ru), nao(su), tada(chini)",
+        "onReading": "choku, jiki",
+        "strokes": 8
+      }
+    ]
+  },
+  {
+    "japaneseWord": "続きます",
+    "hiragana": "つづきます",
+    "meaning": "davom etmoq [熱が～]",
+    "partOfSpeech": "fe'l",
+    "jlptLevel": "N4",
+    "frequency": "Top 500",
+    "pitchAccent": "⓪",
+    "teForm": "続いて",
+    "taForm": "続いた",
+    "naiForm": "続かない",
+    "masuForm": "続きます",
+    "exampleSentence": "熱が3日続いています。(ねつがみっかつづいています。)",
+    "exampleTranslation": "Isitma 3 kundan beri davom etyapti.",
+    "additionalExamples": [
+      {
+        "sentence": "熱が続くときは、病院へ行ったほうがいいですよ。(ねつがつづくときは、びょういんへいったほうがいいですよ。)",
+        "translation": "Isitma davom etsa, kasalxonaga borganingiz ma'qul."
+      },
+      {
+        "sentence": "この雨はあしたまで続くでしょう。(このあめはあしたまでつづくでしょう。)",
+        "translation": "Bu yomg'ir ertagacha davom etsa kerak."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "Ⅰ guruh, き → いて: 続いて, 続かない. Holat uzilmay davom etishi — 「熱が続きます」, 「雨が続きます」 (が). Irodasiz fe'l: 「～ほうがいい」 emas, 「続くでしょう」. O'timli jufti — 「続けます」: 「勉強を続けます」.",
+    "compounds": [
+      {
+        "word": "続けます",
+        "hiragana": "つづけます",
+        "meaning": "davom ettirmoq"
+      },
+      {
+        "word": "連続",
+        "hiragana": "れんぞく",
+        "meaning": "ketma-ket"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "続",
+        "meaning": "davom etmoq",
+        "kunReading": "tsuzu(ku), tsuzu(keru)",
+        "onReading": "zoku",
+        "strokes": 13
+      }
+    ]
+  },
+  {
+    "japaneseWord": "ひきます",
+    "hiragana": "ひきます",
+    "meaning": "shamollamoq [風邪を～]",
+    "partOfSpeech": "fe'l",
+    "jlptLevel": "N4",
+    "frequency": "Top 1000",
+    "pitchAccent": "⓪",
+    "teForm": "ひいて",
+    "taForm": "ひいた",
+    "naiForm": "ひかない",
+    "masuForm": "ひきます",
+    "exampleSentence": "風邪をひきましたから、きょうは休みます。(かぜをひきましたから、きょうはやすみます。)",
+    "exampleTranslation": "Shamollab qoldim, bugun ishga bormayman.",
+    "additionalExamples": [
+      {
+        "sentence": "風邪をひいたときは、ゆっくり休んだほうがいいです。(かぜをひいたときは、ゆっくりやすんだほうがいいです。)",
+        "translation": "Shamollaganingizda yaxshilab dam olganingiz ma'qul."
+      },
+      {
+        "sentence": "寒いですから、コートを着ないと、風邪をひくかもしれませんよ。(さむいですから、こーとをきないと、かぜをひくかもしれませんよ。)",
+        "translation": "Havo sovuq, palto kiymasangiz, shamollab qolishingiz mumkin."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "Ⅰ guruh, き → いて: ひいて, ひかない. Bu ma'noda faqat 「風邪をひきます」 (を). Ehtimol — 「ひくかもしれません」; maslahat — 「ひいたときは休んだほうがいいです」. Minna I 23-darsdagi 「引きます」 (tortmoq), Minna I 18-darsdagi 「弾きます」 (chalmoq) — boshqa ma'no.",
+    "compounds": [
+      {
+        "word": "風邪をひきます",
+        "hiragana": "かぜをひきます",
+        "meaning": "shamollamoq"
+      },
+      {
+        "word": "風邪薬",
+        "hiragana": "かぜぐすり",
+        "meaning": "shamollashga qarshi dori"
+      }
+    ],
+    "kanjiInfo": [],
+    "newCard": true
+  },
+  {
+    "japaneseWord": "冷やします",
+    "hiragana": "ひやします",
+    "meaning": "sovutmoq",
+    "partOfSpeech": "fe'l",
+    "jlptLevel": "N4",
+    "frequency": "Top 2000",
+    "pitchAccent": "②",
+    "teForm": "冷やして",
+    "taForm": "冷やした",
+    "naiForm": "冷やさない",
+    "masuForm": "冷やします",
+    "exampleSentence": "ビールを冷蔵庫で冷やしておきます。(びーるをれいぞうこでひやしておきます。)",
+    "exampleTranslation": "Pivoni muzlatgichda sovutib qo'yaman.",
+    "additionalExamples": [
+      {
+        "sentence": "やけどをしたときは、すぐ水で冷やしたほうがいいです。(やけどをしたときは、すぐみずでひやしたほうがいいです。)",
+        "translation": "Kuyib qolganda darhol suv bilan sovutgan ma'qul."
+      },
+      {
+        "sentence": "熱があるときは、頭を冷やしたほうがいいですよ。(ねつがあるときは、あたまをひやしたほうがいいですよ。)",
+        "translation": "Isitma bo'lganda boshni sovutgan ma'qul."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "Ⅰ guruh, し → して: 冷やして, 冷やさない. Narsani sovuq qilish — 「を」: 「ビールを冷やします」. Maslahat: 「水で冷やしたほうがいいです」. Minna I 8-darsdagi 「冷たい」 bilan bir kanji. O'timsiz — 「冷えます」 (sovumoq).",
+    "compounds": [
+      {
+        "word": "冷えます",
+        "hiragana": "ひえます",
+        "meaning": "sovumoq"
+      },
+      {
+        "word": "冷蔵庫",
+        "hiragana": "れいぞうこ",
+        "meaning": "muzlatgich"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "冷",
+        "meaning": "sovuq",
+        "kunReading": "tsume(tai), hi(yasu)",
+        "onReading": "rei",
+        "strokes": 7
+      }
+    ]
+  },
+  {
+    "japaneseWord": "心配[な]",
+    "hiragana": "しんぱい[な]",
+    "meaning": "xavotirli, tashvishli",
+    "partOfSpeech": "na-sifat",
+    "jlptLevel": "N4",
+    "frequency": "Top 1000",
+    "pitchAccent": "⓪",
+    "exampleSentence": "子どもがまだ帰っていませんから、心配です。(こどもがまだかえっていませんから、しんぱいです。)",
+    "exampleTranslation": "Bolam hali qaytmagan, xavotirdaman.",
+    "additionalExamples": [
+      {
+        "sentence": "何か心配なことがあるんですか。(なにかしんぱいなことがあるんですか。)",
+        "translation": "Biror xavotirli narsa bormi?"
+      },
+      {
+        "sentence": "あしたの試験が心配です。――大丈夫ですよ。きっと合格するでしょう。(あしたのしけんがしんぱいです。――だいじょうぶですよ。きっとごうかくするでしょう。)",
+        "translation": "Ertangi imtihondan xavotirdaman. — Hech narsa qilmaydi. Albatta o'tasiz."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [
+      "安心[な]"
+    ],
+    "nuance": "Biror narsadan xavotir: 「～が心配です」; aniqlovchi — 「心配なこと」. Fe'li — Minna I 17-darsdagi 「心配します」: 「心配しないでください」. Ziddi — 「安心[な]」 (xotirjam).",
+    "compounds": [
+      {
+        "word": "心配事",
+        "hiragana": "しんぱいごと",
+        "meaning": "tashvish, xavotirli ish"
+      },
+      {
+        "word": "安心",
+        "hiragana": "あんしん",
+        "meaning": "xotirjamlik"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "心",
+        "meaning": "yurak, qalb",
+        "kunReading": "kokoro",
+        "onReading": "shin",
+        "strokes": 4
+      },
+      {
+        "kanji": "配",
+        "meaning": "tarqatmoq; e'tibor",
+        "kunReading": "kuba(ru)",
+        "onReading": "hai",
+        "strokes": 10
+      }
+    ]
+  },
+  {
+    "japaneseWord": "十分[な]",
+    "hiragana": "じゅうぶん[な]",
+    "meaning": "yetarli, to'la",
+    "partOfSpeech": "na-sifat",
+    "jlptLevel": "N4",
+    "frequency": "Top 1000",
+    "pitchAccent": "③",
+    "exampleSentence": "時間は十分ありますから、急がなくてもいいです。(じかんはじゅうぶんありますから、いそがなくてもいいです。)",
+    "exampleTranslation": "Vaqt yetarli, shoshilmasangiz ham bo'ladi.",
+    "additionalExamples": [
+      {
+        "sentence": "毎晩十分寝たほうがいいですよ。(まいばんじゅうぶんねたほうがいいですよ。)",
+        "translation": "Har kuni kechasi yetarlicha uxlaganingiz ma'qul."
+      },
+      {
+        "sentence": "5人ですか。じゃ、この部屋で十分ですね。(ごにんですか。じゃ、このへやでじゅうぶんですね。)",
+        "translation": "5 kishimisiz? Unda bu xona yetarli."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "Yetarli, kam emas: 「時間は十分あります」 — ravish sifatida ham keladi; 「～で十分です」 — shu yetadi. Na-sifat: 「十分な時間」. 「十分」 ni 「じゅっぷん」 (10 daqiqa) deb o'qish — boshqa so'z.",
+    "compounds": [
+      {
+        "word": "不十分[な]",
+        "hiragana": "ふじゅうぶん[な]",
+        "meaning": "yetarli emas"
+      },
+      {
+        "word": "十分に",
+        "hiragana": "じゅうぶんに",
+        "meaning": "yetarlicha"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "十",
+        "meaning": "o'n",
+        "kunReading": "too",
+        "onReading": "juu",
+        "strokes": 2
+      },
+      {
+        "kanji": "分",
+        "meaning": "bo'lmoq; qism",
+        "kunReading": "wa(keru)",
+        "onReading": "bun, fun, bu",
+        "strokes": 4
+      }
+    ]
+  },
+  {
+    "japaneseWord": "おかしい",
+    "hiragana": "おかしい",
+    "meaning": "g'alati; kulgili",
+    "partOfSpeech": "i-sifat",
+    "jlptLevel": "N4",
+    "frequency": "Top 1000",
+    "pitchAccent": "③",
+    "exampleSentence": "車のエンジンの音がおかしいです。(くるまのえんじんのおとがおかしいです。)",
+    "exampleTranslation": "Mashina dvigatelining ovozi g'alati.",
+    "additionalExamples": [
+      {
+        "sentence": "体の調子がおかしいときは、無理をしないほうがいいです。(からだのちょうしがおかしいときは、むりをしないほうがいいです。)",
+        "translation": "Tobingiz g'alati bo'lsa, o'zingizni qiynamaganingiz ma'qul."
+      },
+      {
+        "sentence": "この漫画はとてもおかしいです。(このまんがはとてもおかしいです。)",
+        "translation": "Bu manga juda kulgili."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "Ikki ma'no: odatdagidan boshqacha, g'alati — 「音がおかしいです」, 「調子がおかしいです」; kulgili — 「おかしい話」. Minna I 8-darsdagi 「おもしろい」 — qiziqarli; 「おかしい」 — kulgi yoki shubha uyg'otadi.",
+    "compounds": [
+      {
+        "word": "おかしな",
+        "hiragana": "おかしな",
+        "meaning": "g'alati (ot oldida)"
+      },
+      {
+        "word": "変[な]",
+        "hiragana": "へん[な]",
+        "meaning": "g'alati, qiziq"
+      }
+    ],
+    "kanjiInfo": []
+  },
+  {
+    "japaneseWord": "うるさい",
+    "hiragana": "うるさい",
+    "meaning": "shovqinli, sershovqin",
+    "partOfSpeech": "i-sifat",
+    "jlptLevel": "N4",
+    "frequency": "Top 1000",
+    "pitchAccent": "③",
+    "exampleSentence": "隣の部屋の音がうるさいですから、寝られません。(となりのへやのおとがうるさいですから、ねられません。)",
+    "exampleTranslation": "Qo'shni xonadagi tovush shovqinli, uxlay olmayapman.",
+    "additionalExamples": [
+      {
+        "sentence": "夜遅く大きい音で音楽を聞かないほうがいいですよ。うるさいですから。(よるおそくおおきいおとでおんがくをきかないほうがいいですよ。うるさいですから。)",
+        "translation": "Kechasi kech baland ovozda musiqa tinglamagan ma'qul. Shovqin bo'ladi."
+      },
+      {
+        "sentence": "この辺は車が多くて、うるさいです。(このへんはくるまがおおくて、うるさいです。)",
+        "translation": "Bu atrofda mashina ko'p, shovqinli."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [
+      "静か[な]"
+    ],
+    "nuance": "Tovush bezovta qiladigan darajada baland: 「隣の部屋がうるさいです」. Minna I 8-darsdagi 「にぎやか[な]」 — yoqimli gavjumlik; 「うるさい」 — yoqimsiz. Ziddi — 「静か[な]」. Og'zaki 「うるさい！」 — \"jim bo'l!\"",
+    "compounds": [
+      {
+        "word": "口うるさい",
+        "hiragana": "くちうるさい",
+        "meaning": "ko'p tanbeh beradigan"
+      },
+      {
+        "word": "静か[な]",
+        "hiragana": "しずか[な]",
+        "meaning": "tinch, jim"
+      }
+    ],
+    "kanjiInfo": []
+  },
+  {
+    "japaneseWord": "やけど",
+    "hiragana": "やけど",
+    "meaning": "kuyish (～をします — kuyib qolmoq)",
+    "partOfSpeech": "ot",
+    "jlptLevel": "N4",
+    "frequency": "Top 5000",
+    "pitchAccent": "⓪",
+    "exampleSentence": "熱いお湯で手にやけどをしました。(あついおゆでてにやけどをしました。)",
+    "exampleTranslation": "Qaynoq suvdan qo'lim kuyib qoldi.",
+    "additionalExamples": [
+      {
+        "sentence": "やけどをしたときは、すぐ冷やしたほうがいいです。(やけどをしたときは、すぐひやしたほうがいいです。)",
+        "translation": "Kuyib qolsangiz, darhol sovutganingiz ma'qul."
+      },
+      {
+        "sentence": "このコップは熱いですから、気をつけてください。やけどをするかもしれません。(このこっぷはあついですから、きをつけてください。やけどをするかもしれません。)",
+        "translation": "Bu stakan issiq, ehtiyot bo'ling. Kuyib qolishingiz mumkin."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "Olov, qaynoq suv, issiq narsadan teri kuyishi. 「やけどをします」 — kuyib qolmoq; joy — 「に」: 「手にやけどをしました」. Birinchi yordam — sovuq suvda sovutish: 「冷やします」. Kanjida 「火傷」.",
+    "compounds": [
+      {
+        "word": "火傷",
+        "hiragana": "やけど",
+        "meaning": "kuyish (kanjida)"
+      },
+      {
+        "word": "大やけど",
+        "hiragana": "おおやけど",
+        "meaning": "og'ir kuyish"
+      }
+    ],
+    "kanjiInfo": []
+  },
+  {
+    "japaneseWord": "けが",
+    "hiragana": "けが",
+    "meaning": "jarohat (～をします — jarohatlanmoq)",
+    "partOfSpeech": "ot",
+    "jlptLevel": "N4",
+    "frequency": "Top 1000",
+    "pitchAccent": "②",
+    "exampleSentence": "サッカーの試合で足にけがをしました。(さっかーのしあいであしにけがをしました。)",
+    "exampleTranslation": "Futbol o'yinida oyog'im jarohatlandi.",
+    "additionalExamples": [
+      {
+        "sentence": "けがをしていますから、きょうは運動しないほうがいいです。(けがをしていますから、きょうはうんどうしないほうがいいです。)",
+        "translation": "Jarohatingiz bor, bugun mashq qilmaganingiz ma'qul."
+      },
+      {
+        "sentence": "地震のとき、けがをした人はいませんでした。(じしんのとき、けがをしたひとはいませんでした。)",
+        "translation": "Zilzila paytida jarohatlangan odam bo'lmadi."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "Zarba, yiqilish, kesilishdan jarohatlanish: 「けがをします」, joy — 「に」: 「足にけがをしました」. Kasallik — Minna I 17-darsdagi 「病気」; kuyish — bu darsdagi 「やけど」. Kanjida 「怪我」.",
+    "compounds": [
+      {
+        "word": "怪我",
+        "hiragana": "けが",
+        "meaning": "jarohat (kanjida)"
+      },
+      {
+        "word": "けが人",
+        "hiragana": "けがにん",
+        "meaning": "jarohatlangan kishi"
+      }
+    ],
+    "kanjiInfo": []
+  },
+  {
+    "japaneseWord": "せき",
+    "hiragana": "せき",
+    "meaning": "yo'tal (～が出ます)",
+    "partOfSpeech": "ot",
+    "jlptLevel": "N4",
+    "frequency": "Top 2000",
+    "pitchAccent": "②",
+    "exampleSentence": "風邪ですね。せきも出ますか。(かぜですね。せきもでますか。)",
+    "exampleTranslation": "Shamollash ekan. Yo'talingiz ham bormi?",
+    "additionalExamples": [
+      {
+        "sentence": "せきが続いていますから、病院へ行ったほうがいいですよ。(せきがつづいていますから、びょういんへいったほうがいいですよ。)",
+        "translation": "Yo'talingiz davom etyapti, kasalxonaga borganingiz ma'qul."
+      },
+      {
+        "sentence": "せきが出るときは、たばこを吸わないほうがいいです。(せきがでるときは、たばこをすわないほうがいいです。)",
+        "translation": "Yo'tal tutganda chekmagan ma'qul."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "Yo'tal: 「せきが出ます」 — yo'tal tutmoq (が). Shamollash belgilari 「熱があります」, 「のどが痛いです」 bilan birga aytiladi. Kanjida 「咳」. O'rindiq ma'nosidagi 「席」 (せき) — boshqa so'z.",
+    "compounds": [
+      {
+        "word": "咳",
+        "hiragana": "せき",
+        "meaning": "yo'tal (kanjida)"
+      },
+      {
+        "word": "せき止め",
+        "hiragana": "せきどめ",
+        "meaning": "yo'talga qarshi dori"
+      }
+    ],
+    "kanjiInfo": []
+  },
+  {
+    "japaneseWord": "インフルエンザ",
+    "hiragana": "インフルエンザ",
+    "meaning": "gripp",
+    "partOfSpeech": "ot",
+    "jlptLevel": "N4",
+    "frequency": "Top 5000",
+    "pitchAccent": "⑤",
+    "exampleSentence": "冬はインフルエンザの人が多いです。(ふゆはいんふるえんざのひとがおおいです。)",
+    "exampleTranslation": "Qishda gripp bilan og'riganlar ko'p.",
+    "additionalExamples": [
+      {
+        "sentence": "インフルエンザかもしれませんから、病院で診てもらったほうがいいです。(いんふるえんざかもしれませんから、びょういんでみてもらったほうがいいです。)",
+        "translation": "Gripp bo'lishi mumkin, kasalxonada ko'rikdan o'tganingiz ma'qul."
+      },
+      {
+        "sentence": "インフルエンザのときは、学校を休まなければなりません。(いんふるえんざのときは、がっこうをやすまなければなりません。)",
+        "translation": "Gripp bo'lganda maktabga bormaslik kerak."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "Gripp — kuchli isitma, bo'g'im og'rig'i bilan keladigan yuqumli kasallik; Yaponiyada qishda ko'p. Oddiy shamollash — Minna I 17-darsdagi 「風邪」. Yaponiyada gripp bo'lgan o'quvchi bir necha kun maktabga bormaydi.",
+    "compounds": [
+      {
+        "word": "予防注射",
+        "hiragana": "よぼうちゅうしゃ",
+        "meaning": "emlash (profilaktik ukol)"
+      },
+      {
+        "word": "風邪",
+        "hiragana": "かぜ",
+        "meaning": "shamollash"
+      }
+    ],
+    "kanjiInfo": []
+  },
+  {
+    "japaneseWord": "空",
+    "hiragana": "そら",
+    "meaning": "osmon",
+    "partOfSpeech": "ot",
+    "jlptLevel": "N4",
+    "frequency": "Top 1000",
+    "pitchAccent": "①",
+    "exampleSentence": "きょうは空がきれいですね。(きょうはそらがきれいですね。)",
+    "exampleTranslation": "Bugun osmon chiroyli-ya.",
+    "additionalExamples": [
+      {
+        "sentence": "鳥が空を飛んでいます。(とりがそらをとんでいます。)",
+        "translation": "Qush osmonda uchyapti."
+      },
+      {
+        "sentence": "飛行機の窓から見た空は青かったです。(ひこうきのまどからみたそらはあおかったです。)",
+        "translation": "Samolyot derazasidan ko'rgan osmon moviy edi."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "Bosh ustidagi osmon. Uchish joyi 「を」 bilan: 「空を飛びます」. Kanji boshqa so'zlarda くう: Minna I 12-darsdagi 「空港」; あ(く) — bo'sh bo'lmoq. Rangi — Minna I 8-darsdagi 「青い」: 「青い空」.",
+    "compounds": [
+      {
+        "word": "青空",
+        "hiragana": "あおぞら",
+        "meaning": "moviy osmon"
+      },
+      {
+        "word": "空港",
+        "hiragana": "くうこう",
+        "meaning": "aeroport"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "空",
+        "meaning": "osmon; bo'sh",
+        "kunReading": "sora, a(ku), kara",
+        "onReading": "kuu",
+        "strokes": 8
+      }
+    ]
+  },
+  {
+    "japaneseWord": "太陽",
+    "hiragana": "たいよう",
+    "meaning": "quyosh",
+    "partOfSpeech": "ot",
+    "jlptLevel": "N4",
+    "frequency": "Top 2000",
+    "pitchAccent": "①",
+    "exampleSentence": "太陽は東から出ます。(たいようはひがしからでます。)",
+    "exampleTranslation": "Quyosh sharqdan chiqadi.",
+    "additionalExamples": [
+      {
+        "sentence": "夏の太陽は強いですから、帽子をかぶったほうがいいですよ。(なつのたいようはつよいですから、ぼうしをかぶったほうがいいですよ。)",
+        "translation": "Yozgi quyosh kuchli, shlyapa kiyganingiz ma'qul."
+      },
+      {
+        "sentence": "雨がやんで、太陽が出ました。(あめがやんで、たいようがでました。)",
+        "translation": "Yomg'ir tinib, quyosh chiqdi."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "Osmondagi Quyosh: 「太陽が出ます」. Kundalik gapda 「日」, 「お日さま」 ham deyiladi. 「太」 — katta, yo'g'on; 「陽」 — quyosh nuri. Yer — 5-darsdagi 「地球」, Oy — 「月」.",
+    "compounds": [
+      {
+        "word": "太陽系",
+        "hiragana": "たいようけい",
+        "meaning": "Quyosh tizimi"
+      },
+      {
+        "word": "太陽光",
+        "hiragana": "たいようこう",
+        "meaning": "quyosh nuri"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "太",
+        "meaning": "yo'g'on, katta",
+        "kunReading": "futo(i)",
+        "onReading": "tai, ta",
+        "strokes": 4
+      },
+      {
+        "kanji": "陽",
+        "meaning": "quyosh, yorug'lik",
+        "kunReading": "-",
+        "onReading": "you",
+        "strokes": 12
+      }
+    ]
+  },
+  {
+    "japaneseWord": "星",
+    "hiragana": "ほし",
+    "meaning": "yulduz",
+    "partOfSpeech": "ot",
+    "jlptLevel": "N4",
+    "frequency": "Top 1000",
+    "pitchAccent": "⓪",
+    "exampleSentence": "今夜は空がきれいですから、星がたくさん見えるでしょう。(こんやはそらがきれいですから、ほしがたくさんみえるでしょう。)",
+    "exampleTranslation": "Bugun kechasi osmon toza, yulduzlar ko'p ko'rinsa kerak.",
+    "additionalExamples": [
+      {
+        "sentence": "町は明るいですから、星があまり見えません。(まちはあかるいですから、ほしがあまりみえません。)",
+        "translation": "Shahar yorug', yulduzlar unchalik ko'rinmaydi."
+      },
+      {
+        "sentence": "山の上で星を見ました。(やまのうえでほしをみました。)",
+        "translation": "Tog' tepasida yulduzlarni tomosha qildim."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "Tungi osmondagi yulduz: 「星が見えます」. Bu darsdagi 「星占い」 — yulduzlarga qarab fol. Mehmonxona, restoran bahosi ham 「星」: 「三つ星」. Quyosh — 「太陽」, Oy — 5-darsdagi 「月」.",
+    "compounds": [
+      {
+        "word": "流れ星",
+        "hiragana": "ながれぼし",
+        "meaning": "uchar yulduz (meteor)"
+      },
+      {
+        "word": "星空",
+        "hiragana": "ほしぞら",
+        "meaning": "yulduzli osmon"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "星",
+        "meaning": "yulduz",
+        "kunReading": "hoshi",
+        "onReading": "sei, shou",
+        "strokes": 9
+      }
+    ]
+  },
+  {
+    "japaneseWord": "月",
+    "hiragana": "つき",
+    "meaning": "oy (osmondagi)",
+    "partOfSpeech": "ot",
+    "jlptLevel": "N4",
+    "frequency": "Top 500",
+    "pitchAccent": "②",
+    "exampleSentence": "夜、空に丸い月が見えます。(よる、そらにまるいつきがみえます。)",
+    "exampleTranslation": "Kechasi osmonda to'lin oy ko'rinadi.",
+    "additionalExamples": [
+      {
+        "sentence": "窓から月が見えます。(まどからつきがみえます。)",
+        "translation": "Derazadan oy ko'rinadi."
+      },
+      {
+        "sentence": "いつか月へ行きたいです。(いつかつきへいきたいです。)",
+        "translation": "Qachondir Oyga borishni xohlayman."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "Osmondagi Oy: 「月が見えます」, 「丸い月」. Minna I 5-darsdagi 「～月」 (がつ) va Minna I 4-darsdagi 「月曜日」 (げつ) bilan kanjisi bir, o'qilishi boshqa. Kuzda oy tomosha qilish odati — 「お月見」.",
+    "compounds": [
+      {
+        "word": "お月見",
+        "hiragana": "おつきみ",
+        "meaning": "oy tomoshasi (kuzgi odat)"
+      },
+      {
+        "word": "満月",
+        "hiragana": "まんげつ",
+        "meaning": "to'lin oy"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "月",
+        "meaning": "oy",
+        "kunReading": "tsuki",
+        "onReading": "getsu, gatsu",
+        "strokes": 4
+      }
+    ]
+  },
+  {
+    "japaneseWord": "風",
+    "hiragana": "かぜ",
+    "meaning": "shamol",
+    "partOfSpeech": "ot",
+    "jlptLevel": "N4",
+    "frequency": "Top 500",
+    "pitchAccent": "⓪",
+    "exampleSentence": "きょうは風が強いですから、気をつけてください。(きょうはかぜがつよいですから、きをつけてください。)",
+    "exampleTranslation": "Bugun shamol kuchli, ehtiyot bo'ling.",
+    "additionalExamples": [
+      {
+        "sentence": "海から涼しい風が吹いています。(うみからすずしいかぜがふいています。)",
+        "translation": "Dengizdan salqin shamol esyapti."
+      },
+      {
+        "sentence": "夕方には風がやむでしょう。(ゆうがたにはかぜがやむでしょう。)",
+        "translation": "Kechqurunga borib shamol tinsa kerak."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "Esadigan shamol: 「風が吹きます」, 「風が強いです」. Minna I 17-darsdagi 「風邪」 (shamollash, kasallik) ham 「かぜ」 o'qiladi, lekin yozuvi va ma'nosi boshqa: 「風邪をひきます」. 「台風」 (tayfun) da ham shu kanji.",
+    "compounds": [
+      {
+        "word": "台風",
+        "hiragana": "たいふう",
+        "meaning": "tayfun"
+      },
+      {
+        "word": "風邪",
+        "hiragana": "かぜ",
+        "meaning": "shamollash (kasallik)"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "風",
+        "meaning": "shamol; uslub",
+        "kunReading": "kaze",
+        "onReading": "fuu, fu",
+        "strokes": 9
+      }
+    ]
+  },
+  {
+    "japaneseWord": "北",
+    "hiragana": "きた",
+    "meaning": "shimol",
+    "partOfSpeech": "ot",
+    "jlptLevel": "N4",
+    "frequency": "Top 1000",
+    "pitchAccent": "⓪",
+    "exampleSentence": "北のほうから冷たい風が吹いています。(きたのほうからつめたいかぜがふいています。)",
+    "exampleTranslation": "Shimol tomondan sovuq shamol esyapti.",
+    "additionalExamples": [
+      {
+        "sentence": "駅の北側に大きい公園があります。(えきのきたがわにおおきいこうえんがあります。)",
+        "translation": "Bekatning shimol tomonida katta bog' bor."
+      },
+      {
+        "sentence": "あしたは北のほうでは雪が降るかもしれません。(あしたはきたのほうではゆきがふるかもしれません。)",
+        "translation": "Ertaga shimol tomonlarda qor yog'ishi mumkin."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [
+      "南"
+    ],
+    "nuance": "To'rt tomondan biri — shimol: 「北のほう」, 「北側」. To'rt tomon birgalikda — 「東西南北」. 「北海道」 nomida ham 「北」 bor. Ziddi — 「南」. Birikmalarda o'qilishi 「ほく」: 「南北」 (なんぼく).",
+    "compounds": [
+      {
+        "word": "北側",
+        "hiragana": "きたがわ",
+        "meaning": "shimol tomon"
+      },
+      {
+        "word": "東西南北",
+        "hiragana": "とうざいなんぼく",
+        "meaning": "to'rt tomon (sharq, g'arb, janub, shimol)"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "北",
+        "meaning": "shimol",
+        "kunReading": "kita",
+        "onReading": "hoku",
+        "strokes": 5
+      }
+    ]
+  },
+  {
+    "japaneseWord": "南",
+    "hiragana": "みなみ",
+    "meaning": "janub",
+    "partOfSpeech": "ot",
+    "jlptLevel": "N4",
+    "frequency": "Top 1000",
+    "pitchAccent": "⓪",
+    "exampleSentence": "冬は南の国へ旅行したいです。(ふゆはみなみのくにへりょこうしたいです。)",
+    "exampleTranslation": "Qishda janubdagi davlatlarga sayohat qilmoqchiman.",
+    "additionalExamples": [
+      {
+        "sentence": "この部屋は南側に窓がありますから、明るいです。(このへやはみなみがわにまどがありますから、あかるいです。)",
+        "translation": "Bu xonaning janub tomonida derazasi bor, yorug'."
+      },
+      {
+        "sentence": "南のほうから暖かい風が吹くでしょう。(みなみのほうからあたたかいかぜがふくでしょう。)",
+        "translation": "Janub tomondan iliq shamol essa kerak."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [
+      "北"
+    ],
+    "nuance": "Janub: 「南のほう」, 「南側」. Yaponiyada janubga qaragan xona quyoshli bo'lgani uchun qadrlanadi: 「南向きの部屋」. Ziddi — 「北」. Birikmalarda o'qilishi 「なん」: 「南北」 (なんぼく).",
+    "compounds": [
+      {
+        "word": "南側",
+        "hiragana": "みなみがわ",
+        "meaning": "janub tomon"
+      },
+      {
+        "word": "南向き",
+        "hiragana": "みなみむき",
+        "meaning": "janubga qaragan"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "南",
+        "meaning": "janub",
+        "kunReading": "minami",
+        "onReading": "nan",
+        "strokes": 9
+      }
+    ]
+  },
+  {
+    "japaneseWord": "西",
+    "hiragana": "にし",
+    "meaning": "g'arb",
+    "partOfSpeech": "ot",
+    "jlptLevel": "N4",
+    "frequency": "Top 1000",
+    "pitchAccent": "⓪",
+    "exampleSentence": "駅の西に大きい公園があります。(えきのにしにおおきいこうえんがあります。)",
+    "exampleTranslation": "Bekatning g'arbida katta bog' bor.",
+    "additionalExamples": [
+      {
+        "sentence": "わたしの部屋は西側にありますから、午後は暑くなります。(わたしのへやはにしがわにありますから、ごごはあつくなります。)",
+        "translation": "Mening xonam g'arb tomonda, shuning uchun tushdan keyin issiq bo'ladi."
+      },
+      {
+        "sentence": "西の方へまっすぐ行くと、海が見えます。(にしのほうへまっすぐいくと、うみがみえます。)",
+        "translation": "G'arb tomonga to'g'ri borsangiz, dengiz ko'rinadi."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [
+      "東"
+    ],
+    "nuance": "Dunyo tomonlaridan biri — g'arb; quyosh botadigan tomon. Qolganlari: 「東」 (sharq), 「南」 (janub), 「北」 (shimol). 「西口」 — bekatning g'arbiy chiqishi. 2-darsdagi 「関西空港」 dagi 「西」 — さい deb o'qiladi.",
+    "compounds": [
+      {
+        "word": "西口",
+        "hiragana": "にしぐち",
+        "meaning": "g'arbiy chiqish (bekat)"
+      },
+      {
+        "word": "関西",
+        "hiragana": "かんさい",
+        "meaning": "Kansay mintaqasi"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "西",
+        "meaning": "g'arb",
+        "kunReading": "nishi",
+        "onReading": "sei, sai",
+        "strokes": 6
+      }
+    ]
+  },
+  {
+    "japaneseWord": "東",
+    "hiragana": "ひがし",
+    "meaning": "sharq",
+    "partOfSpeech": "ot",
+    "jlptLevel": "N4",
+    "frequency": "Top 1000",
+    "pitchAccent": "⓪",
+    "exampleSentence": "駅の東側にホテルがあります。(えきのひがしがわにほてるがあります。)",
+    "exampleTranslation": "Bekatning sharq tomonida mehmonxona bor.",
+    "additionalExamples": [
+      {
+        "sentence": "東京は日本の東のほうにあります。(とうきょうはにほんのひがしのほうにあります。)",
+        "translation": "Tokio Yaponiyaning sharq tomonida joylashgan."
+      },
+      {
+        "sentence": "東の空が明るくなりました。(ひがしのそらがあかるくなりました。)",
+        "translation": "Sharq tomondagi osmon yorishdi."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [
+      "西"
+    ],
+    "nuance": "Sharq: 「東のほう」, 「東側」. Quyosh sharqdan chiqadi. 「東京」 — \"sharqdagi poytaxt\": 「東」 ＋ 「京」; birikmalarda o'qilishi 「とう」. Ziddi — 4-darsdagi 「西」.",
+    "compounds": [
+      {
+        "word": "東京",
+        "hiragana": "とうきょう",
+        "meaning": "Tokio"
+      },
+      {
+        "word": "東側",
+        "hiragana": "ひがしがわ",
+        "meaning": "sharq tomon"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "東",
+        "meaning": "sharq",
+        "kunReading": "higashi",
+        "onReading": "tou",
+        "strokes": 8
+      }
+    ]
+  },
+  {
+    "japaneseWord": "水道",
+    "hiragana": "すいどう",
+    "meaning": "vodoprovod, quvur suvi",
+    "partOfSpeech": "ot",
+    "jlptLevel": "N4",
+    "frequency": "Top 2000",
+    "pitchAccent": "⓪",
+    "exampleSentence": "日本では水道の水が飲めます。(にほんではすいどうのみずがのめます。)",
+    "exampleTranslation": "Yaponiyada vodoprovod suvini ichish mumkin.",
+    "additionalExamples": [
+      {
+        "sentence": "水道から水が出ません。故障かもしれません。(すいどうからみずがでません。こしょうかもしれません。)",
+        "translation": "Vodoprovoddan suv chiqmayapti. Buzilgan bo'lishi mumkin."
+      },
+      {
+        "sentence": "冬は水道の水が冷たいです。(ふゆはすいどうのみずがつめたいです。)",
+        "translation": "Qishda vodoprovod suvi sovuq."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "Quvur orqali uylarga keladigan suv tizimi va shu suv: 「水道の水」. Jo'mrak — 「蛇口」, suv to'lovi — 「水道代」. Yaponiyada vodoprovod suvini ichish mumkin. Gaz — 1-darsdagi 「ガス」.",
+    "compounds": [
+      {
+        "word": "水道代",
+        "hiragana": "すいどうだい",
+        "meaning": "suv uchun to'lov"
+      },
+      {
+        "word": "水道水",
+        "hiragana": "すいどうすい",
+        "meaning": "vodoprovod suvi"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "水",
+        "meaning": "suv",
+        "kunReading": "mizu",
+        "onReading": "sui",
+        "strokes": 4
+      },
+      {
+        "kanji": "道",
+        "meaning": "yo'l",
+        "kunReading": "michi",
+        "onReading": "dou, tou",
+        "strokes": 12
+      }
+    ]
+  },
+  {
+    "japaneseWord": "エンジン",
+    "hiragana": "エンジン",
+    "meaning": "dvigatel, motor",
+    "partOfSpeech": "ot",
+    "jlptLevel": "N4",
+    "frequency": "Top 2000",
+    "pitchAccent": "①",
+    "exampleSentence": "車のエンジンの調子がおかしいです。(くるまのえんじんのちょうしがおかしいです。)",
+    "exampleTranslation": "Mashina dvigatelining ishlashi g'alati.",
+    "additionalExamples": [
+      {
+        "sentence": "エンジンが故障していますから、この車は動きません。(えんじんがこしょうしていますから、このくるまはうごきません。)",
+        "translation": "Dvigatel buzilgan, bu mashina yurmaydi."
+      },
+      {
+        "sentence": "古い車ですから、エンジンの音がうるさいです。(ふるいくるまですから、えんじんのおとがうるさいです。)",
+        "translation": "Eski mashina, dvigatelining ovozi shovqinli."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "Inglizcha \"engine\": mashina, samolyot, kemaning dvigateli. O't oldirmoq — 「エンジンをかけます」, o'chirmoq — 「エンジンを止めます」. Elektr motori — 「モーター」. Buzilishi — Minna I 23-darsdagi 「故障」.",
+    "compounds": [
+      {
+        "word": "エンジンをかけます",
+        "hiragana": "エンジンをかけます",
+        "meaning": "dvigatelni o't oldirmoq"
+      },
+      {
+        "word": "モーター",
+        "hiragana": "モーター",
+        "meaning": "elektr motor"
+      }
+    ],
+    "kanjiInfo": []
+  },
+  {
+    "japaneseWord": "チーム",
+    "hiragana": "チーム",
+    "meaning": "jamoa, komanda",
+    "partOfSpeech": "ot",
+    "jlptLevel": "N4",
+    "frequency": "Top 1000",
+    "pitchAccent": "①",
+    "exampleSentence": "わたしたちのチームはきっと勝つでしょう。(わたしたちのちーむはきっとかつでしょう。)",
+    "exampleTranslation": "Bizning jamoa albatta yutsa kerak.",
+    "additionalExamples": [
+      {
+        "sentence": "日曜日の試合でわたしたちのチームは負けました。(にちようびのしあいでわたしたちのちーむはまけました。)",
+        "translation": "Yakshanbadagi o'yinda jamoamiz yutqazdi."
+      },
+      {
+        "sentence": "会社のサッカーのチームに入りました。(かいしゃのさっかーのちーむにはいりました。)",
+        "translation": "Kompaniyaning futbol jamoasiga qo'shildim."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "Inglizcha \"team\": sport yoki ishdagi jamoa: 「サッカーのチーム」. Jamoa a'zosi — 「チームメート」. Yutmoq, yutqazmoq — Minna I 21-darsdagi 「勝ちます」, 「負けます」. Ishda ham: 「プロジェクトチーム」.",
+    "compounds": [
+      {
+        "word": "チームワーク",
+        "hiragana": "チームワーク",
+        "meaning": "jamoaviy ish"
+      },
+      {
+        "word": "チームメート",
+        "hiragana": "チームメート",
+        "meaning": "jamoadosh"
+      }
+    ],
+    "kanjiInfo": []
+  },
+  {
+    "japaneseWord": "今夜",
+    "hiragana": "こんや",
+    "meaning": "bugun kechasi",
+    "partOfSpeech": "ot",
+    "jlptLevel": "N4",
+    "frequency": "Top 1000",
+    "pitchAccent": "①",
+    "exampleSentence": "今夜は雨が降るでしょう。(こんやはあめがふるでしょう。)",
+    "exampleTranslation": "Bugun kechasi yomg'ir yog'sa kerak.",
+    "additionalExamples": [
+      {
+        "sentence": "今夜は早く寝たほうがいいですよ。(こんやははやくねたほうがいいですよ。)",
+        "translation": "Bugun kechasi erta yotganingiz ma'qul."
+      },
+      {
+        "sentence": "今夜、星が見えるかもしれません。(こんや、ほしがみえるかもしれません。)",
+        "translation": "Bugun kechasi yulduzlar ko'rinishi mumkin."
+      }
+    ],
+    "synonyms": [
+      "今晩"
+    ],
+    "antonyms": [],
+    "nuance": "Bugungi kunning tungi qismi: 「今夜は寒いでしょう」. Minna I 4-darsdagi 「今晩」 bilan ma'nosi yaqin; 「今夜」 biroz yozma, ob-havo xabarida ko'p. O'tgan kecha — 「ゆうべ」, ertangi kecha — 「あしたの夜」.",
+    "compounds": [
+      {
+        "word": "今晩",
+        "hiragana": "こんばん",
+        "meaning": "bugun kechqurun"
+      },
+      {
+        "word": "今夜中",
+        "hiragana": "こんやじゅう",
+        "meaning": "bugun kechasi davomida"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "今",
+        "meaning": "hozir",
+        "kunReading": "ima",
+        "onReading": "kon, kin",
+        "strokes": 4
+      },
+      {
+        "kanji": "夜",
+        "meaning": "kecha, tun",
+        "kunReading": "yoru, yo",
+        "onReading": "ya",
+        "strokes": 8
+      }
+    ]
+  },
+  {
+    "japaneseWord": "夕方",
+    "hiragana": "ゆうがた",
+    "meaning": "kechqurun, shom",
+    "partOfSpeech": "ot",
+    "jlptLevel": "N4",
+    "frequency": "Top 1000",
+    "pitchAccent": "⓪",
+    "exampleSentence": "夕方から雨が降るかもしれません。(ゆうがたからあめがふるかもしれません。)",
+    "exampleTranslation": "Kechqurundan yomg'ir yog'ishi mumkin.",
+    "additionalExamples": [
+      {
+        "sentence": "毎日夕方、公園を散歩しています。(まいにちゆうがた、こうえんをさんぽしています。)",
+        "translation": "Har kuni kechqurun bog'da sayr qilaman."
+      },
+      {
+        "sentence": "夕方までに戻ります。(ゆうがたまでにもどります。)",
+        "translation": "Kechqurungacha qaytaman."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "Kunduzdan kechga o'tish payti — quyosh botish atrofi, taxminan soat 4–6. Undan keyin — Minna I 4-darsdagi 「晩」, 「夜」. Shom qizilligi — 「夕焼け」. 「夕」 — shom, 「方」 — payt.",
+    "compounds": [
+      {
+        "word": "夕焼け",
+        "hiragana": "ゆうやけ",
+        "meaning": "shafaq (shom qizilligi)"
+      },
+      {
+        "word": "夕ごはん",
+        "hiragana": "ゆうごはん",
+        "meaning": "kechki ovqat"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "夕",
+        "meaning": "shom, kechqurun",
+        "kunReading": "yuu",
+        "onReading": "seki",
+        "strokes": 3
+      },
+      {
+        "kanji": "方",
+        "meaning": "tomon; payt",
+        "kunReading": "kata",
+        "onReading": "hou",
+        "strokes": 4
+      }
+    ]
+  },
+  {
+    "japaneseWord": "まえ",
+    "hiragana": "まえ",
+    "meaning": "ilgari, avval (vaqt)",
+    "partOfSpeech": "ot",
+    "jlptLevel": "N4",
+    "frequency": "Top 500",
+    "pitchAccent": "①",
+    "exampleSentence": "3年まえに日本へ来ました。(さんねんまえににほんへきました。)",
+    "exampleTranslation": "3 yil avval Yaponiyaga kelganman.",
+    "additionalExamples": [
+      {
+        "sentence": "まえは朝ごはんを食べませんでしたが、今は毎朝食べています。(まえはあさごはんをたべませんでしたが、いまはまいあさたべています。)",
+        "translation": "Ilgari nonushta qilmasdim, hozir har kuni ertalab qilaman."
+      },
+      {
+        "sentence": "この辺はまえ、公園でした。(このへんはまえ、こうえんでした。)",
+        "translation": "Bu atrof ilgari bog' edi."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "Vaqt ma'nosida — hozirdan oldin, ilgari: 「まえは～ました」; son bilan — 「3年まえ」 (3 yil oldin). Minna I 10-darsdagi 「前」 — joy (old tomon). Uzoq o'tmish — 2-darsdagi 「昔」. Kanjida 「前」.",
+    "compounds": [
+      {
+        "word": "～年まえ",
+        "hiragana": "～ねんまえ",
+        "meaning": "～ yil oldin"
+      },
+      {
+        "word": "この前",
+        "hiragana": "このまえ",
+        "meaning": "yaqinda, o'tgan safar"
+      }
+    ],
+    "kanjiInfo": [],
+    "newCard": true
+  },
+  {
+    "japaneseWord": "遅く",
+    "hiragana": "おそく",
+    "meaning": "kech (kechgacha)",
+    "partOfSpeech": "ravish",
+    "jlptLevel": "N4",
+    "frequency": "Top 1000",
+    "pitchAccent": "⓪",
+    "exampleSentence": "毎晩遅くまで仕事をしていますね。働きすぎですよ。(まいばんおそくまでしごとをしていますね。はたらきすぎですよ。)",
+    "exampleTranslation": "Har kuni kechgacha ishlayapsiz-a. Haddan ortiq ishlayapsiz.",
+    "additionalExamples": [
+      {
+        "sentence": "夜遅く電話をかけないほうがいいです。(よるおそくでんわをかけないほうがいいです。)",
+        "translation": "Kechasi kech qo'ng'iroq qilmagan ma'qul."
+      },
+      {
+        "sentence": "きのうは遅くまで起きていましたから、眠いです。(きのうはおそくまでおきていましたから、ねむいです。)",
+        "translation": "Kecha kechgacha uxlamadim, uyqum kelyapti."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [
+      "早く"
+    ],
+    "nuance": "Minna I 12-darsdagi 「遅い」 ning ravish shakli, ot sifatida ham: 「遅くまで」 — kechgacha, 「夜遅く」 — kechasi kech. Kechikmoq — 1-darsdagi 「遅れます」. Ziddi — 「早く」.",
+    "compounds": [
+      {
+        "word": "夜遅く",
+        "hiragana": "よるおそく",
+        "meaning": "kechasi kech"
+      },
+      {
+        "word": "遅くまで",
+        "hiragana": "おそくまで",
+        "meaning": "kechgacha"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "遅",
+        "meaning": "kech, sekin",
+        "kunReading": "oso(i), oku(reru)",
+        "onReading": "chi",
+        "strokes": 12
+      }
+    ]
+  },
+  {
+    "japaneseWord": "こんなに",
+    "hiragana": "こんなに",
+    "meaning": "bunchalik, shu qadar",
+    "partOfSpeech": "ravish",
+    "jlptLevel": "N4",
+    "frequency": "Top 1000",
+    "pitchAccent": "⓪",
+    "exampleSentence": "こんなに寒い冬は初めてです。(こんなにさむいふゆははじめてです。)",
+    "exampleTranslation": "Bunchalik sovuq qishni birinchi marta ko'ryapman.",
+    "additionalExamples": [
+      {
+        "sentence": "こんなにたくさんの宿題はあしたまでにできないでしょう。(こんなにたくさんのしゅくだいはあしたまでにできないでしょう。)",
+        "translation": "Bunchalik ko'p uy vazifasini ertagacha qilib bo'lmasa kerak."
+      },
+      {
+        "sentence": "雨がこんなに降っていますから、出かけないほうがいいですよ。(あめがこんなにふっていますから、でかけないほうがいいですよ。)",
+        "translation": "Yomg'ir bunchalik yog'yapti, chiqmaganingiz ma'qul."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "So'zlovchi oldidagi holat darajasi — bunchalik: 「こんなに寒い」, 「こんなにたくさん」. Sifat, fe'l oldida keladi; ot oldida — 1-darsdagi 「こんな～」. Juftlari — bu darsdagi 「そんなに」, 「あんなに」.",
+    "compounds": [
+      {
+        "word": "こんな～",
+        "hiragana": "こんな～",
+        "meaning": "bunaqa ～"
+      },
+      {
+        "word": "そんなに",
+        "hiragana": "そんなに",
+        "meaning": "shunchalik"
+      }
+    ],
+    "kanjiInfo": []
+  },
+  {
+    "japaneseWord": "そんなに",
+    "hiragana": "そんなに",
+    "meaning": "shunchalik (suhbatdoshga yaqin)",
+    "partOfSpeech": "ravish",
+    "jlptLevel": "N4",
+    "frequency": "Top 1000",
+    "pitchAccent": "⓪",
+    "exampleSentence": "そんなに心配しないでください。きっと大丈夫ですよ。(そんなにしんぱいしないでください。きっとだいじょうぶですよ。)",
+    "exampleTranslation": "Shunchalik xavotir olmang. Albatta hammasi joyida bo'ladi.",
+    "additionalExamples": [
+      {
+        "sentence": "そんなに働いたら、病気になるかもしれませんよ。(そんなにはたらいたら、びょうきになるかもしれませんよ。)",
+        "translation": "Shunchalik ishlasangiz, kasal bo'lib qolishingiz mumkin."
+      },
+      {
+        "sentence": "そんなにたくさん食べないほうがいいですよ。(そんなにたくさんたべないほうがいいですよ。)",
+        "translation": "Shunchalik ko'p yemaganingiz ma'qul."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "Suhbatdosh aytgan yoki qilayotgan narsa darajasi — shunchalik: 「そんなに心配しないでください」. Minna I 21-darsdagi 「そんなに」 inkor bilan — \"unchalik ~emas\": 「そんなに寒くないです」; bu yerda tasdiq ma'nosida.",
+    "compounds": [
+      {
+        "word": "そんな～",
+        "hiragana": "そんな～",
+        "meaning": "shunaqa ～"
+      },
+      {
+        "word": "こんなに",
+        "hiragana": "こんなに",
+        "meaning": "bunchalik"
+      }
+    ],
+    "kanjiInfo": [],
+    "newCard": true
+  },
+  {
+    "japaneseWord": "あんなに",
+    "hiragana": "あんなに",
+    "meaning": "u qadar, o'shanchalik",
+    "partOfSpeech": "ravish",
+    "jlptLevel": "N4",
+    "frequency": "Top 2000",
+    "pitchAccent": "⓪",
+    "exampleSentence": "あんなに練習しましたから、試合にはきっと勝つでしょう。(あんなにれんしゅうしましたから、しあいにはきっとかつでしょう。)",
+    "exampleTranslation": "U qadar ko'p mashq qildik, o'yinda albatta yutamiz.",
+    "additionalExamples": [
+      {
+        "sentence": "あの星はどうしてあんなに明るいんですか。(あのほしはどうしてあんなにあかるいんですか。)",
+        "translation": "Anavi yulduz nega u qadar yorug'?"
+      },
+      {
+        "sentence": "子どものときは、あんなに野菜が嫌いでしたが、今は大好きです。(こどものときは、あんなにやさいがきらいでしたが、いまはだいすきです。)",
+        "translation": "Bolaligimda sabzavotni u qadar yoqtirmasdim, hozir esa juda yaxshi ko'raman."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "Uzoqdagi narsa yoki ikkalamiz biladigan o'tgan holat darajasi — u qadar: 「あんなに明るい星」. Ot oldida — 1-darsdagi 「あんな～」. Juftlari — 「こんなに」 (menga yaqin), 「そんなに」 (sizga yaqin).",
+    "compounds": [
+      {
+        "word": "あんな～",
+        "hiragana": "あんな～",
+        "meaning": "unaqa ～"
+      },
+      {
+        "word": "こんなに",
+        "hiragana": "こんなに",
+        "meaning": "bunchalik"
+      }
+    ],
+    "kanjiInfo": []
+  },
+  {
+    "japaneseWord": "もしかしたら",
+    "hiragana": "もしかしたら",
+    "meaning": "balki, ehtimol",
+    "partOfSpeech": "ravish",
+    "jlptLevel": "N4",
+    "frequency": "Top 1000",
+    "pitchAccent": "①",
+    "exampleSentence": "もしかしたら、あしたは雪が降るかもしれません。(もしかしたら、あしたはゆきがふるかもしれません。)",
+    "exampleTranslation": "Balki ertaga qor yog'ar.",
+    "additionalExamples": [
+      {
+        "sentence": "もしかしたら、宝くじが当たるかもしれません。(もしかしたら、たからくじがあたるかもしれません。)",
+        "translation": "Kim biladi, balki lotereyadan yutuq chiqar."
+      },
+      {
+        "sentence": "部長はまだ来ていませんね。もしかしたら、きょうは休みかもしれません。(ぶちょうはまだきていませんね。もしかしたら、きょうはやすみかもしれません。)",
+        "translation": "Boshliq hali kelmadi-ya. Balki bugun dam olayotgandir."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "Ehtimoli kam taxmin — \"balki\"; doim 「～かもしれません」 bilan. Ishonch darajasi: 「きっと～でしょう」 > 「たぶん～でしょう」 > 「もしかしたら～かもしれません」 (Minna I 21-darsdagi 「きっと」, 「たぶん」).",
+    "compounds": [
+      {
+        "word": "もしかすると",
+        "hiragana": "もしかすると",
+        "meaning": "balki (yozmaroq)"
+      },
+      {
+        "word": "たぶん",
+        "hiragana": "たぶん",
+        "meaning": "ehtimol, menimcha"
+      }
+    ],
+    "kanjiInfo": []
+  },
+  {
+    "japaneseWord": "それはいけませんね",
+    "hiragana": "それはいけませんね",
+    "meaning": "Yomon bo'libdi-ku. (hamdardlik)",
+    "partOfSpeech": "ibora",
+    "jlptLevel": "N4",
+    "frequency": "Boshqa",
+    "pitchAccent": "",
+    "exampleSentence": "頭が痛いんです。――それはいけませんね。(あたまがいたいんです。――それはいけませんね。)",
+    "exampleTranslation": "Boshim og'riyapti. — Yomon bo'libdi-ku.",
+    "additionalExamples": [
+      {
+        "sentence": "風邪をひいたんです。――それはいけませんね。早く帰って、休んだほうがいいですよ。(かぜをひいたんです。――それはいけませんね。はやくかえって、やすんだほうがいいですよ。)",
+        "translation": "Shamollab qoldim. — Yomon bo'libdi-ku. Tezroq uyga borib dam olganingiz ma'qul."
+      },
+      {
+        "sentence": "最近よく寝られないんです。――それはいけませんね。(さいきんよくねられないんです。――それはいけませんね。)",
+        "translation": "Keyingi paytlarda yaxshi uxlay olmayapman. — Yomon bo'libdi-ku."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "Suhbatdosh kasalligi, noxush holatini aytganda hamdardlik: \"yomon bo'libdi-ku, attang\". Odatda 「～んです」 ga javob; keyin maslahat — 「～たほうがいいですよ」. Xayrlashganda — Minna I 17-darsdagi 「お大事に」.",
+    "compounds": [
+      {
+        "word": "お大事に",
+        "hiragana": "おだいじに",
+        "meaning": "tuzalib keting"
+      },
+      {
+        "word": "それは残念ですね",
+        "hiragana": "それはざんねんですね",
+        "meaning": "afsus-a"
+      }
+    ],
+    "kanjiInfo": []
+  },
+  {
+    "japaneseWord": "オリンピック",
+    "hiragana": "オリンピック",
+    "meaning": "Olimpiada",
+    "partOfSpeech": "ot",
+    "jlptLevel": "N4",
+    "frequency": "Top 2000",
+    "pitchAccent": "④",
+    "exampleSentence": "1964年に東京でオリンピックがありました。(せんきゅうひゃくろくじゅうよねんにとうきょうでおりんぴっくがありました。)",
+    "exampleTranslation": "1964-yilda Tokioda Olimpiada bo'lib o'tgan.",
+    "additionalExamples": [
+      {
+        "sentence": "あの人は次のオリンピックに参加するかもしれません。(あのひとはつぎのおりんぴっくにさんかするかもしれません。)",
+        "translation": "U kishi keyingi Olimpiadada qatnashishi mumkin."
+      },
+      {
+        "sentence": "オリンピックは4年に1回あります。(おりんぴっくはよねんにいっかいあります。)",
+        "translation": "Olimpiada 4 yilda bir marta bo'ladi."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "Olimpiya o'yinlari — 4 yilda bir o'tkaziladigan xalqaro sport musobaqasi. Tokioda 1964 va 2021-yilda (2020 o'yinlari) bo'lgan. Qishki o'yinlar — 「冬季オリンピック」; nogironlar uchun — 「パラリンピック」.",
+    "compounds": [
+      {
+        "word": "パラリンピック",
+        "hiragana": "パラリンピック",
+        "meaning": "Paralimpiya o'yinlari"
+      },
+      {
+        "word": "冬季オリンピック",
+        "hiragana": "とうきオリンピック",
+        "meaning": "Qishki Olimpiada"
+      }
+    ],
+    "kanjiInfo": []
+  },
+  {
+    "japaneseWord": "元気",
+    "hiragana": "げんき",
+    "meaning": "kuch-quvvat, tetiklik (ot)",
+    "partOfSpeech": "ot",
+    "jlptLevel": "N4",
+    "frequency": "Top 500",
+    "pitchAccent": "①",
+    "exampleSentence": "元気がありませんね。何か心配なことがあるんですか。(げんきがありませんね。なにかしんぱいなことがあるんですか。)",
+    "exampleTranslation": "Ruhingiz tushkun-ku. Biror tashvishingiz bormi?",
+    "additionalExamples": [
+      {
+        "sentence": "元気を出してください。きっと大丈夫ですよ。(げんきをだしてください。きっとだいじょうぶですよ。)",
+        "translation": "Dadil bo'ling. Albatta hammasi yaxshi bo'ladi."
+      },
+      {
+        "sentence": "毎朝運動すると、元気が出ます。(まいあさうんどうすると、げんきがでます。)",
+        "translation": "Har kuni ertalab mashq qilsangiz, tetiklashasiz."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "Ot sifatida — kuch-quvvat, tetiklik: 「元気があります」, 「元気がありません」 (tushkun), 「元気を出します」 — dadil bo'lmoq. Minna I 8-darsdagi 「元気[な]」 — sifat: 「元気な子ども」, 「お元気ですか」.",
+    "compounds": [
+      {
+        "word": "元気を出します",
+        "hiragana": "げんきをだします",
+        "meaning": "dadil bo'lmoq, ruhlanmoq"
+      },
+      {
+        "word": "元気[な]",
+        "hiragana": "げんき[な]",
+        "meaning": "sog', tetik"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "元",
+        "meaning": "asl, boshlanish",
+        "kunReading": "moto",
+        "onReading": "gen, gan",
+        "strokes": 4
+      },
+      {
+        "kanji": "気",
+        "meaning": "ruh, kayfiyat",
+        "kunReading": "-",
+        "onReading": "ki, ke",
+        "strokes": 6
+      }
+    ]
+  },
+  {
+    "japaneseWord": "胃",
+    "hiragana": "い",
+    "meaning": "oshqozon",
+    "partOfSpeech": "ot",
+    "jlptLevel": "N4",
+    "frequency": "Top 5000",
+    "pitchAccent": "⓪",
+    "exampleSentence": "胃が痛いんです。――働きすぎかもしれませんね。(いがいたいんです。――はたらきすぎかもしれませんね。)",
+    "exampleTranslation": "Oshqozonim og'riyapti. — Haddan ortiq ishlayotgandirsiz.",
+    "additionalExamples": [
+      {
+        "sentence": "胃の調子が悪いときは、お酒を飲まないほうがいいです。(いのちょうしがわるいときは、おさけをのまないほうがいいです。)",
+        "translation": "Oshqozoningiz yaxshi ishlamayotganda ichkilik ichmagan ma'qul."
+      },
+      {
+        "sentence": "冷たい物をたくさん飲むと、胃が痛くなります。(つめたいものをたくさんのむと、いがいたくなります。)",
+        "translation": "Sovuq narsalarni ko'p ichsangiz, oshqozoningiz og'riydi."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "Ichki a'zo — oshqozon: 「胃が痛いです」, 「胃の調子が悪いです」. Kundalik gapda qorin — Minna I 16-darsdagi 「おなか」. Bitta kanji, bitta bo'g'in: 「い」. Oshqozon dorisi — 「胃薬」.",
+    "compounds": [
+      {
+        "word": "胃薬",
+        "hiragana": "いぐすり",
+        "meaning": "oshqozon dorisi"
+      },
+      {
+        "word": "胃腸",
+        "hiragana": "いちょう",
+        "meaning": "oshqozon-ichak"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "胃",
+        "meaning": "oshqozon",
+        "kunReading": "-",
+        "onReading": "i",
+        "strokes": 9
+      }
+    ]
+  },
+  {
+    "japaneseWord": "働きすぎ",
+    "hiragana": "はたらきすぎ",
+    "meaning": "haddan ortiq ishlash",
+    "partOfSpeech": "ot",
+    "jlptLevel": "N4",
+    "frequency": "Boshqa",
+    "pitchAccent": "",
+    "exampleSentence": "疲れていますね。働きすぎですよ。(つかれていますね。はたらきすぎですよ。)",
+    "exampleTranslation": "Charchagansiz-ku. Haddan ortiq ishlayapsiz.",
+    "additionalExamples": [
+      {
+        "sentence": "働きすぎは体によくないです。(はたらきすぎはからだによくないです。)",
+        "translation": "Haddan ortiq ishlash sog'liqqa yomon."
+      },
+      {
+        "sentence": "部長は毎晩遅くまで仕事をしています。働きすぎでしょう。(ぶちょうはまいばんおそくまでしごとをしています。はたらきすぎでしょう。)",
+        "translation": "Boshliq har kuni kechgacha ishlaydi. Haddan ortiq ishlayotgan bo'lsa kerak."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "Minna I 4-darsdagi 「働きます」 ＋ 「すぎ」 (haddan ortiq): ortiqcha ishlash, ot. 「働きすぎです」, 「働きすぎは体によくないです」. Xuddi shunday 「飲みすぎ」, 「食べすぎ」. Charchashdan kasallik sababi bo'ladi.",
+    "compounds": [
+      {
+        "word": "食べすぎ",
+        "hiragana": "たべすぎ",
+        "meaning": "haddan ortiq yeyish"
+      },
+      {
+        "word": "飲みすぎ",
+        "hiragana": "のみすぎ",
+        "meaning": "haddan ortiq ichish"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "働",
+        "meaning": "ishlamoq",
+        "kunReading": "hatara(ku)",
+        "onReading": "dou",
+        "strokes": 13
+      }
+    ]
+  },
+  {
+    "japaneseWord": "ストレス",
+    "hiragana": "ストレス",
+    "meaning": "stress",
+    "partOfSpeech": "ot",
+    "jlptLevel": "N4",
+    "frequency": "Top 2000",
+    "pitchAccent": "②",
+    "exampleSentence": "ストレスが多いときは、ゆっくりしたほうがいいですよ。(すとれすがおおいときは、ゆっくりしたほうがいいですよ。)",
+    "exampleTranslation": "Stress ko'p bo'lganda yaxshilab dam olganingiz ma'qul.",
+    "additionalExamples": [
+      {
+        "sentence": "胃が痛いんですか。ストレスかもしれませんね。(いがいたいんですか。すとれすかもしれませんね。)",
+        "translation": "Oshqozoningiz og'riyaptimi? Stress bo'lishi mumkin."
+      },
+      {
+        "sentence": "好きな音楽を聞くと、ストレスが少なくなります。(すきなおんがくをきくと、すとれすがすくなくなります。)",
+        "translation": "Yoqtirgan musiqangizni tinglasangiz, stress kamayadi."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "Inglizcha \"stress\": ruhiy zo'riqish, asabiylik. 「ストレスがあります」, 「ストレスが多いです」. Yig'ilib qolishi — 「ストレスがたまります」, chiqarish — 「ストレス解消」. Ko'pincha bu darsdagi 「働きすぎ」 dan.",
+    "compounds": [
+      {
+        "word": "ストレス解消",
+        "hiragana": "ストレスかいしょう",
+        "meaning": "stressdan xalos bo'lish"
+      },
+      {
+        "word": "ストレスがたまります",
+        "hiragana": "ストレスがたまります",
+        "meaning": "stress yig'ilmoq"
+      }
+    ],
+    "kanjiInfo": []
+  },
+  {
+    "japaneseWord": "無理をします",
+    "hiragana": "むりをします",
+    "meaning": "o'zini qiynab yubormoq, kuchidan ortiq ishlamoq",
+    "partOfSpeech": "fe'l",
+    "jlptLevel": "N4",
+    "frequency": "Top 2000",
+    "pitchAccent": "",
+    "teForm": "無理をして",
+    "taForm": "無理をした",
+    "naiForm": "無理をしない",
+    "masuForm": "無理をします",
+    "exampleSentence": "熱がありますから、無理をしないほうがいいですよ。(ねつがありますから、むりをしないほうがいいですよ。)",
+    "exampleTranslation": "Isitmangiz bor, o'zingizni qiynamaganingiz ma'qul.",
+    "additionalExamples": [
+      {
+        "sentence": "無理をして働くと、病気になりますよ。(むりをしてはたらくと、びょうきになりますよ。)",
+        "translation": "O'zingizni qiynab ishlasangiz, kasal bo'lib qolasiz."
+      },
+      {
+        "sentence": "あまり無理をしないでください。(あまりむりをしないでください。)",
+        "translation": "O'zingizni ko'p qiynamang."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "Ⅲ guruh: 無理をして, 無理をしない. Kuchi, imkoniyatidan ortiq harakat qilish. Maslahat — 「無理をしないほうがいいです」; g'amxo'rlik — 「無理をしないでください」. Minna I 19-darsdagi 「無理[な]」 — imkonsiz, og'ir.",
+    "compounds": [
+      {
+        "word": "無理[な]",
+        "hiragana": "むり[な]",
+        "meaning": "imkonsiz, og'ir"
+      },
+      {
+        "word": "無理しないで",
+        "hiragana": "むりしないで",
+        "meaning": "o'zingni qiynama (og'zaki)"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "無",
+        "meaning": "yo'q",
+        "kunReading": "na(i)",
+        "onReading": "mu, bu",
+        "strokes": 12
+      },
+      {
+        "kanji": "理",
+        "meaning": "mantiq, sabab",
+        "kunReading": "-",
+        "onReading": "ri",
+        "strokes": 11
+      }
+    ]
+  },
+  {
+    "japaneseWord": "ゆっくりします",
+    "hiragana": "ゆっくりします",
+    "meaning": "shoshmasdan dam olmoq, hordiq chiqarmoq",
+    "partOfSpeech": "fe'l",
+    "jlptLevel": "N4",
+    "frequency": "Top 2000",
+    "pitchAccent": "③",
+    "teForm": "ゆっくりして",
+    "taForm": "ゆっくりした",
+    "naiForm": "ゆっくりしない",
+    "masuForm": "ゆっくりします",
+    "exampleSentence": "疲れたときは、うちでゆっくりしたほうがいいですよ。(つかれたときは、うちでゆっくりしたほうがいいですよ。)",
+    "exampleTranslation": "Charchaganingizda uyda yaxshilab dam olganingiz ma'qul.",
+    "additionalExamples": [
+      {
+        "sentence": "日曜日はうちでゆっくりしました。(にちようびはうちでゆっくりしました。)",
+        "translation": "Yakshanba kuni uyda maza qilib dam oldim."
+      },
+      {
+        "sentence": "どうぞゆっくりしてください。(どうぞゆっくりしてください。)",
+        "translation": "Bemalol o'tiring, shoshmang (mehmonga)."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "Ⅲ guruh: ゆっくりして, ゆっくりしない. Shoshmasdan, xotirjam dam olish: 「うちでゆっくりします」; maslahat — 「ゆっくりしたほうがいいです」. Mehmonga — 「どうぞゆっくりしてください」. Minna I 14-darsdagi 「ゆっくり」 — sekin.",
+    "compounds": [
+      {
+        "word": "ゆっくり",
+        "hiragana": "ゆっくり",
+        "meaning": "sekin, shoshmasdan"
+      },
+      {
+        "word": "のんびりします",
+        "hiragana": "のんびりします",
+        "meaning": "bemalol hordiq chiqarmoq"
+      }
+    ],
+    "kanjiInfo": []
+  },
+  {
+    "japaneseWord": "星占い",
+    "hiragana": "ほしうらない",
+    "meaning": "yulduzlarga qarab fol (goroskop)",
+    "partOfSpeech": "ot",
+    "jlptLevel": "N4",
+    "frequency": "Top 5000",
+    "pitchAccent": "",
+    "exampleSentence": "今週の星占いを読みましたか。(こんしゅうのほしうらないをよみましたか。)",
+    "exampleTranslation": "Bu haftalik goroskopni o'qidingizmi?",
+    "additionalExamples": [
+      {
+        "sentence": "星占いでは、今週はいいことがあるでしょう。(ほしうらないでは、こんしゅうはいいことがあるでしょう。)",
+        "translation": "Goroskopga ko'ra, bu hafta yaxshi voqea bo'lsa kerak."
+      },
+      {
+        "sentence": "毎朝テレビで星占いを見ます。(まいあさてれびでほしうらないをみます。)",
+        "translation": "Har kuni ertalab televizorda goroskopni ko'raman."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "「星」 ＋ 「占い」 (fol): tug'ilgan kunga mos burj bo'yicha bashorat — goroskop. Yaponiyada ertalabki teleko'rsatuv, jurnallarda ko'p: 「今週の星占い」. Burjlar 「～座」: 「牡牛座」. Qon guruhi bo'yicha fol ham mashhur.",
+    "compounds": [
+      {
+        "word": "占い",
+        "hiragana": "うらない",
+        "meaning": "fol, bashorat"
+      },
+      {
+        "word": "占い師",
+        "hiragana": "うらないし",
+        "meaning": "folbin"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "星",
+        "meaning": "yulduz",
+        "kunReading": "hoshi",
+        "onReading": "sei, shou",
+        "strokes": 9
+      },
+      {
+        "kanji": "占",
+        "meaning": "fol ochmoq; egallamoq",
+        "kunReading": "urana(u), shi(meru)",
+        "onReading": "sen",
+        "strokes": 5
+      }
+    ]
+  },
+  {
+    "japaneseWord": "牡牛座",
+    "hiragana": "おうしざ",
+    "meaning": "Savr (Buqa) burji",
+    "partOfSpeech": "ot",
+    "jlptLevel": "N4",
+    "frequency": "Boshqa",
+    "pitchAccent": "",
+    "exampleSentence": "わたしは牡牛座です。(わたしはおうしざです。)",
+    "exampleTranslation": "Men Savr burjidanman.",
+    "additionalExamples": [
+      {
+        "sentence": "牡牛座の人は今週、お金のことに気をつけたほうがいいでしょう。(おうしざのひとはこんしゅう、おかねのことにきをつけたほうがいいでしょう。)",
+        "translation": "Savr burjidagilar bu hafta pul masalasida ehtiyot bo'lgani ma'qul."
+      },
+      {
+        "sentence": "牡牛座の人は、もしかしたら宝くじが当たるかもしれません。(おうしざのひとは、もしかしたらたからくじがあたるかもしれません。)",
+        "translation": "Savr burjidagilarga balki lotereyadan yutuq chiqar."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "Burjlardan biri — Savr (Buqa): taxminan 20-apreldan 20-maygacha tug'ilganlar. 「牡牛」 — buqa, 「座」 — yulduz turkumi. Boshqa burjlar ham 「～座」: 「双子座」 (Javzo). 「わたしは牡牛座です」.",
+    "compounds": [
+      {
+        "word": "星座",
+        "hiragana": "せいざ",
+        "meaning": "yulduz turkumi, burj"
+      },
+      {
+        "word": "双子座",
+        "hiragana": "ふたござ",
+        "meaning": "Javzo (Egizaklar) burji"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "牡",
+        "meaning": "erkak (hayvon)",
+        "kunReading": "osu",
+        "onReading": "bo",
+        "strokes": 7
+      },
+      {
+        "kanji": "牛",
+        "meaning": "sigir, buqa",
+        "kunReading": "ushi",
+        "onReading": "gyuu",
+        "strokes": 4
+      },
+      {
+        "kanji": "座",
+        "meaning": "o'tirmoq; yulduz turkumi",
+        "kunReading": "suwa(ru)",
+        "onReading": "za",
+        "strokes": 10
+      }
+    ]
+  },
+  {
+    "japaneseWord": "困ります",
+    "hiragana": "こまります",
+    "meaning": "qiyin ahvolda qolmoq",
+    "partOfSpeech": "fe'l",
+    "jlptLevel": "N4",
+    "frequency": "Top 500",
+    "pitchAccent": "②",
+    "teForm": "困って",
+    "taForm": "困った",
+    "naiForm": "困らない",
+    "masuForm": "困ります",
+    "exampleSentence": "困ったときは、いつでも相談してください。(こまったときは、いつでもそうだんしてください。)",
+    "exampleTranslation": "Qiyin ahvolda qolganingizda istalgan vaqtda maslahatlashing.",
+    "additionalExamples": [
+      {
+        "sentence": "日本へ来たとき、日本語がわかりませんでしたから、とても困りました。(にほんへきたとき、にほんごがわかりませんでしたから、とてもこまりました。)",
+        "translation": "Yaponiyaga kelganimda yapon tilini bilmaganim uchun juda qiynaldim."
+      },
+      {
+        "sentence": "雨が続くと、困りますね。(あめがつづくと、こまりますね。)",
+        "translation": "Yomg'ir davom etsa, qiyin bo'ladi-ya."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "Ⅰ guruh, り → って: 困って, 困らない. Nima qilishni bilmay qolish: 「困っています」, 「困ったときは…」. Irodasiz fe'l — 「～ほうがいい」 bilan kelmaydi. 1-darsdagi 「困ったなあ」 shu fe'ldan.",
+    "compounds": [
+      {
+        "word": "困ったなあ",
+        "hiragana": "こまったなあ",
+        "meaning": "Endi nima qilamiz?"
+      },
+      {
+        "word": "困った人",
+        "hiragana": "こまったひと",
+        "meaning": "bezovta qiladigan odam"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "困",
+        "meaning": "qiynalmoq",
+        "kunReading": "koma(ru)",
+        "onReading": "kon",
+        "strokes": 7
+      }
+    ]
+  },
+  {
+    "japaneseWord": "宝くじ",
+    "hiragana": "たからくじ",
+    "meaning": "lotereya",
+    "partOfSpeech": "ot",
+    "jlptLevel": "N4",
+    "frequency": "Top 5000",
+    "pitchAccent": "③",
+    "exampleSentence": "宝くじが当たったら、何をしますか。(たからくじがあたったら、なにをしますか。)",
+    "exampleTranslation": "Lotereyadan yutuq chiqsa, nima qilasiz?",
+    "additionalExamples": [
+      {
+        "sentence": "宝くじを何回も買いましたが、一度も当たったことがありません。(たからくじをなんかいもかいましたが、いちどもあたったことがありません。)",
+        "translation": "Lotereya chiptasini ko'p marta oldim, lekin bir marta ham yutmaganman."
+      },
+      {
+        "sentence": "宝くじはどこで買えますか。(たからくじはどこでかえますか。)",
+        "translation": "Lotereya chiptasini qayerdan sotib olsa bo'ladi?"
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "Raqamli chipta sotib olib, yutuq kutiladigan lotereya. Yutuq chiqishi — bu darsdagi 「当たります」: 「宝くじが当たりました」. 「宝」 — xazina, 「くじ」 — qur'a. Yaponiyada yil oxiridagi katta lotereya mashhur.",
+    "compounds": [
+      {
+        "word": "宝",
+        "hiragana": "たから",
+        "meaning": "xazina, boylik"
+      },
+      {
+        "word": "くじ",
+        "hiragana": "くじ",
+        "meaning": "qur'a"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "宝",
+        "meaning": "xazina",
+        "kunReading": "takara",
+        "onReading": "hou",
+        "strokes": 8
+      }
+    ]
+  },
+  {
+    "japaneseWord": "当たります",
+    "hiragana": "あたります",
+    "meaning": "yutuq chiqmoq [宝くじが～]",
+    "partOfSpeech": "fe'l",
+    "jlptLevel": "N4",
+    "frequency": "Top 1000",
+    "pitchAccent": "⓪",
+    "teForm": "当たって",
+    "taForm": "当たった",
+    "naiForm": "当たらない",
+    "masuForm": "当たります",
+    "exampleSentence": "宝くじが当たりました！(たからくじがあたりました！)",
+    "exampleTranslation": "Lotereyadan yutuq chiqdi!",
+    "additionalExamples": [
+      {
+        "sentence": "もしかしたら、1万円ぐらい当たるかもしれません。(もしかしたら、いちまんえんぐらいあたるかもしれません。)",
+        "translation": "Balki 10 ming iyenacha yutuq chiqar."
+      },
+      {
+        "sentence": "宝くじが当たったら、大きい家を建てたいです。(たからくじがあたったら、おおきいいえをたてたいです。)",
+        "translation": "Lotereyadan yutuq chiqsa, katta uy qurmoqchiman."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "Ⅰ guruh, り → って: 当たって, 当たらない. Lotereya, qur'adan yutuq chiqishi — 「宝くじが当たります」 (が). Irodasiz fe'l: 「～ほうがいい」 emas, 「当たるかもしれません」. Taxmin to'g'ri chiqishi ham: 「天気予報が当たります」.",
+    "compounds": [
+      {
+        "word": "当たり",
+        "hiragana": "あたり",
+        "meaning": "yutuq; to'g'ri javob"
+      },
+      {
+        "word": "当てます",
+        "hiragana": "あてます",
+        "meaning": "topmoq; tekkizmoq"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "当",
+        "meaning": "tegmoq, to'g'ri kelmoq",
+        "kunReading": "a(taru), a(teru)",
+        "onReading": "tou",
+        "strokes": 6
+      }
+    ]
+  },
+  {
+    "japaneseWord": "健康",
+    "hiragana": "けんこう",
+    "meaning": "sog'liq",
+    "partOfSpeech": "ot",
+    "jlptLevel": "N4",
+    "frequency": "Top 1000",
+    "pitchAccent": "⓪",
+    "exampleSentence": "運動は健康にいいです。(うんどうはけんこうにいいです。)",
+    "exampleTranslation": "Jismoniy mashq sog'liq uchun foydali.",
+    "additionalExamples": [
+      {
+        "sentence": "たばこは健康によくないですから、やめたほうがいいですよ。(たばこはけんこうによくないですから、やめたほうがいいですよ。)",
+        "translation": "Chekish sog'liqqa zarar, tashlaganingiz ma'qul."
+      },
+      {
+        "sentence": "何がいちばん大切ですか。――健康です。(なにがいちばんたいせつですか。――けんこうです。)",
+        "translation": "Eng muhimi nima? — Sog'liq."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "Tananing sog'lomligi: 「健康にいいです」 — foydali, 「健康に悪いです」 — zararli. Na-sifat sifatida ham: 「健康な人」. Minna I 17-darsdagi 「[健康]保険証」 — tibbiy sug'urta kartasi.",
+    "compounds": [
+      {
+        "word": "健康診断",
+        "hiragana": "けんこうしんだん",
+        "meaning": "tibbiy ko'rik"
+      },
+      {
+        "word": "健康保険証",
+        "hiragana": "けんこうほけんしょう",
+        "meaning": "tibbiy sug'urta kartasi"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "健",
+        "meaning": "sog'lom, baquvvat",
+        "kunReading": "suko(yaka)",
+        "onReading": "ken",
+        "strokes": 11
+      },
+      {
+        "kanji": "康",
+        "meaning": "tinchlik, sog'lik",
+        "kunReading": "-",
+        "onReading": "kou",
+        "strokes": 11
+      }
+    ]
+  },
+  {
+    "japaneseWord": "恋愛",
+    "hiragana": "れんあい",
+    "meaning": "sevgi-muhabbat",
+    "partOfSpeech": "ot",
+    "jlptLevel": "N4",
+    "frequency": "Top 5000",
+    "pitchAccent": "⓪",
+    "exampleSentence": "恋愛の小説が好きです。(れんあいのしょうせつがすきです。)",
+    "exampleTranslation": "Sevgi haqidagi romanlarni yoqtiraman.",
+    "additionalExamples": [
+      {
+        "sentence": "このドラマは恋愛の話です。(このどらまはれんあいのはなしです。)",
+        "translation": "Bu serial sevgi haqida."
+      },
+      {
+        "sentence": "星占いでは、今週は恋愛より仕事に気をつけたほうがいいでしょう。(ほしうらないでは、こんしゅうはれんあいよりしごとにきをつけたほうがいいでしょう。)",
+        "translation": "Goroskopga ko'ra, bu hafta sevgidan ko'ra ishga e'tibor bergan ma'qul."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "Ikki kishi orasidagi sevgi-muhabbat munosabati: 「恋愛の小説」, 「恋愛結婚」 (sevib turmush qurish). Goroskop bo'limlari: 「健康」, 「仕事」, 「恋愛」. Sevgilisi — bu darsdagi 「恋人」.",
+    "compounds": [
+      {
+        "word": "恋愛結婚",
+        "hiragana": "れんあいけっこん",
+        "meaning": "sevib turmush qurish"
+      },
+      {
+        "word": "恋",
+        "hiragana": "こい",
+        "meaning": "ishq, sevgi"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "恋",
+        "meaning": "ishq, sevgi",
+        "kunReading": "koi",
+        "onReading": "ren",
+        "strokes": 10
+      },
+      {
+        "kanji": "愛",
+        "meaning": "muhabbat",
+        "kunReading": "-",
+        "onReading": "ai",
+        "strokes": 13
+      }
+    ]
+  },
+  {
+    "japaneseWord": "恋人",
+    "hiragana": "こいびと",
+    "meaning": "sevgan kishi, sevgilisi",
+    "partOfSpeech": "ot",
+    "jlptLevel": "N4",
+    "frequency": "Top 2000",
+    "pitchAccent": "⓪",
+    "exampleSentence": "恋人はいますか。(こいびとはいますか。)",
+    "exampleTranslation": "Sevgilingiz bormi?",
+    "additionalExamples": [
+      {
+        "sentence": "日曜日、恋人と映画を見に行きました。(にちようび、こいびととえいがをみにいきました。)",
+        "translation": "Yakshanba kuni sevgilim bilan kino ko'rgani bordim."
+      },
+      {
+        "sentence": "もしかしたら、今年は恋人ができるかもしれません。(もしかしたら、ことしはこいびとができるかもしれません。)",
+        "translation": "Balki bu yil sevgilim paydo bo'lar."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "Sevishgan ikki kishining biri — sevgilisi (yigit yoki qiz): 「恋人がいます」. Og'zaki — Minna I 5-darsdagi 「彼」, 「彼女」. Sevgilisi paydo bo'lmoq — 「恋人ができます」. 「恋」 ＋ 「人」.",
+    "compounds": [
+      {
+        "word": "彼氏",
+        "hiragana": "かれし",
+        "meaning": "yigiti (sevgilisi)"
+      },
+      {
+        "word": "彼女",
+        "hiragana": "かのじょ",
+        "meaning": "qiz (sevgilisi); u (ayol)"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "恋",
+        "meaning": "ishq, sevgi",
+        "kunReading": "koi",
+        "onReading": "ren",
+        "strokes": 10
+      },
+      {
+        "kanji": "人",
+        "meaning": "odam",
+        "kunReading": "hito",
+        "onReading": "jin, nin",
+        "strokes": 2
+      }
+    ]
+  },
+  {
+    "japaneseWord": "[お]金持ち",
+    "hiragana": "[お]かねもち",
+    "meaning": "boy, badavlat",
+    "partOfSpeech": "ot",
+    "jlptLevel": "N4",
+    "frequency": "Top 2000",
+    "pitchAccent": "",
+    "exampleSentence": "宝くじが当たったら、お金持ちになります。(たからくじがあたったら、おかねもちになります。)",
+    "exampleTranslation": "Lotereyadan yutuq chiqsa, boy bo'lib ketaman.",
+    "additionalExamples": [
+      {
+        "sentence": "あの人はお金持ちですから、大きい家に住んでいます。(あのひとはおかねもちですから、おおきいいえにすんでいます。)",
+        "translation": "U kishi boy, katta uyda yashaydi."
+      },
+      {
+        "sentence": "お金持ちになりたいですか。――いいえ、健康がいちばんです。(おかねもちになりたいですか。――いいえ、けんこうがいちばんです。)",
+        "translation": "Boy bo'lishni xohlaysizmi? — Yo'q, sog'liq hammasidan muhim."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [
+      "貧乏[な]"
+    ],
+    "nuance": "Puli ko'p odam — boy: 「お金持ちです」, 「お金持ちになります」. 「お」 bilan ko'proq aytiladi. Minna I 7-darsdagi 「お金」 ＋ 「持ち」 (Minna I 14-darsdagi 「持ちます」 dan). Ziddi — 「貧乏[な]」 (kambag'al).",
+    "compounds": [
+      {
+        "word": "大金持ち",
+        "hiragana": "おおがねもち",
+        "meaning": "juda boy"
+      },
+      {
+        "word": "持ちます",
+        "hiragana": "もちます",
+        "meaning": "ushlamoq; ega bo'lmoq"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "金",
+        "meaning": "oltin; pul",
+        "kunReading": "kane",
+        "onReading": "kin, kon",
+        "strokes": 8
+      },
+      {
+        "kanji": "持",
+        "meaning": "ushlamoq",
+        "kunReading": "mo(tsu)",
+        "onReading": "ji",
+        "strokes": 9
+      }
+    ]
+  }
+]

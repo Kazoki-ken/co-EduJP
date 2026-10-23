@@ -1,0 +1,138 @@
+{
+  "auditDate": "2026-10-17",
+  "timeZone": "Asia/Tashkent",
+  "production": {
+    "checkedAtUtc": "2026-10-16T19:30:05.701Z",
+    "readOnly": true,
+    "counts": {
+      "words": 11140,
+      "topics": 90,
+      "jlptTests": 0,
+      "jlptSets": 0,
+      "courses": 1,
+      "lessons": 25,
+      "publishedCourses": 0,
+      "readyCourseVideos": 4,
+      "savedTopicTable": 17,
+      "failedMigrations": 0
+    },
+    "flags": {
+      "AUTH_SINGLE_SESSION_ENABLED": true,
+      "COURSES_ENABLED": true,
+      "COURSE_PUSH_ENABLED": false
+    },
+    "services": {
+      "backend": {
+        "state": "active",
+        "restarts": 0
+      },
+      "frontend": {
+        "state": "active",
+        "restarts": 0
+      }
+    },
+    "selectedBackendSourceMatches": {
+      "src/services/auth.service.ts": true,
+      "src/services/jlpt.service.ts": true,
+      "src/services/game.service.ts": false,
+      "src/services/vocabulary.service.ts": false,
+      "src/ai/service.ts": true,
+      "src/course/media.ts": true
+    },
+    "selectedFrontendSourceMatches": {
+      "hooks/useGameSubmit.ts": true,
+      "context/AuthContext.tsx": true,
+      "components/jlpt/ListenPlayer.tsx": true,
+      "app/games/page.tsx": false,
+      "lib/speak.ts": true,
+      "app/chat/page.tsx": true
+    }
+  },
+  "checks": {
+    "backendTypecheck": "passed",
+    "webTypecheck": "passed",
+    "expoTypecheck": "passed",
+    "webBuild": {
+      "passed": true,
+      "staticPages": 47,
+      "lintSkipped": true
+    },
+    "expoLint": "passed",
+    "webLint": {
+      "passed": false,
+      "error": "Error while loading rule '@typescript-eslint/no-unused-expressions': Cannot read properties of undefined (reading 'allowShortCircuit')"
+    },
+    "backendUnitTests": {
+      "passed": 197,
+      "failed": 2,
+      "total": 199,
+      "failedFiles": [
+        "src/utils/answerCheck.test.ts",
+        "src/course/service.test.ts"
+      ],
+      "excluded": [
+        "**/*integration.test.ts",
+        "**/vocabulary.saved.test.ts"
+      ]
+    },
+    "courseDatabaseHttp": {
+      "passed": 20,
+      "failed": 0,
+      "database": "127.0.0.1:5439/course_system_audit_20261017"
+    },
+    "aiDatabaseHttp": {
+      "passed": 9,
+      "failed": 0,
+      "database": "127.0.0.1:5439/sensei_test_audit_20261017",
+      "providerTransport": "mock"
+    },
+    "expoScripts": {
+      "passed": 34,
+      "failed": 0
+    },
+    "backendDefectProbes": {
+      "passed": 9,
+      "failed": 0,
+      "assertions": "Document current defects, including two dormant legacy-mode issues"
+    },
+    "clientAuditProbes": {
+      "passed": 4,
+      "failed": 0,
+      "assertions": "Three defect reproductions and one grading parity check"
+    },
+    "expoExport": {
+      "passed": true,
+      "platforms": [
+        "android",
+        "ios",
+        "web"
+      ],
+      "nativeBuild": false
+    },
+    "expoDependencyCheck": {
+      "mode": "offline",
+      "passed": true,
+      "limitation": "Expo CLI warns offline validation is unreliable"
+    },
+    "freshMigration": {
+      "passed": false,
+      "database": "127.0.0.1:5439/edujp_migration_audit_20261017",
+      "migration": "20260806200000_performance_indexes",
+      "prismaError": "P3018",
+      "postgresError": "42P01",
+      "message": "relation saved_topics does not exist"
+    }
+  },
+  "limitations": [
+    "No connected ADB device",
+    "Expo authenticated screens reviewed in source, not logged into with a test account in this audit",
+    "No real Google/Apple OAuth or Play/App Store transaction",
+    "No real microphone, capture, background video or push delivery acceptance",
+    "Browser automation had intermittent timeouts; these are not counted as product defects",
+    "Production data was not mutated; local dedicated test databases were created"
+  ],
+  "artifacts": {
+    "report": "docs/EDUJP_TOLIQ_AUDIT_2026_10_17.md",
+    "clientProbes": "docs/EDUJP_CLIENT_PROBES_2026_10_17.test.cjs"
+  }
+}

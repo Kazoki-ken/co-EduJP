@@ -1,4 +1,5 @@
 import * as XLSX from 'xlsx';
+import { weekBounds } from '../utils/week';
 import prisma from '../lib/prisma';
 import { createError } from '../middleware/error.middleware';
 import { Role } from '@prisma/client';
@@ -51,7 +52,7 @@ export const parseSpreadsheet = (buffer: Buffer): Record<string, unknown>[] => {
   const sheetName = workbook.SheetNames[0];
 
   if (!sheetName) {
-    throw createError('Uploaded file has no sheets', 400);
+    throw createError('Faylda varaq yo‘q.', 400);
   }
 
   const sheet = workbook.Sheets[sheetName];
@@ -62,7 +63,7 @@ export const parseSpreadsheet = (buffer: Buffer): Record<string, unknown>[] => {
   });
 
   if (rows.length === 0) {
-    throw createError('Uploaded file is empty or has no data rows', 400);
+    throw createError('Faylda ma’lumot qatorlari yo‘q.', 400);
   }
 
   return rows;
@@ -142,10 +143,10 @@ const normaliseRow = (
   const topicName = String(getVal(['topic_name', 'topic', 'mavzu']) ?? '').trim() || undefined;
 
   if (!japaneseWord && !meaning) return { error: 'blank row' };
-  if (!japaneseWord) return { error: `Row ${rowIndex}: missing "japanese_word"` };
-  if (!meaning) return { error: `Row ${rowIndex}: missing "meaning"` };
-  if (japaneseWord.length > 100) return { error: `Row ${rowIndex}: "japanese_word" exceeds 100 characters` };
-  if (meaning.length > 500) return { error: `Row ${rowIndex}: "meaning" exceeds 500 characters` };
+  if (!japaneseWord) return { error: `${rowIndex}-qator: "japanese_word" bo‘sh.` };
+  if (!meaning) return { error: `${rowIndex}-qator: "meaning" bo‘sh.` };
+  if (japaneseWord.length > 100) return { error: `${rowIndex}-qator: "japanese_word" 100 belgidan oshmasin.` };
+  if (meaning.length > 500) return { error: `${rowIndex}-qator: "meaning" 500 belgidan oshmasin.` };
 
   return {
     data: {
@@ -197,7 +198,7 @@ export const bulkUploadWords = async (
       select: { id: true },
     });
     if (topics.length !== topicIds.length) {
-      throw createError('One or more topicIds are invalid', 400);
+      throw createError('Tanlangan mavzulardan biri topilmadi.', 400);
     }
   }
 
@@ -323,7 +324,7 @@ export const bulkUploadWords = async (
           } catch (err) {
             result.errors.push({
               row: i + 2,
-              message: `Failed to link existing word "${row.japanese_word}" to topic: ${(err as Error).message}`,
+              message: `"${row.japanese_word}" mavzuga bog‘lanmadi: ${(err as Error).message}`,
             });
             continue;
           }
@@ -371,7 +372,7 @@ export const bulkUploadWords = async (
     } catch (err) {
       result.errors.push({
         row: i + 2,
-        message: `Failed to insert "${row.japanese_word}": ${(err as Error).message}`,
+        message: `"${row.japanese_word}" qo‘shilmadi: ${(err as Error).message}`,
       });
     }
   }
@@ -394,7 +395,7 @@ export const bulkUploadBookWords = async (
 ): Promise<BulkUploadResult> => {
   // Validate book
   const book = await prisma.book.findUnique({ where: { id: bookId } });
-  if (!book) throw createError('Book not found', 404);
+  if (!book) throw createError('Kitob topilmadi.', 404);
 
   // Find or create topic under this book
   let topic = await prisma.topic.findFirst({
@@ -430,6 +431,7 @@ export const listUsers = async (query: ListUsersQuery = {}) => {
     where.OR = [
       { username: { contains: query.search, mode: 'insensitive' } },
       { email: { contains: query.search, mode: 'insensitive' } },
+      { phone: { contains: query.search.replace(/[\s()-]/g, '') } },
     ];
   }
 
@@ -447,10 +449,15 @@ export const listUsers = async (query: ListUsersQuery = {}) => {
         id: true,
         username: true,
         email: true,
+        phone: true,
+        googleId: true,
+        passwordHash: true,
+        appleIdentity: { select: { userId: true } },
         role: true,
         createdAt: true,
         tier: true,
         premiumUntil: true,
+        profileGifEnabled: true,
         profile: {
           select: {
             streak: true,
@@ -472,15 +479,26 @@ export const listUsers = async (query: ListUsersQuery = {}) => {
     prisma.user.count({ where }),
   ]);
 
+  // Secrets stay on the server: the card only needs to know which ways in exist.
+  const data = users.map(({ googleId, passwordHash, appleIdentity, ...user }) => ({
+    ...user,
+    signInMethods: [
+      ...(googleId ? ['GOOGLE'] : []),
+      ...(appleIdentity ? ['APPLE'] : []),
+      ...(user.phone ? ['PHONE'] : []),
+      ...(user.email && passwordHash ? ['EMAIL'] : []),
+    ],
+  }));
+
   return {
-    data: users,
+    data,
     meta: { total, page, limit, totalPages: Math.ceil(total / limit) },
   };
 };
 
 export const setUserRole = async (targetUserId: string, role: Role) => {
   const user = await prisma.user.findUnique({ where: { id: targetUserId } });
-  if (!user) throw createError('User not found', 404);
+  if (!user) throw createError('Foydalanuvchi topilmadi.', 404);
 
   return prisma.user.update({
     where: { id: targetUserId },
@@ -491,19 +509,34 @@ export const setUserRole = async (targetUserId: string, role: Role) => {
 
 export const deleteUser = async (targetUserId: string, requestingUserId: string) => {
   if (targetUserId === requestingUserId) {
-    throw createError('You cannot delete your own account', 400);
+    throw createError('O‘z hisobingizni bu yerdan o‘chira olmaysiz.', 400);
   }
 
   const user = await prisma.user.findUnique({ where: { id: targetUserId } });
-  if (!user) throw createError('User not found', 404);
+  if (!user) throw createError('Foydalanuvchi topilmadi.', 404);
 
   await prisma.user.delete({ where: { id: targetUserId } });
 };
 
 // ─── 4. Site Configuration ────────────────────────────────────────────────────
 
+/**
+ * Owned by the "AI boshqaruvi" page, which validates them and never sends the
+ * key back. The generic editor neither shows nor writes them: it used to
+ * return the Gemini key in plain text, and a hand-edited sensei_ai_v2 with
+ * broken JSON took the whole AI down.
+ */
+export const PROTECTED_CONFIG_KEYS = new Set(['gemini_api_key', 'sensei_ai_v2']);
+
+const assertEditable = (key: string) => {
+  if (PROTECTED_CONFIG_KEYS.has(key)) {
+    throw createError('Bu sozlama «AI boshqaruvi» sahifasida o‘zgartiriladi.', 400);
+  }
+};
+
 export const getAllConfig = async () => {
   const configs = await prisma.siteConfiguration.findMany({
+    where: { key: { notIn: [...PROTECTED_CONFIG_KEYS] } },
     orderBy: { key: 'asc' },
   });
   // Return as a clean key→value map
@@ -512,7 +545,7 @@ export const getAllConfig = async () => {
 
 export const getConfigValue = async (key: string) => {
   const config = await prisma.siteConfiguration.findUnique({ where: { key } });
-  if (!config) throw createError(`Config key "${key}" not found`, 404);
+  if (!config) throw createError(`"${key}" sozlamasi topilmadi.`, 404);
   return config;
 };
 
@@ -520,8 +553,9 @@ export const upsertConfig = async (
   entries: Record<string, string>,
 ): Promise<Record<string, string>> => {
   if (Object.keys(entries).length === 0) {
-    throw createError('No config entries provided', 400);
+    throw createError('Sozlama yuborilmadi.', 400);
   }
+  Object.keys(entries).forEach(assertEditable);
 
   await prisma.$transaction(
     Object.entries(entries).map(([key, value]) =>
@@ -541,8 +575,9 @@ export const upsertConfig = async (
 };
 
 export const deleteConfig = async (key: string) => {
+  assertEditable(key);
   const config = await prisma.siteConfiguration.findUnique({ where: { key } });
-  if (!config) throw createError(`Config key "${key}" not found`, 404);
+  if (!config) throw createError(`"${key}" sozlamasi topilmadi.`, 404);
   await prisma.siteConfiguration.delete({ where: { key } });
   invalidateMaintenanceCache();
 };
@@ -616,19 +651,125 @@ export const getPlatformStats = async () => {
   };
 };
 
-/** Local copy to avoid circular import from game.service */
-const getCurrentWeekBoundsLocal = () => {
-  const now = new Date();
-  const dayOfWeek = now.getUTCDay();
-  const diffToMonday = dayOfWeek === 0 ? -6 : 1 - dayOfWeek;
+type AnalyticsOption = { id: string; label: string };
 
-  const start = new Date(now);
-  start.setUTCDate(now.getUTCDate() + diffToMonday);
-  start.setUTCHours(0, 0, 0, 0);
+const distribution = (
+  values: string[],
+  options: AnalyticsOption[],
+  denominator: number,
+) => options.map((option) => {
+  const count = values.filter((value) => value === option.id).length;
+  return {
+    ...option,
+    count,
+    percentage: denominator === 0 ? 0 : Math.round((count / denominator) * 1000) / 10,
+  };
+});
 
-  const end = new Date(start);
-  end.setUTCDate(start.getUTCDate() + 6);
-  end.setUTCHours(23, 59, 59, 999);
+/** Aggregate onboarding answers for the admin SMM/product analytics screen. */
+export const getOnboardingAnalytics = async () => {
+  const [totalUsers, profiles, firstLessonCompleted, appTourCompleted] = await Promise.all([
+    prisma.user.count(),
+    prisma.profile.findMany({
+      where: { onboardingCompletedAt: { not: null } },
+      select: {
+        learningGoal: true,
+        learningLevel: true,
+        dailyLearningMinutes: true,
+        learningBlocker: true,
+        learningStyles: true,
+        referralSource: true,
+      },
+    }),
+    prisma.profile.count({ where: { firstLessonCompletedAt: { not: null } } }),
+    prisma.profile.count({ where: { appTourCompletedAt: { not: null } } }),
+  ]);
 
-  return { start, end };
+  const completed = profiles.length;
+  const single = (field: 'learningGoal' | 'learningLevel' | 'learningBlocker' | 'referralSource') =>
+    profiles.map((profile) => profile[field]).filter((value): value is string => Boolean(value));
+
+  return {
+    summary: {
+      totalUsers,
+      completed,
+      unanswered: Math.max(0, totalUsers - completed),
+      completionRate: totalUsers === 0 ? 0 : Math.round((completed / totalUsers) * 1000) / 10,
+      firstLessonCompleted,
+      appTourCompleted,
+    },
+    questions: [
+      {
+        key: 'goal',
+        label: "Yapon tilini nima uchun o'rganyapti?",
+        options: distribution(single('learningGoal'), [
+          { id: 'anime', label: 'Anime va manga' },
+          { id: 'jlpt', label: 'JLPT imtihoni' },
+          { id: 'work', label: 'Ish va karyera' },
+          { id: 'travel', label: 'Yaponiyaga borish' },
+          { id: 'fun', label: 'Shunchaki qiziqish' },
+        ], completed),
+      },
+      {
+        key: 'level',
+        label: 'Boshlang‘ich daraja',
+        options: distribution(single('learningLevel'), [
+          { id: 'zero', label: 'Mutlaqo noldan' },
+          { id: 'kana', label: 'Alifboni biladi' },
+          { id: 'n5', label: 'N5–N4 atrofida' },
+          { id: 'n3', label: 'N3 va undan yuqori' },
+        ], completed),
+      },
+      {
+        key: 'time',
+        label: 'Kunlik ajratilgan vaqt',
+        options: distribution(
+          profiles.map((profile) => String(profile.dailyLearningMinutes ?? '')),
+          [
+            { id: '5', label: '5 daqiqa' },
+            { id: '10', label: '10 daqiqa' },
+            { id: '20', label: '20 daqiqa' },
+            { id: '30', label: '30+ daqiqa' },
+          ],
+          completed,
+        ),
+      },
+      {
+        key: 'blocker',
+        label: 'Ilgari nima xalaqit bergan?',
+        options: distribution(single('learningBlocker'), [
+          { id: 'forget', label: 'Tez unutish' },
+          { id: 'boring', label: 'Zerikarli bo‘lgan' },
+          { id: 'time', label: 'Vaqt topolmagan' },
+          { id: 'start', label: 'Qayerdan boshlashni bilmagan' },
+        ], completed),
+      },
+      {
+        key: 'style',
+        label: 'Qanday o‘rganishni yoqtiradi?',
+        multiple: true,
+        options: distribution(profiles.flatMap((profile) => profile.learningStyles), [
+          { id: 'games', label: "O'yin orqali" },
+          { id: 'test', label: 'Test yechib' },
+          { id: 'write', label: 'Yozib mashq qilib' },
+          { id: 'ai', label: 'AI bilan suhbatlashib' },
+          { id: 'audio', label: 'Eshitib, talaffuz bilan' },
+        ], completed),
+      },
+      {
+        key: 'source',
+        label: 'Biz haqimizda qayerdan bildi?',
+        options: distribution(single('referralSource'), [
+          { id: 'instagram', label: 'Instagram' },
+          { id: 'telegram', label: 'Telegram' },
+          { id: 'youtube', label: 'YouTube' },
+          { id: 'google', label: 'Google / internet qidiruvi' },
+          { id: 'friend', label: "Do'st yoki tanish" },
+        ], completed),
+      },
+    ],
+  };
 };
+
+/** The current league week (Tashkent time); see utils/week. */
+const getCurrentWeekBoundsLocal = () => weekBounds();

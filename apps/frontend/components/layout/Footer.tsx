@@ -1,7 +1,9 @@
 'use client';
 
 import Link from 'next/link';
-import { useSiteName } from '@/lib/siteConfig';
+import { useSiteName, useSupportTelegram } from '@/lib/siteConfig';
+import { Heart } from 'lucide-react';
+import { BrandMark } from '@/components/ui/BrandMark';
 
 /**
  * Guest footer. It is only rendered on the signed-out shell, so the links point
@@ -11,6 +13,7 @@ import { useSiteName } from '@/lib/siteConfig';
 export function Footer() {
   const year = new Date().getFullYear();
   const siteName = useSiteName();
+  const telegram = useSupportTelegram();
 
   const columns = [
     {
@@ -34,6 +37,10 @@ export function Footer() {
       links: [
         { href: '/#savollar', label: 'Savollar' },
         { href: '/#tariflar', label: 'Tariflar' },
+        { href: '/terms.html', label: 'Foydalanish shartlari' },
+        { href: '/privacy.html', label: 'Maxfiylik siyosati' },
+        { href: '/delete-account.html', label: 'Hisobni o‘chirish' },
+        { href: telegram.url, label: `Telegram: @${telegram.handle}` },
       ],
     },
   ];
@@ -46,7 +53,7 @@ export function Footer() {
           {/* Brand */}
           <div>
             <div className="flex items-center gap-2 mb-3">
-              <span className="text-xl">🎌</span>
+              <BrandMark size={24} />
               <span className="font-black text-text-primary text-lg tracking-tight">{siteName}</span>
             </div>
             <p className="text-sm text-text-muted leading-relaxed max-w-xs">
@@ -64,6 +71,7 @@ export function Footer() {
                   <li key={href + label}>
                     <Link
                       href={href}
+                      {...(href.startsWith('http') && { target: '_blank', rel: 'noopener noreferrer' })}
                       className="text-sm text-text-secondary hover:text-primary transition-colors"
                     >
                       {label}
@@ -80,7 +88,7 @@ export function Footer() {
             {'© '}{year}{' '}{siteName}
           </p>
           <p className="text-text-muted text-xs">
-            {"Yapon tilini o'rganuvchilar uchun ❤️ bilan yaratildi"}
+            <span className="inline-flex items-center gap-1">{"Yapon tilini o'rganuvchilar uchun"}<Heart size={12} className="text-danger fill-current" aria-label="mehr" />{"bilan yaratildi"}</span>
           </p>
         </div>
       </div>

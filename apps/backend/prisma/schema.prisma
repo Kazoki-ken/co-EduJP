@@ -43,6 +43,8 @@ enum GrantSource {
   TELEGRAM
   PAYME
   CLICK
+  PLAY
+  APPLE
 }
 
 // Lifecycle of a bot purchase.
@@ -73,6 +75,8 @@ enum BadgeType {
 }
 
 enum GameType {
+  // Swipe-based recall cards: right = known, left = needs more practice.
+  FLASHCARD
   TEST
   MATCH
   WRITE
@@ -87,6 +91,9 @@ enum GameType {
 // ─── Core Auth ────────────────────────────────────────────────────────────────
 
 model User {
+  aiProfile AiProfile?
+  aiSessions AiSession[]
+  aiFavorites AiTopicFavorite[]
   id           String   @id @default(cuid())
   username     String   @unique
   email        String?  @unique
@@ -94,7 +101,15 @@ model User {
   telegramId   String?  @unique @map("telegram_id")
   passwordHash String?  @map("password_hash") // Optional: social login users have no password
   googleId     String?  @unique @map("google_id") // Google OAuth ID
-  avatarUrl    String?  @map("avatar_url") // Profile picture from Google
+  appleAccountToken String? @unique @map("apple_account_token")
+  appleIdentity AppleIdentity?
+  appleSubscriptions AppleSubscription[]
+  googleProfilePending Boolean @default(false) @map("google_profile_pending")
+  avatarUrl    String?  @map("avatar_url") // Google or a custom profile picture
+  coverUrl     String?  @map("cover_url")
+  profileGifEnabled Boolean @default(false) @map("profile_gif_enabled")
+  profileGifChanges ProfileGifPermissionChange[] @relation("ProfileGifRecipient")
+  profileGifChangesIssued ProfileGifPermissionChange[] @relation("ProfileGifIssuer")
   role         Role     @default(USER)
   createdAt    DateTime @default(now()) @map("created_at")
 
@@ -120,12 +135,186 @@ model User {
   books            Book[]             @relation("AuthoredBooks")
   topics           Topic[]            @relation("AuthoredTopics")
   premiumGrants    PremiumGrant[]     @relation("GrantRecipient")
+  playSubscriptions PlaySubscription[]
   grantsIssued     PremiumGrant[]     @relation("GrantIssuer")
   payments         PaymentRequest[]   @relation("PaymentBuyer")
   paymentsReviewed PaymentRequest[]   @relation("PaymentReviewer")
   jlptAttempts     JlptAttempt[]
+  courseStaff      CourseStaff[]
+  courseEnrollments CourseEnrollment[]
+  courseProgress   CourseLessonProgress[]
+  courseAudit      CourseAudit[]
+  courseAttempts   CourseExamAttempt[]
+  loginSessions    LoginSession[]
+  courseReminders  CourseReminderPreference[]
+  courseNotifications CourseNotification[]
+  contentReports   ContentReport[]    @relation("ContentReporter")
 
   @@map("users")
+}
+
+/// One kind of crash or failed request, seen by the web app, the mobile app
+/// or the API itself. Repeats of the same error (same fingerprint) only bump
+/// the counter, so the admin "Xatolar" page shows a short list of problems,
+/// not a flood of events. A resolved error that happens again reopens.
+model ErrorReport {
+  id          String   @id @default(cuid())
+  fingerprint String   @unique
+  /// WEB | APP | SERVER
+  source      String
+  /// web | android | ios | server
+  platform    String?
+  message     String
+  stack       String?
+  /// Page, screen or "METHOD /api/path" where it happened.
+  location    String?  @map("location")
+  appVersion  String?  @map("app_version")
+  userAgent   String?  @map("user_agent")
+  lastUserId  String?  @map("last_user_id")
+  count       Int      @default(1)
+  resolved    Boolean  @default(false)
+  firstSeen   DateTime @default(now()) @map("first_seen")
+  lastSeen    DateTime @default(now()) @map("last_seen")
+
+  @@index([resolved, lastSeen])
+  @@map("error_reports")
+}
+
+/// A learner's complaint about public content — another learner's topic,
+/// book or profile (Google Play's user-generated-content rule). Admins work
+/// through them in the "Shikoyatlar" page. A report outlives the reporter's
+/// account: the moderation history stays even if they delete it.
+model ContentReport {
+  id           String    @id @default(cuid())
+  reporterId   String?   @map("reporter_id")
+  /// TOPIC | BOOK | USER
+  targetType   String    @map("target_type")
+  targetId     String    @map("target_id")
+  /// SPAM | OFFENSIVE | INAPPROPRIATE_IMAGE | WRONG_CONTENT | OTHER
+  reason       String
+  details      String?
+  /// OPEN | RESOLVED | DISMISSED
+  status       String    @default("OPEN")
+  adminNote    String?   @map("admin_note")
+  resolvedById String?   @map("resolved_by_id")
+  resolvedAt   DateTime? @map("resolved_at")
+  createdAt    DateTime  @default(now()) @map("created_at")
+  updatedAt    DateTime  @updatedAt @map("updated_at")
+
+  reporter User? @relation("ContentReporter", fields: [reporterId], references: [id], onDelete: SetNull)
+
+  @@index([status, createdAt])
+  @@index([targetType, targetId])
+  @@map("content_reports")
+}
+
+model AiProfile {
+  userId String @id @map("user_id")
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  termsVersion String? @map("terms_version")
+  termsAt DateTime? @map("terms_at")
+  adultVersion String? @map("adult_version")
+  adultAt DateTime? @map("adult_at")
+  tokenLimit Int? @map("token_limit")
+  busyUntil DateTime @default(now()) @map("busy_until")
+  // The character the learner picked for topic conversations (the gear button).
+  characterId String? @map("character_id")
+  character AiCharacter? @relation(fields: [characterId], references: [id], onDelete: SetNull)
+  @@map("ai_profiles")
+}
+
+model AiSession {
+  id String @id @default(cuid())
+  userId String @map("user_id")
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  // SENSEI: personaId names a Sensei persona. TOPIC: personaId is an
+  // AiCharacter id and topicId the card the conversation was started from.
+  kind String @default("SENSEI")
+  personaId String @map("persona_id")
+  topicId String? @map("topic_id")
+  // A deleted topic keeps its sessions (their tokens still count), but they can't continue.
+  topic AiTopic? @relation(fields: [topicId], references: [id], onDelete: SetNull)
+  adult Boolean @default(false)
+  startedAt DateTime @default(now()) @map("started_at")
+  deletedAt DateTime? @map("deleted_at")
+  turns AiTurn[]
+  @@index([userId, startedAt])
+  @@index([topicId])
+  @@map("ai_sessions")
+}
+
+/// A conversation card in the app's "Suhbat" tab, written by an admin:
+/// "talk about cars", "talk about love". The prompt says what the AI talks
+/// about; the learner's chosen AiCharacter says how.
+model AiTopic {
+  id String @id @default(cuid())
+  title String
+  description String @default("")
+  prompt String
+  imageUrl String? @map("image_url")
+  color String @default("#7b78e0")
+  // Conversation language: ja (Japanese practice) or uz.
+  language String @default("ja")
+  sortOrder Int @default(0) @map("sort_order")
+  enabled Boolean @default(true)
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+  favorites AiTopicFavorite[]
+  sessions AiSession[]
+  @@index([enabled, sortOrder])
+  @@map("ai_topics")
+}
+
+/// A personality and voice for topic conversations, picked in the tab's settings.
+model AiCharacter {
+  id String @id @default(cuid())
+  name String
+  description String @default("")
+  prompt String
+  color String @default("#7b78e0")
+  ttsVoice String @default("Kore") @map("tts_voice")
+  ttsStyle String @default("Warm, natural and clear, with brief pauses.") @map("tts_style")
+  jaVoice String @default("ja-JP-NanamiNeural") @map("ja_voice")
+  uzVoice String @default("uz-UZ-MadinaNeural") @map("uz_voice")
+  sortOrder Int @default(0) @map("sort_order")
+  enabled Boolean @default(true)
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+  profiles AiProfile[]
+  @@map("ai_characters")
+}
+
+/// A liked topic. Deleting the topic removes it from every learner's list.
+model AiTopicFavorite {
+  userId String @map("user_id")
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  topicId String @map("topic_id")
+  topic AiTopic @relation(fields: [topicId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now()) @map("created_at")
+  @@id([userId, topicId])
+  @@index([topicId])
+  @@map("ai_topic_favorites")
+}
+
+model AiTurn {
+  id String @id @default(cuid())
+  sessionId String @map("session_id")
+  session AiSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  requestId String @map("request_id")
+  status String @default("PENDING")
+  input String @default("")
+  reply String @default("")
+  audio Boolean @default(false)
+  inputTokens Int @default(0) @map("input_tokens")
+  outputTokens Int @default(0) @map("output_tokens")
+  totalTokens Int @default(0) @map("total_tokens")
+  cost Float @default(0)
+  ttsTokens Int @default(0) @map("tts_tokens")
+  ttsCost Float @default(0) @map("tts_cost")
+  createdAt DateTime @default(now()) @map("created_at")
+  @@unique([sessionId, requestId])
+  @@index([sessionId, createdAt])
+  @@map("ai_turns")
 }
 
 // A purchase started in the web app and completed in the Telegram bot.
@@ -140,7 +329,8 @@ model User {
 // nobody gets right and anybody could fake.
 model PaymentRequest {
   id     String        @id @default(cuid())
-  userId String        @map("user_id")
+  /// Null once the account is deleted — the payment record itself is kept.
+  userId String?       @map("user_id")
   /// 'monthly' | 'yearly' | 'lifetime' — which price row was chosen.
   plan   String
   /// Whole months to grant on approval. 0 = lifetime.
@@ -164,7 +354,7 @@ model PaymentRequest {
   createdAt DateTime @default(now()) @map("created_at")
   expiresAt DateTime @map("expires_at")
 
-  user       User  @relation("PaymentBuyer", fields: [userId], references: [id], onDelete: Cascade)
+  user       User? @relation("PaymentBuyer", fields: [userId], references: [id], onDelete: SetNull)
   reviewedBy User? @relation("PaymentReviewer", fields: [reviewedById], references: [id], onDelete: SetNull)
 
   @@index([userId])
@@ -178,9 +368,23 @@ model PaymentRequest {
 // this table is the history behind it, so a disputed charge or a mistaken
 // admin grant can be traced. Payment webhooks will write rows here too, which
 // is why `externalId` exists: it makes a provider's retry idempotent.
+model ProfileGifPermissionChange {
+  id          String @id @default(cuid())
+  userId      String @map("user_id")
+  enabled     Boolean
+  changedById String? @map("changed_by_id")
+  note        String?
+  createdAt   DateTime @default(now()) @map("created_at")
+  user        User @relation("ProfileGifRecipient", fields: [userId], references: [id], onDelete: Cascade)
+  changedBy   User? @relation("ProfileGifIssuer", fields: [changedById], references: [id], onDelete: SetNull)
+  @@index([userId, createdAt])
+  @@map("profile_gif_permission_changes")
+}
+
 model PremiumGrant {
   id          String      @id @default(cuid())
-  userId      String      @map("user_id")
+  /// Null once the account is deleted — the ledger row itself is kept.
+  userId      String?     @map("user_id")
   tier        Tier        @default(PREMIUM)
   /// null = lifetime, no expiry
   expiresAt   DateTime?   @map("expires_at")
@@ -194,11 +398,69 @@ model PremiumGrant {
   createdAt   DateTime    @default(now()) @map("created_at")
   revokedAt   DateTime?   @map("revoked_at")
 
-  user      User  @relation("GrantRecipient", fields: [userId], references: [id], onDelete: Cascade)
+  user      User? @relation("GrantRecipient", fields: [userId], references: [id], onDelete: SetNull)
   grantedBy User? @relation("GrantIssuer", fields: [grantedById], references: [id], onDelete: SetNull)
 
   @@index([userId])
   @@map("premium_grants")
+}
+
+// Google Play is the source of truth for auto-renewing Premium access.
+// Tokens are kept server-side so renewals and revocations can be reconciled
+// even when the app is closed. Never return purchaseToken in an API response.
+model AppleIdentity {
+  userId String @id @map("user_id")
+  subject String @unique
+  refreshTokenEncrypted String @map("refresh_token_encrypted")
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@map("apple_identities")
+}
+
+model AppleAuthChallenge {
+  hash String @id
+  purpose String
+  userId String? @map("user_id")
+  expiresAt DateTime @map("expires_at")
+  @@index([expiresAt])
+  @@map("apple_auth_challenges")
+}
+
+model AppleSubscription {
+  id String @id @default(cuid())
+  originalTransactionId String @map("original_transaction_id")
+  environment String
+  userId String @map("user_id")
+  productId String @map("product_id")
+  transactionId String @map("transaction_id")
+  expiresAt DateTime? @map("expires_at")
+  status Int
+  active Boolean @default(false)
+  checkedAt DateTime @default(now()) @map("checked_at")
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@unique([environment, originalTransactionId])
+  @@index([userId])
+  @@index([checkedAt])
+  @@map("apple_subscriptions")
+}
+
+model PlaySubscription {
+  id            String   @id @default(cuid())
+  userId        String   @map("user_id")
+  purchaseToken String   @map("purchase_token")
+  tokenHash     String   @unique @map("token_hash")
+  productId     String   @map("product_id")
+  basePlanId    String   @map("base_plan_id")
+  state         String
+  expiresAt     DateTime? @map("expires_at")
+  checkedAt     DateTime  @default(now()) @map("checked_at")
+  createdAt     DateTime  @default(now()) @map("created_at")
+  updatedAt     DateTime  @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([checkedAt])
+  @@map("play_subscriptions")
 }
 
 // Server-side record of every issued refresh token.
@@ -215,6 +477,10 @@ model RefreshToken {
   createdAt DateTime  @default(now()) @map("created_at")
   revokedAt DateTime? @map("revoked_at")
   userAgent String?   @map("user_agent")
+  loginSessionId String? @map("login_session_id")
+  revokedReason String? @map("revoked_reason")
+  replacementClaims Json? @map("replacement_claims")
+  loginSession LoginSession? @relation(fields: [loginSessionId], references: [id], onDelete: Cascade)
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
@@ -223,17 +489,31 @@ model RefreshToken {
   @@map("refresh_tokens")
 }
 
+model LoginSession {
+  id String @id @default(uuid())
+  userId String @map("user_id")
+  createdAt DateTime @default(now()) @map("created_at")
+  expiresAt DateTime @map("expires_at")
+  revokedAt DateTime? @map("revoked_at")
+  revokedReason String? @map("revoked_reason")
+  userAgent String? @map("user_agent")
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  refreshTokens RefreshToken[]
+  @@index([userId, revokedAt])
+  @@map("login_sessions")
+}
+
 model Profile {
-  id              String    @id @default(cuid())
-  userId          String    @unique @map("user_id")
-  streak          Int       @default(0)
-  lastLoginDate   DateTime? @map("last_login_date")
-  coins           Int       @default(0)
-  xp              Int       @default(0)
-  league          League    @default(BRONZE)
-  dailyTestCount  Int       @default(0) @map("daily_test_count")
-  dailyMatchCount Int       @default(0) @map("daily_match_count")
-  dailyWriteCount Int       @default(0) @map("daily_write_count")
+  id                  String    @id @default(cuid())
+  userId              String    @unique @map("user_id")
+  streak              Int       @default(0)
+  lastLoginDate       DateTime? @map("last_login_date")
+  coins               Int       @default(0)
+  xp                  Int       @default(0)
+  league              League    @default(BRONZE)
+  dailyTestCount      Int       @default(0) @map("daily_test_count")
+  dailyMatchCount     Int       @default(0) @map("daily_match_count")
+  dailyWriteCount     Int       @default(0) @map("daily_write_count")
   // The per-type counters above drive the dashboard's daily goals: they count
   // games COMPLETED and roll over with lastGameDate.
   //
@@ -243,14 +523,34 @@ model Profile {
   // separate stamp a session left open past midnight would keep spending
   // yesterday's allowance, since lastGameDate only moves when a game is
   // finished.
-  dailyGameCount  Int       @default(0) @map("daily_game_count")
-  dailyAiCount    Int       @default(0) @map("daily_ai_count")
-  dailyTtsCount   Int       @default(0) @map("daily_tts_count")
-  quotaDate       DateTime? @map("quota_date")
-  lastGameDate    DateTime? @map("last_game_date")
+  dailyGameCount      Int       @default(0) @map("daily_game_count")
+  dailyAiCount        Int       @default(0) @map("daily_ai_count")
+  dailyTtsCount       Int       @default(0) @map("daily_tts_count")
+  quotaDate           DateTime? @map("quota_date")
+  // Set from the browser on first quota use. Later changes are accepted only
+  // while both offsets resolve to the same calendar day, preventing an early
+  // reset by repeatedly changing the timezone header.
+  quotaTimezoneOffset Int?      @map("quota_timezone_offset")
+  lastGameDate        DateTime? @map("last_game_date")
+
+  // Answers collected before account creation. They drive the learner's first
+  // lesson and give admins an aggregate acquisition/learning-preference view.
+  learningGoal           String?   @map("learning_goal")
+  learningLevel          String?   @map("learning_level")
+  dailyLearningMinutes   Int?      @map("daily_learning_minutes")
+  learningBlocker        String?   @map("learning_blocker")
+  learningStyles         String[]  @default([]) @map("learning_styles")
+  referralSource         String?   @map("referral_source")
+  onboardingCompletedAt  DateTime? @map("onboarding_completed_at")
+  firstLessonCompletedAt DateTime? @map("first_lesson_completed_at")
+  appTourCompletedAt     DateTime? @map("app_tour_completed_at")
+  // Per-section guides appear only when that section is opened for the first
+  // time. The JSON object stores ISO completion timestamps by stable key.
+  sectionToursCompleted  Json      @default("{}") @map("section_tours_completed")
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
+  @@index([onboardingCompletedAt])
   @@map("profiles")
 }
 
@@ -282,6 +582,7 @@ model Book {
 model Topic {
   id       String  @id @default(cuid())
   name     String
+  description String?
   bookId   String? @map("book_id")
   authorId String? @map("author_id")
   isPublic Boolean @default(false) @map("is_public")
@@ -300,6 +601,7 @@ model Word {
   japaneseWord       String   @map("japanese_word")
   hiragana           String?
   meaning            String
+  imageUrl           String?  @map("image_url")
   exampleSentence    String?  @map("example_sentence")
   exampleTranslation String?  @map("example_translation")
   authorId           String?  @map("author_id")
@@ -433,8 +735,8 @@ model WeeklyStat {
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
+  @@unique([userId, startDate])
   @@index([startDate])
-  @@index([userId, startDate])
   @@map("weekly_stats")
 }
 
@@ -467,13 +769,16 @@ model UserBadge {
 // ─── Anti-Cheat Game Sessions ─────────────────────────────────────────────────
 
 model GameSession {
-  id        String   @id @default(cuid())
-  userId    String   @map("user_id")
-  wordIds   String[] @map("word_ids")
-  gameType  GameType @map("game_type")
-  completed Boolean  @default(false)
-  expiresAt DateTime @map("expires_at")
-  createdAt DateTime @default(now()) @map("created_at")
+  courseMixed CourseMixedSession?
+  id         String   @id @default(cuid())
+  userId     String   @map("user_id")
+  wordIds    String[] @map("word_ids")
+  gameType   GameType @map("game_type")
+  completed  Boolean  @default(false)
+  reviewOnly Boolean  @default(false) @map("review_only")
+  resultJson Json?    @map("result_json")
+  expiresAt  DateTime @map("expires_at")
+  createdAt  DateTime @default(now()) @map("created_at")
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
@@ -487,7 +792,7 @@ model GameSession {
 model LeagueLog {
   id              String   @id @default(cuid())
   processedAt     DateTime @default(now()) @map("processed_at")
-  weekStart       DateTime @map("week_start")
+  weekStart       DateTime @unique @map("week_start")
   promotionsCount Int      @default(0) @map("promotions_count")
   demotionsCount  Int      @default(0) @map("demotions_count")
   detailsJson     Json?    @map("details_json")
@@ -520,6 +825,8 @@ model AuthSession {
   expiresAt  DateTime          @map("expires_at")
   createdAt  DateTime          @default(now()) @map("created_at")
   userId     String?           @map("user_id") // If it matched/created a user
+  /// LOGIN: sign in / sign up through the bot. RESET: set a new password.
+  purpose    String            @default("LOGIN")
 
   user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
 
@@ -739,6 +1046,8 @@ model JlptAttempt {
   /// Filled on completion.
   score         Int?
   maxScore      Int?              @map("max_score")
+  /// Coins are granted exactly once when this attempt is completed.
+  coinsEarned   Int               @default(0) @map("coins_earned")
   /// Per-section raw scores, so the report can apply the JLPT rule that every
   /// block needs a minimum, not just the total.
   sectionScores Json?             @map("section_scores")
@@ -767,4 +1076,257 @@ model JlptAttemptAnswer {
 
   @@unique([attemptId, questionId])
   @@map("jlpt_attempt_answers")
+}
+
+// Course staff never receive the main EduJP ADMIN role.
+enum CourseStaffRole {
+  OPERATOR
+  REVIEWER
+  OWNER
+}
+
+enum CourseReviewState {
+  DRAFT
+  SUBMITTED
+  APPROVED
+  RETURNED
+}
+
+enum CourseAttemptState {
+  ACTIVE
+  PASSED
+  FAILED
+  INTERRUPTED
+}
+
+model Course {
+  id                String @id @default(cuid())
+  slug              String @unique
+  title             String
+  requireWordLevel2 Boolean @default(false) @map("require_word_level_2")
+  publishedAt       DateTime? @map("published_at")
+  releaseVersion    Int @default(0) @map("release_version")
+  archivedAt        DateTime? @map("archived_at")
+  createdAt         DateTime @default(now()) @map("created_at")
+  updatedAt         DateTime @updatedAt @map("updated_at")
+  chapters          CourseChapter[]
+  lessons           CourseLesson[]
+  staff             CourseStaff[]
+  enrollments       CourseEnrollment[]
+  audits            CourseAudit[]
+  media             CourseMediaAsset[]
+  releases          CourseRelease[]
+  lessonRevisions   CourseLessonRevision[]
+  reminders         CourseReminderPreference[]
+  notifications     CourseNotification[]
+  @@map("courses")
+}
+
+model CourseRelease {
+  id String @id @default(cuid())
+  courseId String @map("course_id")
+  version Int
+  snapshot Json
+  createdById String @map("created_by_id")
+  createdAt DateTime @default(now()) @map("created_at")
+  restoredFrom Int? @map("restored_from")
+  course Course @relation(fields: [courseId], references: [id], onDelete: Restrict)
+  @@unique([courseId, version])
+  @@map("course_releases")
+}
+
+model CourseMixedSession {
+  sessionId String @id @map("session_id")
+  lessonId String @map("lesson_id")
+  userId String @map("user_id")
+  createdAt DateTime @default(now()) @map("created_at")
+  completedAt DateTime? @map("completed_at")
+  session GameSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  lesson CourseLesson @relation(fields: [lessonId], references: [id], onDelete: Restrict)
+  @@index([userId, lessonId])
+  @@map("course_mixed_sessions")
+}
+
+model CourseLessonRevision {
+  id          String @id @default(cuid())
+  courseId    String @map("course_id")
+  lessonId    String @map("lesson_id")
+  version     Int
+  content     Json
+  reviewState CourseReviewState @map("review_state")
+  editorId    String? @map("editor_id")
+  createdAt   DateTime @default(now()) @map("created_at")
+  course      Course @relation(fields: [courseId], references: [id], onDelete: Restrict)
+  lesson      CourseLesson @relation(fields: [lessonId], references: [id], onDelete: Restrict)
+  @@unique([lessonId, version])
+  @@index([courseId, createdAt])
+  @@map("course_lesson_revisions")
+}
+
+model CourseReminderPreference {
+  courseId       String @map("course_id")
+  userId         String @map("user_id")
+  enabled        Boolean @default(false)
+  minuteOfDay    Int @default(1140) @map("minute_of_day")
+  timeZone       String @default("Asia/Tashkent") @map("time_zone")
+  expoToken      String? @map("expo_token")
+  loginSessionId String? @map("login_session_id")
+  updatedAt      DateTime @updatedAt @map("updated_at")
+  course         Course @relation(fields: [courseId], references: [id], onDelete: Restrict)
+  user           User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@id([courseId, userId])
+  @@index([enabled, minuteOfDay])
+  @@map("course_reminder_preferences")
+}
+
+model CourseNotification {
+  id          String @id @default(cuid())
+  courseId    String @map("course_id")
+  userId      String @map("user_id")
+  kind        String
+  dedupeKey   String @map("dedupe_key")
+  state       String @default("PENDING")
+  attempts    Int @default(0)
+  retryAt     DateTime @default(now()) @map("retry_at")
+  sentAt      DateTime? @map("sent_at")
+  errorCode   String? @map("error_code")
+  providerTicketId String? @map("provider_ticket_id")
+  sentTokenHash String? @map("sent_token_hash")
+  createdAt   DateTime @default(now()) @map("created_at")
+  course      Course @relation(fields: [courseId], references: [id], onDelete: Restrict)
+  user        User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@unique([courseId, userId, kind, dedupeKey])
+  @@index([state, retryAt])
+  @@map("course_notifications")
+}
+
+model CourseChapter {
+  id        String @id @default(cuid())
+  courseId  String @map("course_id")
+  position  Int
+  title     String
+  course    Course @relation(fields: [courseId], references: [id], onDelete: Restrict)
+  lessons   CourseLesson[]
+  @@unique([courseId, position])
+  @@map("course_chapters")
+}
+
+model CourseLesson {
+  id             String @id @default(cuid())
+  courseId       String @map("course_id")
+  chapterId      String @map("chapter_id")
+  position       Int
+  draft          Json
+  draftVersion   Int @default(1) @map("draft_version")
+  reviewState    CourseReviewState @default(DRAFT) @map("review_state")
+  lastEditorId   String? @map("last_editor_id")
+  approvedHash   String? @map("approved_hash")
+  published      Json?
+  publishedVersion Int? @map("published_version")
+  updatedAt      DateTime @updatedAt @map("updated_at")
+  course         Course @relation(fields: [courseId], references: [id], onDelete: Restrict)
+  chapter        CourseChapter @relation(fields: [chapterId], references: [id], onDelete: Restrict)
+  progress       CourseLessonProgress[]
+  attempts       CourseExamAttempt[]
+  mixedSessions  CourseMixedSession[]
+  revisions      CourseLessonRevision[]
+  @@unique([courseId, position])
+  @@map("course_lessons")
+}
+
+model CourseStaff {
+  courseId String @map("course_id")
+  userId   String @map("user_id")
+  role     CourseStaffRole
+  createdAt DateTime @default(now()) @map("created_at")
+  course   Course @relation(fields: [courseId], references: [id], onDelete: Restrict)
+  user     User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@id([courseId, userId])
+  @@index([userId])
+  @@map("course_staff")
+}
+
+model CourseEnrollment {
+  courseId  String @map("course_id")
+  userId    String @map("user_id")
+  startsAt  DateTime @default(now()) @map("starts_at")
+  expiresAt DateTime @map("expires_at")
+  revokedAt DateTime? @map("revoked_at")
+  source    String
+  externalId String? @unique @map("external_id")
+  course    Course @relation(fields: [courseId], references: [id], onDelete: Restrict)
+  user      User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@id([courseId, userId])
+  @@index([userId, expiresAt])
+  @@map("course_enrollments")
+}
+
+model CourseLessonProgress {
+  lessonId String @map("lesson_id")
+  userId   String @map("user_id")
+  unlockedAt DateTime? @map("unlocked_at")
+  vocabularyAt DateTime? @map("vocabulary_at")
+  grammarAt DateTime? @map("grammar_at")
+  examplesAt DateTime? @map("examples_at")
+  examAt DateTime? @map("exam_at")
+  playback Json @default("{}")
+  lesson CourseLesson @relation(fields: [lessonId], references: [id], onDelete: Restrict)
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@id([lessonId, userId])
+  @@index([userId])
+  @@map("course_lesson_progress")
+}
+
+model CourseMediaAsset {
+  id String @id @default(cuid())
+  courseId String @map("course_id")
+  title String @default("")
+  kind String
+  provider String
+  providerId String? @unique @map("provider_id")
+  status String @default("PENDING")
+  durationSeconds Float? @map("duration_seconds")
+  storageKey String? @map("storage_key")
+  createdAt DateTime @default(now()) @map("created_at")
+  course Course @relation(fields: [courseId], references: [id], onDelete: Restrict)
+  @@index([courseId, status])
+  @@map("course_media_assets")
+}
+
+model CourseExamAttempt {
+  id String @id @default(cuid())
+  lessonId String @map("lesson_id")
+  userId String @map("user_id")
+  state CourseAttemptState @default(ACTIVE)
+  number Int
+  snapshot Json
+  answers Json @default("{}")
+  startedAt DateTime @default(now()) @map("started_at")
+  deadlineAt DateTime @map("deadline_at")
+  heartbeatAt DateTime @default(now()) @map("heartbeat_at")
+  finishedAt DateTime? @map("finished_at")
+  correct Int?
+  total Int?
+  reason String?
+  lesson CourseLesson @relation(fields: [lessonId], references: [id], onDelete: Restrict)
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@index([lessonId, userId, finishedAt])
+  /// The 30-second sweep looks for ACTIVE attempts past their deadline.
+  @@index([state, deadlineAt])
+  @@map("course_exam_attempts")
+}
+
+model CourseAudit {
+  id String @id @default(cuid())
+  courseId String @map("course_id")
+  actorId String? @map("actor_id")
+  action String
+  targetId String? @map("target_id")
+  reason String
+  details Json @default("{}")
+  createdAt DateTime @default(now()) @map("created_at")
+  course Course @relation(fields: [courseId], references: [id], onDelete: Restrict)
+  actor User? @relation(fields: [actorId], references: [id], onDelete: SetNull)
+  @@index([courseId, createdAt])
+  @@map("course_audits")
 }

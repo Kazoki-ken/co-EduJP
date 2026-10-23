@@ -1,21 +1,24 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { BookOpen, Tag, Play, ChevronDown, AlertCircle, Zap } from 'lucide-react';
+import { useRouter } from 'next/navigation';
+import { BookOpen, Tag, Play, ChevronDown, AlertCircle, Zap, Layers, Brain, Link2, Keyboard, Rocket, Blocks, Target, Settings2, type LucideIcon } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import api from '@/lib/api';
 import { UpgradeNotice } from '@/components/premium/UpgradeNotice';
+import { useAuth } from '@/context/AuthContext';
 import type { Book, Topic, GameType } from '@/lib/types';
 
-const GAME_LABELS: Record<GameType, { label: string; icon: string; desc: string }> = {
-  TEST:    { label: 'Test',            icon: '🧠', desc: "4 ta variantdan to'g'ri ma'noni tanlang" },
-  MATCH:   { label: 'Juftlik moslash', icon: '🔗', desc: "Yaponcha so'zlarni ma'nosiga moslang" },
-  WRITE:   { label: 'Yozish mashqi',   icon: '⌨️',  desc: "O'zbekcha ma'nosidan yaponchasini yozing (kanji, hiragana yoki katakana)" },
-  SHOOTER: { label: 'Space Shooter',   icon: '🚀', desc: "To'g'ri asteroidni bosing!" },
-  BLOCKS:  { label: 'Blok jumboq',     icon: '🧱', desc: "Shakllarni joylang — har yangi to'plam uchun savolga javob bering" },
+const GAME_LABELS: Record<GameType, { label: string; icon: LucideIcon; desc: string }> = {
+  FLASHCARD: { label: 'Flashcard',       icon: Layers, desc: "Kartalarni surib bilgan va bilmagan so'zlaringizni ajrating" },
+  TEST:    { label: 'Test',            icon: Brain, desc: "4 ta variantdan to'g'ri ma'noni tanlang" },
+  MATCH:   { label: 'Juftlik moslash', icon: Link2, desc: "Yaponcha so'zlarni ma'nosiga moslang" },
+  WRITE:   { label: 'Yozish mashqi',   icon: Keyboard, desc: "O'zbekcha ma'nosidan yaponchasini yozing (kanji, hiragana yoki katakana)" },
+  SHOOTER: { label: 'Space Shooter',   icon: Rocket, desc: "To'g'ri asteroidni bosing!" },
+  BLOCKS:  { label: 'Blok jumboq',     icon: Blocks, desc: "Shakllarni joylang — har yangi to'plam uchun savolga javob bering" },
   // MIXED never reaches this screen — it starts with a single button — but the
   // map is keyed by GameType, so it needs an entry.
-  MIXED:   { label: 'Aralash mashq',   icon: '🎯', desc: "20 ta raund: test, juftlik va yozish aralash keladi" },
+  MIXED:   { label: 'Aralash mashq',   icon: Target, desc: "20 ta raund: test, juftlik va yozish aralash keladi" },
 };
 
 const DEFAULT_DIFFICULTY_OPTIONS = [
@@ -40,16 +43,20 @@ interface GameSetupProps {
   quotaExceeded?: boolean;
   /** Pre-checks "SRS review only" — used by the dashboard's review button. */
   defaultDueOnly?: boolean;
+  /** Opens the setup with one topic already selected (for topic study pages). */
+  defaultTopicId?: string;
   onStart:    (opts: { gameType: GameType; topicId?: string; bookId?: string; limit: number; dueOnly: boolean }) => void;
 }
 
 export function GameSetup({
-  gameType, isLoading, error, quotaExceeded = false, defaultDueOnly = false, onStart,
+  gameType, isLoading, error, quotaExceeded = false, defaultDueOnly = false, defaultTopicId = '', onStart,
 }: GameSetupProps) {
+  const router = useRouter();
+  const { isPremium } = useAuth();
   const [books,    setBooks]    = useState<Book[]>([]);
   const [topics,   setTopics]   = useState<Topic[]>([]);
   const [bookId,   setBookId]   = useState('');
-  const [topicId,  setTopicId]  = useState('');
+  const [topicId,  setTopicId]  = useState(defaultTopicId);
   const [limit,    setLimit]    = useState(gameType === 'MATCH' ? 200 : 20);
   const [dueOnly,  setDueOnly]  = useState(defaultDueOnly);
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -63,13 +70,28 @@ export function GameSetup({
 
   // Load topics when book changes
   useEffect(() => {
-    setTopicId('');
     if (!bookId) {
-      api.get<Topic[]>('/topics').then(({ data }) => setTopics(data)).catch(() => {});
+      Promise.allSettled([
+        api.get<Topic[]>('/topics'),
+        api.get<{ data: Topic[] }>('/library/topics'),
+      ]).then(([official, personal]) => {
+        const combined = [
+          ...(official.status === 'fulfilled' ? official.value.data : []),
+          ...(personal.status === 'fulfilled' ? personal.value.data.data : []),
+        ];
+        setTopics(Array.from(new Map(combined.map((topic) => [topic.id, topic])).values()));
+      });
       return;
     }
+    setTopicId('');
     api.get<Topic[]>(`/books/${bookId}/topics`).then(({ data }) => setTopics(data)).catch(() => {});
   }, [bookId]);
+
+  useEffect(() => {
+    if (isPremium || !quotaExceeded || !window.matchMedia('(max-width: 639px)').matches) return;
+    sessionStorage.setItem('show-game-premium-prompt', '1');
+    router.replace('/games');
+  }, [isPremium, quotaExceeded, router]);
 
   const game = GAME_LABELS[gameType];
   const isMatchGame = gameType === 'MATCH';
@@ -84,11 +106,25 @@ export function GameSetup({
    */
   const isEndless = gameType === 'SHOOTER' || gameType === 'BLOCKS';
 
+  if (
+    !isPremium &&
+    quotaExceeded &&
+    typeof window !== 'undefined' &&
+    window.matchMedia('(max-width: 639px)').matches
+  ) {
+    return (
+      <div className="flex items-center justify-center gap-3 py-24">
+        <div className="h-6 w-6 animate-spin rounded-full border-2 border-primary border-t-transparent" />
+        <span className="text-sm text-text-muted">O‘yinlar sahifasiga qaytilmoqda…</span>
+      </div>
+    );
+  }
+
   return (
     <div className="max-w-lg mx-auto animate-fade-in">
       {/* Game type badge */}
       <div className="text-center mb-8">
-        <span className="text-5xl mb-3 block">{game.icon}</span>
+        <span className="mx-auto mb-3 flex h-16 w-16 items-center justify-center rounded-2xl bg-primary/10 text-primary"><game.icon size={34} /></span>
         <h2 className="text-2xl font-extrabold text-text-primary">{game.label}</h2>
         <p className="text-text-muted mt-1">{game.desc}</p>
       </div>
@@ -124,9 +160,9 @@ export function GameSetup({
             <label className="flex items-center justify-between cursor-pointer group py-2">
               <div>
                 <p className="text-sm font-medium text-text-secondary group-hover:text-text-primary transition-colors">
-                  Faqat takrorlash kerak bo'lganlar
+                  {"Faqat takrorlash kerak bo'lganlar"}
                 </p>
-                <p className="text-xs text-text-muted">Faqat bugun takrorlanishi kerak bo'lgan so'zlarni ko'rsatish</p>
+                <p className="text-xs text-text-muted">{"Faqat bugun takrorlanishi kerak bo'lgan so'zlarni ko'rsatish"}</p>
               </div>
               <div
                 onClick={() => setDueOnly((v) => !v)}
@@ -157,7 +193,7 @@ export function GameSetup({
             className="flex items-center gap-1.5 text-xs text-text-muted hover:text-primary transition-colors border border-border/50 rounded-full px-3 py-1.5 bg-surface-2/40"
           >
             <span>
-              {isEndless ? "⚙️ Kitob / mavzu tanlash" : "⚙️ Qo'shimcha filtrlar (Kitob/Mavzu/Savollar)"}
+              <span className="inline-flex items-center gap-1.5"><Settings2 size={14} />{isEndless ? "Kitob / mavzu tanlash" : "Qo'shimcha filtrlar (Kitob/Mavzu/Savollar)"}</span>
             </span>
             {(bookId || topicId || (limit !== (isMatchGame ? 200 : 20) && !difficultyOptions.some((o) => o.value === limit))) && (
               <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
@@ -169,7 +205,7 @@ export function GameSetup({
             rather than a red error box. */}
         {error && (
           quotaExceeded ? (
-            <UpgradeNotice message={error} />
+            <UpgradeNotice message={error} reason="games" />
           ) : (
             <div className="flex items-start gap-2 p-3 rounded-lg bg-danger/10 border border-danger/30 text-danger text-sm">
               <AlertCircle size={14} className="shrink-0 mt-0.5" />
@@ -186,7 +222,7 @@ export function GameSetup({
         >
           {isLoading
             ? <><div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" /> Yaratilmoqda…</>
-            : <><Play size={18} /> O'yinni boshlash</>
+            : <><Play size={18} /> {"O'yinni boshlash"}</>
           }
         </button>
       </div>
@@ -203,8 +239,8 @@ export function GameSetup({
             </button>
 
             <div>
-              <h3 className="text-lg font-bold text-text-primary">Qo'shimcha filtrlar</h3>
-              <p className="text-xs text-text-muted mt-0.5">O'yin so'zlarini kitob, mavzu yoki soni bo'yicha cheklang.</p>
+              <h3 className="text-lg font-bold text-text-primary">{"Qo'shimcha filtrlar"}</h3>
+              <p className="text-xs text-text-muted mt-0.5">{"O'yin so'zlarini kitob, mavzu yoki soni bo'yicha cheklang."}</p>
             </div>
 
             {/* Book picker */}
@@ -272,7 +308,7 @@ export function GameSetup({
                 }}
                 className="flex-1 py-2 rounded-lg text-xs font-semibold border border-border text-text-muted hover:bg-surface-2 transition-all"
               >
-                Filtrlarni o'chirish
+                {"Filtrlarni o'chirish"}
               </button>
               <button
                 onClick={() => setIsModalOpen(false)}

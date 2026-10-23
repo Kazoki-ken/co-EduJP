@@ -15,16 +15,16 @@ const TOOLS: {
   {
     href:  '/tools/pomodoro',
     icon:  Timer,
-    title: 'Pomodoro Timer',
-    desc:  'Focus sessions with short and long breaks. Built-in AudioContext chime when time is up.',
+    title: 'Pomodoro taymer',
+    desc:  'Diqqat bilan o‘qish: ish vaqti, qisqa va uzun tanaffuslar. Vaqt tugaganda signal chalinadi.',
     tone:  'text-rose-400 bg-rose-500/10 border-rose-500/20',
     border: 'hover:border-rose-500/50',
   },
   {
     href:  '/tools/alifbo',
     icon:  Languages,
-    title: 'Kana Reference',
-    desc:  'Full hiragana and katakana chart. Click any character to hear its pronunciation.',
+    title: 'Kana jadvali',
+    desc:  'Hiragana va katakananing to‘liq jadvali. Belgini bossangiz, talaffuzini eshitasiz.',
     tone:  'text-sky-400 bg-sky-500/10 border-sky-500/20',
     border: 'hover:border-sky-500/50',
   },
@@ -36,9 +36,9 @@ export default function ToolsPage() {
       <div className="text-center mb-10">
         <h1 className="text-3xl font-extrabold text-text-primary mb-2 flex items-center justify-center gap-2.5">
           <Wrench size={26} className="text-primary" />
-          Study Tools
+          O‘quv uskunalari
         </h1>
-        <p className="text-text-muted">Utilities to support your Japanese learning journey.</p>
+        <p className="text-text-muted">Yapon tilini o‘rganishda yordam beradigan uskunalar.</p>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 max-w-2xl mx-auto">

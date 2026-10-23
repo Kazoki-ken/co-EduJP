@@ -209,7 +209,7 @@ function Tally({
     right: 'border-success/30 bg-success/10 text-success',
     wrong: 'border-danger/30 bg-danger/10 text-danger',
     blank: glow
-      ? 'border-danger/50 bg-danger/10 text-danger shadow-[0_0_20px_rgba(232,57,41,0.35)]'
+      ? 'border-danger/50 bg-danger/10 text-danger shadow-[0_0_20px_rgba(166,186,87,0.35)]'
       : 'border-border bg-surface-2 text-text-muted',
   };
   return (
@@ -233,7 +233,7 @@ function QuestionCard({ q }: { q: Question }) {
           ? 'border-success/25 bg-success/[0.04]'
           : q.chosen === null
             ? // Skipped outright — the one outcome worth making impossible to miss.
-              'border-danger/50 bg-danger/[0.06] shadow-[0_0_22px_rgba(232,57,41,0.3)]'
+              'border-danger/50 bg-danger/[0.06] shadow-[0_0_22px_rgba(166,186,87,0.3)]'
             : 'border-danger/25 bg-danger/[0.04]',
       )}
     >

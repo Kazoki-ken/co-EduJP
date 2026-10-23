@@ -111,23 +111,35 @@ export const synthesise = async (
   const cached = getFromCache(cacheKey);
   if (cached) return cached;
 
-  // Synthesise via Edge TTS
+  // Synthesise via Edge TTS. Microsoft answers 429 to a short burst of
+  // connections from one server, and the next try a moment later succeeds.
+  for (let attempt = 0; ; attempt++) {
+    try {
+      const buffer = await synthesiseOnce(resolvedVoice, sanitisedText, resolvedRate);
+      setInCache(cacheKey, buffer);
+      return buffer;
+    } catch (error) {
+      if (attempt >= RATE_LIMIT_RETRY_MS.length || !isRateLimited(error)) throw error;
+      await new Promise((resolve) => setTimeout(resolve, RATE_LIMIT_RETRY_MS[attempt]));
+    }
+  }
+};
+
+/** Waits before each retry after a 429; two retries keep a click under ~6 s. */
+const RATE_LIMIT_RETRY_MS = [1500, 4000];
+
+const isRateLimited = (error: unknown): boolean =>
+  error instanceof Error && /\b429\b/.test(error.message);
+
+const synthesiseOnce = async (voice: string, text: string, rate?: string): Promise<Buffer> => {
   const tts = new MsEdgeTTS();
-  await tts.setMetadata(resolvedVoice, OUTPUT_FORMAT.AUDIO_24KHZ_48KBITRATE_MONO_MP3);
-
-  const buffer = await collectStream(
-    tts,
-    sanitisedText,
-    resolvedRate ? { rate: resolvedRate } : undefined,
-  );
-
-  // Always close the WS connection after synthesis
-  tts.close();
-
-  // Store in cache
-  setInCache(cacheKey, buffer);
-
-  return buffer;
+  try {
+    await tts.setMetadata(voice, OUTPUT_FORMAT.AUDIO_24KHZ_48KBITRATE_MONO_MP3);
+    return await collectStream(tts, text, rate ? { rate } : undefined);
+  } finally {
+    // Always close the WS connection, a failed one too.
+    tts.close();
+  }
 };
 
 /**
@@ -286,53 +298,3 @@ export const synthesiseDialogue = async (
   return Buffer.concat(buffers);
 };
 
-// ─── Available Voices Helper ──────────────────────────────────────────────────
-
-/**
- * Returns a curated list of Japanese voices supported by Edge TTS.
- * Used by the frontend voice-picker.
- */
-export const getJapaneseVoices = () => [
-  {
-    id: 'ja-JP-NanamiNeural',
-    name: 'Nanami (Female, Natural)',
-    locale: 'ja-JP',
-    gender: 'Female',
-  },
-  {
-    id: 'ja-JP-KeitaNeural',
-    name: 'Keita (Male, Natural)',
-    locale: 'ja-JP',
-    gender: 'Male',
-  },
-  {
-    id: 'ja-JP-AoiNeural',
-    name: 'Aoi (Female, Friendly)',
-    locale: 'ja-JP',
-    gender: 'Female',
-  },
-  {
-    id: 'ja-JP-DaichiNeural',
-    name: 'Daichi (Male, Calm)',
-    locale: 'ja-JP',
-    gender: 'Male',
-  },
-  {
-    id: 'ja-JP-MayuNeural',
-    name: 'Mayu (Female, Warm)',
-    locale: 'ja-JP',
-    gender: 'Female',
-  },
-  {
-    id: 'ja-JP-NaokiNeural',
-    name: 'Naoki (Male, Energetic)',
-    locale: 'ja-JP',
-    gender: 'Male',
-  },
-  {
-    id: 'ja-JP-ShioriNeural',
-    name: 'Shiori (Female, Cheerful)',
-    locale: 'ja-JP',
-    gender: 'Female',
-  },
-];

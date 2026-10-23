@@ -1,0 +1,1775 @@
+[
+  {
+    "japaneseWord": "つけます",
+    "hiragana": "つけます",
+    "meaning": "yoqmoq (chiroq, konditsioner)",
+    "partOfSpeech": "fe'l",
+    "jlptLevel": "N5",
+    "frequency": "Top 1000",
+    "pitchAccent": "②",
+    "teForm": "つけて",
+    "taForm": "つけた",
+    "naiForm": "つけない",
+    "masuForm": "つけます",
+    "exampleSentence": "電気をつけてください。(でんきをつけてください。)",
+    "exampleTranslation": "Chiroqni yoqing.",
+    "additionalExamples": [
+      {
+        "sentence": "暗いですね。電気をつけましょうか。(くらいですね。でんきをつけましょうか。)",
+        "translation": "Qorong'i-ya. Chiroqni yoqib qo'yaymi?"
+      },
+      {
+        "sentence": "テレビをつけてください。ニュースを見ます。(てれびをつけてください。にゅーすをみます。)",
+        "translation": "Televizorni yoqing. Yangiliklarni ko'raman."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [
+      "消します"
+    ],
+    "nuance": "Ⅱ guruh: ます o'rniga て — つけて. Chiroq, konditsioner, televizorni yoqish: 「電気をつけます」. Qarama-qarshisi — 「消します」. 1-darsdagi 「電気」 va 10-darsdagi 「スイッチ」 bilan ko'p keladi.",
+    "compounds": [
+      {
+        "word": "つけっぱなし",
+        "hiragana": "つけっぱなし",
+        "meaning": "yoqib qo'yilgan holda qoldirish"
+      }
+    ],
+    "kanjiInfo": []
+  },
+  {
+    "japaneseWord": "消します",
+    "hiragana": "けします",
+    "meaning": "o'chirmoq (chiroq, televizor; yozuvni)",
+    "partOfSpeech": "fe'l",
+    "jlptLevel": "N5",
+    "frequency": "Top 1000",
+    "pitchAccent": "⓪",
+    "teForm": "消して",
+    "taForm": "消した",
+    "naiForm": "消さない",
+    "masuForm": "消します",
+    "exampleSentence": "電気を消してください。(でんきをけしてください。)",
+    "exampleTranslation": "Chiroqni o'chiring.",
+    "additionalExamples": [
+      {
+        "sentence": "寝ますから、テレビを消します。(ねますから、てれびをけします。)",
+        "translation": "Uxlayman, shuning uchun televizorni o'chiraman."
+      },
+      {
+        "sentence": "黒板の字を消しましょうか。(こくばんのじをけしましょうか。)",
+        "translation": "Doskadagi yozuvni o'chirib qo'yaymi?"
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [
+      "つけます"
+    ],
+    "nuance": "Ⅰ guruh, し → して: 消して. Chiroq, televizorni o'chirish ham, yozuvni o'chirish ham 「消します」. Qarama-qarshisi — 「つけます」. 7-darsdagi 「消しゴム」 (o'chirg'ich) shu fe'ldan yasalgan.",
+    "compounds": [
+      {
+        "word": "消しゴム",
+        "hiragana": "けしゴム",
+        "meaning": "o'chirg'ich, rezinka"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "消",
+        "meaning": "o'chirmoq, so'nmoq",
+        "kunReading": "ke(su), ki(eru)",
+        "onReading": "shou",
+        "strokes": 10
+      }
+    ]
+  },
+  {
+    "japaneseWord": "開けます",
+    "hiragana": "あけます",
+    "meaning": "ochmoq",
+    "partOfSpeech": "fe'l",
+    "jlptLevel": "N5",
+    "frequency": "Top 1000",
+    "pitchAccent": "⓪",
+    "teForm": "開けて",
+    "taForm": "開けた",
+    "naiForm": "開けない",
+    "masuForm": "開けます",
+    "exampleSentence": "窓を開けてください。(まどをあけてください。)",
+    "exampleTranslation": "Derazani oching.",
+    "additionalExamples": [
+      {
+        "sentence": "「ドアを開けましょうか。」「すみません。お願いします。」(「どあをあけましょうか。」「すみません。おねがいします。」)",
+        "translation": "\"Eshikni ochib beraymi?\" — \"Rahmat, iltimos.\""
+      },
+      {
+        "sentence": "かばんを開けてください。(かばんをあけてください。)",
+        "translation": "Sumkangizni oching."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [
+      "閉めます"
+    ],
+    "nuance": "Ⅱ guruh: 開けて. O'timli fe'l — 「を」 bilan: 「窓を開けます」. Eshik, deraza, sumka, quti uchun; qarama-qarshisi — 「閉めます」. 10-darsdagi 「ドア」, 「窓」 bilan ko'p keladi. O'zi ochilishi — 「開きます」 (keyingi darslarda).",
+    "compounds": [
+      {
+        "word": "開きます",
+        "hiragana": "あきます",
+        "meaning": "ochilmoq (o'zi)"
+      },
+      {
+        "word": "開店",
+        "hiragana": "かいてん",
+        "meaning": "do'kon ochilishi"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "開",
+        "meaning": "ochmoq",
+        "kunReading": "a(keru), hira(ku)",
+        "onReading": "kai",
+        "strokes": 12
+      }
+    ]
+  },
+  {
+    "japaneseWord": "閉めます",
+    "hiragana": "しめます",
+    "meaning": "yopmoq",
+    "partOfSpeech": "fe'l",
+    "jlptLevel": "N5",
+    "frequency": "Top 1000",
+    "pitchAccent": "②",
+    "teForm": "閉めて",
+    "taForm": "閉めた",
+    "naiForm": "閉めない",
+    "masuForm": "閉めます",
+    "exampleSentence": "ドアを閉めてください。(どあをしめてください。)",
+    "exampleTranslation": "Eshikni yoping.",
+    "additionalExamples": [
+      {
+        "sentence": "寒いですから、窓を閉めましょうか。(さむいですから、まどをしめましょうか。)",
+        "translation": "Sovuq, derazani yopib qo'yaymi?"
+      },
+      {
+        "sentence": "冷蔵庫を閉めてください。(れいぞうこをしめてください。)",
+        "translation": "Muzlatgichni yoping."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [
+      "開けます"
+    ],
+    "nuance": "Ⅱ guruh: 閉めて. 「開けます」 ning qarama-qarshisi; eshik, deraza, quti uchun 「を」 bilan. Shu kanji 「閉じます（とじます）」 deb ham o'qiladi — ko'z yoki kitobni yummoq. Qulflash esa — 「かぎをかけます」.",
+    "compounds": [
+      {
+        "word": "閉店",
+        "hiragana": "へいてん",
+        "meaning": "do'kon yopilishi"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "閉",
+        "meaning": "yopmoq",
+        "kunReading": "shi(meru), to(jiru)",
+        "onReading": "hei",
+        "strokes": 11
+      }
+    ]
+  },
+  {
+    "japaneseWord": "急ぎます",
+    "hiragana": "いそぎます",
+    "meaning": "shoshilmoq",
+    "partOfSpeech": "fe'l",
+    "jlptLevel": "N5",
+    "frequency": "Top 2000",
+    "pitchAccent": "②",
+    "teForm": "急いで",
+    "taForm": "急いだ",
+    "naiForm": "急がない",
+    "masuForm": "急ぎます",
+    "exampleSentence": "急いでください。(いそいでください。)",
+    "exampleTranslation": "Shoshiling.",
+    "additionalExamples": [
+      {
+        "sentence": "時間がありませんから、急ぎましょう。(じかんがありませんから、いそぎましょう。)",
+        "translation": "Vaqt yo'q, shoshilaylik."
+      },
+      {
+        "sentence": "急いでいますから、タクシーで行きます。(いそいでいますから、たくしーでいきます。)",
+        "translation": "Shoshib turibman, shuning uchun taksida boraman."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "Ⅰ guruh, ぎ → いで: 急いで (急いて emas!). き → いて bilan adashtirmang. Shoshirishda 9-darsdagi 「早く」 ham ishlatiladi: 「早くしてください」. 5-darsdagi 「急行」 (tezyurar poyezd) shu kanjidan.",
+    "compounds": [
+      {
+        "word": "急行",
+        "hiragana": "きゅうこう",
+        "meaning": "tezyurar poyezd"
+      },
+      {
+        "word": "至急",
+        "hiragana": "しきゅう",
+        "meaning": "zudlik bilan, shoshilinch"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "急",
+        "meaning": "shoshilinch, tez",
+        "kunReading": "iso(gu)",
+        "onReading": "kyuu",
+        "strokes": 9
+      }
+    ]
+  },
+  {
+    "japaneseWord": "待ちます",
+    "hiragana": "まちます",
+    "meaning": "kutmoq",
+    "partOfSpeech": "fe'l",
+    "jlptLevel": "N5",
+    "frequency": "Top 500",
+    "pitchAccent": "①",
+    "teForm": "待って",
+    "taForm": "待った",
+    "naiForm": "待たない",
+    "masuForm": "待ちます",
+    "exampleSentence": "ちょっと待ってください。(ちょっとまってください。)",
+    "exampleTranslation": "Biroz kuting.",
+    "additionalExamples": [
+      {
+        "sentence": "駅で友達を待っています。(えきでともだちをまっています。)",
+        "translation": "Bekatda do'stimni kutyapman."
+      },
+      {
+        "sentence": "ここで待ちましょうか。(ここでまちましょうか。)",
+        "translation": "Shu yerda kutib turaymi?"
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "Ⅰ guruh, ち → って: 待って. Kimni kutish 「を」 bilan: 「友達を待ちます」 (に emas). 「ちょっと待ってください」 — eng ko'p ishlatiladigan iboralardan biri. Hozir kutib turish — 「待っています」.",
+    "compounds": [
+      {
+        "word": "待合室",
+        "hiragana": "まちあいしつ",
+        "meaning": "kutish zali"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "待",
+        "meaning": "kutmoq",
+        "kunReading": "ma(tsu)",
+        "onReading": "tai",
+        "strokes": 9
+      }
+    ]
+  },
+  {
+    "japaneseWord": "止めます",
+    "hiragana": "とめます",
+    "meaning": "to'xtatmoq",
+    "partOfSpeech": "fe'l",
+    "jlptLevel": "N5",
+    "frequency": "Top 1000",
+    "pitchAccent": "⓪",
+    "teForm": "止めて",
+    "taForm": "止めた",
+    "naiForm": "止めない",
+    "masuForm": "止めます",
+    "exampleSentence": "すみません、ここで止めてください。(すみません、ここでとめてください。)",
+    "exampleTranslation": "Kechirasiz, shu yerda to'xtating.",
+    "additionalExamples": [
+      {
+        "sentence": "あの白いビルの前で車を止めてください。(あのしろいびるのまえでくるまをとめてください。)",
+        "translation": "Ana u oq binoning oldida mashinani to'xtating."
+      },
+      {
+        "sentence": "機械を止めましょうか。(きかいをとめましょうか。)",
+        "translation": "Uskunani to'xtatib qo'yaymi?"
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "Ⅱ guruh: 止めて. O'timli — 「を」 bilan: 「車を止めます」. Taksida haydovchiga 「ここで止めてください」 deyiladi. O'zi to'xtashi — 「止まります」. Shu kanji bilan yoziladigan 「やめます」 (bas qilmoq) bilan adashtirmang.",
+    "compounds": [
+      {
+        "word": "止まります",
+        "hiragana": "とまります",
+        "meaning": "to'xtamoq"
+      },
+      {
+        "word": "通行止め",
+        "hiragana": "つうこうどめ",
+        "meaning": "yo'l yopiq"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "止",
+        "meaning": "to'xtamoq",
+        "kunReading": "to(meru), to(maru)",
+        "onReading": "shi",
+        "strokes": 4
+      }
+    ]
+  },
+  {
+    "japaneseWord": "曲がります",
+    "hiragana": "まがります",
+    "meaning": "burilmoq [右へ～]",
+    "partOfSpeech": "fe'l",
+    "jlptLevel": "N5",
+    "frequency": "Top 2000",
+    "pitchAccent": "⓪",
+    "teForm": "曲がって",
+    "taForm": "曲がった",
+    "naiForm": "曲がらない",
+    "masuForm": "曲がります",
+    "exampleSentence": "次の角を右へ曲がってください。(つぎのかどをみぎへまがってください。)",
+    "exampleTranslation": "Keyingi muyulishdan o'ngga buriling.",
+    "additionalExamples": [
+      {
+        "sentence": "駅の前で左へ曲がりました。(えきのまえでひだりへまがりました。)",
+        "translation": "Bekat oldida chapga burildim."
+      },
+      {
+        "sentence": "あの信号を曲がってください。(あのしんごうをまがってください。)",
+        "translation": "Ana u svetofordan buriling."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "Ⅰ guruh, り → って: 曲がって. Yo'nalish 「へ」 bilan: 「右へ曲がります」; burilish joyi 「を」 bilan: 「角を曲がります」, 「信号を曲がります」. 10-darsdagi 「右」, 「左」 bilan birga keladi.",
+    "compounds": [
+      {
+        "word": "曲がり角",
+        "hiragana": "まがりかど",
+        "meaning": "muyulish, burilish"
+      },
+      {
+        "word": "曲",
+        "hiragana": "きょく",
+        "meaning": "kuy, musiqa asari"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "曲",
+        "meaning": "egilmoq; kuy",
+        "kunReading": "ma(garu), ma(geru)",
+        "onReading": "kyoku",
+        "strokes": 6
+      }
+    ]
+  },
+  {
+    "japaneseWord": "持ちます",
+    "hiragana": "もちます",
+    "meaning": "ushlamoq, ko'tarib turmoq; ega bo'lmoq",
+    "partOfSpeech": "fe'l",
+    "jlptLevel": "N5",
+    "frequency": "Top 500",
+    "pitchAccent": "①",
+    "teForm": "持って",
+    "taForm": "持った",
+    "naiForm": "持たない",
+    "masuForm": "持ちます",
+    "exampleSentence": "荷物を持ちましょうか。(にもつをもちましょうか。)",
+    "exampleTranslation": "Yukingizni ko'tarishib yuboraymi?",
+    "additionalExamples": [
+      {
+        "sentence": "ちょっとこのかばんを持ってください。(ちょっとこのかばんをもってください。)",
+        "translation": "Bu sumkani biroz ushlab turing."
+      },
+      {
+        "sentence": "傘を持っていますか。(かさをもっていますか。)",
+        "translation": "Yoningizda soyabon bormi?"
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "Ⅰ guruh, ち → って: 持って. Qo'lda ushlash, ko'tarish: 「荷物を持ちましょうか」 — yordam taklifi (7-darsdagi 「荷物」). Ega bo'lish ma'nosi 「持っています」 shaklida: 「車を持っています」 (keyingi darslarda).",
+    "compounds": [
+      {
+        "word": "持って行きます",
+        "hiragana": "もっていきます",
+        "meaning": "olib bormoq"
+      },
+      {
+        "word": "お金持ち",
+        "hiragana": "おかねもち",
+        "meaning": "boy odam"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "持",
+        "meaning": "ushlamoq, ega bo'lmoq",
+        "kunReading": "mo(tsu)",
+        "onReading": "ji",
+        "strokes": 9
+      }
+    ]
+  },
+  {
+    "japaneseWord": "取ります",
+    "hiragana": "とります",
+    "meaning": "olmoq, uzatib yubormoq",
+    "partOfSpeech": "fe'l",
+    "jlptLevel": "N5",
+    "frequency": "Top 500",
+    "pitchAccent": "①",
+    "teForm": "取って",
+    "taForm": "取った",
+    "naiForm": "取らない",
+    "masuForm": "取ります",
+    "exampleSentence": "すみません、塩を取ってください。(すみません、しおをとってください。)",
+    "exampleTranslation": "Kechirasiz, tuzni uzatib yuboring.",
+    "additionalExamples": [
+      {
+        "sentence": "「その本を取りましょうか。」「ええ、お願いします。」(「そのほんをとりましょうか。」「ええ、おねがいします。」)",
+        "translation": "\"O'sha kitobni olib beraymi?\" — \"Ha, iltimos.\""
+      },
+      {
+        "sentence": "どうぞ、一つ取ってください。(どうぞ、ひとつとってください。)",
+        "translation": "Marhamat, bittasini oling."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "Ⅰ guruh, り → って: 取って. Qo'l cho'zib olish yoki uzatish: dasturxonda 「塩を取ってください」 — \"tuzni uzatib yuboring\". 6-darsdagi 「撮ります」 (suratga olmoq) bilan o'qilishi bir xil, kanjisi boshqa.",
+    "compounds": [
+      {
+        "word": "受け取ります",
+        "hiragana": "うけとります",
+        "meaning": "qabul qilib olmoq"
+      },
+      {
+        "word": "年を取ります",
+        "hiragana": "としをとります",
+        "meaning": "yoshi ulg'aymoq, qarimoq"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "取",
+        "meaning": "olmoq",
+        "kunReading": "to(ru)",
+        "onReading": "shu",
+        "strokes": 8
+      }
+    ]
+  },
+  {
+    "japaneseWord": "手伝います",
+    "hiragana": "てつだいます",
+    "meaning": "yordam bermoq",
+    "partOfSpeech": "fe'l",
+    "jlptLevel": "N5",
+    "frequency": "Top 2000",
+    "pitchAccent": "③",
+    "teForm": "手伝って",
+    "taForm": "手伝った",
+    "naiForm": "手伝わない",
+    "masuForm": "手伝います",
+    "exampleSentence": "手伝いましょうか。(てつだいましょうか。)",
+    "exampleTranslation": "Yordamlashib yuboraymi?",
+    "additionalExamples": [
+      {
+        "sentence": "すみません、ちょっと手伝ってください。(すみません、ちょっとてつだってください。)",
+        "translation": "Kechirasiz, biroz yordamlashib yuboring."
+      },
+      {
+        "sentence": "今、母の料理を手伝っています。(いま、ははのりょうりをてつだっています。)",
+        "translation": "Hozir onamga ovqat pishirishda yordamlashyapman."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "Ⅰ guruh, い → って: 手伝って. Kimga yordam — 「を」 bilan: 「母を手伝います」; qaysi ishda — 「仕事を手伝います」. Biror ishga qo'shilib ko'maklashish; qiyin ahvoldan qutqarish esa — 「助けます」. 7-darsdagi 「手」 kanjisidan.",
+    "compounds": [
+      {
+        "word": "手伝い",
+        "hiragana": "てつだい",
+        "meaning": "yordam, ko'mak; yordamchi"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "手",
+        "meaning": "qo'l",
+        "kunReading": "te",
+        "onReading": "shu",
+        "strokes": 4
+      },
+      {
+        "kanji": "伝",
+        "meaning": "yetkazmoq",
+        "kunReading": "tsuta(eru)",
+        "onReading": "den",
+        "strokes": 6
+      }
+    ]
+  },
+  {
+    "japaneseWord": "呼びます",
+    "hiragana": "よびます",
+    "meaning": "chaqirmoq",
+    "partOfSpeech": "fe'l",
+    "jlptLevel": "N5",
+    "frequency": "Top 1000",
+    "pitchAccent": "⓪",
+    "teForm": "呼んで",
+    "taForm": "呼んだ",
+    "naiForm": "呼ばない",
+    "masuForm": "呼びます",
+    "exampleSentence": "タクシーを呼びましょうか。(たくしーをよびましょうか。)",
+    "exampleTranslation": "Taksi chaqirib beraymi?",
+    "additionalExamples": [
+      {
+        "sentence": "先生が呼んでいますよ。(せんせいがよんでいますよ。)",
+        "translation": "Ustoz sizni chaqiryapti."
+      },
+      {
+        "sentence": "誕生日のパーティーに友達を呼びました。(たんじょうびのぱーてぃーにともだちをよびました。)",
+        "translation": "Tug'ilgan kun ziyofatiga do'stlarimni chaqirdim."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "Ⅰ guruh, び → んで: 呼んで (呼びて emas). Odam, taksi yoki shifokorni chaqirish — 「を」 bilan: 「タクシーを呼びます」. Mehmonga taklif qilish ma'nosi ham bor: 「パーティーに友達を呼びます」.",
+    "compounds": [
+      {
+        "word": "呼び出し",
+        "hiragana": "よびだし",
+        "meaning": "chaqiruv"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "呼",
+        "meaning": "chaqirmoq",
+        "kunReading": "yo(bu)",
+        "onReading": "ko",
+        "strokes": 8
+      }
+    ]
+  },
+  {
+    "japaneseWord": "話します",
+    "hiragana": "はなします",
+    "meaning": "gapirmoq, suhbatlashmoq",
+    "partOfSpeech": "fe'l",
+    "jlptLevel": "N5",
+    "frequency": "Top 500",
+    "pitchAccent": "②",
+    "teForm": "話して",
+    "taForm": "話した",
+    "naiForm": "話さない",
+    "masuForm": "話します",
+    "exampleSentence": "大きい声で話してください。(おおきいこえではなしてください。)",
+    "exampleTranslation": "Baland ovozda gapiring.",
+    "additionalExamples": [
+      {
+        "sentence": "今、先生と話しています。(いま、せんせいとはなしています。)",
+        "translation": "Hozir ustoz bilan gaplashyapman."
+      },
+      {
+        "sentence": "日本語で話しましょう。(にほんごではなしましょう。)",
+        "translation": "Yaponcha gaplashaylik."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "Ⅰ guruh, し → して: 話して. Kim bilan — 「と」, qaysi tilda — 「で」: 「友達と日本語で話します」. Ot shakli 「話（はなし）」 — gap, hikoya. 6-darsdagi 「聞きます」 (tinglamoq) bilan juft keladi.",
+    "compounds": [
+      {
+        "word": "話",
+        "hiragana": "はなし",
+        "meaning": "gap, hikoya"
+      },
+      {
+        "word": "電話",
+        "hiragana": "でんわ",
+        "meaning": "telefon"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "話",
+        "meaning": "gapirmoq; gap",
+        "kunReading": "hana(su), hanashi",
+        "onReading": "wa",
+        "strokes": 13
+      }
+    ]
+  },
+  {
+    "japaneseWord": "見せます",
+    "hiragana": "みせます",
+    "meaning": "ko'rsatmoq",
+    "partOfSpeech": "fe'l",
+    "jlptLevel": "N5",
+    "frequency": "Top 1000",
+    "pitchAccent": "②",
+    "teForm": "見せて",
+    "taForm": "見せた",
+    "naiForm": "見せない",
+    "masuForm": "見せます",
+    "exampleSentence": "すみません、その時計を見せてください。(すみません、そのとけいをみせてください。)",
+    "exampleTranslation": "Kechirasiz, o'sha soatni ko'rsating.",
+    "additionalExamples": [
+      {
+        "sentence": "旅行の写真を見せましょうか。(りょこうのしゃしんをみせましょうか。)",
+        "translation": "Sayohat rasmlarini ko'rsataymi?"
+      },
+      {
+        "sentence": "友達に新しいかばんを見せました。(ともだちにあたらしいかばんをみせました。)",
+        "translation": "Do'stimga yangi sumkamni ko'rsatdim."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "Ⅱ guruh: 見せて. Kimga — 「に」, nimani — 「を」: 「友達に写真を見せます」. 3-darsda tayyor ibora sifatida 「[～を]見せてください」 o'rganilgan edi — endi bu ～て shakl ekani ma'lum. 「見ます」 (ko'rmoq) bilan adashtirmang.",
+    "compounds": [
+      {
+        "word": "見ます",
+        "hiragana": "みます",
+        "meaning": "ko'rmoq"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "見",
+        "meaning": "ko'rmoq",
+        "kunReading": "mi(ru), mi(seru)",
+        "onReading": "ken",
+        "strokes": 7
+      }
+    ]
+  },
+  {
+    "japaneseWord": "教えます",
+    "hiragana": "おしえます",
+    "meaning": "o'rgatmoq, saboq bermoq; aytib bermoq",
+    "partOfSpeech": "fe'l",
+    "jlptLevel": "N5",
+    "frequency": "Top 500",
+    "pitchAccent": "⓪",
+    "teForm": "教えて",
+    "taForm": "教えた",
+    "naiForm": "教えない",
+    "masuForm": "教えます",
+    "exampleSentence": "先生は日本語を教えます。(せんせいはにほんごをおしえます。)",
+    "exampleTranslation": "Ustoz yapon tilidan dars beradi.",
+    "additionalExamples": [
+      {
+        "sentence": "友達に電話番号を教えます。(ともだちにでんわばんごうをおしえます。)",
+        "translation": "Do'stimga telefon raqamini aytaman."
+      },
+      {
+        "sentence": "友達に漢字を教えました。(ともだちにかんじをおしえました。)",
+        "translation": "Do'stimga iyeroglif o'rgatdim."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [
+      "習います"
+    ],
+    "nuance": "Ikki ma'noli: dars bermoq va shunchaki ma'lumot aytib bermoq (「道を教えてください」 — yo'lni ko'rsating). 1-darsdagi 「教師」 va 3-darsdagi 「教室」 shu ildizdan.",
+    "compounds": [
+      {
+        "word": "教室",
+        "hiragana": "きょうしつ",
+        "meaning": "sinfxona"
+      },
+      {
+        "word": "教師",
+        "hiragana": "きょうし",
+        "meaning": "o'qituvchi"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "教",
+        "meaning": "o'rgatmoq",
+        "kunReading": "oshi, oso",
+        "onReading": "kyou",
+        "strokes": 11
+      }
+    ]
+  },
+  {
+    "japaneseWord": "始めます",
+    "hiragana": "はじめます",
+    "meaning": "boshlamoq",
+    "partOfSpeech": "fe'l",
+    "jlptLevel": "N5",
+    "frequency": "Top 500",
+    "pitchAccent": "⓪",
+    "teForm": "始めて",
+    "taForm": "始めた",
+    "naiForm": "始めない",
+    "masuForm": "始めます",
+    "exampleSentence": "では、始めましょう。(では、はじめましょう。)",
+    "exampleTranslation": "Xo'sh, boshlaylik.",
+    "additionalExamples": [
+      {
+        "sentence": "時間です。始めてください。(じかんです。はじめてください。)",
+        "translation": "Vaqt bo'ldi. Boshlang."
+      },
+      {
+        "sentence": "去年から日本語の勉強を始めました。(きょねんからにほんごのべんきょうをはじめました。)",
+        "translation": "O'tgan yildan yapon tilini o'rganishni boshladim."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [
+      "終わります"
+    ],
+    "nuance": "Ⅱ guruh: 始めて. O'timli — 「を」 bilan: 「会議を始めます」; o'zi boshlanishi — 「始まります」, tugashi — 4-darsdagi 「終わります」. ～て shakli 「始めて」 12-darsdagi 「初めて」 (birinchi marta) bilan bir xil o'qiladi — kanjiga qarang.",
+    "compounds": [
+      {
+        "word": "始まります",
+        "hiragana": "はじまります",
+        "meaning": "boshlanmoq"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "始",
+        "meaning": "boshlamoq",
+        "kunReading": "haji(meru), haji(maru)",
+        "onReading": "shi",
+        "strokes": 8
+      }
+    ]
+  },
+  {
+    "japaneseWord": "降ります",
+    "hiragana": "ふります",
+    "meaning": "yog'moq [雨が～]",
+    "partOfSpeech": "fe'l",
+    "jlptLevel": "N5",
+    "frequency": "Top 1000",
+    "pitchAccent": "①",
+    "teForm": "降って",
+    "taForm": "降った",
+    "naiForm": "降らない",
+    "masuForm": "降ります",
+    "exampleSentence": "雨が降っています。(あめがふっています。)",
+    "exampleTranslation": "Yomg'ir yog'yapti.",
+    "additionalExamples": [
+      {
+        "sentence": "きのうは雪が降りました。(きのうはゆきがふりました。)",
+        "translation": "Kecha qor yog'di."
+      },
+      {
+        "sentence": "雨が降っていますから、タクシーを呼びましょうか。(あめがふっていますから、たくしーをよびましょうか。)",
+        "translation": "Yomg'ir yog'yapti, taksi chaqiraymi?"
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "Ⅰ guruh, り → って: 降って. Ega 「が」 bilan: 「雨が降ります」, 「雪が降ります」. 12-darsda 「雨でした」 deyilgan edi, endi fe'l bilan. Shu kanji 「おります」 deb o'qilsa — \"(transportdan) tushmoq\", u keyinroq o'rganiladi.",
+    "compounds": [
+      {
+        "word": "降ります",
+        "hiragana": "おります",
+        "meaning": "tushmoq (transportdan)"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "降",
+        "meaning": "yog'moq; tushmoq",
+        "kunReading": "fu(ru), o(riru)",
+        "onReading": "kou",
+        "strokes": 10
+      }
+    ]
+  },
+  {
+    "japaneseWord": "コピーします",
+    "hiragana": "コピーします",
+    "meaning": "nusxa ko'chirmoq",
+    "partOfSpeech": "fe'l",
+    "jlptLevel": "N5",
+    "frequency": "Top 5000",
+    "pitchAccent": "①",
+    "teForm": "コピーして",
+    "taForm": "コピーした",
+    "naiForm": "コピーしない",
+    "masuForm": "コピーします",
+    "exampleSentence": "これを十枚コピーしてください。(これをじゅうまいこぴーしてください。)",
+    "exampleTranslation": "Bundan o'n nusxa ko'chiring.",
+    "additionalExamples": [
+      {
+        "sentence": "「コピーしましょうか。」「ええ、お願いします。」(「こぴーしましょうか。」「ええ、おねがいします。」)",
+        "translation": "\"Nusxa ko'chirib beraymi?\" — \"Ha, iltimos.\""
+      },
+      {
+        "sentence": "今、会議の資料をコピーしています。(いま、かいぎのしりょうをこぴーしています。)",
+        "translation": "Hozir majlis hujjatlaridan nusxa ko'chiryapman."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "Ⅲ guruh: 「ot + します」 → して: コピーして. 4-darsdagi 「勉強します」 kabi tuslanadi. Nusxa soni 11-darsdagi 「～枚」 bilan: 「三枚コピーします」. Nusxa ko'chirish apparati — 「コピー機」.",
+    "compounds": [
+      {
+        "word": "コピー機",
+        "hiragana": "コピーき",
+        "meaning": "nusxa ko'chirish apparati"
+      }
+    ],
+    "kanjiInfo": []
+  },
+  {
+    "japaneseWord": "エアコン",
+    "hiragana": "エアコン",
+    "meaning": "konditsioner",
+    "partOfSpeech": "ot",
+    "jlptLevel": "N5",
+    "frequency": "Top 2000",
+    "pitchAccent": "⓪",
+    "exampleSentence": "暑いですね。エアコンをつけましょうか。(あついですね。えあこんをつけましょうか。)",
+    "exampleTranslation": "Issiq-a. Konditsionerni yoqib qo'yaymi?",
+    "additionalExamples": [
+      {
+        "sentence": "この部屋はエアコンがありません。(このへやはえあこんがありません。)",
+        "translation": "Bu xonada konditsioner yo'q."
+      },
+      {
+        "sentence": "寒いですから、エアコンを消してください。(さむいですから、えあこんをけしてください。)",
+        "translation": "Sovuq, konditsionerni o'chiring."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "Inglizcha \"air conditioner\" qisqartmasi. Yaponiyada bitta qurilma ham sovutadi, ham isitadi. Yoqish — 「エアコンをつけます」, o'chirish — 「エアコンを消します」. Sovutish — 「冷房」, isitish — 「暖房」.",
+    "compounds": [
+      {
+        "word": "冷房",
+        "hiragana": "れいぼう",
+        "meaning": "sovutish (konditsioner)"
+      },
+      {
+        "word": "暖房",
+        "hiragana": "だんぼう",
+        "meaning": "isitish"
+      }
+    ],
+    "kanjiInfo": []
+  },
+  {
+    "japaneseWord": "パスポート",
+    "hiragana": "パスポート",
+    "meaning": "pasport",
+    "partOfSpeech": "ot",
+    "jlptLevel": "N5",
+    "frequency": "Top 2000",
+    "pitchAccent": "③",
+    "exampleSentence": "パスポートを見せてください。(ぱすぽーとをみせてください。)",
+    "exampleTranslation": "Pasportingizni ko'rsating.",
+    "additionalExamples": [
+      {
+        "sentence": "パスポートをコピーしましょうか。(ぱすぽーとをこぴーしましょうか。)",
+        "translation": "Pasportdan nusxa ko'chirib beraymi?"
+      },
+      {
+        "sentence": "パスポートはかばんの中にあります。(ぱすぽーとはかばんのなかにあります。)",
+        "translation": "Pasport sumka ichida."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "Chet elda shaxsni tasdiqlovchi asosiy hujjat. Mehmonxona, bank, aeroportda 「パスポートを見せてください」 deyishadi. Yaponiyada yashovchi chet elliklarning shaxs kartasi — 「在留カード」.",
+    "compounds": [
+      {
+        "word": "在留カード",
+        "hiragana": "ざいりゅうカード",
+        "meaning": "chet ellikning yashash kartasi"
+      }
+    ],
+    "kanjiInfo": []
+  },
+  {
+    "japaneseWord": "名前",
+    "hiragana": "なまえ",
+    "meaning": "ism, nom",
+    "partOfSpeech": "ot",
+    "jlptLevel": "N5",
+    "frequency": "Top 500",
+    "pitchAccent": "⓪",
+    "exampleSentence": "ここに名前を書いてください。(ここになまえをかいてください。)",
+    "exampleTranslation": "Bu yerga ismingizni yozing.",
+    "additionalExamples": [
+      {
+        "sentence": "名前を呼びますから、ここで待ってください。(なまえをよびますから、ここでまってください。)",
+        "translation": "Ismingizni chaqiraman, shu yerda kutib turing."
+      },
+      {
+        "sentence": "この花の名前は何ですか。(このはなのなまえはなんですか。)",
+        "translation": "Bu gulning nomi nima?"
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "Odam va narsaning nomi. Birovning ismini so'raganda hurmat bilan 「お名前」: 1-darsdagi 「お名前は？」. O'z ismingizga 「お」 qo'shilmaydi. Familiya — 「名字（みょうじ）」.",
+    "compounds": [
+      {
+        "word": "お名前",
+        "hiragana": "おなまえ",
+        "meaning": "ismingiz (hurmat)"
+      },
+      {
+        "word": "名字",
+        "hiragana": "みょうじ",
+        "meaning": "familiya"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "名",
+        "meaning": "ism, nom",
+        "kunReading": "na",
+        "onReading": "mei, myou",
+        "strokes": 6
+      },
+      {
+        "kanji": "前",
+        "meaning": "old, oldin",
+        "kunReading": "mae",
+        "onReading": "zen",
+        "strokes": 9
+      }
+    ]
+  },
+  {
+    "japaneseWord": "住所",
+    "hiragana": "じゅうしょ",
+    "meaning": "manzil",
+    "partOfSpeech": "ot",
+    "jlptLevel": "N5",
+    "frequency": "Top 2000",
+    "pitchAccent": "①",
+    "exampleSentence": "住所を教えてください。(じゅうしょをおしえてください。)",
+    "exampleTranslation": "Manzilingizni ayting.",
+    "additionalExamples": [
+      {
+        "sentence": "ここに名前と住所を書いてください。(ここになまえとじゅうしょをかいてください。)",
+        "translation": "Bu yerga ismingiz va manzilingizni yozing."
+      },
+      {
+        "sentence": "この住所までお願いします。(このじゅうしょまでおねがいします。)",
+        "translation": "Shu manzilgacha, iltimos."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "Yaponiyada manzil kattadan kichikka yoziladi: prefektura → shahar → tuman → uy raqami. 「住」 — yashamoq (「住みます」 keyingi darslarda), 「所」 — joy (8-darsdagi 「所（ところ）」).",
+    "compounds": [
+      {
+        "word": "住みます",
+        "hiragana": "すみます",
+        "meaning": "yashamoq"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "住",
+        "meaning": "yashamoq",
+        "kunReading": "su(mu)",
+        "onReading": "juu",
+        "strokes": 7
+      },
+      {
+        "kanji": "所",
+        "meaning": "joy",
+        "kunReading": "tokoro",
+        "onReading": "sho",
+        "strokes": 8
+      }
+    ]
+  },
+  {
+    "japaneseWord": "地図",
+    "hiragana": "ちず",
+    "meaning": "xarita",
+    "partOfSpeech": "ot",
+    "jlptLevel": "N5",
+    "frequency": "Top 2000",
+    "pitchAccent": "①",
+    "exampleSentence": "駅までの地図をかきましょうか。(えきまでのちずをかきましょうか。)",
+    "exampleTranslation": "Bekatgacha xarita chizib beraymi?",
+    "additionalExamples": [
+      {
+        "sentence": "東京の地図はありますか。(とうきょうのちずはありますか。)",
+        "translation": "Tokio xaritasi bormi?"
+      },
+      {
+        "sentence": "この地図で教えてください。(このちずでおしえてください。)",
+        "translation": "Shu xaritada ko'rsatib bering."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "Xarita chizmoq — 「地図をかきます」, xaritada ko'rsatmoq — 「地図で教えます」. 「地」 — yer (3-darsdagi 「地下」, 5-darsdagi 「地下鉄」), 「図」 — chizma (4-darsdagi 「図書館」 da と deb o'qiladi).",
+    "compounds": [
+      {
+        "word": "世界地図",
+        "hiragana": "せかいちず",
+        "meaning": "dunyo xaritasi"
+      },
+      {
+        "word": "地図アプリ",
+        "hiragana": "ちずアプリ",
+        "meaning": "xarita ilovasi"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "地",
+        "meaning": "yer, zamin",
+        "kunReading": "-",
+        "onReading": "chi, ji",
+        "strokes": 6
+      },
+      {
+        "kanji": "図",
+        "meaning": "chizma, reja",
+        "kunReading": "haka(ru)",
+        "onReading": "zu, to",
+        "strokes": 7
+      }
+    ]
+  },
+  {
+    "japaneseWord": "塩",
+    "hiragana": "しお",
+    "meaning": "tuz",
+    "partOfSpeech": "ot",
+    "jlptLevel": "N5",
+    "frequency": "Top 2000",
+    "pitchAccent": "②",
+    "exampleSentence": "塩を少し入れてください。(しおをすこしいれてください。)",
+    "exampleTranslation": "Biroz tuz soling.",
+    "additionalExamples": [
+      {
+        "sentence": "塩を取りましょうか。(しおをとりましょうか。)",
+        "translation": "Tuzni uzatib yuboraymi?"
+      },
+      {
+        "sentence": "このスープは塩が少し多いですね。(このすーぷはしおがすこしおおいですね。)",
+        "translation": "Bu sho'rvaga tuz biroz ko'p tushibdi-a."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "Taomga solish — 「塩を入れます」, sepish — 「塩をかけます」. Sho'r ta'm — 「しょっぱい」 (12-darsdagi 「辛い」 ham shu ma'noda kelishi mumkin). Dasturxonda so'rash: 「塩を取ってください」 — tuzni uzatib yuboring.",
+    "compounds": [
+      {
+        "word": "塩味",
+        "hiragana": "しおあじ",
+        "meaning": "tuzli ta'm"
+      },
+      {
+        "word": "食塩",
+        "hiragana": "しょくえん",
+        "meaning": "osh tuzi"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "塩",
+        "meaning": "tuz",
+        "kunReading": "shio",
+        "onReading": "en",
+        "strokes": 13
+      }
+    ]
+  },
+  {
+    "japaneseWord": "砂糖",
+    "hiragana": "さとう",
+    "meaning": "shakar",
+    "partOfSpeech": "ot",
+    "jlptLevel": "N5",
+    "frequency": "Top 2000",
+    "pitchAccent": "②",
+    "exampleSentence": "コーヒーに砂糖を入れますか。(こーひーにさとうをいれますか。)",
+    "exampleTranslation": "Qahvaga shakar solasizmi?",
+    "additionalExamples": [
+      {
+        "sentence": "すみません、砂糖を取ってください。(すみません、さとうをとってください。)",
+        "translation": "Kechirasiz, shakarni uzatib yuboring."
+      },
+      {
+        "sentence": "砂糖は棚の上にあります。(さとうはたなのうえにあります。)",
+        "translation": "Shakar tokcha ustida."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "「砂」 — qum, 「糖」 — shakar: so'zma-so'z \"qum shakar\". Choy va qahvaga 「入れます」 bilan solinadi. 12-darsdagi 「甘い」 (shirin) bilan ko'p keladi. Shakarsiz — 「砂糖なし」.",
+    "compounds": [
+      {
+        "word": "砂糖なし",
+        "hiragana": "さとうなし",
+        "meaning": "shakarsiz"
+      },
+      {
+        "word": "砂",
+        "hiragana": "すな",
+        "meaning": "qum"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "砂",
+        "meaning": "qum",
+        "kunReading": "suna",
+        "onReading": "sa, sha",
+        "strokes": 9
+      },
+      {
+        "kanji": "糖",
+        "meaning": "shakar",
+        "kunReading": "-",
+        "onReading": "tou",
+        "strokes": 16
+      }
+    ]
+  },
+  {
+    "japaneseWord": "読み方",
+    "hiragana": "よみかた",
+    "meaning": "o'qilishi, o'qish usuli",
+    "partOfSpeech": "ot",
+    "jlptLevel": "N5",
+    "frequency": "Top 2000",
+    "pitchAccent": "",
+    "exampleSentence": "この漢字の読み方を教えてください。(このかんじのよみかたをおしえてください。)",
+    "exampleTranslation": "Bu kanjining o'qilishini aytib bering.",
+    "additionalExamples": [
+      {
+        "sentence": "この字の読み方がわかりません。(このじのよみかたがわかりません。)",
+        "translation": "Bu belgining o'qilishini bilmayman."
+      },
+      {
+        "sentence": "読み方をひらがなで書きましょうか。(よみかたをひらがなでかきましょうか。)",
+        "translation": "O'qilishini hiraganada yozib beraymi?"
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "6-darsdagi 「読みます」 negizi 「読み」 + 「～方」. Kanjining o'qilishini so'rashda eng kerakli so'z: 「この漢字の読み方は？」. Xuddi shunday: 「書き方」 — yozilishi, 「使い方」 — ishlatilishi.",
+    "compounds": [
+      {
+        "word": "書き方",
+        "hiragana": "かきかた",
+        "meaning": "yozilishi, yozish usuli"
+      },
+      {
+        "word": "使い方",
+        "hiragana": "つかいかた",
+        "meaning": "ishlatish usuli"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "読",
+        "meaning": "o'qimoq",
+        "kunReading": "yo(mu)",
+        "onReading": "doku",
+        "strokes": 14
+      },
+      {
+        "kanji": "方",
+        "meaning": "tomon; usul",
+        "kunReading": "kata",
+        "onReading": "hou",
+        "strokes": 4
+      }
+    ]
+  },
+  {
+    "japaneseWord": "～方",
+    "hiragana": "～かた",
+    "meaning": "~ish usuli (fe'l negiziga qo'shiladi)",
+    "partOfSpeech": "qo'shimcha",
+    "jlptLevel": "N5",
+    "frequency": "Top 1000",
+    "pitchAccent": "",
+    "exampleSentence": "はしの使い方を教えてください。(はしのつかいかたをおしえてください。)",
+    "exampleTranslation": "Hashi ishlatishni o'rgating.",
+    "additionalExamples": [
+      {
+        "sentence": "このカメラの使い方がわかりません。(このかめらのつかいかたがわかりません。)",
+        "translation": "Bu kameradan qanday foydalanishni bilmayman."
+      },
+      {
+        "sentence": "すき焼きの作り方を教えましょうか。(すきやきのつくりかたをおしえましょうか。)",
+        "translation": "Sukiyaki tayyorlashni o'rgatib qo'yaymi?"
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "Fe'lning ます negiziga qo'shiladi: 読みます → 読み方, 使います → 使い方, 作ります → 作り方. Natija — ot, shuning uchun 「の」 bilan: 「はしの使い方」. 1-darsdagi 「あの方」 (u kishi) bilan bir kanji, ma'nosi boshqa.",
+    "compounds": [
+      {
+        "word": "使い方",
+        "hiragana": "つかいかた",
+        "meaning": "ishlatish usuli"
+      },
+      {
+        "word": "作り方",
+        "hiragana": "つくりかた",
+        "meaning": "tayyorlash usuli, retsept"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "方",
+        "meaning": "tomon; usul",
+        "kunReading": "kata",
+        "onReading": "hou",
+        "strokes": 4
+      }
+    ]
+  },
+  {
+    "japaneseWord": "ゆっくり",
+    "hiragana": "ゆっくり",
+    "meaning": "sekin, shoshilmasdan, bemalol",
+    "partOfSpeech": "ravish",
+    "jlptLevel": "N5",
+    "frequency": "Top 1000",
+    "pitchAccent": "③",
+    "exampleSentence": "すみません、ゆっくり話してください。(すみません、ゆっくりはなしてください。)",
+    "exampleTranslation": "Kechirasiz, sekinroq gapiring.",
+    "additionalExamples": [
+      {
+        "sentence": "どうぞ、ゆっくり食べてください。(どうぞ、ゆっくりたべてください。)",
+        "translation": "Marhamat, shoshilmasdan yeng."
+      },
+      {
+        "sentence": "日曜日はうちでゆっくり休みます。(にちようびはうちでゆっくりやすみます。)",
+        "translation": "Yakshanba kuni uyda bemalol dam olaman."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [
+      "速く"
+    ],
+    "nuance": "Harakat sekinligi (「ゆっくり話してください」) va bemalollik, xotirjamlik (「ゆっくり休みます」). 12-darsdagi 「遅い」 — sifat, ko'pincha salbiy; 「ゆっくり」 — ravish, odatda ijobiy. Qarama-qarshisi — 9-darsdagi 「速く」.",
+    "compounds": [
+      {
+        "word": "ごゆっくり",
+        "hiragana": "ごゆっくり",
+        "meaning": "bemalol bo'ling, shoshilmang"
+      }
+    ],
+    "kanjiInfo": []
+  },
+  {
+    "japaneseWord": "すぐ",
+    "hiragana": "すぐ",
+    "meaning": "darhol, hozir",
+    "partOfSpeech": "ravish",
+    "jlptLevel": "N5",
+    "frequency": "Top 500",
+    "pitchAccent": "①",
+    "exampleSentence": "すぐ来てください。(すぐきてください。)",
+    "exampleTranslation": "Darhol keling.",
+    "additionalExamples": [
+      {
+        "sentence": "「ちょっと来てください。」「はい、すぐ行きます。」(「ちょっときてください。」「はい、すぐいきます。」)",
+        "translation": "\"Bir daqiqa bu yoqqa keling.\" — \"Hozir boraman.\""
+      },
+      {
+        "sentence": "駅はすぐそこです。(えきはすぐそこです。)",
+        "translation": "Bekat mana shu yerda, yaqin."
+      }
+    ],
+    "synonyms": [
+      "すぐに"
+    ],
+    "antonyms": [
+      "あとで"
+    ],
+    "nuance": "Vaqt jihatidan \"hozir, kechiktirmasdan\": 「すぐ行きます」. Joy haqida \"juda yaqin\": 「すぐそこです」, 「駅からすぐです」. 「すぐに」 shakli ham bor, ma'nosi bir xil. Qarama-qarshisi — 「あとで」.",
+    "compounds": [
+      {
+        "word": "すぐに",
+        "hiragana": "すぐに",
+        "meaning": "darhol, zudlik bilan"
+      },
+      {
+        "word": "もうすぐ",
+        "hiragana": "もうすぐ",
+        "meaning": "tez orada, sal qoldi"
+      }
+    ],
+    "kanjiInfo": []
+  },
+  {
+    "japaneseWord": "また",
+    "hiragana": "また",
+    "meaning": "yana, qayta",
+    "partOfSpeech": "ravish",
+    "jlptLevel": "N5",
+    "frequency": "Top 500",
+    "pitchAccent": "⓪",
+    "exampleSentence": "また来てください。(またきてください。)",
+    "exampleTranslation": "Yana keling.",
+    "additionalExamples": [
+      {
+        "sentence": "また雨が降っていますね。(またあめがふっていますね。)",
+        "translation": "Yana yomg'ir yog'yapti-ya."
+      },
+      {
+        "sentence": "じゃ、またあした。(じゃ、またあした。)",
+        "translation": "Xo'p, ertaga ko'rishguncha."
+      }
+    ],
+    "synonyms": [
+      "もう一度"
+    ],
+    "antonyms": [],
+    "nuance": "Takrorlanish: \"yana, qayta\". 6-darsdagi xayrlashuv iborasi 「じゃ、また[あした]」 va 8-darsdagi 「またいらっしゃってください」 dagi 「また」 — shu ravish. 「もう一度」 — aniq \"yana bir marta\".",
+    "compounds": [
+      {
+        "word": "また今度",
+        "hiragana": "またこんど",
+        "meaning": "boshqa safar"
+      },
+      {
+        "word": "またあとで",
+        "hiragana": "またあとで",
+        "meaning": "keyin ko'rishamiz"
+      }
+    ],
+    "kanjiInfo": []
+  },
+  {
+    "japaneseWord": "あとで",
+    "hiragana": "あとで",
+    "meaning": "keyinroq",
+    "partOfSpeech": "ravish",
+    "jlptLevel": "N5",
+    "frequency": "Top 1000",
+    "pitchAccent": "①",
+    "exampleSentence": "あとで電話します。(あとででんわします。)",
+    "exampleTranslation": "Keyinroq qo'ng'iroq qilaman.",
+    "additionalExamples": [
+      {
+        "sentence": "今忙しいですから、あとで手伝います。(いまいそがしいですから、あとでてつだいます。)",
+        "translation": "Hozir bandman, keyinroq yordam beraman."
+      },
+      {
+        "sentence": "じゃ、またあとで。(じゃ、またあとで。)",
+        "translation": "Xo'p, keyin ko'rishamiz."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [
+      "すぐ"
+    ],
+    "nuance": "\"Hozir emas, biroz keyin\" — aniq vaqtni bildirmaydi. 「あと」 (keyin) + 「で」. Aniq voqeadan keyin — 「～のあとで」 (keyingi darslarda). Qisqa xayrlashuv: 「じゃ、またあとで」. Qarama-qarshisi — 「すぐ」.",
+    "compounds": [
+      {
+        "word": "またあとで",
+        "hiragana": "またあとで",
+        "meaning": "keyin ko'rishamiz"
+      }
+    ],
+    "kanjiInfo": []
+  },
+  {
+    "japaneseWord": "もう少し",
+    "hiragana": "もうすこし",
+    "meaning": "yana ozgina",
+    "partOfSpeech": "ravish",
+    "jlptLevel": "N5",
+    "frequency": "Top 1000",
+    "pitchAccent": "",
+    "exampleSentence": "もう少し待ってください。(もうすこしまってください。)",
+    "exampleTranslation": "Yana ozgina kuting.",
+    "additionalExamples": [
+      {
+        "sentence": "もう少しゆっくり話してください。(もうすこしゆっくりはなしてください。)",
+        "translation": "Biroz sekinroq gapiring."
+      },
+      {
+        "sentence": "もう少し安いかばんはありますか。(もうすこしやすいかばんはありますか。)",
+        "translation": "Biroz arzonroq sumka bormi?"
+      }
+    ],
+    "synonyms": [
+      "もうちょっと"
+    ],
+    "antonyms": [],
+    "nuance": "9-darsdagi 「少し」 ga 「もう」 qo'shilgan: \"yana ozgina, biroz ko'proq\". Sifat yoki ravish bilan — \"biroz ~roq\": 「もう少し安い」, 「もう少しゆっくり」. Iltimos va xarid paytida juda ko'p ishlatiladi.",
+    "compounds": [
+      {
+        "word": "もうちょっと",
+        "hiragana": "もうちょっと",
+        "meaning": "yana ozgina (og'zaki)"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "少",
+        "meaning": "kam, oz",
+        "kunReading": "suko(shi), suku(nai)",
+        "onReading": "shou",
+        "strokes": 4
+      }
+    ]
+  },
+  {
+    "japaneseWord": "もう～",
+    "hiragana": "もう～",
+    "meaning": "yana ~ (もう一度 — yana bir marta, もう一つ — yana bitta)",
+    "partOfSpeech": "ravish",
+    "jlptLevel": "N5",
+    "frequency": "Top 500",
+    "pitchAccent": "",
+    "exampleSentence": "もう一度お願いします。(もういちどおねがいします。)",
+    "exampleTranslation": "Yana bir marta, iltimos.",
+    "additionalExamples": [
+      {
+        "sentence": "すみません、もう一つください。(すみません、もうひとつください。)",
+        "translation": "Kechirasiz, yana bittasini bering."
+      },
+      {
+        "sentence": "もう一度ゆっくり話してください。(もういちどゆっくりはなしてください。)",
+        "translation": "Yana bir marta sekinroq gapiring."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "Son yoki miqdor oldida \"yana, qo'shimcha\": 「もう一度」, 「もう一つ」, 8-darsdagi 「もう一杯いかがですか」. 7-darsdagi 「もう」 (allaqachon) esa o'tgan zamon bilan keladi: 「もう食べました」 ≠ 「もう一つ食べます」.",
+    "compounds": [
+      {
+        "word": "もう一度",
+        "hiragana": "もういちど",
+        "meaning": "yana bir marta"
+      },
+      {
+        "word": "もう一つ",
+        "hiragana": "もうひとつ",
+        "meaning": "yana bitta"
+      }
+    ],
+    "kanjiInfo": []
+  },
+  {
+    "japaneseWord": "いいですよ",
+    "hiragana": "いいですよ",
+    "meaning": "Mayli. / Bo'pti.",
+    "partOfSpeech": "ibora",
+    "jlptLevel": "N5",
+    "frequency": "Top 1000",
+    "pitchAccent": "",
+    "exampleSentence": "「ちょっと手伝ってください。」「いいですよ。」(「ちょっとてつだってください。」「いいですよ。」)",
+    "exampleTranslation": "\"Biroz yordamlashib yuboring.\" — \"Mayli.\"",
+    "additionalExamples": [
+      {
+        "sentence": "「写真を見せてください。」「いいですよ。どうぞ。」(「しゃしんをみせてください。」「いいですよ。どうぞ。」)",
+        "translation": "\"Rasmlarni ko'rsating.\" — \"Bo'pti. Marhamat.\""
+      },
+      {
+        "sentence": "「あしたも来てください。」「いいですよ。」(「あしたもきてください。」「いいですよ。」)",
+        "translation": "\"Ertaga ham keling.\" — \"Mayli.\""
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "Iltimosga do'stona rozilik javobi; 「よ」 \"bemalol\" ohangini beradi. Rasmiy vaziyatda 「はい、わかりました」 yoki 4-darsdagi 「かしこまりました」. 6-darsdagi 「いいですね」 (qanday yaxshi) bilan adashtirmang.",
+    "compounds": [],
+    "kanjiInfo": []
+  },
+  {
+    "japaneseWord": "さあ",
+    "hiragana": "さあ",
+    "meaning": "Qani! Xo'sh! (undash)",
+    "partOfSpeech": "undov",
+    "jlptLevel": "N5",
+    "frequency": "Top 1000",
+    "pitchAccent": "①",
+    "exampleSentence": "さあ、始めましょう。(さあ、はじめましょう。)",
+    "exampleTranslation": "Qani, boshlaylik.",
+    "additionalExamples": [
+      {
+        "sentence": "さあ、急ぎましょう。(さあ、いそぎましょう。)",
+        "translation": "Qani, shoshilaylik."
+      },
+      {
+        "sentence": "さあ、どうぞ。たくさん食べてください。(さあ、どうぞ。たくさんたべてください。)",
+        "translation": "Qani, marhamat. Ko'proq yeng."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "Boshqalarni yoki o'zini harakatga undaydi, ko'pincha 「～ましょう」 yoki 「～てください」 bilan. Cho'zib, ikkilanib aytilgan 「さあ…」 esa \"bilmadim-da\" degan javob — ohangiga qarab farqlanadi.",
+    "compounds": [],
+    "kanjiInfo": []
+  },
+  {
+    "japaneseWord": "あれ？",
+    "hiragana": "あれ？",
+    "meaning": "Voy? / Ha? (hayron bo'lganda)",
+    "partOfSpeech": "undov",
+    "jlptLevel": "N5",
+    "frequency": "Top 2000",
+    "pitchAccent": "",
+    "exampleSentence": "あれ？かぎがありません。(あれ？かぎがありません。)",
+    "exampleTranslation": "Voy, kalit yo'q-ku!",
+    "additionalExamples": [
+      {
+        "sentence": "あれ？雨が降っていますね。(あれ？あめがふっていますね。)",
+        "translation": "Ha? Yomg'ir yog'yapti-ku."
+      },
+      {
+        "sentence": "あれ？これはわたしの傘じゃありません。(あれ？これはわたしのかさじゃありません。)",
+        "translation": "Voy, bu mening soyabonim emas-ku."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "Kutilmagan narsani sezganda, hayronlikda aytiladi; ko'pincha o'ziga-o'zi gapirganda. 2-darsdagi 「あれ」 (ana u — olmosh) bilan yozilishi bir xil, lekin bu undov: so'roq ohangida, ko'tarilib aytiladi.",
+    "compounds": [],
+    "kanjiInfo": []
+  },
+  {
+    "japaneseWord": "信号を右へ曲がってください",
+    "hiragana": "しんごうをみぎへまがってください",
+    "meaning": "Svetofordan o'ngga buriling.",
+    "partOfSpeech": "ibora",
+    "jlptLevel": "N5",
+    "frequency": "Top 5000",
+    "pitchAccent": "",
+    "exampleSentence": "すみません、信号を右へ曲がってください。(すみません、しんごうをみぎへまがってください。)",
+    "exampleTranslation": "Kechirasiz, svetofordan o'ngga buriling.",
+    "additionalExamples": [
+      {
+        "sentence": "二つ目の信号を左へ曲がってください。(ふたつめのしんごうをひだりへまがってください。)",
+        "translation": "Ikkinchi svetofordan chapga buriling."
+      },
+      {
+        "sentence": "信号を右へ曲がってください。銀行の前で止めてください。(しんごうをみぎへまがってください。ぎんこうのまえでとめてください。)",
+        "translation": "Svetofordan o'ngga buriling. Bank oldida to'xtating."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "Taksida yo'l ko'rsatish iborasi. Burilish joyi 「を」 bilan (信号を), yo'nalish 「へ」 bilan (右へ). 「～てください」 — bu darsning asosiy qolipi. Svetoforning yashil chirog'ini yaponlar 「青」 (ko'k; 8-darsdagi 「青い」) deydi.",
+    "compounds": [
+      {
+        "word": "信号",
+        "hiragana": "しんごう",
+        "meaning": "svetofor"
+      },
+      {
+        "word": "左へ曲がってください",
+        "hiragana": "ひだりへまがってください",
+        "meaning": "Chapga buriling."
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "信",
+        "meaning": "ishonmoq; xabar",
+        "kunReading": "-",
+        "onReading": "shin",
+        "strokes": 9
+      },
+      {
+        "kanji": "号",
+        "meaning": "nomer, belgi",
+        "kunReading": "-",
+        "onReading": "gou",
+        "strokes": 5
+      },
+      {
+        "kanji": "右",
+        "meaning": "o'ng",
+        "kunReading": "migi",
+        "onReading": "u, yuu",
+        "strokes": 5
+      },
+      {
+        "kanji": "曲",
+        "meaning": "egilmoq; kuy",
+        "kunReading": "ma(garu), ma(geru)",
+        "onReading": "kyoku",
+        "strokes": 6
+      }
+    ]
+  },
+  {
+    "japaneseWord": "まっすぐ",
+    "hiragana": "まっすぐ",
+    "meaning": "to'g'ri, to'ppa-to'g'ri",
+    "partOfSpeech": "ravish",
+    "jlptLevel": "N5",
+    "frequency": "Top 1000",
+    "pitchAccent": "③",
+    "exampleSentence": "まっすぐ行ってください。(まっすぐいってください。)",
+    "exampleTranslation": "To'g'riga yuring.",
+    "additionalExamples": [
+      {
+        "sentence": "「まっすぐですか。」「いいえ、次の信号を右へ曲がってください。」(「まっすぐですか。」「いいえ、つぎのしんごうをみぎへまがってください。」)",
+        "translation": "\"To'g'rigami?\" — \"Yo'q, keyingi svetofordan o'ngga buriling.\""
+      },
+      {
+        "sentence": "きょうはまっすぐうちへ帰ります。(きょうはまっすぐうちへかえります。)",
+        "translation": "Bugun to'g'ri uyga qaytaman."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "Yo'nalish: \"burilmasdan, to'g'riga\" — 「まっすぐ行ってください」. Hech qayerga kirmasdan borish ma'nosi ham bor: 「まっすぐ帰ります」. Shaklni ifodalaganda na-sifat bo'lib keladi: 「まっすぐな道」 — to'g'ri yo'l.",
+    "compounds": [
+      {
+        "word": "まっすぐな道",
+        "hiragana": "まっすぐなみち",
+        "meaning": "to'g'ri yo'l"
+      }
+    ],
+    "kanjiInfo": []
+  },
+  {
+    "japaneseWord": "これでお願いします",
+    "hiragana": "これでおねがいします",
+    "meaning": "Mana, shundan oling. (pul berganda)",
+    "partOfSpeech": "ibora",
+    "jlptLevel": "N5",
+    "frequency": "Top 5000",
+    "pitchAccent": "",
+    "exampleSentence": "「二千五百円です。」「これでお願いします。」(「にせんごひゃくえんです。」「これでおねがいします。」)",
+    "exampleTranslation": "\"Ikki ming besh yuz iyena.\" — \"Mana, shundan oling.\"",
+    "additionalExamples": [
+      {
+        "sentence": "細かいお金がありません。これでお願いします。(こまかいおかねがありません。これでおねがいします。)",
+        "translation": "Maydasi yo'q. Mana, shundan oling."
+      },
+      {
+        "sentence": "「これでお願いします。」「一万円ですね。七千五百円のお釣りです。」(「これでおねがいします。」「いちまんえんですね。ななせんごひゃくえんのおつりです。」)",
+        "translation": "\"Mana, shundan oling.\" — \"O'n ming iyena-a. Yetti ming besh yuz iyena qaytim.\""
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "Pulni uzatayotganda aytiladi: 「で」 — vosita (\"shu pul bilan\") + 4-darsdagi 「お願いします」. Katta pul berib, qaytim kutganda ham shu ibora yetarli. Karta bilan to'lash — 「カードでお願いします」.",
+    "compounds": [
+      {
+        "word": "カードでお願いします",
+        "hiragana": "カードでおねがいします",
+        "meaning": "Karta bilan to'layman."
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "願",
+        "meaning": "iltimos qilmoq, tilamoq",
+        "kunReading": "nega(u)",
+        "onReading": "gan",
+        "strokes": 19
+      }
+    ]
+  },
+  {
+    "japaneseWord": "お釣り",
+    "hiragana": "おつり",
+    "meaning": "qaytim (pul)",
+    "partOfSpeech": "ot",
+    "jlptLevel": "N5",
+    "frequency": "Top 2000",
+    "pitchAccent": "⓪",
+    "exampleSentence": "はい、三百円のお釣りです。(はい、さんびゃくえんのおつりです。)",
+    "exampleTranslation": "Marhamat, uch yuz iyena qaytim.",
+    "additionalExamples": [
+      {
+        "sentence": "お釣りはいりません。(おつりはいりません。)",
+        "translation": "Qaytim kerak emas."
+      },
+      {
+        "sentence": "あれ？お釣りが違いますよ。(あれ？おつりがちがいますよ。)",
+        "translation": "Voy, qaytim noto'g'ri-ku."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "To'langan puldan ortib qaytariladigan qism; deyarli doim 「お」 bilan aytiladi. Qaytimsiz to'lash uchun 9-darsdagi 「細かいお金」 (mayda pul) kerak. Yaponiyada choy puli odat emas, shuning uchun qaytim to'liq olinadi.",
+    "compounds": [
+      {
+        "word": "釣り",
+        "hiragana": "つり",
+        "meaning": "baliq ovi"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "釣",
+        "meaning": "baliq tutmoq",
+        "kunReading": "tsu(ru)",
+        "onReading": "chou",
+        "strokes": 11
+      }
+    ]
+  },
+  {
+    "japaneseWord": "梅田",
+    "hiragana": "うめだ",
+    "meaning": "Umeda (Osakaning shimolidagi markaziy hudud)",
+    "partOfSpeech": "ot",
+    "jlptLevel": "N5",
+    "frequency": "Boshqa",
+    "pitchAccent": "",
+    "exampleSentence": "梅田までお願いします。(うめだまでおねがいします。)",
+    "exampleTranslation": "Umedagacha, iltimos.",
+    "additionalExamples": [
+      {
+        "sentence": "梅田は大阪駅の近くです。(うめだはおおさかえきのちかくです。)",
+        "translation": "Umeda Osaka bekatining yaqinida."
+      },
+      {
+        "sentence": "梅田はいつもにぎやかです。(うめだはいつもにぎやかです。)",
+        "translation": "Umeda doim gavjum."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "Osakaning shimoliy markazi: JR 「大阪駅」 va bir nechta metro bekati shu yerda, atrofi univermag va ofis binolariga to'la. Janubdagi 「難波（なんば）」 bilan Osakaning ikki asosiy markazidan biri.",
+    "compounds": [],
+    "kanjiInfo": [
+      {
+        "kanji": "梅",
+        "meaning": "o'rik (ume)",
+        "kunReading": "ume",
+        "onReading": "bai",
+        "strokes": 10
+      },
+      {
+        "kanji": "田",
+        "meaning": "sholipoya",
+        "kunReading": "ta",
+        "onReading": "den",
+        "strokes": 5
+      }
+    ]
+  }
+]

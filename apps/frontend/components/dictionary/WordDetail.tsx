@@ -42,6 +42,17 @@ export function WordDetail({ word, isAuthenticated }: WordDetailProps) {
   return (
     <div className="space-y-5 text-sm">
 
+      {word.imageUrl && (
+        <div className="flex justify-center">
+          <img
+            src={word.imageUrl}
+            alt={`${word.japaneseWord} rasmi`}
+            loading="lazy"
+            className="h-40 w-40 rounded-2xl border border-border/50 bg-white object-contain sm:h-48 sm:w-48"
+          />
+        </div>
+      )}
+
       {/* Grid fields: POS, JLPT, Frequency, Pitch Accent */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3 bg-surface-2/30 rounded-xl p-3.5 border border-border/50">
         <div>

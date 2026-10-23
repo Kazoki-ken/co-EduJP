@@ -14,6 +14,7 @@ import {
   type ArcadeState,
 } from '@/lib/shooterRules';
 import type { GameSession, GameAnswer, SessionWord } from '@/lib/types';
+import { Zap, Flame, Heart } from 'lucide-react';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -56,12 +57,12 @@ const COLORS = {
   bg:        '#161514',
   surface:   '#1f1d1c',
   border:    '#3a3532',
-  primary:   '#e83929',
+  primary:   '#A6BA57',
   success:   '#2d7a47',
-  danger:    '#c0392b',
-  text:      '#faf9f6',
+  danger:    '#93A744',
+  text:      '#F9FAF6',
   textMuted: '#b3aba2',
-  accent:    '#f2a900',
+  accent:    '#97AC46',
 };
 
 // ─── Arcade tuning that belongs to the presentation layer ────────────────────
@@ -313,7 +314,7 @@ export function ShooterCanvas({ session, onComplete }: ShooterCanvasProps) {
       if (ast.word.id === target.word.id) {
         ast.flash = 'correct';
         ast.flashTimer = 8;
-        explode(ast, [COLORS.success, COLORS.accent, '#d82f25', '#3d8b5a']);
+        explode(ast, [COLORS.success, COLORS.accent, '#9EB449', '#3d8b5a']);
 
         // The hit planet is already cleared, so it is not part of the
         // level-up detonation — count what is still standing behind it.
@@ -328,7 +329,7 @@ export function ShooterCanvas({ session, onComplete }: ShooterCanvasProps) {
 
         if (outcome.leveledUpTo !== null) {
           for (const a of remaining) {
-            explode(a, [COLORS.accent, '#ffd76a', COLORS.primary, COLORS.text]);
+            explode(a, [COLORS.accent, '#C7D495', COLORS.primary, COLORS.text]);
             g.floats.push({ x: a.x, y: a.y, life: 1, text: `+${XP_PER_PLANET}`, color: COLORS.accent });
           }
           g.levelUpAt = Date.now();
@@ -575,7 +576,7 @@ export function ShooterCanvas({ session, onComplete }: ShooterCanvasProps) {
       <div className="flex items-center justify-between gap-3 px-1 flex-wrap">
         <div className="flex items-center gap-3">
           <span className="text-sm font-black text-accent tabular-nums">
-            ⚡ {ui.scoreXp} XP
+            <Zap size={14} className="inline-block align-[-0.125em]" /> {ui.scoreXp} XP
           </span>
           <span
             className={`text-sm font-bold tabular-nums ${
@@ -584,7 +585,7 @@ export function ShooterCanvas({ session, onComplete }: ShooterCanvasProps) {
             }`}
             title={`${ui.streak} ta ketma-ket`}
           >
-            🔥 {ui.multiplier.toFixed(1)}x
+            <Flame size={14} className="inline-block align-[-0.125em]" /> {ui.multiplier.toFixed(1)}x
           </span>
         </div>
 
@@ -592,9 +593,11 @@ export function ShooterCanvas({ session, onComplete }: ShooterCanvasProps) {
           <span className="text-xs text-text-muted tabular-nums">{ui.wave}-to&rsquo;lqin</span>
           <span className="flex items-center gap-0.5" title={`${ui.lives} ta jon qoldi`}>
             {Array.from({ length: MAX_LIVES }).map((_, i) => (
-              <span key={i} className={i < ui.lives ? 'opacity-100' : 'opacity-25 grayscale'}>
-                ❤️
-              </span>
+              <Heart
+                key={i}
+                size={15}
+                className={i < ui.lives ? 'text-danger fill-current' : 'text-text-muted opacity-40'}
+              />
             ))}
           </span>
         </div>

@@ -8,7 +8,7 @@ import React, {
   useRef,
   useState,
 } from 'react';
-import api, { setAccessToken, getAccessToken } from '@/lib/api';
+import api, { setAccessToken, getAccessToken, SESSION_ENDED_EVENT } from '@/lib/api';
 import type { Entitlements, Tier } from '@/lib/types';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
@@ -43,6 +43,15 @@ export interface AuthUser {
   premiumUntil?: string | null;
   /** Tier limits and today's usage, so the shell knows both on first paint. */
   entitlements?: Entitlements;
+  hasPassword: boolean;
+  /** Uploaded photo/cover (`/api/profile/media/…`) or a Google picture. */
+  avatarUrl?: string | null;
+  coverUrl?: string | null;
+  /**
+   * Signed up through Google, Apple or the Telegram bot and has not chosen a
+   * name yet (it is still a placeholder). Nothing else opens until they do.
+   */
+  googleProfilePending?: boolean;
 }
 
 interface AuthContextValue {
@@ -59,6 +68,7 @@ interface AuthContextValue {
   googleLogin: (idToken?: string, accessToken?: string) => Promise<boolean>;
   setUsername: (username: string) => Promise<void>;
   setPassword: (password: string) => Promise<void>;
+  changePassword: (currentPassword: string, newPassword: string) => Promise<void>;
   logout: () => Promise<void>;
   refreshUser: () => Promise<void>;
   setTokensAndUser: (newAccessToken: string, newUser: AuthUser, isNew: boolean) => void;
@@ -77,14 +87,48 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [pendingGoogleToken, setPendingGoogleToken] = useState<string | null>(null);
   // Prevent double-init in React StrictMode
   const initialised = useRef(false);
+  /** When the profile (streak, coins, limits) was last loaded from /auth/me. */
+  const userFetchedAt = useRef(0);
+  const authEpoch = useRef(0);
+  useEffect(() => {
+    const ended = () => { authEpoch.current++; setUser(null); setNeedsUsername(false); setPendingGoogleToken(null); setIsLoading(false); };
+    window.addEventListener(SESSION_ENDED_EVENT, ended);
+    return () => window.removeEventListener(SESSION_ENDED_EVENT, ended);
+  }, []);
+  useEffect(() => {
+    if (!user?.id) return;
+    let checking = false;
+    const check = async () => {
+      if (checking || document.visibilityState === 'hidden') return;
+      checking = true;
+      try { await api.get('/auth/session'); } catch { /* Session errors dispatch SESSION_ENDED_EVENT. */ }
+      finally { checking = false; }
+    };
+    // A tab left open for days kept showing yesterday's streak; coming back to
+    // it reloads the profile once it is more than five minutes old.
+    const refreshIfStale = async () => {
+      if (document.visibilityState === 'hidden' || Date.now() - userFetchedAt.current < 5 * 60 * 1000) return;
+      const epoch = authEpoch.current;
+      try {
+        const { data } = await api.get<{ user: AuthUser }>('/auth/me');
+        if (epoch === authEpoch.current) { setUser(data.user); userFetchedAt.current = Date.now(); }
+      } catch { /* session errors are handled by the check above */ }
+    };
+    const onFocus = () => { void check(); void refreshIfStale(); };
+    const timer = setInterval(() => { void check(); }, 10_000);
+    window.addEventListener('focus', onFocus);
+    document.addEventListener('visibilitychange', onFocus);
+    return () => { clearInterval(timer); window.removeEventListener('focus', onFocus); document.removeEventListener('visibilitychange', onFocus); };
+  }, [user?.id]);
 
   // ── Fetch current user from /auth/me ────────────────────────────────────
   const fetchMe = useCallback(async (): Promise<void> => {
+    const epoch = authEpoch.current;
     try {
       const { data } = await api.get<{ user: AuthUser }>('/auth/me');
-      setUser(data.user);
+      if (epoch === authEpoch.current) { setUser(data.user); userFetchedAt.current = Date.now(); }
     } catch {
-      setUser(null);
+      if (epoch === authEpoch.current) setUser(null);
     }
   }, []);
 
@@ -96,13 +140,22 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     initialised.current = true;
 
     const init = async () => {
+      const epoch = authEpoch.current;
       try {
-        const { data } = await api.post<{ accessToken: string }>('/auth/refresh');
+        // The probe header makes a guest's "no session" a quiet 200 instead of a 401.
+        const { data } = await api.post<{ accessToken: string | null }>('/auth/refresh', undefined, {
+          headers: { 'X-Auth-Probe': '1' },
+        });
+        if (epoch !== authEpoch.current) return;
+        if (!data.accessToken) {
+          setUser(null);
+          return;
+        }
         setAccessToken(data.accessToken);
         await fetchMe();
       } catch {
         // No valid refresh cookie — user is logged out
-        setUser(null);
+        if (epoch === authEpoch.current) setUser(null);
       } finally {
         setIsLoading(false);
       }
@@ -114,11 +167,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   // ── Login ────────────────────────────────────────────────────────────────
   const login = useCallback(
     async (email: string, password: string): Promise<void> => {
+      const epoch = ++authEpoch.current;
       const { data } = await api.post<{
         accessToken: string;
         user: AuthUser;
       }>('/auth/login', { email, password });
 
+      if (epoch !== authEpoch.current) return;
       setAccessToken(data.accessToken);
       setUser(data.user);
     },
@@ -128,11 +183,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   // ── Register ─────────────────────────────────────────────────────────────
   const register = useCallback(
     async (username: string, email: string, password: string): Promise<void> => {
+      const epoch = ++authEpoch.current;
       const { data } = await api.post<{
         accessToken: string;
         user: AuthUser;
       }>('/auth/register', { username, email, password });
 
+      if (epoch !== authEpoch.current) return;
       setAccessToken(data.accessToken);
       setUser(data.user);
     },
@@ -141,13 +198,16 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   // ── Google Login ─────────────────────────────────────────────────────────
   const googleLogin = useCallback(async (idToken?: string, accessToken?: string): Promise<boolean> => {
+    const epoch = ++authEpoch.current;
     const { data } = await api.post<{
       accessToken?: string;
       user?: AuthUser;
       isNewUser?: boolean;
+      needsUsername?: boolean;
     }>('/auth/google', { idToken, accessToken });
 
-    if (data.isNewUser) {
+    if (epoch !== authEpoch.current) return false;
+    if (data.needsUsername ?? data.isNewUser) {
       // Yangi foydalanuvchi — username setup kerak
       if (data.accessToken) setAccessToken(data.accessToken);
       if (data.user) setUser(data.user);
@@ -164,6 +224,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   // ── Phone Login (External Update) ────────────────────────────────────────
   const setTokensAndUser = useCallback((newAccessToken: string, newUser: AuthUser, isNew: boolean) => {
+    authEpoch.current++;
     setAccessToken(newAccessToken);
     setUser(newUser);
     if (isNew) {
@@ -184,18 +245,28 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   // ── Set Password (after Google login, optional) ──────────────────────
   const setPassword = useCallback(async (password: string): Promise<void> => {
-    await api.patch('/auth/set-password', { password });
+    const { data } = await api.patch<{ user: AuthUser }>('/auth/set-password', { password });
+    setUser(data.user);
+  }, []);
+
+  const changePassword = useCallback(async (
+    currentPassword: string,
+    newPassword: string,
+  ): Promise<void> => {
+    const { data } = await api.patch<{ user: AuthUser }>('/auth/change-password', {
+      currentPassword,
+      newPassword,
+    });
+    setUser(data.user);
   }, []);
 
   // ── Logout ───────────────────────────────────────────────────────────────
   const logout = useCallback(async (): Promise<void> => {
+    const epoch = ++authEpoch.current;
     try {
       await api.post('/auth/logout');
     } finally {
-      setAccessToken(null);
-      setUser(null);
-      setNeedsUsername(false);
-      setPendingGoogleToken(null);
+      if (epoch === authEpoch.current) { setAccessToken(null); setUser(null); setNeedsUsername(false); setPendingGoogleToken(null); }
     }
   }, []);
 
@@ -219,6 +290,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         googleLogin,
         setUsername,
         setPassword,
+        changePassword,
         logout,
         refreshUser,
         setTokensAndUser,

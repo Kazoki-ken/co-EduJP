@@ -1,52 +1,66 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
-import { useParams } from 'next/navigation';
+import { useParams, useRouter } from 'next/navigation';
 import Link from 'next/link';
 import {
   AlertCircle,
-  ArrowLeft,
+  ArrowRight,
   BookOpen,
   Check,
+  ChevronLeft,
+  Crown,
+  Flag,
+  Globe2,
   Loader2,
   Lock,
+  MoreHorizontal,
   Pencil,
   Plus,
+  Share2,
   Tag,
   Trash2,
+  UserRound,
   X,
 } from 'lucide-react';
 import api, { errorMessage, isQuotaError } from '@/lib/api';
 import { useAuth } from '@/context/AuthContext';
 import { UpgradeNotice } from '@/components/premium/UpgradeNotice';
-import { VisibilityBadge, VisibilityToggle } from '@/components/library/Visibility';
-import type { LibraryBook, LibraryTopic, LibraryWord } from '@/lib/types';
+import { usePremiumSheet } from '@/components/premium/PremiumSheet';
+import { VisibilityBadge } from '@/components/library/Visibility';
+import { PrivateCardImage } from '@/components/library/PrivateCardImage';
+import { TopicGameLinks, TopicStudyCards } from '@/components/library/TopicStudy';
+import { CARD_IMAGE_ACCEPT, uploadCardImage } from '@/lib/cardImage';
+import type { LibraryTopic, LibraryWord } from '@/lib/types';
 
 export default function LibraryTopicPage() {
   const params = useParams();
+  const router = useRouter();
   const topicId = String(params.topicId ?? '');
-  const { isAuthenticated, isLoading: authLoading } = useAuth();
+  const { isAuthenticated, isLoading: authLoading, isPremium, user } = useAuth();
 
   const [topic, setTopic] = useState<LibraryTopic | null>(null);
-  const [books, setBooks] = useState<LibraryBook[]>([]);
   const [words, setWords] = useState<LibraryWord[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [editing, setEditing] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [confirmDelete, setConfirmDelete] = useState(false);
+  const [deleting, setDeleting] = useState(false);
+  const [visibilityBusy, setVisibilityBusy] = useState(false);
+  const { openPremium } = usePremiumSheet();
+  const [actionMessage, setActionMessage] = useState<string | null>(null);
 
   const load = useCallback(async () => {
     setError(null);
     try {
       // The words endpoint is the authoritative ownership check; the topic
-      // list gives its name and book, and the book list feeds the move picker.
-      const [w, t, b] = await Promise.all([
+      // list gives its name and book.
+      const [w, t] = await Promise.all([
         api.get<{ data: LibraryWord[] }>(`/library/topics/${topicId}/words`),
         api.get<{ data: LibraryTopic[] }>('/library/topics'),
-        api.get<{ data: LibraryBook[] }>('/library/books'),
       ]);
       setWords(w.data.data);
       setTopic(t.data.data.find((x) => x.id === topicId) ?? null);
-      setBooks(b.data.data);
     } catch {
       setError('Mavzu topilmadi yoki sizga tegishli emas.');
     } finally {
@@ -81,104 +95,191 @@ export default function LibraryTopicPage() {
     );
   }
 
+  const shareTopic = async () => {
+    if (!topic?.isPublic) {
+      setActionMessage('Link orqali ulashish uchun mavzuni avval ochiq qiling.');
+      setMenuOpen(false);
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(`${window.location.origin}/dictionary/topics/${topic.id}`);
+      setActionMessage('Mavzu havolasi nusxalandi.');
+    } catch {
+      setActionMessage('Havolani nusxalab bo‘lmadi. Qayta urinib ko‘ring.');
+    }
+    setMenuOpen(false);
+  };
+
+  const deleteTopic = async () => {
+    if (!topic || !confirmDelete) {
+      setConfirmDelete(true);
+      return;
+    }
+    setDeleting(true);
+    try {
+      await api.delete(`/library/topics/${topic.id}`);
+      router.push('/library');
+    } catch (e: unknown) {
+      setActionMessage(errorMessage(e));
+      setDeleting(false);
+      setConfirmDelete(false);
+      setMenuOpen(false);
+    }
+  };
+
+  const toggleVisibility = async () => {
+    if (!topic || visibilityBusy) return;
+    const willBePublic = !topic.isPublic;
+    if (willBePublic && !isPremium) {
+      setMenuOpen(false);
+      openPremium('share');
+      return;
+    }
+    setVisibilityBusy(true);
+    try {
+      await api.patch(`/library/topics/${topic.id}`, { isPublic: willBePublic });
+      await load();
+      setActionMessage(willBePublic ? 'Mavzu odamlarga ochildi.' : 'Mavzu yopiq qilindi.');
+    } catch (e: unknown) {
+      setActionMessage(errorMessage(e));
+    } finally {
+      setVisibilityBusy(false);
+      setMenuOpen(false);
+    }
+  };
+
   return (
-    <div className="page-container py-10 animate-fade-in">
-      {/* Back to the parent book when there is one — otherwise to the library. */}
-      <Link
-        href={topic?.bookId ? `/library/books/${topic.bookId}` : '/library'}
-        className="inline-flex items-center gap-2 text-sm text-text-muted hover:text-text-primary transition-colors mb-6"
-      >
-        <ArrowLeft size={15} />
-        {topic?.book ? topic.book.title : "Mening lug'atim"}
-      </Link>
+    <div className="mx-auto w-full max-w-4xl px-0 pb-10 pt-4 animate-fade-in sm:px-6 sm:pb-16 sm:pt-8">
+      <div className="mb-5 flex items-center justify-between gap-3 px-0 sm:mb-7">
+        <Link
+          href={topic?.bookId ? `/library/books/${topic.bookId}` : '/library'}
+          aria-label="Ortga qaytish"
+          className="grid h-11 w-11 place-items-center rounded-full border border-border bg-surface text-text-primary shadow-sm transition-colors hover:border-primary/40 hover:text-primary sm:h-12 sm:w-12"
+        >
+          <ChevronLeft size={22} />
+        </Link>
 
-      {editing && topic ? (
-        <TopicEditForm
-          topic={topic}
-          books={books}
-          onCancel={() => setEditing(false)}
-          onSaved={() => { setEditing(false); load(); }}
-        />
-      ) : (
-        <div className="flex items-start justify-between gap-4">
-          <div className="min-w-0">
-            <div className="flex items-center gap-2 text-primary text-sm font-semibold mb-2">
-              <Tag size={15} />
-              <span>Mavzu</span>
-            </div>
-            <h1 className="text-3xl font-extrabold text-text-primary tracking-tight break-words">
-              {topic?.name ?? 'Mavzu'}
-            </h1>
-            <p className="text-text-muted mt-2 text-sm flex items-center gap-1.5 flex-wrap">
-              <span>{words.length} ta so&rsquo;z</span>
-              {topic?.book && (
-                <>
-                  <span>·</span>
-                  <Link
-                    href={`/library/books/${topic.bookId}`}
-                    className="inline-flex items-center gap-1 text-primary hover:underline"
-                  >
-                    <BookOpen size={12} /> {topic.book.title}
-                  </Link>
-                </>
-              )}
-            </p>
-          </div>
+        <div className="relative">
+          <button
+            type="button"
+            aria-label="Mavzu amallari"
+            aria-expanded={menuOpen}
+            onClick={() => { setMenuOpen((value) => !value); setConfirmDelete(false); }}
+            className="grid h-11 min-w-14 place-items-center rounded-full border border-border bg-surface px-4 text-text-secondary shadow-sm transition-colors hover:text-text-primary sm:h-12"
+          >
+            <MoreHorizontal size={24} />
+          </button>
 
-          {topic && (
-            <div className="flex items-center gap-2 shrink-0">
-              <VisibilityBadge
-                isPublic={topic.isPublic}
-                busy={false}
-                onToggle={async () => {
-                  await api.patch(`/library/topics/${topic.id}`, { isPublic: !topic.isPublic });
-                  load();
-                }}
-              />
-              <button
-                onClick={() => setEditing(true)}
-                title="Tahrirlash"
-                className="w-9 h-9 rounded-lg flex items-center justify-center
-                           hover:bg-surface-2 text-text-muted hover:text-text-primary transition-colors"
-              >
-                <Pencil size={16} />
-              </button>
-            </div>
+          {menuOpen && (
+            <>
+              <button type="button" aria-label="Menyuni yopish" className="fixed inset-0 z-40 cursor-default" onClick={() => setMenuOpen(false)} />
+              <div className="absolute right-0 top-full z-50 mt-2 w-56 overflow-hidden rounded-2xl border border-border bg-surface p-1.5 shadow-xl">
+                <button type="button" onClick={() => router.push(`/library/topics/${topicId}/edit`)} className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-text-primary hover:bg-surface-2">
+                  <Pencil size={16} className="text-primary" /> Tahrirlash
+                </button>
+                <button type="button" disabled={visibilityBusy} onClick={toggleVisibility} className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-text-primary hover:bg-surface-2 disabled:opacity-60">
+                  {topic?.isPublic ? <Lock size={16} className="text-primary" /> : <Globe2 size={16} className="text-primary" />}
+                  {topic?.isPublic ? 'Yopiq qilish' : 'Odamlarga ochish'}
+                  {!topic?.isPublic && <Crown size={14} className="ml-auto text-accent" aria-label="Premium" />}
+                </button>
+                <button type="button" onClick={shareTopic} className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-text-primary hover:bg-surface-2">
+                  <Share2 size={16} className="text-primary" /> Linkni nusxalash
+                </button>
+                <button type="button" disabled className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-text-muted opacity-65">
+                  <Flag size={16} /> Report <span className="ml-auto text-[10px] uppercase">soon</span>
+                </button>
+                <div className="my-1 border-t border-border/60" />
+                <button type="button" disabled={deleting} onClick={deleteTopic} className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-danger hover:bg-danger/10">
+                  <Trash2 size={16} /> {confirmDelete ? 'O‘chirishni tasdiqlash' : 'O‘chirish'}
+                </button>
+              </div>
+            </>
           )}
         </div>
-      )}
-
-      <AddWordForm topicId={topicId} onAdded={load} />
-
-      <div className="mt-8">
-        {words.length === 0 ? (
-          <div className="card-glass p-8 text-center text-text-muted text-sm">
-            {"Hali so'z yo'q. Yuqoridagi shakl orqali birinchi so'zingizni qo'shing."}
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {words.map((word) => (
-              <WordRow key={word.id} word={word} onChanged={load} />
-            ))}
-          </div>
-        )}
       </div>
 
+      {actionMessage && (
+        <button type="button" onClick={() => setActionMessage(null)} className="mb-4 w-full rounded-xl border border-primary/20 bg-primary/10 px-4 py-3 text-left text-sm font-medium text-text-primary">
+          {actionMessage}
+        </button>
+      )}
+
+      <TopicStudyCards words={words} topicId={topicId} />
+
+      <section className="mt-7">
+        <h1 className="break-words text-[27px] font-extrabold leading-tight tracking-tight text-text-primary sm:text-4xl">
+          {topic?.name ?? 'Mavzu'}
+        </h1>
+        <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm font-semibold text-text-secondary">
+          {user && (
+            <Link href={`/dictionary/users/${encodeURIComponent(user.username)}`} className="inline-flex items-center gap-2 hover:text-primary">
+              <span className="grid h-8 w-8 place-items-center rounded-full bg-primary text-xs font-extrabold uppercase text-white">
+                {user.username[0]}
+              </span>
+              <span>{user.username}</span>
+            </Link>
+          )}
+          <span className="h-5 w-px bg-border" />
+          <span>{words.length} ta kartochka</span>
+          {topic?.book && (
+            <>
+              <span className="h-5 w-px bg-border" />
+              <Link href={`/library/books/${topic.bookId}`} className="inline-flex items-center gap-1.5 hover:text-primary">
+                <BookOpen size={14} /> {topic.book.title}
+              </Link>
+            </>
+          )}
+        </div>
+        {topic?.description && <p className="mt-3 max-w-2xl text-sm leading-6 text-text-muted">{topic.description}</p>}
+        {user && (
+          <Link href={`/dictionary/users/${encodeURIComponent(user.username)}`} className="mt-2 inline-flex items-center gap-1.5 text-xs font-medium text-text-muted hover:text-primary">
+            <UserRound size={13} /> Yaratuvchi profiliga kirish
+          </Link>
+        )}
+      </section>
+
+      <TopicGameLinks topicId={topicId} wordCount={words.length} />
+
       {words.length > 0 && words.length < 4 && (
-        <div className="flex items-center gap-3 p-4 rounded-xl bg-accent/10 border border-accent/30
-                        text-accent text-sm mt-6">
+        <div className="mt-4 flex items-center gap-3 rounded-xl border border-accent/30 bg-accent/10 p-4 text-sm text-accent">
           <AlertCircle size={16} className="shrink-0" />
-          {`O'yin o'ynash uchun kamida 4 ta so'z kerak — yana ${4 - words.length} ta qo'shing.`}
+          {`Qolgan o‘yinlar uchun yana ${4 - words.length} ta so‘z qo‘shing.`}
         </div>
       )}
+
+      <details className="group mt-9 rounded-2xl border border-border bg-surface">
+        <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-4 text-sm font-extrabold text-text-primary [&::-webkit-details-marker]:hidden">
+          <span className="inline-flex items-center gap-2"><Tag size={16} className="text-primary" /> Kartochkalarni boshqarish</span>
+          <Plus size={18} className="text-text-muted transition-transform group-open:rotate-45" />
+        </summary>
+        <div className="border-t border-border px-4 pb-5">
+          {topic && (
+            <div className="flex items-center justify-between gap-3 py-4">
+              <span className="text-xs font-semibold text-text-muted">Mavzu ko‘rinishi</span>
+              <VisibilityBadge
+                isPublic={topic.isPublic}
+                busy={visibilityBusy}
+                onToggle={toggleVisibility}
+              />
+            </div>
+          )}
+          <AddWordForm topicId={topicId} onAdded={load} />
+          <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
+            {words.map((word) => <WordRow key={word.id} word={word} onChanged={load} />)}
+          </div>
+        </div>
+      </details>
     </div>
   );
 }
 
 function AddWordForm({ topicId, onAdded }: { topicId: string; onAdded: () => void }) {
+  const { isPremium } = useAuth();
+  const { openPremium } = usePremiumSheet();
   const [japaneseWord, setJapaneseWord] = useState('');
   const [hiragana, setHiragana] = useState('');
   const [meaning, setMeaning] = useState('');
+  const [image, setImage] = useState<File | null>(null);
   const [saving, setSaving] = useState(false);
   const [justAdded, setJustAdded] = useState(false);
   const [err, setErr] = useState<string | null>(null);
@@ -191,21 +292,24 @@ function AddWordForm({ topicId, onAdded }: { topicId: string; onAdded: () => voi
     setSaving(true);
     setErr(null);
     try {
+      const imageUrl = image ? await uploadCardImage(image) : null;
       await api.post(`/library/topics/${topicId}/words`, {
         japaneseWord: japaneseWord.trim(),
         hiragana: hiragana.trim() || null,
         meaning: meaning.trim(),
+        imageUrl,
       });
       // Keep the form open and focused so several words can be added in a row.
       setJapaneseWord('');
       setHiragana('');
       setMeaning('');
+      setImage(null);
       setJustAdded(true);
       setTimeout(() => setJustAdded(false), 1500);
       onAdded();
     } catch (e: unknown) {
       setQuota(isQuotaError(e));
-      setErr(errorMessage(e));
+      setErr(e instanceof Error && !('response' in e) ? e.message : errorMessage(e));
     } finally {
       setSaving(false);
     }
@@ -243,6 +347,17 @@ function AddWordForm({ topicId, onAdded }: { topicId: string; onAdded: () => voi
         />
       </div>
 
+      <div className="mt-3 text-sm">
+        {isPremium ? (
+          <label className="inline-flex items-center gap-2 text-primary font-semibold cursor-pointer hover:underline">
+            Rasm qo‘shish (Premium)
+            <input type="file" accept={CARD_IMAGE_ACCEPT} className="sr-only"
+              onChange={(e) => { setImage(e.target.files?.[0] ?? null); e.target.value = ''; }} />
+          </label>
+        ) : <button type="button" onClick={() => openPremium('images')} className="text-accent font-semibold hover:underline">Rasm qo‘shish · Premium</button>}
+        {image && <span className="ml-3 text-text-muted">{image.name} <button type="button" onClick={() => setImage(null)} className="text-danger">Olib tashlash</button></span>}
+      </div>
+
       {err && (quota
         ? <div className="mt-3"><UpgradeNotice message={err} /></div>
         : <p className="text-danger text-sm mt-3">{err}</p>)}
@@ -259,71 +374,6 @@ function AddWordForm({ topicId, onAdded }: { topicId: string; onAdded: () => voi
         <span className="text-xs text-text-muted ml-auto hidden sm:block">
           Enter bosib tez qo&rsquo;shishingiz mumkin
         </span>
-      </div>
-    </div>
-  );
-}
-
-/** Rename a topic, move it to another book, or change who can see it. */
-function TopicEditForm({
-  topic, books, onCancel, onSaved,
-}: {
-  topic: LibraryTopic;
-  books: LibraryBook[];
-  onCancel: () => void;
-  onSaved: () => void;
-}) {
-  const [name, setName] = useState(topic.name);
-  const [bookId, setBookId] = useState(topic.bookId ?? '');
-  const [isPublic, setIsPublic] = useState(topic.isPublic);
-  const [saving, setSaving] = useState(false);
-  const [err, setErr] = useState<string | null>(null);
-  const [quota, setQuota] = useState(false);
-
-  const submit = async () => {
-    if (!name.trim() || saving) return;
-    setSaving(true);
-    setErr(null);
-    try {
-      await api.patch(`/library/topics/${topic.id}`, {
-        name: name.trim(),
-        // An empty select means "no book" — null unparents it.
-        bookId: bookId || null,
-        isPublic,
-      });
-      onSaved();
-    } catch (e: unknown) {
-      setQuota(isQuotaError(e));
-      setErr(errorMessage(e));
-    } finally {
-      setSaving(false);
-    }
-  };
-
-  return (
-    <div className="card-glass p-5 space-y-3">
-      <h2 className="font-bold text-text-primary">Mavzuni tahrirlash</h2>
-      <input
-        autoFocus
-        value={name}
-        onChange={(e) => setName(e.target.value)}
-        onKeyDown={(e) => e.key === 'Enter' && submit()}
-        placeholder="Mavzu nomi"
-        className="input-field"
-      />
-      <select value={bookId} onChange={(e) => setBookId(e.target.value)} className="input-field">
-        <option value="">Kitobsiz (alohida mavzu)</option>
-        {books.map((b) => (
-          <option key={b.id} value={b.id}>{b.title}</option>
-        ))}
-      </select>
-      <VisibilityToggle isPublic={isPublic} onChange={setIsPublic} />
-      {err && (quota ? <UpgradeNotice message={err} /> : <p className="text-danger text-sm">{err}</p>)}
-      <div className="flex gap-2">
-        <button onClick={submit} disabled={!name.trim() || saving} className="btn-primary text-sm disabled:opacity-50">
-          {saving ? <Loader2 size={14} className="animate-spin" /> : 'Saqlash'}
-        </button>
-        <button onClick={onCancel} className="btn-ghost text-sm">Bekor qilish</button>
       </div>
     </div>
   );
@@ -367,6 +417,7 @@ function WordRow({ word, onChanged }: { word: LibraryWord; onChanged: () => void
             )}
           </div>
           <p className="text-sm text-text-secondary mt-1 line-clamp-2">{word.meaning}</p>
+          {word.imageUrl && <PrivateCardImage imageUrl={word.imageUrl} alt={`${word.japaneseWord} rasmi`} className="mt-3 w-full max-h-44 rounded-xl object-cover border border-border" />}
         </div>
 
         {confirm ? (
@@ -410,9 +461,13 @@ function WordEditForm({
   onCancel: () => void;
   onSaved: () => void;
 }) {
+  const { isPremium } = useAuth();
+  const { openPremium } = usePremiumSheet();
   const [japaneseWord, setJapaneseWord] = useState(word.japaneseWord);
   const [hiragana, setHiragana] = useState(word.hiragana ?? '');
   const [meaning, setMeaning] = useState(word.meaning);
+  const [image, setImage] = useState<File | null>(null);
+  const [removeImage, setRemoveImage] = useState(false);
   const [saving, setSaving] = useState(false);
   const [err, setErr] = useState<string | null>(null);
   const [quota, setQuota] = useState(false);
@@ -422,15 +477,17 @@ function WordEditForm({
     setSaving(true);
     setErr(null);
     try {
+      const imageUrl = image ? await uploadCardImage(image) : null;
       await api.patch(`/library/words/${word.id}`, {
         japaneseWord: japaneseWord.trim(),
         hiragana: hiragana.trim() || null,
         meaning: meaning.trim(),
+        ...(image || removeImage ? { imageUrl } : {}),
       });
       onSaved();
     } catch (e: unknown) {
       setQuota(isQuotaError(e));
-      setErr(errorMessage(e));
+      setErr(e instanceof Error && !('response' in e) ? e.message : errorMessage(e));
     } finally {
       setSaving(false);
     }
@@ -462,6 +519,16 @@ function WordEditForm({
         placeholder="Ma'nosi *"
         className="input-field"
       />
+      {word.imageUrl && !removeImage && !image && <PrivateCardImage imageUrl={word.imageUrl} alt={`${word.japaneseWord} rasmi`} className="w-full max-h-40 rounded-xl object-cover" />}
+      <div className="flex flex-wrap items-center gap-3 text-sm">
+        {isPremium ? <label className="text-primary font-semibold cursor-pointer hover:underline">
+          {word.imageUrl ? 'Rasmni almashtirish' : 'Rasm qo‘shish'}
+          <input type="file" accept={CARD_IMAGE_ACCEPT} className="sr-only"
+            onChange={(e) => { setImage(e.target.files?.[0] ?? null); setRemoveImage(false); e.target.value = ''; }} />
+        </label> : <button type="button" onClick={() => openPremium('images')} className="text-accent font-semibold hover:underline">Rasm qo‘shish · Premium</button>}
+        {image && <span className="text-text-muted">{image.name}</span>}
+        {(word.imageUrl || image) && <button type="button" onClick={() => { setImage(null); setRemoveImage(true); }} className="text-danger hover:underline">Rasmni olib tashlash</button>}
+      </div>
       {err && (quota ? <UpgradeNotice message={err} /> : <p className="text-danger text-sm">{err}</p>)}
       <div className="flex gap-2 pt-1">
         <button

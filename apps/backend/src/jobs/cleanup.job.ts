@@ -2,6 +2,11 @@ import cron from 'node-cron';
 import prisma from '../lib/prisma';
 import { expireLapsedPremium } from '../services/entitlement.service';
 import { expireStaleCheckouts } from '../services/payment.service';
+import { syncAllPlaySubscriptions } from '../services/playSubscription.service';
+import { syncUserAppleSubscriptions } from '../apple/subscriptions';
+import { sweepOrphanCardImages } from '../services/card-image.service';
+import { pruneErrorReports } from '../services/error-report.service';
+import { resetBrokenStreaks } from '../services/streak.service';
 
 /**
  * Removes rows that are no longer usable:
@@ -9,11 +14,15 @@ import { expireStaleCheckouts } from '../services/payment.service';
  *    (the extra day keeps the rotation grace window and reuse detection honest)
  *  - expired Telegram auth sessions
  *  - completed or expired game sessions older than 30 days
+ *  - flashcard pictures no word has used for a day (uploads whose card was
+ *    never saved, or that a failed cleanup left behind)
+ *  - error reports: resolved ones after 30 days, any after 90 days
  *
  * It also downgrades users whose premium subscription has lapsed.
  */
 export const runCleanup = async (): Promise<void> => {
   const now = new Date();
+  await prisma.appleAuthChallenge.deleteMany({ where: { expiresAt: { lt: now } } });
   const oneDayAgo = new Date(now.getTime() - 24 * 60 * 60 * 1000);
   const thirtyDaysAgo = new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000);
 
@@ -29,16 +38,29 @@ export const runCleanup = async (): Promise<void> => {
   // column honest for admin listings.
   const downgraded = await expireLapsedPremium();
   const staleCheckouts = await expireStaleCheckouts();
+  const cardImages = await sweepOrphanCardImages();
+  const errorReports = await pruneErrorReports();
 
   console.log(
     `[Cleanup] refresh tokens: ${expiredTokens.count} expired, ${staleRevoked.count} revoked | ` +
       `auth sessions: ${authSessions.count} | game sessions: ${gameSessions.count} | ` +
-      `premium expired: ${downgraded} | stale checkouts: ${staleCheckouts}`,
+      `premium expired: ${downgraded} | stale checkouts: ${staleCheckouts} | card images: ${cardImages} | ` +
+      `error reports: ${errorReports.count}`,
   );
 };
 
 /** Schedules the cleanup for 03:15 UTC every day. */
 export const registerCleanupJob = (): void => {
+  cron.schedule('0 * * * *', async () => {
+    try { await syncAllPlaySubscriptions(); }
+    catch (error) { console.error('[Play Billing] Hourly sync failed:', error); }
+    try { await syncUserAppleSubscriptions(); }
+    catch { console.error('[App Store] Hourly sync failed'); }
+    try {
+      const reset = await resetBrokenStreaks();
+      if (reset) console.log(`[Streak] ${reset} broken streak(s) reset to 0`);
+    } catch (error) { console.error('[Streak] Hourly reset failed:', error); }
+  }, { timezone: 'UTC' });
   cron.schedule(
     '15 3 * * *',
     async () => {

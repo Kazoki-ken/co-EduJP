@@ -1,0 +1,2048 @@
+[
+  {
+    "japaneseWord": "簡単[な]",
+    "hiragana": "かんたん[な]",
+    "meaning": "oson, sodda, oddiy",
+    "partOfSpeech": "na-sifat",
+    "jlptLevel": "N5",
+    "frequency": "Top 1000",
+    "pitchAccent": "⓪",
+    "exampleSentence": "この問題は簡単です。(このもんだいはかんたんです。)",
+    "exampleTranslation": "Bu masala oson.",
+    "additionalExamples": [
+      {
+        "sentence": "試験は簡単でした。(しけんはかんたんでした。)",
+        "translation": "Imtihon oson edi."
+      },
+      {
+        "sentence": "簡単な料理を作りました。(かんたんなりょうりをつくりました。)",
+        "translation": "Oddiy taom tayyorladim."
+      }
+    ],
+    "synonyms": [
+      "易しい"
+    ],
+    "antonyms": [
+      "難しい"
+    ],
+    "nuance": "8-darsdagi 「易しい」 ham \"oson\", lekin 「簡単」 ko'proq \"tez va sodda bajariladigan\" ma'nosida: 簡単な料理, 簡単な説明. na-sifat o'tgan zamoni: 簡単でした, inkori: 簡単じゃありませんでした.",
+    "compounds": [
+      {
+        "word": "簡単に",
+        "hiragana": "かんたんに",
+        "meaning": "osongina, qisqacha"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "簡",
+        "meaning": "sodda, qisqa",
+        "kunReading": "-",
+        "onReading": "kan",
+        "strokes": 18
+      },
+      {
+        "kanji": "単",
+        "meaning": "yakka, oddiy",
+        "kunReading": "-",
+        "onReading": "tan",
+        "strokes": 9
+      }
+    ]
+  },
+  {
+    "japaneseWord": "近い",
+    "hiragana": "ちかい",
+    "meaning": "yaqin",
+    "partOfSpeech": "i-sifat",
+    "jlptLevel": "N5",
+    "frequency": "Top 500",
+    "pitchAccent": "②",
+    "exampleSentence": "駅は近いです。(えきはちかいです。)",
+    "exampleTranslation": "Bekat yaqin.",
+    "additionalExamples": [
+      {
+        "sentence": "学校はうちから近いです。(がっこうはうちからちかいです。)",
+        "translation": "Maktab uyimizdan yaqin."
+      },
+      {
+        "sentence": "東京と大阪とどちらが近いですか。(とうきょうとおおさかとどちらがちかいですか。)",
+        "translation": "Tokio bilan Osakadan qaysi biri yaqinroq?"
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [
+      "遠い"
+    ],
+    "nuance": "Masofa 「から」 bilan: 「うちから近い」. 10-darsdagi 「近く」 (yaqin atrof) — shu sifatdan yasalgan ot: 「駅の近く」.",
+    "compounds": [
+      {
+        "word": "近く",
+        "hiragana": "ちかく",
+        "meaning": "yaqin atrof, yaqinida"
+      },
+      {
+        "word": "近所",
+        "hiragana": "きんじょ",
+        "meaning": "qo'shnichilik, mahalla"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "近",
+        "meaning": "yaqin",
+        "kunReading": "chika(i)",
+        "onReading": "kin",
+        "strokes": 7
+      }
+    ]
+  },
+  {
+    "japaneseWord": "遠い",
+    "hiragana": "とおい",
+    "meaning": "uzoq, olis",
+    "partOfSpeech": "i-sifat",
+    "jlptLevel": "N5",
+    "frequency": "Top 1000",
+    "pitchAccent": "⓪",
+    "exampleSentence": "空港は遠いです。(くうこうはとおいです。)",
+    "exampleTranslation": "Aeroport uzoq.",
+    "additionalExamples": [
+      {
+        "sentence": "会社はうちから遠いですか。(かいしゃはうちからとおいですか。)",
+        "translation": "Ishxona uyingizdan uzoqmi?"
+      },
+      {
+        "sentence": "アメリカより日本のほうが遠いです。(あめりかよりにほんのほうがとおいです。)",
+        "translation": "Amerikadan ko'ra Yaponiya uzoqroq."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [
+      "近い"
+    ],
+    "nuance": "O'qilishiga e'tibor: とおい (とうい emas) — 11-darsdagi 十（とお） kabi お bilan cho'ziladi. 「遠く」 — uzoq joy, olis.",
+    "compounds": [
+      {
+        "word": "遠く",
+        "hiragana": "とおく",
+        "meaning": "uzoq, olis joy"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "遠",
+        "meaning": "uzoq",
+        "kunReading": "too(i)",
+        "onReading": "en",
+        "strokes": 13
+      }
+    ]
+  },
+  {
+    "japaneseWord": "速い",
+    "hiragana": "はやい",
+    "meaning": "tez (harakat tezligi)",
+    "partOfSpeech": "i-sifat",
+    "jlptLevel": "N5",
+    "frequency": "Top 1000",
+    "pitchAccent": "②",
+    "exampleSentence": "新幹線は速いです。(しんかんせんははやいです。)",
+    "exampleTranslation": "Shinkansen tez.",
+    "additionalExamples": [
+      {
+        "sentence": "バスと電車とどちらが速いですか。(ばすとでんしゃとどちらがはやいですか。)",
+        "translation": "Avtobus bilan poyezddan qaysi biri tezroq?"
+      },
+      {
+        "sentence": "飛行機は船より速いです。(ひこうきはふねよりはやいです。)",
+        "translation": "Samolyot kemadan tez."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [
+      "遅い"
+    ],
+    "nuance": "Ikki xil yoziladi: 「速い」 — tezlik (yugurish, transport), 「早い」 — vaqt jihatidan erta. 9-darsda ravish shakllari — 「速く」, 「早く」 — xuddi shunday farqlangan edi.",
+    "compounds": [
+      {
+        "word": "速く",
+        "hiragana": "はやく",
+        "meaning": "tez (ravish)"
+      },
+      {
+        "word": "速達",
+        "hiragana": "そくたつ",
+        "meaning": "tezkor pochta"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "速",
+        "meaning": "tez",
+        "kunReading": "haya(i)",
+        "onReading": "soku",
+        "strokes": 10
+      }
+    ]
+  },
+  {
+    "japaneseWord": "早い",
+    "hiragana": "はやい",
+    "meaning": "erta, barvaqt; tez (vaqt jihatidan)",
+    "partOfSpeech": "i-sifat",
+    "jlptLevel": "N5",
+    "frequency": "Top 500",
+    "pitchAccent": "②",
+    "exampleSentence": "父は朝が早いです。(ちちはあさがはやいです。)",
+    "exampleTranslation": "Otam ertalab barvaqt turadi.",
+    "additionalExamples": [
+      {
+        "sentence": "今年の春は早いですね。(ことしのはるははやいですね。)",
+        "translation": "Bu yil bahor erta keldi-ya."
+      },
+      {
+        "sentence": "もう十二月ですね。早いですね。(もうじゅうにがつですね。はやいですね。)",
+        "translation": "Dekabr ham keldi-ya. Vaqt tez o'tadi."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [
+      "遅い"
+    ],
+    "nuance": "Vaqtga oid \"erta, barvaqt\" — 「早い」, harakat tezligi — 「速い」. Ikkalasining ham qarama-qarshisi 「遅い」 (kech; sekin).",
+    "compounds": [
+      {
+        "word": "早く",
+        "hiragana": "はやく",
+        "meaning": "erta; tezroq"
+      },
+      {
+        "word": "早口",
+        "hiragana": "はやくち",
+        "meaning": "tez gapirish"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "早",
+        "meaning": "erta",
+        "kunReading": "haya(i)",
+        "onReading": "sou",
+        "strokes": 6
+      }
+    ]
+  },
+  {
+    "japaneseWord": "遅い",
+    "hiragana": "おそい",
+    "meaning": "sekin; kech",
+    "partOfSpeech": "i-sifat",
+    "jlptLevel": "N5",
+    "frequency": "Top 1000",
+    "pitchAccent": "⓪",
+    "exampleSentence": "このバスは遅いです。(このばすはおそいです。)",
+    "exampleTranslation": "Bu avtobus sekin.",
+    "additionalExamples": [
+      {
+        "sentence": "もう遅いですから、帰ります。(もうおそいですから、かえります。)",
+        "translation": "Kech bo'lib qoldi, uyga qaytaman."
+      },
+      {
+        "sentence": "船便は航空便より遅いです。(ふなびんはこうくうびんよりおそいです。)",
+        "translation": "Dengiz pochtasi aviapochtadan sekin."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [
+      "速い",
+      "早い"
+    ],
+    "nuance": "Ikkala ma'noni bitta so'z beradi: tezlikda \"sekin\" (速い ning teskarisi) va vaqtda \"kech\" (早い ning teskarisi). Kechikmoq fe'li — 「遅れます」.",
+    "compounds": [
+      {
+        "word": "遅く",
+        "hiragana": "おそく",
+        "meaning": "kech, kechgacha"
+      },
+      {
+        "word": "遅れます",
+        "hiragana": "おくれます",
+        "meaning": "kechikmoq"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "遅",
+        "meaning": "kech, sekin",
+        "kunReading": "oso(i), oku(reru)",
+        "onReading": "chi",
+        "strokes": 12
+      }
+    ]
+  },
+  {
+    "japaneseWord": "多い",
+    "hiragana": "おおい",
+    "meaning": "ko'p [人が～ — odam ko'p]",
+    "partOfSpeech": "i-sifat",
+    "jlptLevel": "N5",
+    "frequency": "Top 500",
+    "pitchAccent": "①",
+    "exampleSentence": "東京は人が多いです。(とうきょうはひとがおおいです。)",
+    "exampleTranslation": "Tokioda odam ko'p.",
+    "additionalExamples": [
+      {
+        "sentence": "日本は山が多いです。(にほんはやまがおおいです。)",
+        "translation": "Yaponiyada tog' ko'p."
+      },
+      {
+        "sentence": "今年は雨が多かったです。(ことしはあめがおおかったです。)",
+        "translation": "Bu yil yomg'ir ko'p bo'ldi."
+      }
+    ],
+    "synonyms": [
+      "たくさん"
+    ],
+    "antonyms": [
+      "少ない"
+    ],
+    "nuance": "Odatda kesim bo'lib keladi: 「人が多いです」. Ot oldida 「多い人」 deyilmaydi — buning o'rniga 「多くの人」 yoki 9-darsdagi 「たくさんの人」.",
+    "compounds": [
+      {
+        "word": "多く",
+        "hiragana": "おおく",
+        "meaning": "ko'pchilik, ko'p"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "多",
+        "meaning": "ko'p",
+        "kunReading": "oo(i)",
+        "onReading": "ta",
+        "strokes": 6
+      }
+    ]
+  },
+  {
+    "japaneseWord": "少ない",
+    "hiragana": "すくない",
+    "meaning": "kam, oz [人が～ — odam kam]",
+    "partOfSpeech": "i-sifat",
+    "jlptLevel": "N5",
+    "frequency": "Top 1000",
+    "pitchAccent": "③",
+    "exampleSentence": "この町は人が少ないです。(このまちはひとがすくないです。)",
+    "exampleTranslation": "Bu shaharchada odam kam.",
+    "additionalExamples": [
+      {
+        "sentence": "今年は雪が少なかったです。(ことしはゆきがすくなかったです。)",
+        "translation": "Bu yil qor kam yog'di."
+      },
+      {
+        "sentence": "休みが少ないです。(やすみがすくないです。)",
+        "translation": "Dam olish kunlari kam."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [
+      "多い"
+    ],
+    "nuance": "「多い」 kabi asosan kesim bo'lib keladi. 9-darsdagi 「少し」 (ozgina, biroz — ravish) bilan bir kanjidan, lekin o'qilishi boshqa: すく(ない) / すこ(し).",
+    "compounds": [
+      {
+        "word": "少し",
+        "hiragana": "すこし",
+        "meaning": "ozgina, biroz"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "少",
+        "meaning": "kam, oz",
+        "kunReading": "suku(nai), suko(shi)",
+        "onReading": "shou",
+        "strokes": 4
+      }
+    ]
+  },
+  {
+    "japaneseWord": "暖かい",
+    "hiragana": "あたたかい",
+    "meaning": "iliq (havo, harorat)",
+    "partOfSpeech": "i-sifat",
+    "jlptLevel": "N5",
+    "frequency": "Top 2000",
+    "pitchAccent": "④",
+    "exampleSentence": "今日は暖かいですね。(きょうはあたたかいですね。)",
+    "exampleTranslation": "Bugun havo iliq-a.",
+    "additionalExamples": [
+      {
+        "sentence": "沖縄は冬も暖かいです。(おきなわはふゆもあたたかいです。)",
+        "translation": "Okinavada qishda ham iliq."
+      },
+      {
+        "sentence": "この部屋は暖かいです。(このへやはあたたかいです。)",
+        "translation": "Bu xona iliq."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [
+      "涼しい"
+    ],
+    "nuance": "Ikki xil yoziladi: 「暖かい」 — havo va xona harorati, 「温かい」 — tegib seziladigan narsalar (ovqat, ichimlik, qo'l). 8-darsdagi 暑い/熱い farqiga o'xshaydi.",
+    "compounds": [
+      {
+        "word": "暖房",
+        "hiragana": "だんぼう",
+        "meaning": "isitish tizimi"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "暖",
+        "meaning": "iliq (havo)",
+        "kunReading": "atata(kai)",
+        "onReading": "dan",
+        "strokes": 13
+      }
+    ]
+  },
+  {
+    "japaneseWord": "温かい",
+    "hiragana": "あたたかい",
+    "meaning": "iliq (ovqat, ichimlik va tegib seziladigan narsa)",
+    "partOfSpeech": "i-sifat",
+    "jlptLevel": "N5",
+    "frequency": "Top 2000",
+    "pitchAccent": "④",
+    "exampleSentence": "温かいスープを飲みました。(あたたかいすーぷをのみました。)",
+    "exampleTranslation": "Iliq sho'rva ichdim.",
+    "additionalExamples": [
+      {
+        "sentence": "温かいお茶はいかがですか。(あたたかいおちゃはいかがですか。)",
+        "translation": "Iliq choy olasizmi?"
+      },
+      {
+        "sentence": "このパンはまだ温かいです。(このぱんはまだあたたかいです。)",
+        "translation": "Bu non hali iliq."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [
+      "冷たい"
+    ],
+    "nuance": "Tegib yoki ichib seziladigan iliqlik — 「温かい」 (qarama-qarshisi 8-darsdagi 「冷たい」). Ko'chma ma'noda ham: 「温かい人」 — mehribon odam.",
+    "compounds": [
+      {
+        "word": "温度",
+        "hiragana": "おんど",
+        "meaning": "harorat"
+      },
+      {
+        "word": "温泉",
+        "hiragana": "おんせん",
+        "meaning": "issiq buloq"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "温",
+        "meaning": "iliq",
+        "kunReading": "atata(kai)",
+        "onReading": "on",
+        "strokes": 12
+      }
+    ]
+  },
+  {
+    "japaneseWord": "涼しい",
+    "hiragana": "すずしい",
+    "meaning": "salqin, yoqimli salqin",
+    "partOfSpeech": "i-sifat",
+    "jlptLevel": "N5",
+    "frequency": "Top 2000",
+    "pitchAccent": "③",
+    "exampleSentence": "秋は涼しいです。(あきはすずしいです。)",
+    "exampleTranslation": "Kuz salqin.",
+    "additionalExamples": [
+      {
+        "sentence": "北海道の夏は涼しいです。(ほっかいどうのなつはすずしいです。)",
+        "translation": "Xokkaydoda yoz salqin bo'ladi."
+      },
+      {
+        "sentence": "きのうは涼しかったです。(きのうはすずしかったです。)",
+        "translation": "Kecha havo salqin edi."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [
+      "暖かい"
+    ],
+    "nuance": "Yoqimli salqinlik — ijobiy so'z. 8-darsdagi 「寒い」 — noqulay sovuq. Fasllar: 春は暖かい, 夏は暑い, 秋は涼しい, 冬は寒い.",
+    "compounds": [],
+    "kanjiInfo": [
+      {
+        "kanji": "涼",
+        "meaning": "salqin",
+        "kunReading": "suzu(shii)",
+        "onReading": "ryou",
+        "strokes": 11
+      }
+    ]
+  },
+  {
+    "japaneseWord": "甘い",
+    "hiragana": "あまい",
+    "meaning": "shirin",
+    "partOfSpeech": "i-sifat",
+    "jlptLevel": "N5",
+    "frequency": "Top 2000",
+    "pitchAccent": "⓪",
+    "exampleSentence": "このケーキは甘いです。(このけーきはあまいです。)",
+    "exampleTranslation": "Bu pirojniy shirin.",
+    "additionalExamples": [
+      {
+        "sentence": "甘い物が好きです。(あまいものがすきです。)",
+        "translation": "Shirinliklarni yaxshi ko'raman."
+      },
+      {
+        "sentence": "りんごとみかんとどちらが甘いですか。(りんごとみかんとどちらがあまいですか。)",
+        "translation": "Olma bilan mandarindan qaysi biri shirinroq?"
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [
+      "辛い"
+    ],
+    "nuance": "Ta'm sifati. 「甘い物」 — shirinliklar. Ko'chma ma'noda \"yumshoq, talabchan emas\": 「子供に甘い」 — bolaga erkalik qiladi. 8-darsdagi 「おいしい」 (mazali) bilan adashtirmang.",
+    "compounds": [
+      {
+        "word": "甘い物",
+        "hiragana": "あまいもの",
+        "meaning": "shirinliklar"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "甘",
+        "meaning": "shirin",
+        "kunReading": "ama(i)",
+        "onReading": "kan",
+        "strokes": 5
+      }
+    ]
+  },
+  {
+    "japaneseWord": "辛い",
+    "hiragana": "からい",
+    "meaning": "achchiq (ziravorli); sho'r",
+    "partOfSpeech": "i-sifat",
+    "jlptLevel": "N5",
+    "frequency": "Top 2000",
+    "pitchAccent": "②",
+    "exampleSentence": "このカレーは辛いです。(このかれーはからいです。)",
+    "exampleTranslation": "Bu karri achchiq.",
+    "additionalExamples": [
+      {
+        "sentence": "辛い料理は好きじゃありません。(からいりょうりはすきじゃありません。)",
+        "translation": "Achchiq taomni yoqtirmayman."
+      },
+      {
+        "sentence": "韓国の料理は辛いです。(かんこくのりょうりはからいです。)",
+        "translation": "Koreys taomlari achchiq."
+      }
+    ],
+    "synonyms": [
+      "しょっぱい"
+    ],
+    "antonyms": [
+      "甘い"
+    ],
+    "nuance": "Qalampir kabi achchiqlik; ba'zan sho'rlikni ham bildiradi (sho'r — aniqrog'i 「しょっぱい」). Diqqat: shu kanji 「つらい」 deb o'qilsa — \"og'ir, azobli\" degan boshqa so'z.",
+    "compounds": [
+      {
+        "word": "辛口",
+        "hiragana": "からくち",
+        "meaning": "achchiq turi (taom, sous)"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "辛",
+        "meaning": "achchiq",
+        "kunReading": "kara(i)",
+        "onReading": "shin",
+        "strokes": 7
+      }
+    ]
+  },
+  {
+    "japaneseWord": "重い",
+    "hiragana": "おもい",
+    "meaning": "og'ir",
+    "partOfSpeech": "i-sifat",
+    "jlptLevel": "N5",
+    "frequency": "Top 1000",
+    "pitchAccent": "⓪",
+    "exampleSentence": "この荷物は重いです。(このにもつはおもいです。)",
+    "exampleTranslation": "Bu yuk og'ir.",
+    "additionalExamples": [
+      {
+        "sentence": "かばんが重かったです。(かばんがおもかったです。)",
+        "translation": "Sumka og'ir edi."
+      },
+      {
+        "sentence": "鉄と木とどちらが重いですか。(てつときとどちらがおもいですか。)",
+        "translation": "Temir bilan yog'ochdan qaysi biri og'irroq?"
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [
+      "軽い"
+    ],
+    "nuance": "Vazn uchun; ko'chma ma'noda kasallik yoki mas'uliyat haqida ham: 「重い病気」 — og'ir kasallik. 「重さ」 — og'irlik.",
+    "compounds": [
+      {
+        "word": "重さ",
+        "hiragana": "おもさ",
+        "meaning": "og'irlik, vazn"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "重",
+        "meaning": "og'ir",
+        "kunReading": "omo(i)",
+        "onReading": "juu",
+        "strokes": 9
+      }
+    ]
+  },
+  {
+    "japaneseWord": "軽い",
+    "hiragana": "かるい",
+    "meaning": "yengil",
+    "partOfSpeech": "i-sifat",
+    "jlptLevel": "N5",
+    "frequency": "Top 2000",
+    "pitchAccent": "⓪",
+    "exampleSentence": "このパソコンは軽いです。(このぱそこんはかるいです。)",
+    "exampleTranslation": "Bu kompyuter yengil.",
+    "additionalExamples": [
+      {
+        "sentence": "このかばんは軽くて便利です。(このかばんはかるくてべんりです。)",
+        "translation": "Bu sumka yengil va qulay."
+      },
+      {
+        "sentence": "朝は軽い食事をします。(あさはかるいしょくじをします。)",
+        "translation": "Ertalab yengil ovqatlanaman."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [
+      "重い"
+    ],
+    "nuance": "Vazn uchun va ko'chma ma'noda: 「軽い食事」 — yengil ovqat, 「軽い風邪」 — yengil shamollash.",
+    "compounds": [
+      {
+        "word": "手軽",
+        "hiragana": "てがる",
+        "meaning": "oson, qulay"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "軽",
+        "meaning": "yengil",
+        "kunReading": "karu(i)",
+        "onReading": "kei",
+        "strokes": 12
+      }
+    ]
+  },
+  {
+    "japaneseWord": "いい",
+    "hiragana": "いい",
+    "meaning": "afzal, ma'qul (tanlovda) [コーヒーが～]",
+    "partOfSpeech": "i-sifat",
+    "jlptLevel": "N5",
+    "frequency": "Top 100",
+    "pitchAccent": "①",
+    "exampleSentence": "「コーヒーと紅茶とどちらがいいですか。」「コーヒーがいいです。」(「こーひーとこうちゃとどちらがいいですか。」「こーひーがいいです。」)",
+    "exampleTranslation": "\"Qahva bilan choydan qaysi birini istaysiz?\" — \"Qahva yaxshi.\"",
+    "additionalExamples": [
+      {
+        "sentence": "旅行は秋がいいです。(りょこうはあきがいいです。)",
+        "translation": "Sayohat uchun kuz ma'qul."
+      },
+      {
+        "sentence": "飲み物は何がいいですか。(のみものはなにがいいですか。)",
+        "translation": "Ichimlikdan nima istaysiz?"
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "8-darsdagi 「いい」 — umuman \"yaxshi\". Bu darsda tanlov bildiradi: 「Xがいいです」 — \"menga X ma'qul\". Taqqoslash savoliga javob shu qolipda: 「どちらがいいですか」 →「Xがいいです」. Tuslanishi よい dan: よかった, よくない.",
+    "compounds": [
+      {
+        "word": "～のほうがいい",
+        "hiragana": "～のほうがいい",
+        "meaning": "~ yaxshiroq, ~ afzal"
+      }
+    ],
+    "kanjiInfo": []
+  },
+  {
+    "japaneseWord": "季節",
+    "hiragana": "きせつ",
+    "meaning": "fasl, mavsum",
+    "partOfSpeech": "ot",
+    "jlptLevel": "N5",
+    "frequency": "Top 2000",
+    "pitchAccent": "②",
+    "exampleSentence": "どの季節が好きですか。(どのきせつがすきですか。)",
+    "exampleTranslation": "Qaysi faslni yaxshi ko'rasiz?",
+    "additionalExamples": [
+      {
+        "sentence": "季節の中で秋がいちばん好きです。(きせつのなかであきがいちばんすきです。)",
+        "translation": "Fasllar ichida kuzni eng yaxshi ko'raman."
+      },
+      {
+        "sentence": "日本には四つの季節があります。(にほんにはよっつのきせつがあります。)",
+        "translation": "Yaponiyada to'rt fasl bor."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "Bu darsning asosiy qolipi: 「～の中で何がいちばん～ですか」 — \"~ ichida qaysi biri eng ~?\". Fasllar: 春・夏・秋・冬.",
+    "compounds": [
+      {
+        "word": "季節料理",
+        "hiragana": "きせつりょうり",
+        "meaning": "mavsumiy taom"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "季",
+        "meaning": "fasl",
+        "kunReading": "-",
+        "onReading": "ki",
+        "strokes": 8
+      },
+      {
+        "kanji": "節",
+        "meaning": "bo'g'in; davr",
+        "kunReading": "fushi",
+        "onReading": "setsu",
+        "strokes": 13
+      }
+    ]
+  },
+  {
+    "japaneseWord": "春",
+    "hiragana": "はる",
+    "meaning": "bahor",
+    "partOfSpeech": "ot",
+    "jlptLevel": "N5",
+    "frequency": "Top 1000",
+    "pitchAccent": "①",
+    "exampleSentence": "春は暖かいです。(はるはあたたかいです。)",
+    "exampleTranslation": "Bahor iliq.",
+    "additionalExamples": [
+      {
+        "sentence": "日本の春は桜がきれいです。(にほんのはるはさくらがきれいです。)",
+        "translation": "Yaponiyada bahorda sakura chiroyli bo'ladi."
+      },
+      {
+        "sentence": "春休みに国へ帰ります。(はるやすみにくにへかえります。)",
+        "translation": "Bahorgi ta'tilda vatanimga qaytaman."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [
+      "秋"
+    ],
+    "nuance": "Yaponiyada mart–may. O'quv yili va moliyaviy yil aprelda boshlanadi, shuning uchun bahor — yangi boshlanishlar fasli.",
+    "compounds": [
+      {
+        "word": "春休み",
+        "hiragana": "はるやすみ",
+        "meaning": "bahorgi ta'til"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "春",
+        "meaning": "bahor",
+        "kunReading": "haru",
+        "onReading": "shun",
+        "strokes": 9
+      }
+    ]
+  },
+  {
+    "japaneseWord": "夏",
+    "hiragana": "なつ",
+    "meaning": "yoz",
+    "partOfSpeech": "ot",
+    "jlptLevel": "N5",
+    "frequency": "Top 1000",
+    "pitchAccent": "②",
+    "exampleSentence": "夏は暑いです。(なつはあついです。)",
+    "exampleTranslation": "Yoz issiq.",
+    "additionalExamples": [
+      {
+        "sentence": "夏に海へ行きました。(なつにうみへいきました。)",
+        "translation": "Yozda dengizga bordim."
+      },
+      {
+        "sentence": "東京の夏と大阪の夏とどちらが暑いですか。(とうきょうのなつとおおさかのなつとどちらがあついですか。)",
+        "translation": "Tokio yozi bilan Osaka yozidan qaysi biri issiqroq?"
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [
+      "冬"
+    ],
+    "nuance": "Yaponiyada iyun–avgust; iyunda yomg'irlar mavsumi — 「梅雨（つゆ）」. Fasl nomidan keyin 「に」 ixtiyoriy: 「夏（に）行きます」.",
+    "compounds": [
+      {
+        "word": "夏休み",
+        "hiragana": "なつやすみ",
+        "meaning": "yozgi ta'til"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "夏",
+        "meaning": "yoz",
+        "kunReading": "natsu",
+        "onReading": "ka",
+        "strokes": 10
+      }
+    ]
+  },
+  {
+    "japaneseWord": "秋",
+    "hiragana": "あき",
+    "meaning": "kuz",
+    "partOfSpeech": "ot",
+    "jlptLevel": "N5",
+    "frequency": "Top 1000",
+    "pitchAccent": "①",
+    "exampleSentence": "秋は涼しいです。(あきはすずしいです。)",
+    "exampleTranslation": "Kuz salqin.",
+    "additionalExamples": [
+      {
+        "sentence": "京都の秋はもみじがきれいです。(きょうとのあきはもみじがきれいです。)",
+        "translation": "Kiotoda kuzda xazon chiroyli bo'ladi."
+      },
+      {
+        "sentence": "季節の中で秋がいちばん好きです。(きせつのなかであきがいちばんすきです。)",
+        "translation": "Fasllar ichida kuzni eng yaxshi ko'raman."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [
+      "春"
+    ],
+    "nuance": "Yaponiyada sentyabr–noyabr. 「もみじ」 (xazon) tomosha qilish — kuzning an'anaviy mashg'uloti.",
+    "compounds": [
+      {
+        "word": "秋分",
+        "hiragana": "しゅうぶん",
+        "meaning": "kuzgi tengkunlik"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "秋",
+        "meaning": "kuz",
+        "kunReading": "aki",
+        "onReading": "shuu",
+        "strokes": 9
+      }
+    ]
+  },
+  {
+    "japaneseWord": "冬",
+    "hiragana": "ふゆ",
+    "meaning": "qish",
+    "partOfSpeech": "ot",
+    "jlptLevel": "N5",
+    "frequency": "Top 1000",
+    "pitchAccent": "②",
+    "exampleSentence": "冬は寒いです。(ふゆはさむいです。)",
+    "exampleTranslation": "Qish sovuq.",
+    "additionalExamples": [
+      {
+        "sentence": "北海道の冬は雪が多いです。(ほっかいどうのふゆはゆきがおおいです。)",
+        "translation": "Xokkaydoda qishda qor ko'p bo'ladi."
+      },
+      {
+        "sentence": "冬休みはいつからですか。(ふゆやすみはいつからですか。)",
+        "translation": "Qishki ta'til qachondan?"
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [
+      "夏"
+    ],
+    "nuance": "Yaponiyada dekabr–fevral. Qishda 11-darsdagi 「みかん」 eng ko'p yeyiladigan meva.",
+    "compounds": [
+      {
+        "word": "冬休み",
+        "hiragana": "ふゆやすみ",
+        "meaning": "qishki ta'til"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "冬",
+        "meaning": "qish",
+        "kunReading": "fuyu",
+        "onReading": "tou",
+        "strokes": 5
+      }
+    ]
+  },
+  {
+    "japaneseWord": "天気",
+    "hiragana": "てんき",
+    "meaning": "ob-havo; ochiq havo",
+    "partOfSpeech": "ot",
+    "jlptLevel": "N5",
+    "frequency": "Top 1000",
+    "pitchAccent": "①",
+    "exampleSentence": "きのうはいい天気でした。(きのうはいいてんきでした。)",
+    "exampleTranslation": "Kecha havo yaxshi edi.",
+    "additionalExamples": [
+      {
+        "sentence": "あしたの天気はどうですか。(あしたのてんきはどうですか。)",
+        "translation": "Ertangi ob-havo qanday?"
+      },
+      {
+        "sentence": "天気がいい日は散歩します。(てんきがいいひはさんぽします。)",
+        "translation": "Havo yaxshi kunlari sayr qilaman."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "Bu darsda ot va na-sifatning o'tgan zamoni: 「いい天気でした」 (yaxshi edi), 「いい天気じゃありませんでした」. Salomlashuvda 11-darsdagi 「いいお天気ですね」.",
+    "compounds": [
+      {
+        "word": "天気予報",
+        "hiragana": "てんきよほう",
+        "meaning": "ob-havo ma'lumoti"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "天",
+        "meaning": "osmon",
+        "kunReading": "ame",
+        "onReading": "ten",
+        "strokes": 4
+      },
+      {
+        "kanji": "気",
+        "meaning": "ruh, kayfiyat",
+        "kunReading": "-",
+        "onReading": "ki",
+        "strokes": 6
+      }
+    ]
+  },
+  {
+    "japaneseWord": "雨",
+    "hiragana": "あめ",
+    "meaning": "yomg'ir",
+    "partOfSpeech": "ot",
+    "jlptLevel": "N5",
+    "frequency": "Top 1000",
+    "pitchAccent": "①",
+    "exampleSentence": "きのうは雨でした。(きのうはあめでした。)",
+    "exampleTranslation": "Kecha yomg'ir yog'di.",
+    "additionalExamples": [
+      {
+        "sentence": "六月は雨が多いです。(ろくがつはあめがおおいです。)",
+        "translation": "Iyunda yomg'ir ko'p bo'ladi."
+      },
+      {
+        "sentence": "雨の日はうちにいます。(あめのひはうちにいます。)",
+        "translation": "Yomg'irli kunlari uyda bo'laman."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "\"Yomg'ir yog'di\" deyish uchun bu darsda oddiy 「雨でした」 yetarli; keyinroq 「雨が降ります」 fe'li o'rganiladi. Ohangiga e'tibor: 雨（あ↘め） — yomg'ir, 飴（あめ↗） — konfet.",
+    "compounds": [
+      {
+        "word": "大雨",
+        "hiragana": "おおあめ",
+        "meaning": "jala, kuchli yomg'ir"
+      },
+      {
+        "word": "梅雨",
+        "hiragana": "つゆ",
+        "meaning": "yomg'irlar mavsumi"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "雨",
+        "meaning": "yomg'ir",
+        "kunReading": "ame",
+        "onReading": "u",
+        "strokes": 8
+      }
+    ]
+  },
+  {
+    "japaneseWord": "雪",
+    "hiragana": "ゆき",
+    "meaning": "qor",
+    "partOfSpeech": "ot",
+    "jlptLevel": "N5",
+    "frequency": "Top 2000",
+    "pitchAccent": "②",
+    "exampleSentence": "北海道は雪が多いです。(ほっかいどうはゆきがおおいです。)",
+    "exampleTranslation": "Xokkaydoda qor ko'p.",
+    "additionalExamples": [
+      {
+        "sentence": "きのうは雪でした。(きのうはゆきでした。)",
+        "translation": "Kecha qor yog'di."
+      },
+      {
+        "sentence": "雪はきれいですが、寒いです。(ゆきはきれいですが、さむいです。)",
+        "translation": "Qor chiroyli, lekin sovuq."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "Ko'p-kamligi 「多い／少ない」 bilan: 「雪が多い」. Qor yog'moq — 「雪が降ります」 (keyingi darslarda).",
+    "compounds": [
+      {
+        "word": "大雪",
+        "hiragana": "おおゆき",
+        "meaning": "kuchli qor"
+      },
+      {
+        "word": "雪祭り",
+        "hiragana": "ゆきまつり",
+        "meaning": "qor festivali"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "雪",
+        "meaning": "qor",
+        "kunReading": "yuki",
+        "onReading": "setsu",
+        "strokes": 11
+      }
+    ]
+  },
+  {
+    "japaneseWord": "曇り",
+    "hiragana": "くもり",
+    "meaning": "bulutli (havo)",
+    "partOfSpeech": "ot",
+    "jlptLevel": "N5",
+    "frequency": "Top 5000",
+    "pitchAccent": "③",
+    "exampleSentence": "今日は曇りです。(きょうはくもりです。)",
+    "exampleTranslation": "Bugun havo bulutli.",
+    "additionalExamples": [
+      {
+        "sentence": "きのうは曇りでした。(きのうはくもりでした。)",
+        "translation": "Kecha havo bulutli edi."
+      },
+      {
+        "sentence": "あしたは曇りのち雨です。(あしたはくもりのちあめです。)",
+        "translation": "Ertaga bulutli, keyin yomg'ir."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [
+      "晴れ"
+    ],
+    "nuance": "Ob-havo ma'lumotida: 晴れ (ochiq), 曇り (bulutli), 雨 (yomg'ir), 雪 (qor). 「のち」 — \"keyin\": 曇りのち雨.",
+    "compounds": [
+      {
+        "word": "晴れ",
+        "hiragana": "はれ",
+        "meaning": "ochiq havo"
+      },
+      {
+        "word": "曇ります",
+        "hiragana": "くもります",
+        "meaning": "bulutlanmoq"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "曇",
+        "meaning": "bulutli",
+        "kunReading": "kumo(ru)",
+        "onReading": "don",
+        "strokes": 16
+      }
+    ]
+  },
+  {
+    "japaneseWord": "ホテル",
+    "hiragana": "ホテル",
+    "meaning": "mehmonxona",
+    "partOfSpeech": "ot",
+    "jlptLevel": "N5",
+    "frequency": "Top 2000",
+    "pitchAccent": "①",
+    "exampleSentence": "ホテルはどうでしたか。(ほてるはどうでしたか。)",
+    "exampleTranslation": "Mehmonxona qanday edi?",
+    "additionalExamples": [
+      {
+        "sentence": "駅の近くのホテルに泊まりました。(えきのちかくのほてるにとまりました。)",
+        "translation": "Bekat yaqinidagi mehmonxonada tunadim."
+      },
+      {
+        "sentence": "このホテルは高いですが、きれいです。(このほてるはたかいですが、きれいです。)",
+        "translation": "Bu mehmonxona qimmat, lekin toza."
+      }
+    ],
+    "synonyms": [
+      "旅館"
+    ],
+    "antonyms": [],
+    "nuance": "G'arb uslubidagi mehmonxona. An'anaviy yapon mehmonxonasi (tatami, futon) — 「旅館（りょかん）」.",
+    "compounds": [
+      {
+        "word": "ビジネスホテル",
+        "hiragana": "ビジネスホテル",
+        "meaning": "arzon biznes mehmonxona"
+      }
+    ],
+    "kanjiInfo": []
+  },
+  {
+    "japaneseWord": "空港",
+    "hiragana": "くうこう",
+    "meaning": "aeroport",
+    "partOfSpeech": "ot",
+    "jlptLevel": "N5",
+    "frequency": "Top 2000",
+    "pitchAccent": "⓪",
+    "exampleSentence": "空港まで電車で一時間かかります。(くうこうまででんしゃでいちじかんかかります。)",
+    "exampleTranslation": "Aeroportgacha poyezdda bir soat ketadi.",
+    "additionalExamples": [
+      {
+        "sentence": "空港で友達に会いました。(くうこうでともだちにあいました。)",
+        "translation": "Aeroportda do'stim bilan uchrashdim."
+      },
+      {
+        "sentence": "成田空港と羽田空港とどちらが近いですか。(なりたくうこうとはねだくうこうとどちらがちかいですか。)",
+        "translation": "Narita aeroporti bilan Haneda aeroportidan qaysi biri yaqinroq?"
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "Aeroport nomlari shahar nomi bilan: 成田空港, 関西空港. 「空」 bu yerda くう o'qiladi (そら — osmon).",
+    "compounds": [
+      {
+        "word": "国際空港",
+        "hiragana": "こくさいくうこう",
+        "meaning": "xalqaro aeroport"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "空",
+        "meaning": "osmon; bo'sh",
+        "kunReading": "sora",
+        "onReading": "kuu",
+        "strokes": 8
+      },
+      {
+        "kanji": "港",
+        "meaning": "port",
+        "kunReading": "minato",
+        "onReading": "kou",
+        "strokes": 12
+      }
+    ]
+  },
+  {
+    "japaneseWord": "海",
+    "hiragana": "うみ",
+    "meaning": "dengiz",
+    "partOfSpeech": "ot",
+    "jlptLevel": "N5",
+    "frequency": "Top 1000",
+    "pitchAccent": "①",
+    "exampleSentence": "夏休みに海へ行きました。(なつやすみにうみへいきました。)",
+    "exampleTranslation": "Yozgi ta'tilda dengizga bordim.",
+    "additionalExamples": [
+      {
+        "sentence": "海と山とどちらが好きですか。(うみとやまとどちらがすきですか。)",
+        "translation": "Dengiz bilan tog'dan qaysi birini yaxshi ko'rasiz?"
+      },
+      {
+        "sentence": "沖縄の海はとてもきれいです。(おきなわのうみはとてもきれいです。)",
+        "translation": "Okinava dengizi juda chiroyli."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [
+      "山"
+    ],
+    "nuance": "「海」 — dengiz va okean; ko'l — 8-darsdagi 「湖（みずうみ）」 (琵琶湖). Xorij — 「海外」 (dengiz ortidagi).",
+    "compounds": [
+      {
+        "word": "海外",
+        "hiragana": "かいがい",
+        "meaning": "xorij, chet el"
+      },
+      {
+        "word": "海水浴",
+        "hiragana": "かいすいよく",
+        "meaning": "dengizda cho'milish"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "海",
+        "meaning": "dengiz",
+        "kunReading": "umi",
+        "onReading": "kai",
+        "strokes": 9
+      }
+    ]
+  },
+  {
+    "japaneseWord": "世界",
+    "hiragana": "せかい",
+    "meaning": "dunyo, jahon",
+    "partOfSpeech": "ot",
+    "jlptLevel": "N5",
+    "frequency": "Top 1000",
+    "pitchAccent": "①",
+    "exampleSentence": "世界でどこがいちばん好きですか。(せかいでどこがいちばんすきですか。)",
+    "exampleTranslation": "Dunyoda qayerni eng yaxshi ko'rasiz?",
+    "additionalExamples": [
+      {
+        "sentence": "日本のアニメは世界で人気があります。(にほんのあにめはせかいでにんきがあります。)",
+        "translation": "Yapon animelari dunyoda mashhur."
+      },
+      {
+        "sentence": "世界でいちばん高い山はエベレストです。(せかいでいちばんたかいやまはえべれすとです。)",
+        "translation": "Dunyodagi eng baland tog' — Everest."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "Bu darsdagi \"eng\" qolipida ko'p ishlatiladi: 「世界で（いちばん）～」. Doira 「で」 bilan beriladi: 「世界で」, 「日本で」.",
+    "compounds": [
+      {
+        "word": "世界中",
+        "hiragana": "せかいじゅう",
+        "meaning": "butun dunyo bo'ylab"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "世",
+        "meaning": "dunyo; avlod",
+        "kunReading": "yo",
+        "onReading": "se, sei",
+        "strokes": 5
+      },
+      {
+        "kanji": "界",
+        "meaning": "chegara, olam",
+        "kunReading": "-",
+        "onReading": "kai",
+        "strokes": 9
+      }
+    ]
+  },
+  {
+    "japaneseWord": "パーティー",
+    "hiragana": "パーティー",
+    "meaning": "ziyofat, bazm, kecha (～をします — ziyofat uyushtirmoq)",
+    "partOfSpeech": "ot",
+    "jlptLevel": "N5",
+    "frequency": "Top 2000",
+    "pitchAccent": "①",
+    "exampleSentence": "きのうのパーティーは楽しかったです。(きのうのぱーてぃーはたのしかったです。)",
+    "exampleTranslation": "Kechagi ziyofat qiziqarli o'tdi.",
+    "additionalExamples": [
+      {
+        "sentence": "土曜日にうちでパーティーをします。(どようびにうちでぱーてぃーをします。)",
+        "translation": "Shanba kuni uyimizda ziyofat qilamiz."
+      },
+      {
+        "sentence": "パーティーにだれが来ましたか。(ぱーてぃーにだれがきましたか。)",
+        "translation": "Ziyofatga kim keldi?"
+      }
+    ],
+    "synonyms": [
+      "会"
+    ],
+    "antonyms": [],
+    "nuance": "Uyushtirish — 「パーティーをします」, ishtirok etish — 「パーティーに行きます」. Bu darsda i-sifatning o'tgan zamoni: 楽しい → 楽しかったです.",
+    "compounds": [
+      {
+        "word": "誕生日パーティー",
+        "hiragana": "たんじょうびパーティー",
+        "meaning": "tug'ilgan kun ziyofati"
+      }
+    ],
+    "kanjiInfo": []
+  },
+  {
+    "japaneseWord": "[お]祭り",
+    "hiragana": "[お]まつり",
+    "meaning": "bayram, festival, sayil",
+    "partOfSpeech": "ot",
+    "jlptLevel": "N5",
+    "frequency": "Top 2000",
+    "pitchAccent": "⓪",
+    "exampleSentence": "お祭りはにぎやかでした。(おまつりはにぎやかでした。)",
+    "exampleTranslation": "Bayram gavjum o'tdi.",
+    "additionalExamples": [
+      {
+        "sentence": "京都で祭りを見ました。(きょうとでまつりをみました。)",
+        "translation": "Kiotoda festivalni tomosha qildim."
+      },
+      {
+        "sentence": "日本の夏はお祭りが多いです。(にほんのなつはおまつりがおおいです。)",
+        "translation": "Yaponiyada yozda festivallar ko'p bo'ladi."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "Ibodatxonalar yoki mahalla atrofida o'tadigan an'anaviy festival. 「お」 muloyimlik uchun, odatda qo'shib aytiladi. Mashhurlaridan biri — Kiotodagi 「祇園祭」.",
+    "compounds": [
+      {
+        "word": "夏祭り",
+        "hiragana": "なつまつり",
+        "meaning": "yozgi festival"
+      },
+      {
+        "word": "雪祭り",
+        "hiragana": "ゆきまつり",
+        "meaning": "qor festivali"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "祭",
+        "meaning": "bayram, festival",
+        "kunReading": "matsu(ri)",
+        "onReading": "sai",
+        "strokes": 11
+      }
+    ]
+  },
+  {
+    "japaneseWord": "試験",
+    "hiragana": "しけん",
+    "meaning": "imtihon, sinov",
+    "partOfSpeech": "ot",
+    "jlptLevel": "N5",
+    "frequency": "Top 1000",
+    "pitchAccent": "②",
+    "exampleSentence": "試験はどうでしたか。(しけんはどうでしたか。)",
+    "exampleTranslation": "Imtihon qanday o'tdi?",
+    "additionalExamples": [
+      {
+        "sentence": "きのうの試験は難しかったです。(きのうのしけんはむずかしかったです。)",
+        "translation": "Kechagi imtihon qiyin edi."
+      },
+      {
+        "sentence": "来週日本語の試験があります。(らいしゅうにほんごのしけんがあります。)",
+        "translation": "Kelasi hafta yapon tili imtihoni bor."
+      }
+    ],
+    "synonyms": [
+      "テスト"
+    ],
+    "antonyms": [],
+    "nuance": "「試験」 rasmiyroq (kirish imtihoni, JLPT — 日本語能力試験), 「テスト」 — dars ichidagi kichik sinov. Imtihon bo'lishi — 「試験があります」.",
+    "compounds": [
+      {
+        "word": "入学試験",
+        "hiragana": "にゅうがくしけん",
+        "meaning": "kirish imtihoni"
+      },
+      {
+        "word": "日本語能力試験",
+        "hiragana": "にほんごのうりょくしけん",
+        "meaning": "JLPT — yapon tili bilish imtihoni"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "試",
+        "meaning": "sinamoq",
+        "kunReading": "kokoro(miru)",
+        "onReading": "shi",
+        "strokes": 13
+      },
+      {
+        "kanji": "験",
+        "meaning": "tekshirmoq",
+        "kunReading": "-",
+        "onReading": "ken",
+        "strokes": 18
+      }
+    ]
+  },
+  {
+    "japaneseWord": "すき焼き",
+    "hiragana": "すきやき",
+    "meaning": "sukiyaki (go'sht va sabzavotdan qozonda tayyorlanadigan issiq taom)",
+    "partOfSpeech": "ot",
+    "jlptLevel": "N5",
+    "frequency": "Top 5000",
+    "pitchAccent": "⓪",
+    "exampleSentence": "すき焼きはおいしかったです。(すきやきはおいしかったです。)",
+    "exampleTranslation": "Sukiyaki mazali edi.",
+    "additionalExamples": [
+      {
+        "sentence": "冬はすき焼きを食べます。(ふゆはすきやきをたべます。)",
+        "translation": "Qishda sukiyaki yeymiz."
+      },
+      {
+        "sentence": "すき焼きと天ぷらとどちらが好きですか。(すきやきとてんぷらとどちらがすきですか。)",
+        "translation": "Sukiyaki bilan tempuradan qaysi birini yaxshi ko'rasiz?"
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "Yupqa to'g'ralgan mol go'shti shirin soya sousida stol ustida pishiriladi va xom tuxumga botirib yeyiladi. Oila yoki do'stlar bilan birga yeyiladigan bayramona taom.",
+    "compounds": [],
+    "kanjiInfo": [
+      {
+        "kanji": "焼",
+        "meaning": "qovurmoq, pishirmoq",
+        "kunReading": "ya(ku)",
+        "onReading": "shou",
+        "strokes": 12
+      }
+    ]
+  },
+  {
+    "japaneseWord": "刺身",
+    "hiragana": "さしみ",
+    "meaning": "sashimi (yupqa to'g'ralgan xom baliq)",
+    "partOfSpeech": "ot",
+    "jlptLevel": "N5",
+    "frequency": "Top 5000",
+    "pitchAccent": "③",
+    "exampleSentence": "刺身を食べたことがありますか。(さしみをたべたことがありますか。)",
+    "exampleTranslation": "Sashimi yeb ko'rganmisiz?",
+    "additionalExamples": [
+      {
+        "sentence": "この店の刺身は新しくておいしいです。(このみせのさしみはあたらしくておいしいです。)",
+        "translation": "Bu do'konning sashimisi yangi va mazali."
+      },
+      {
+        "sentence": "刺身はしょうゆで食べます。(さしみはしょうゆでたべます。)",
+        "translation": "Sashimini soya sousi bilan yeyishadi."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "Guruchsiz, faqat xom baliq (yoki go'sht) bo'laklari — sushidan farqi shunda. Odatda soya sousi va vasabi bilan yeyiladi.",
+    "compounds": [],
+    "kanjiInfo": [
+      {
+        "kanji": "刺",
+        "meaning": "sanchmoq",
+        "kunReading": "sa(su)",
+        "onReading": "shi",
+        "strokes": 8
+      },
+      {
+        "kanji": "身",
+        "meaning": "tana; go'sht",
+        "kunReading": "mi",
+        "onReading": "shin",
+        "strokes": 7
+      }
+    ]
+  },
+  {
+    "japaneseWord": "[お]すし",
+    "hiragana": "[お]すし",
+    "meaning": "sushi (sirkali guruch ustiga xom baliq qo'yilgan taom)",
+    "partOfSpeech": "ot",
+    "jlptLevel": "N5",
+    "frequency": "Top 5000",
+    "pitchAccent": "",
+    "exampleSentence": "日本料理の中で何がいちばん好きですか。…すしです。(にほんりょうりのなかでなにがいちばんすきですか。…すしです。)",
+    "exampleTranslation": "Yapon taomlari ichida qaysi birini eng yaxshi ko'rasiz? …Sushini.",
+    "additionalExamples": [
+      {
+        "sentence": "すしと刺身とどちらがいいですか。(すしとさしみとどちらがいいですか。)",
+        "translation": "Sushi bilan sashimidan qaysi biri ma'qul?"
+      },
+      {
+        "sentence": "きのう友達とおすしを食べました。(きのうともだちとおすしをたべました。)",
+        "translation": "Kecha do'stim bilan sushi yedim."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "Asosiy qismi — sirkali guruch; baliq ustiga qo'yiladi. 「お」 muloyimlik uchun. Kanjilari 「寿司」 yoki 「鮨」, lekin bu darsda kanada yoziladi. Aylanuvchi lentali arzon sushi restorani — 「回転ずし」.",
+    "compounds": [
+      {
+        "word": "回転ずし",
+        "hiragana": "かいてんずし",
+        "meaning": "aylanuvchi lentali sushi restorani"
+      }
+    ],
+    "kanjiInfo": []
+  },
+  {
+    "japaneseWord": "てんぷら",
+    "hiragana": "てんぷら",
+    "meaning": "tempura (xamirga botirib qovurilgan dengiz mahsulotlari va sabzavot)",
+    "partOfSpeech": "ot",
+    "jlptLevel": "N5",
+    "frequency": "Top 5000",
+    "pitchAccent": "⓪",
+    "exampleSentence": "てんぷらはおいしかったです。(てんぷらはおいしかったです。)",
+    "exampleTranslation": "Tempura mazali edi.",
+    "additionalExamples": [
+      {
+        "sentence": "えびのてんぷらが好きです。(えびのてんぷらがすきです。)",
+        "translation": "Krevetkali tempurani yaxshi ko'raman."
+      },
+      {
+        "sentence": "すしとてんぷらとどちらがいいですか。(すしとてんぷらとどちらがいいですか。)",
+        "translation": "Sushi bilan tempuradan qaysi biri ma'qul?"
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "Portugalcha so'zdan kirib kelgan deyiladi. Kanjida 「天ぷら」 yoki 「天麩羅」 deb ham yoziladi. Guruch ustiga qo'yilgan turi — 「天丼」.",
+    "compounds": [
+      {
+        "word": "天丼",
+        "hiragana": "てんどん",
+        "meaning": "tempurali guruch kosasi"
+      }
+    ],
+    "kanjiInfo": []
+  },
+  {
+    "japaneseWord": "生け花",
+    "hiragana": "いけばな",
+    "meaning": "ikebana — gul tuzish san'ati (～をします — ikebana bilan shug'ullanmoq)",
+    "partOfSpeech": "ot",
+    "jlptLevel": "N5",
+    "frequency": "Boshqa",
+    "pitchAccent": "②",
+    "exampleSentence": "毎週生け花を習っています。(まいしゅういけばなをならっています。)",
+    "exampleTranslation": "Har hafta ikebana o'rganyapman.",
+    "additionalExamples": [
+      {
+        "sentence": "生け花は難しいですが、おもしろいです。(いけばなはむずかしいですが、おもしろいです。)",
+        "translation": "Ikebana qiyin, lekin qiziqarli."
+      },
+      {
+        "sentence": "日曜日に生け花をします。(にちようびにいけばなをします。)",
+        "translation": "Yakshanba kuni ikebana bilan shug'ullanaman."
+      }
+    ],
+    "synonyms": [
+      "華道"
+    ],
+    "antonyms": [],
+    "nuance": "Gullarni ma'lum qoidalar asosida idishga joylash san'ati. Shug'ullanmoq — 「生け花をします」. 7-darsdagi 「習います」 bilan ko'p keladi.",
+    "compounds": [
+      {
+        "word": "花",
+        "hiragana": "はな",
+        "meaning": "gul"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "生",
+        "meaning": "hayot; tirik; xom",
+        "kunReading": "i(keru), u(mareru), nama",
+        "onReading": "sei, shou",
+        "strokes": 5
+      },
+      {
+        "kanji": "花",
+        "meaning": "gul",
+        "kunReading": "hana",
+        "onReading": "ka",
+        "strokes": 7
+      }
+    ]
+  },
+  {
+    "japaneseWord": "紅葉",
+    "hiragana": "もみじ",
+    "meaning": "xazon, qizargan barglar; zarang (daraxt)",
+    "partOfSpeech": "ot",
+    "jlptLevel": "N5",
+    "frequency": "Top 5000",
+    "pitchAccent": "①",
+    "exampleSentence": "京都の紅葉はきれいでした。(きょうとのもみじはきれいでした。)",
+    "exampleTranslation": "Kiotodagi xazon chiroyli edi.",
+    "additionalExamples": [
+      {
+        "sentence": "秋に紅葉を見に行きます。(あきにもみじをみにいきます。)",
+        "translation": "Kuzda xazonni tomosha qilgani boraman."
+      },
+      {
+        "sentence": "この山は紅葉で有名です。(このやまはもみじでゆうめいです。)",
+        "translation": "Bu tog' xazoni bilan mashhur."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "Bir xil yoziladi, ikki xil o'qiladi: もみじ — qizargan barglar, ayniqsa zarang; こうよう — barglarning rang o'zgarishi hodisasi. Kuzda xazon tomosha qilish — bahordagi sakura tomoshasi (花見) kabi an'ana.",
+    "compounds": [
+      {
+        "word": "紅葉狩り",
+        "hiragana": "もみじがり",
+        "meaning": "xazon tomoshasiga borish"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "紅",
+        "meaning": "qizil, alvon",
+        "kunReading": "beni",
+        "onReading": "kou",
+        "strokes": 9
+      },
+      {
+        "kanji": "葉",
+        "meaning": "barg",
+        "kunReading": "ha",
+        "onReading": "you",
+        "strokes": 12
+      }
+    ]
+  },
+  {
+    "japaneseWord": "どちら",
+    "hiragana": "どちら",
+    "meaning": "qaysi biri (ikkitadan tanlashda)",
+    "partOfSpeech": "olmosh",
+    "jlptLevel": "N5",
+    "frequency": "Top 500",
+    "pitchAccent": "①",
+    "exampleSentence": "サッカーと野球とどちらがおもしろいですか。(さっかーとやきゅうとどちらがおもしろいですか。)",
+    "exampleTranslation": "Futbol bilan beysboldan qaysi biri qiziqarliroq?",
+    "additionalExamples": [
+      {
+        "sentence": "コーヒーと紅茶とどちらがいいですか。(こーひーとこうちゃとどちらがいいですか。)",
+        "translation": "Qahva bilan choydan qaysi biri ma'qul?"
+      },
+      {
+        "sentence": "春と秋とどちらが好きですか。(はるとあきとどちらがすきですか。)",
+        "translation": "Bahor bilan kuzdan qaysi birini yaxshi ko'rasiz?"
+      }
+    ],
+    "synonyms": [
+      "どっち"
+    ],
+    "antonyms": [],
+    "nuance": "3-darsda 「どちら」 \"qayer\" (どこ ning muloyim shakli) edi; bu darsda ikki narsadan birini tanlash: 「AとBとどちらが～ですか」. Javob: 「Bのほうが～です」. Uch va undan ko'pdan tanlashda — 「どれ」 yoki 「何がいちばん」. Og'zaki shakli — 「どっち」.",
+    "compounds": [
+      {
+        "word": "どちらも",
+        "hiragana": "どちらも",
+        "meaning": "ikkalasi ham"
+      }
+    ],
+    "kanjiInfo": []
+  },
+  {
+    "japaneseWord": "どちらも",
+    "hiragana": "どちらも",
+    "meaning": "ikkalasi ham",
+    "partOfSpeech": "olmosh",
+    "jlptLevel": "N5",
+    "frequency": "Top 2000",
+    "pitchAccent": "",
+    "exampleSentence": "「肉と魚とどちらが好きですか。」「どちらも好きです。」(「にくとさかなとどちらがすきですか。」「どちらもすきです。」)",
+    "exampleTranslation": "\"Go'sht bilan baliqdan qaysi birini yaxshi ko'rasiz?\" — \"Ikkalasini ham.\"",
+    "additionalExamples": [
+      {
+        "sentence": "どちらも高いです。(どちらもたかいです。)",
+        "translation": "Ikkalasi ham qimmat."
+      },
+      {
+        "sentence": "東京も大阪もどちらもにぎやかです。(とうきょうもおおさかもどちらもにぎやかです。)",
+        "translation": "Tokio ham, Osaka ham — ikkalasi ham gavjum."
+      }
+    ],
+    "synonyms": [
+      "両方"
+    ],
+    "antonyms": [],
+    "nuance": "「どちらが～ですか」 savoliga, farqi yo'q bo'lganda beriladigan javob. Inkor bilan — \"hech qaysisi\": 「どちらも好きじゃありません」.",
+    "compounds": [
+      {
+        "word": "両方",
+        "hiragana": "りょうほう",
+        "meaning": "ikkalasi, har ikkisi"
+      }
+    ],
+    "kanjiInfo": []
+  },
+  {
+    "japaneseWord": "ずっと",
+    "hiragana": "ずっと",
+    "meaning": "ancha, ko'proq (taqqoslashda); uzoq vaqt, doim",
+    "partOfSpeech": "ravish",
+    "jlptLevel": "N5",
+    "frequency": "Top 1000",
+    "pitchAccent": "⓪",
+    "exampleSentence": "東京は大阪よりずっと大きいです。(とうきょうはおおさかよりずっとおおきいです。)",
+    "exampleTranslation": "Tokio Osakadan ancha katta.",
+    "additionalExamples": [
+      {
+        "sentence": "新幹線のほうがバスよりずっと速いです。(しんかんせんのほうがばすよりずっとはやいです。)",
+        "translation": "Shinkansen avtobusdan ancha tez."
+      },
+      {
+        "sentence": "きのうはずっとうちにいました。(きのうはずっとうちにいました。)",
+        "translation": "Kecha butun kun uyda bo'ldim."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "Taqqoslashda 「より」 bilan farqni kuchaytiradi: 「AはBよりずっと～」 — \"A B dan ancha ~\". Vaqt bilan — \"to'xtovsiz, doim\": 「ずっと待っていました」.",
+    "compounds": [],
+    "kanjiInfo": []
+  },
+  {
+    "japaneseWord": "初めて",
+    "hiragana": "はじめて",
+    "meaning": "birinchi marta, ilk bor",
+    "partOfSpeech": "ravish",
+    "jlptLevel": "N5",
+    "frequency": "Top 1000",
+    "pitchAccent": "②",
+    "exampleSentence": "初めて富士山に登りました。(はじめてふじさんにのぼりました。)",
+    "exampleTranslation": "Fuji tog'iga birinchi marta chiqdim.",
+    "additionalExamples": [
+      {
+        "sentence": "日本は初めてですか。(にほんははじめてですか。)",
+        "translation": "Yaponiyaga birinchi marta kelishingizmi?"
+      },
+      {
+        "sentence": "すき焼きを初めて食べました。(すきやきをはじめてたべました。)",
+        "translation": "Sukiyakini birinchi marta yedim."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "1-darsdagi 「はじめまして」 (tanishganimdan xursandman) shu so'zdan. 「初めに」 (avvalida, boshida) bilan adashtirmang: 「初めて」 — tajriba birinchi marta.",
+    "compounds": [
+      {
+        "word": "はじめまして",
+        "hiragana": "はじめまして",
+        "meaning": "Tanishganimdan xursandman"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "初",
+        "meaning": "birinchi, boshlang'ich",
+        "kunReading": "haji(me)",
+        "onReading": "sho",
+        "strokes": 7
+      }
+    ]
+  },
+  {
+    "japaneseWord": "ただいま",
+    "hiragana": "ただいま",
+    "meaning": "Men keldim! (uyga qaytganda aytiladi)",
+    "partOfSpeech": "ibora",
+    "jlptLevel": "N5",
+    "frequency": "Top 5000",
+    "pitchAccent": "",
+    "exampleSentence": "「ただいま。」「お帰りなさい。」(「ただいま。」「おかえりなさい。」)",
+    "exampleTranslation": "\"Men keldim!\" — \"Xush kelibsiz!\"",
+    "additionalExamples": [
+      {
+        "sentence": "ただいま。ああ、疲れました。(ただいま。ああ、つかれました。)",
+        "translation": "Men keldim. Voy, charchadim."
+      },
+      {
+        "sentence": "ただいま帰りました。(ただいまかえりました。)",
+        "translation": "Hozirgina qaytdim."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "Uyga yoki ishxonaga qaytgan kishi aytadi; javob — 「お帰りなさい」. 11-darsdagi 「行ってきます／行っていらっしゃい」 juftligining qaytish varianti.",
+    "compounds": [],
+    "kanjiInfo": []
+  },
+  {
+    "japaneseWord": "お帰りなさい",
+    "hiragana": "おかえりなさい",
+    "meaning": "Xush kelibsiz! (uyga qaytganga javob)",
+    "partOfSpeech": "ibora",
+    "jlptLevel": "N5",
+    "frequency": "Top 5000",
+    "pitchAccent": "",
+    "exampleSentence": "「ただいま。」「お帰りなさい。」(「ただいま。」「おかえりなさい。」)",
+    "exampleTranslation": "\"Men keldim!\" — \"Xush kelibsiz!\"",
+    "additionalExamples": [
+      {
+        "sentence": "お帰りなさい。旅行はどうでしたか。(おかえりなさい。りょこうはどうでしたか。)",
+        "translation": "Xush kelibsiz! Sayohat qanday o'tdi?"
+      },
+      {
+        "sentence": "お帰りなさい。疲れたでしょう。(おかえりなさい。つかれたでしょう。)",
+        "translation": "Xush kelibsiz! Charchagandirsiz."
+      }
+    ],
+    "synonyms": [
+      "お帰り"
+    ],
+    "antonyms": [],
+    "nuance": "「ただいま」 ga javob. Oilada qisqa 「お帰り」 ham deyiladi. Mehmonni kutib olishdagi 「いらっしゃい」 bilan adashtirmang — bu faqat qaytib kelgan \"o'zimiznikilarga\".",
+    "compounds": [
+      {
+        "word": "帰ります",
+        "hiragana": "かえります",
+        "meaning": "qaytmoq"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "帰",
+        "meaning": "qaytmoq",
+        "kunReading": "kae(ru)",
+        "onReading": "ki",
+        "strokes": 10
+      }
+    ]
+  },
+  {
+    "japaneseWord": "すごいですね",
+    "hiragana": "すごいですね",
+    "meaning": "Qoyil! Zo'r-ku!",
+    "partOfSpeech": "ibora",
+    "jlptLevel": "N5",
+    "frequency": "Top 2000",
+    "pitchAccent": "",
+    "exampleSentence": "「祇園祭は人が多かったです。」「すごいですね。」(「ぎおんまつりはひとがおおかったです。」「すごいですね。」)",
+    "exampleTranslation": "\"Gion bayramida odam juda ko'p edi.\" — \"Qoyil-ey!\"",
+    "additionalExamples": [
+      {
+        "sentence": "一日に十時間勉強しますか。すごいですね。(いちにちにじゅうじかんべんきょうしますか。すごいですね。)",
+        "translation": "Kuniga o'n soat o'qiysizmi? Qoyil!"
+      },
+      {
+        "sentence": "日本語が上手ですね。すごいですね。(にほんごがじょうずですね。すごいですね。)",
+        "translation": "Yapon tilingiz zo'r-ku. Qoyil!"
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "Hayrat yoki qoyil qolishni bildiradi — yaxshi ham, ajablanarli narsaga ham. 「すごい」 — i-sifat (dahshatli, ajoyib); og'zaki nutqda ravish sifatida ham: 「すごく寒い」.",
+    "compounds": [
+      {
+        "word": "すごい",
+        "hiragana": "すごい",
+        "meaning": "ajoyib, dahshatli"
+      }
+    ],
+    "kanjiInfo": []
+  },
+  {
+    "japaneseWord": "でも",
+    "hiragana": "でも",
+    "meaning": "lekin, biroq (gap boshida)",
+    "partOfSpeech": "bog'lovchi",
+    "jlptLevel": "N5",
+    "frequency": "Top 500",
+    "pitchAccent": "①",
+    "exampleSentence": "きのうは雨でした。でも、楽しかったです。(きのうはあめでした。でも、たのしかったです。)",
+    "exampleTranslation": "Kecha yomg'ir yog'di. Lekin qiziqarli o'tdi.",
+    "additionalExamples": [
+      {
+        "sentence": "日本語は難しいです。でも、おもしろいです。(にほんごはむずかしいです。でも、おもしろいです。)",
+        "translation": "Yapon tili qiyin. Biroq qiziqarli."
+      },
+      {
+        "sentence": "このかばんは高いです。でも、軽いです。(このかばんはたかいです。でも、かるいです。)",
+        "translation": "Bu sumka qimmat. Lekin yengil."
+      }
+    ],
+    "synonyms": [
+      "しかし",
+      "～が、～"
+    ],
+    "antonyms": [],
+    "nuance": "Yangi gapni boshlaydi. 8-darsdagi 「～が、～」 esa ikki qismni bitta gapda bog'laydi. Yozma, rasmiy matnda — 「しかし」.",
+    "compounds": [],
+    "kanjiInfo": []
+  },
+  {
+    "japaneseWord": "疲れました",
+    "hiragana": "つかれました",
+    "meaning": "Charchadim.",
+    "partOfSpeech": "ibora",
+    "jlptLevel": "N5",
+    "frequency": "Top 2000",
+    "pitchAccent": "",
+    "exampleSentence": "ああ、疲れました。(ああ、つかれました。)",
+    "exampleTranslation": "Voy, charchadim.",
+    "additionalExamples": [
+      {
+        "sentence": "きょうはたくさん歩きましたから、疲れました。(きょうはたくさんあるきましたから、つかれました。)",
+        "translation": "Bugun ko'p yurdim, shuning uchun charchadim."
+      },
+      {
+        "sentence": "疲れましたね。ちょっと休みましょう。(つかれましたね。ちょっとやすみましょう。)",
+        "translation": "Charchadik-a. Biroz dam olaylik."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "「疲れます」 (charchamoq) fe'lining o'tgan zamoni. Yaponchada hozirgi holat ham o'tgan zamonda aytiladi: \"charchadim\" — 「疲れました」 (疲れます emas). Hamkasblarga xayrlashuvda — 「お疲れさまでした」.",
+    "compounds": [
+      {
+        "word": "お疲れさまでした",
+        "hiragana": "おつかれさまでした",
+        "meaning": "Rahmat, yaxshi ishladingiz (ishdan keyin)"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "疲",
+        "meaning": "charchamoq",
+        "kunReading": "tsuka(reru)",
+        "onReading": "hi",
+        "strokes": 10
+      }
+    ]
+  },
+  {
+    "japaneseWord": "祇園祭",
+    "hiragana": "ぎおんまつり",
+    "meaning": "Gion bayrami (Kiotodagi eng katta festival)",
+    "partOfSpeech": "ot",
+    "jlptLevel": "N5",
+    "frequency": "Boshqa",
+    "pitchAccent": "",
+    "exampleSentence": "祇園祭は七月にあります。(ぎおんまつりはしちがつにあります。)",
+    "exampleTranslation": "Gion bayrami iyulda bo'ladi.",
+    "additionalExamples": [
+      {
+        "sentence": "祇園祭はとてもにぎやかでした。(ぎおんまつりはとてもにぎやかでした。)",
+        "translation": "Gion bayrami juda gavjum o'tdi."
+      },
+      {
+        "sentence": "京都の祭りの中で祇園祭がいちばん有名です。(きょうとのまつりのなかでぎおんまつりがいちばんゆうめいです。)",
+        "translation": "Kioto festivallari ichida Gion bayrami eng mashhuri."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "Har yili iyul oyi davomida Kiotoning Yasaka ibodatxonasi atrofida o'tadi; bezatilgan katta aravalar (山鉾) yurishi bilan mashhur. Yaponiyaning uchta eng katta festivalidan biri.",
+    "compounds": [],
+    "kanjiInfo": [
+      {
+        "kanji": "祇",
+        "meaning": "xudo, ruh",
+        "kunReading": "-",
+        "onReading": "gi",
+        "strokes": 8
+      },
+      {
+        "kanji": "園",
+        "meaning": "bog'",
+        "kunReading": "sono",
+        "onReading": "en",
+        "strokes": 13
+      },
+      {
+        "kanji": "祭",
+        "meaning": "bayram, festival",
+        "kunReading": "matsu(ri)",
+        "onReading": "sai",
+        "strokes": 11
+      }
+    ]
+  },
+  {
+    "japaneseWord": "ホンコン",
+    "hiragana": "ホンコン",
+    "meaning": "Gonkong (香港)",
+    "partOfSpeech": "ot",
+    "jlptLevel": "N5",
+    "frequency": "Boshqa",
+    "pitchAccent": "①",
+    "exampleSentence": "ホンコンとシンガポールとどちらが暑いですか。(ほんこんとしんがぽーるとどちらがあついですか。)",
+    "exampleTranslation": "Gonkong bilan Singapurdan qayeri issiqroq?",
+    "additionalExamples": [
+      {
+        "sentence": "ホンコンは食べ物がおいしいです。(ほんこんはたべものがおいしいです。)",
+        "translation": "Gonkongda taomlar mazali."
+      },
+      {
+        "sentence": "ホンコンへ旅行しました。(ほんこんへりょこうしました。)",
+        "translation": "Gonkongga sayohat qildim."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "Kanjida 「香港」 deb yoziladi, lekin o'qilishi kantoncha talaffuzdan — ホンコン. Shuning uchun kitoblarda ko'pincha katakanada beriladi.",
+    "compounds": [],
+    "kanjiInfo": []
+  },
+  {
+    "japaneseWord": "シンガポール",
+    "hiragana": "シンガポール",
+    "meaning": "Singapur",
+    "partOfSpeech": "ot",
+    "jlptLevel": "N5",
+    "frequency": "Boshqa",
+    "pitchAccent": "④",
+    "exampleSentence": "シンガポールは一年中暑いです。(しんがぽーるはいちねんじゅうあついです。)",
+    "exampleTranslation": "Singapurda yil bo'yi issiq.",
+    "additionalExamples": [
+      {
+        "sentence": "シンガポールまで飛行機で七時間ぐらいかかります。(しんがぽーるまでひこうきでななじかんぐらいかかります。)",
+        "translation": "Singapurgacha samolyotda yetti soatcha ketadi."
+      },
+      {
+        "sentence": "シンガポールはとてもきれいな町です。(しんがぽーるはとてもきれいなまちです。)",
+        "translation": "Singapur juda toza shahar."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "Davlat va shahar nomi. Aholisi — 「シンガポール人」. 1-darsdagi davlatlar jadvalida ham bor.",
+    "compounds": [
+      {
+        "word": "シンガポール人",
+        "hiragana": "シンガポールじん",
+        "meaning": "singapurlik"
+      }
+    ],
+    "kanjiInfo": []
+  }
+]

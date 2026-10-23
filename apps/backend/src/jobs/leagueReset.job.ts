@@ -1,11 +1,9 @@
 import cron from 'node-cron';
+import { weekBounds } from '../utils/week';
 import prisma from '../lib/prisma';
-import { getCurrentWeekBounds } from '../services/game.service';
 import { League, Prisma } from '@prisma/client';
 
-// ─── League Order ─────────────────────────────────────────────────────────────
-
-const LEAGUE_ORDER: League[] = [
+export const LEAGUE_ORDER: League[] = [
   'BRONZE',
   'SILVER',
   'GOLD',
@@ -13,198 +11,274 @@ const LEAGUE_ORDER: League[] = [
   'DIAMOND',
 ];
 
-const leagueIndex = (l: League) => LEAGUE_ORDER.indexOf(l);
-const promoteLeague = (l: League): League =>
-  LEAGUE_ORDER[Math.min(leagueIndex(l) + 1, LEAGUE_ORDER.length - 1)];
-const demoteLeague = (l: League): League =>
-  LEAGUE_ORDER[Math.max(leagueIndex(l) - 1, 0)];
+/** Tiny groups do not have enough people for a meaningful top/bottom 20%. */
+export const MIN_LEAGUE_SIZE = 5;
 
-// ─── Core Job Logic ───────────────────────────────────────────────────────────
+const leagueIndex = (league: League) => LEAGUE_ORDER.indexOf(league);
+const promoteLeague = (league: League): League =>
+  LEAGUE_ORDER[Math.min(leagueIndex(league) + 1, LEAGUE_ORDER.length - 1)]!;
+const demoteLeague = (league: League): League =>
+  LEAGUE_ORDER[Math.max(leagueIndex(league) - 1, 0)]!;
+
+export interface LeagueMember {
+  userId: string;
+  league: League;
+  score: number;
+}
+
+export interface LeagueDecision extends LeagueMember {
+  nextLeague: League;
+  result: 'PROMOTED' | 'DEMOTED' | 'STAYED';
+}
+
+interface LeagueDetail {
+  users: number;
+  promoted: number;
+  demoted: number;
+  topScore: number;
+  bottomScore: number;
+}
 
 /**
- * Processes weekly league promotions and demotions.
- *
- * Algorithm (per league tier):
- *  1. Fetch all users in this league with their weekly stats score.
- *  2. Sort by score = coinsEarned + xpEarned * 2 (descending).
- *  3. Top 20% → promote (unless already DIAMOND).
- *  4. Bottom 20% → demote (unless already BRONZE).
- *  5. Persist changes + write a LeagueLog entry.
- *  6. Bootstrap new WeeklyStat rows for the coming week.
+ * Returns the exact previous calendar week and the current week, in Tashkent
+ * time (see utils/week). A delayed Tuesday/Wednesday run still processes
+ * Monday through Sunday.
  */
-export const processLeagueReset = async (): Promise<void> => {
-  const now = new Date();
-  // The "current" week bounds are the PREVIOUS week (we run at start of new week)
-  const prevWeekEnd = new Date(now);
-  prevWeekEnd.setUTCMilliseconds(-1); // 1ms before now = end of last week
+export const getLeagueWeekBounds = (at = new Date()) => {
+  const { start: currentStart, end: currentEnd } = weekBounds(at);
+  const previousStart = new Date(currentStart.getTime() - 7 * 24 * 60 * 60 * 1000);
+  const previousEnd = new Date(currentStart.getTime() - 1);
 
-  // Compute last week's Monday
-  const dayOfWeek = prevWeekEnd.getUTCDay();
-  const diffToMonday = dayOfWeek === 0 ? -6 : 1 - dayOfWeek;
-  const prevWeekStart = new Date(prevWeekEnd);
-  prevWeekStart.setUTCDate(prevWeekEnd.getUTCDate() + diffToMonday);
-  prevWeekStart.setUTCHours(0, 0, 0, 0);
+  return { previousStart, previousEnd, currentStart, currentEnd };
+};
+
+/**
+ * Avoids choosing an arbitrary user when the promotion boundary splits a tie.
+ * Users with a strictly higher score still move.
+ */
+const untiedTop = (sorted: LeagueMember[], count: number): Set<string> => {
+  if (count <= 0) return new Set();
+  const selected = sorted.slice(0, count);
+  const outside = sorted[count];
+  const boundary = selected[selected.length - 1];
+  if (!outside || !boundary || outside.score !== boundary.score) {
+    return new Set(selected.map((member) => member.userId));
+  }
+  return new Set(
+    selected
+      .filter((member) => member.score !== boundary.score)
+      .map((member) => member.userId),
+  );
+};
+
+/** Same tie rule for the lower boundary. */
+const untiedBottom = (sorted: LeagueMember[], count: number): Set<string> => {
+  if (count <= 0) return new Set();
+  const start = sorted.length - count;
+  const selected = sorted.slice(start);
+  const outside = sorted[start - 1];
+  const boundary = selected[0];
+  if (!outside || !boundary || outside.score !== boundary.score) {
+    return new Set(selected.map((member) => member.userId));
+  }
+  return new Set(
+    selected
+      .filter((member) => member.score !== boundary.score)
+      .map((member) => member.userId),
+  );
+};
+
+/**
+ * Pure snapshot calculation. Every input user produces exactly one decision
+ * based on their league at the start of the job.
+ */
+export const buildLeagueDecisions = (members: LeagueMember[]) => {
+  const decisions: LeagueDecision[] = [];
+  const details = {} as Record<League, LeagueDetail>;
+
+  for (const league of LEAGUE_ORDER) {
+    const sorted = members
+      .filter((member) => member.league === league)
+      .sort((a, b) => b.score - a.score || a.userId.localeCompare(b.userId));
+
+    const moveCount =
+      sorted.length >= MIN_LEAGUE_SIZE
+        ? Math.max(1, Math.floor(sorted.length * 0.2))
+        : 0;
+    const promoted =
+      league === 'DIAMOND' ? new Set<string>() : untiedTop(sorted, moveCount);
+    const demoted =
+      league === 'BRONZE' ? new Set<string>() : untiedBottom(sorted, moveCount);
+
+    for (const member of sorted) {
+      if (promoted.has(member.userId)) {
+        decisions.push({
+          ...member,
+          nextLeague: promoteLeague(league),
+          result: 'PROMOTED',
+        });
+      } else if (demoted.has(member.userId)) {
+        decisions.push({
+          ...member,
+          nextLeague: demoteLeague(league),
+          result: 'DEMOTED',
+        });
+      } else {
+        decisions.push({ ...member, nextLeague: league, result: 'STAYED' });
+      }
+    }
+
+    details[league] = {
+      users: sorted.length,
+      promoted: promoted.size,
+      demoted: demoted.size,
+      topScore: sorted[0]?.score ?? 0,
+      bottomScore: sorted[sorted.length - 1]?.score ?? 0,
+    };
+  }
+
+  return {
+    decisions,
+    details,
+    promotions: decisions.filter((item) => item.result === 'PROMOTED').length,
+    demotions: decisions.filter((item) => item.result === 'DEMOTED').length,
+  };
+};
+
+const isDuplicateWeek = (error: unknown): boolean =>
+  error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2002';
+
+/**
+ * Takes one immutable league snapshot, computes one decision per user, then
+ * writes every move and the idempotency log in one transaction.
+ */
+export const processLeagueReset = async (at = new Date()): Promise<void> => {
+  const { previousStart, previousEnd, currentStart, currentEnd } =
+    getLeagueWeekBounds(at);
 
   console.log(
-    `[LeagueReset] Processing week ${prevWeekStart.toISOString()} → ${prevWeekEnd.toISOString()}`,
+    `[LeagueReset] Processing week ${previousStart.toISOString()} → ${previousEnd.toISOString()}`,
   );
 
-  // ── Idempotency guard ─────────────────────────────────────────────────────
   const alreadyProcessed = await prisma.leagueLog.findFirst({
-    where: { weekStart: prevWeekStart },
+    where: { weekStart: previousStart },
   });
-
   if (alreadyProcessed) {
     console.log('[LeagueReset] Already processed this week — skipping.');
     return;
   }
 
-  let totalPromotions = 0;
-  let totalDemotions = 0;
-  const details: Record<string, unknown> = {};
-
-  // ── Process each league tier ──────────────────────────────────────────────
-  for (const league of LEAGUE_ORDER) {
-    // Fetch profiles in this league
-    const profiles = await prisma.profile.findMany({
-      where: { league },
-      select: { userId: true },
-    });
-
-    if (profiles.length === 0) {
-      details[league] = { users: 0, promoted: 0, demoted: 0 };
-      continue;
-    }
-
-    const userIds = profiles.map((p) => p.userId);
-
-    // Fetch weekly stats for the previous week
-    const weeklyStats = await prisma.weeklyStat.findMany({
-      where: {
-        userId: { in: userIds },
-        startDate: prevWeekStart,
-      },
-      select: {
-        userId: true,
-        coinsEarned: true,
-        xpEarned: true,
-      },
-    });
-
-    // Build score map (users with no stats get score 0)
-    const scoreMap = new Map<string, number>(
-      weeklyStats.map((s) => [s.userId, s.coinsEarned + s.xpEarned * 2]),
-    );
-
-    // Sort users by score descending
-    const sorted = userIds
-      .map((id) => ({ id, score: scoreMap.get(id) ?? 0 }))
-      .sort((a, b) => b.score - a.score);
-
-    const count = sorted.length;
-    const promotionCut = Math.max(1, Math.floor(count * 0.2));
-    const demotionCut = Math.max(1, Math.floor(count * 0.2));
-
-    const toPromote =
-      league !== 'DIAMOND' ? sorted.slice(0, promotionCut).map((u) => u.id) : [];
-    const toDemote =
-      league !== 'BRONZE'
-        ? sorted
-            .slice(Math.max(0, count - demotionCut))
-            .map((u) => u.id)
-            // Don't demote users who are also being promoted (edge case: tiny leagues)
-            .filter((id) => !toPromote.includes(id))
-        : [];
-
-    // Promote
-    if (toPromote.length > 0) {
-      await prisma.profile.updateMany({
-        where: { userId: { in: toPromote } },
-        data: { league: promoteLeague(league) },
-      });
-      totalPromotions += toPromote.length;
-    }
-
-    // Demote
-    if (toDemote.length > 0) {
-      await prisma.profile.updateMany({
-        where: { userId: { in: toDemote } },
-        data: { league: demoteLeague(league) },
-      });
-      totalDemotions += toDemote.length;
-    }
-
-    details[league] = {
-      users: count,
-      promoted: toPromote.length,
-      demoted: toDemote.length,
-      topScore: sorted[0]?.score ?? 0,
-    };
-
-    console.log(
-      `[LeagueReset] ${league}: ${count} users | ↑${toPromote.length} promoted | ↓${toDemote.length} demoted`,
-    );
-  }
-
-  // ── Bootstrap WeeklyStat rows for new week ────────────────────────────────
-  const { start: newStart, end: newEnd } = getCurrentWeekBounds();
-
-  const allUsers = await prisma.user.findMany({ select: { id: true } });
-
-  // Only create rows for users who don't already have one for this week
-  const existingNewWeek = await prisma.weeklyStat.findMany({
-    where: { startDate: newStart },
-    select: { userId: true },
+  const profiles = await prisma.profile.findMany({
+    select: { userId: true, league: true },
   });
-  const existingIds = new Set(existingNewWeek.map((s) => s.userId));
-  const newStatUsers = allUsers.filter((u) => !existingIds.has(u.id));
-
-  if (newStatUsers.length > 0) {
-    await prisma.weeklyStat.createMany({
-      data: newStatUsers.map((u) => ({
-        userId: u.id,
-        startDate: newStart,
-        endDate: newEnd,
-      })),
-      skipDuplicates: true,
-    });
-    console.log(`[LeagueReset] Bootstrapped ${newStatUsers.length} new WeeklyStat rows.`);
-  }
-
-  // ── Write LeagueLog ───────────────────────────────────────────────────────
-  await prisma.leagueLog.create({
-    data: {
-      weekStart: prevWeekStart,
-      promotionsCount: totalPromotions,
-      demotionsCount: totalDemotions,
-      detailsJson: details as Prisma.InputJsonValue,
+  const weeklyStats = await prisma.weeklyStat.findMany({
+    where: {
+      startDate: previousStart,
+      userId: { in: profiles.map((profile) => profile.userId) },
     },
+    select: { userId: true, coinsEarned: true, xpEarned: true },
   });
 
+  const scoreMap = new Map<string, number>();
+  for (const stat of weeklyStats) {
+    scoreMap.set(
+      stat.userId,
+      (scoreMap.get(stat.userId) ?? 0) + stat.coinsEarned + stat.xpEarned * 2,
+    );
+  }
+  const snapshot: LeagueMember[] = profiles.map((profile) => ({
+    userId: profile.userId,
+    league: profile.league,
+    score: scoreMap.get(profile.userId) ?? 0,
+  }));
+  const outcome = buildLeagueDecisions(snapshot);
+
+  try {
+    await prisma.$transaction(async (tx) => {
+      // The unique weekStart claim prevents two server instances from applying
+      // the same reset. Any later error rolls this claim and all moves back.
+      await tx.leagueLog.create({
+        data: {
+          weekStart: previousStart,
+          promotionsCount: outcome.promotions,
+          demotionsCount: outcome.demotions,
+          detailsJson: outcome.details as unknown as Prisma.InputJsonValue,
+        },
+      });
+
+      for (const league of LEAGUE_ORDER) {
+        const promoted = outcome.decisions
+          .filter((item) => item.league === league && item.result === 'PROMOTED')
+          .map((item) => item.userId);
+        const demoted = outcome.decisions
+          .filter((item) => item.league === league && item.result === 'DEMOTED')
+          .map((item) => item.userId);
+
+        if (promoted.length > 0) {
+          await tx.profile.updateMany({
+            where: { userId: { in: promoted }, league },
+            data: { league: promoteLeague(league) },
+          });
+        }
+        if (demoted.length > 0) {
+          await tx.profile.updateMany({
+            where: { userId: { in: demoted }, league },
+            data: { league: demoteLeague(league) },
+          });
+        }
+      }
+
+      const [allUsers, existingCurrentWeek] = await Promise.all([
+        tx.user.findMany({ select: { id: true } }),
+        tx.weeklyStat.findMany({
+          where: { startDate: currentStart },
+          select: { userId: true },
+        }),
+      ]);
+      const existingIds = new Set(existingCurrentWeek.map((stat) => stat.userId));
+      const missing = allUsers.filter((user) => !existingIds.has(user.id));
+      if (missing.length > 0) {
+        await tx.weeklyStat.createMany({
+          data: missing.map((user) => ({
+            userId: user.id,
+            startDate: currentStart,
+            endDate: currentEnd,
+          })),
+          skipDuplicates: true,
+        });
+      }
+    });
+  } catch (error) {
+    if (isDuplicateWeek(error)) {
+      console.log('[LeagueReset] Another instance already processed this week — skipping.');
+      return;
+    }
+    throw error;
+  }
+
+  for (const league of LEAGUE_ORDER) {
+    const detail = outcome.details[league];
+    console.log(
+      `[LeagueReset] ${league}: ${detail.users} users | ↑${detail.promoted} promoted | ↓${detail.demoted} demoted`,
+    );
+  }
   console.log(
-    `[LeagueReset] ✅ Done. Total promotions: ${totalPromotions}, demotions: ${totalDemotions}`,
+    `[LeagueReset] Done. Total promotions: ${outcome.promotions}, demotions: ${outcome.demotions}`,
   );
 };
 
-// ─── Register Cron Schedule ───────────────────────────────────────────────────
-
-/**
- * Schedules the league reset job to run every Monday at 00:00 UTC.
- * Called from src/index.ts on server startup.
- */
+/** Schedules the reset every Monday at 00:00 UTC. */
 export const registerLeagueResetJob = (): void => {
-  // '0 0 * * 1' = At 00:00 on Monday (UTC)
   cron.schedule(
     '0 0 * * 1',
     async () => {
       try {
         await processLeagueReset();
-      } catch (err) {
-        console.error('[LeagueReset] ❌ Job failed:', err);
+      } catch (error) {
+        console.error('[LeagueReset] Job failed:', error);
       }
     },
-    { timezone: 'UTC' },
+    { timezone: 'Asia/Tashkent' },
   );
-
-  console.log('📅 Weekly league reset job registered (every Monday 00:00 UTC)');
+  console.log('Weekly league reset job registered (every Monday 00:00 Tashkent)');
 };

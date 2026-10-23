@@ -7,8 +7,7 @@ import {
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import type { Word } from '@/lib/types';
-
-const API_BASE = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:4000/api';
+import { API_BASE_URL } from '@/lib/api';
 
 interface WordCardProps {
   word: Word;
@@ -38,7 +37,7 @@ export function WordCard({ word, isAuthenticated, onToggleSave }: WordCardProps)
     setTtsError(false);
     try {
       const text = word.hiragana || word.japaneseWord;
-      const url = `${API_BASE}/tts?text=${encodeURIComponent(text)}&voice=ja-JP-NanamiNeural`;
+      const url = `${API_BASE_URL}/tts?text=${encodeURIComponent(text)}&voice=ja-JP-NanamiNeural`;
       const res = await fetch(url);
       if (!res.ok) throw new Error('TTS failed');
 
@@ -70,6 +69,16 @@ export function WordCard({ word, isAuthenticated, onToggleSave }: WordCardProps)
   return (
     <div className="card-glass group transition-all duration-200 hover:border-border/80">
       <div className="p-4 flex items-center gap-3">
+
+        {/* Card illustration — decorative, the word itself sits beside it */}
+        {word.imageUrl && (
+          <img
+            src={word.imageUrl}
+            alt=""
+            loading="lazy"
+            className="h-14 w-14 shrink-0 rounded-xl border border-border/50 bg-white object-contain"
+          />
+        )}
 
         {/* Word + reading + meaning */}
         <div className="flex-1 min-w-0">

@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import api from '@/lib/api';
 import type { PaginatedResponse, Word, WordListParams } from '@/lib/types';
+import { usePremiumSheet } from '@/components/premium/PremiumSheet';
 
 interface TopicCompletion {
   topicId: string;
@@ -75,6 +76,8 @@ export function useWords(params: WordListParams, options?: UseWordsOptions): Use
     fetchWords();
   }, [fetchWords]);
 
+  const { handlePremiumError } = usePremiumSheet();
+
   /** Optimistically toggles save state, then calls the API. */
   const toggleSave = useCallback(async (wordId: string) => {
     // Optimistic update
@@ -88,13 +91,14 @@ export function useWords(params: WordListParams, options?: UseWordsOptions): Use
       }>(`/words/${wordId}/save`);
       // Expose topic completions so parent components can sync topic-level icons
       setLastTopicCompletions(data.topicCompletions ?? []);
-    } catch {
-      // Revert on failure
+    } catch (error) {
+      // Revert on failure; at the free saved-word cap, show the paywall.
       setWords((prev) =>
         prev.map((w) => (w.id === wordId ? { ...w, isSaved: !w.isSaved } : w)),
       );
+      handlePremiumError(error, 'library');
     }
-  }, []);
+  }, [handlePremiumError]);
 
   return { words, meta, isLoading, error, toggleSave, refresh: fetchWords, lastTopicCompletions };
 }

@@ -7,12 +7,12 @@ export const requireAdmin = (
   next: NextFunction,
 ): void => {
   if (!req.user) {
-    res.status(401).json({ error: 'Authentication required' });
+    res.status(401).json({ error: 'Avval tizimga kiring.' });
     return;
   }
 
   if (req.user.role !== 'ADMIN') {
-    res.status(403).json({ error: 'Admin access required' });
+    res.status(403).json({ error: 'Admin ruxsati kerak.' });
     return;
   }
 

@@ -1,10 +1,17 @@
 import type { Config } from "tailwindcss";
+import tailwindColors from 'tailwindcss/colors';
 
 /* Every colour below reads a CSS variable that holds a bare `R G B` triple.
    The two themes live in app/globals.css: `:root` is light, `.dark` is the
    original dark palette. Writing them as `rgb(var(--x) / <alpha-value>)`
    keeps Tailwind's opacity modifiers (`bg-surface/80`) working. */
 const rgb = (v: string) => `rgb(var(${v}) / <alpha-value>)`;
+
+const matchaGreen = {
+  50: '#F3F5E8', 100: '#E6EBCF', 200: '#D3DDA7', 300: '#C3D383',
+  400: '#ADBF60', 500: '#A2B650', 600: '#9AAE47', 700: '#85983D',
+  800: '#586625', 900: '#3F491C', 950: '#262E12',
+};
 
 const config: Config = {
   darkMode: "class",
@@ -19,17 +26,26 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
+        // Existing brand accent utilities share the Matcha Green scale.
+        red: matchaGreen, orange: matchaGreen, amber: matchaGreen, yellow: matchaGreen,
+        rose: matchaGreen, pink: matchaGreen,
+        'premium-red': tailwindColors.red,
+        'premium-orange': tailwindColors.orange,
+        'premium-amber': tailwindColors.amber,
+        'premium-yellow': tailwindColors.yellow,
+        'premium-rose': tailwindColors.rose,
+        'premium-pink': tailwindColors.pink,
         // ── Japanese Traditional Design System ─────────────────────────
         background: rgb("--c-background"),
         surface:    rgb("--c-surface"),
         "surface-2": rgb("--c-surface-2"),
         border:     rgb("--c-border"),
 
-        primary:    rgb("--c-primary"),      // Shu-iro (Vermilion Red)
+        primary:    rgb("--c-primary"),      // Matcha Green
         "primary-hover": rgb("--c-primary-hover"),
         "primary-glow": "var(--c-primary-glow)",
 
-        accent:     rgb("--c-accent"),       // Yamabuki (Gold)
+        accent:     rgb("--c-accent"),       // Matcha Green accent
         "accent-hover": rgb("--c-accent-hover"),
         "accent-glow": "var(--c-accent-glow)",
 
@@ -48,6 +64,14 @@ const config: Config = {
         "text-primary":   rgb("--c-text-primary"),
         "text-secondary": rgb("--c-text-secondary"),
         "text-muted":     rgb("--c-text-muted"),
+      },
+      textColor: {
+        primary: rgb('--c-primary-text'),
+        accent: rgb('--c-accent-text'),
+        'on-primary': rgb('--c-on-primary'),
+      },
+      backgroundColor: {
+        white: rgb('--c-surface'),
       },
       fontFamily: {
         sans: ["var(--font-inter)", "system-ui", "sans-serif"],

@@ -6,13 +6,22 @@ import {
   logout,
   me,
   googleLogin,
-  googleLoginOnly,
   setUsername,
   setPassword,
+  changePassword,
   startPhoneAuth,
   checkPhoneAuthStatus,
   checkPhoneExists,
+  startPhoneReset,
 } from '../controllers/auth.controller';
+import {
+  getOnboardingFirstLesson,
+  getOnboardingSectionTours,
+  postOnboardingFirstLesson,
+  postOnboardingSectionTourComplete,
+  postOnboardingTourComplete,
+  putOnboarding,
+} from '../controllers/onboarding.controller';
 import { authenticate } from '../middleware/auth.middleware';
 import {
   authLimiter,
@@ -21,6 +30,7 @@ import {
 } from '../middleware/rateLimiter.middleware';
 
 const router = Router();
+router.get('/session', authenticate, (req, res) => res.json({ active: true, userId: (req as import('../middleware/auth.middleware').AuthenticatedRequest).user!.id }));
 
 /**
  * POST /api/auth/register
@@ -52,18 +62,19 @@ router.post('/logout', logout);
  */
 router.get('/me', authenticate, me);
 
+/** Persist pre-registration learning preferences and serve the first mini lesson. */
+router.put('/onboarding', authenticate, putOnboarding);
+router.get('/onboarding/first-lesson', authenticate, getOnboardingFirstLesson);
+router.post('/onboarding/first-lesson/complete', authenticate, postOnboardingFirstLesson);
+router.post('/onboarding/tour/complete', authenticate, postOnboardingTourComplete);
+router.get('/onboarding/section-tours', authenticate, getOnboardingSectionTours);
+router.post('/onboarding/section-tours/:tour/complete', authenticate, postOnboardingSectionTourComplete);
+
 /**
  * POST /api/auth/google
  * Sign in or register with Google OAuth (main app)
  */
 router.post('/google', authLimiter, googleLogin);
-
-/**
- * POST /api/auth/google-login-only
- * Sign in with Google — ONLY for existing VocabJP users (no registration)
- * Used by secondary apps like VocabCards
- */
-router.post('/google-login-only', authLimiter, googleLoginOnly);
 
 /**
  * PATCH /api/auth/set-username
@@ -75,7 +86,10 @@ router.patch('/set-username', authenticate, setUsername);
  * PATCH /api/auth/set-password
  * Set password for social login users (optional, post-setup step)
  */
-router.patch('/set-password', authenticate, setPassword);
+router.patch('/set-password', authLimiter, authenticate, setPassword);
+
+/** Change an existing password after checking the current one. */
+router.patch('/change-password', authLimiter, authenticate, changePassword);
 
 /**
  * POST /api/auth/phone/start
@@ -86,6 +100,12 @@ router.patch('/set-password', authenticate, setPassword);
  */
 router.post('/phone/start', authLimiter, startPhoneAuth);
 router.post('/phone/check', authLimiter, checkPhoneExists);
+
+/**
+ * POST /api/auth/phone/reset/start
+ * Parolni Telegram bot orqali tiklashni boshlash (raqamda hisob bo'lishi shart)
+ */
+router.post('/phone/reset/start', authLimiter, startPhoneReset);
 
 /**
  * GET /api/auth/phone/status/:token

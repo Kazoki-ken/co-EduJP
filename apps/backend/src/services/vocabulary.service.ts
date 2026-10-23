@@ -1,6 +1,8 @@
 import prisma from '../lib/prisma';
 import { createError } from '../middleware/error.middleware';
 import { assertCanSaveWords } from './entitlement.service';
+import { ensureLearningProgress, getLearningWordIds } from './learningPool.service';
+import { romajiSearchVariants } from '../utils/romaji';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -120,7 +122,7 @@ export const getBookById = async (id: string, userId?: string) => {
       }),
     },
   });
-  if (!book) throw createError('Book not found', 404);
+  if (!book) throw createError('Kitob topilmadi.', 404);
 
   const { savedBooks, ...rest } = book as typeof book & { savedBooks?: { userId: string }[] };
   return {
@@ -141,7 +143,7 @@ export const createBook = async (dto: CreateBookDto) => {
 
 export const updateBook = async (id: string, dto: Partial<CreateBookDto>) => {
   const book = await prisma.book.findUnique({ where: { id } });
-  if (!book) throw createError('Book not found', 404);
+  if (!book) throw createError('Kitob topilmadi.', 404);
 
   return prisma.book.update({
     where: { id },
@@ -151,7 +153,7 @@ export const updateBook = async (id: string, dto: Partial<CreateBookDto>) => {
 
 export const deleteBook = async (id: string) => {
   const book = await prisma.book.findUnique({ where: { id } });
-  if (!book) throw createError('Book not found', 404);
+  if (!book) throw createError('Kitob topilmadi.', 404);
   await prisma.book.delete({ where: { id } });
 };
 
@@ -211,38 +213,44 @@ const withSavedFlag = async <T extends { id: string; _count: { wordTopics: numbe
   }));
 };
 
+/**
+ * Orders topics the way a reader expects lesson numbers: "2-dars" before
+ * "10-dars". The database can only sort names as text, which put every
+ * lesson from 10 onwards between 1 and 2.
+ */
+const byLessonName = (a: { name: string }, b: { name: string }): number =>
+  a.name.localeCompare(b.name, 'uz', { numeric: true, sensitivity: 'base' });
+
 export const listTopics = async (bookId?: string, userId?: string) => {
   const topics = await prisma.topic.findMany({
     where: bookId ? { bookId, ...OFFICIAL_ONLY } : OFFICIAL_ONLY,
-    orderBy: { name: 'asc' },
     include: {
       _count: { select: { wordTopics: true } },
       book: { select: { id: true, title: true } },
     },
   });
 
-  return withSavedFlag(topics, userId);
+  return withSavedFlag(topics.sort(byLessonName), userId);
 };
 
 export const getTopicsByBook = async (bookId: string, userId?: string) => {
   const book = await prisma.book.findFirst({ where: { id: bookId, ...OFFICIAL_ONLY } });
-  if (!book) throw createError('Book not found', 404);
+  if (!book) throw createError('Kitob topilmadi.', 404);
 
   const topics = await prisma.topic.findMany({
     where: { bookId, ...OFFICIAL_ONLY },
-    orderBy: { name: 'asc' },
     include: {
       _count: { select: { wordTopics: true } },
     },
   });
 
-  return withSavedFlag(topics, userId);
+  return withSavedFlag(topics.sort(byLessonName), userId);
 };
 
 export const createTopic = async (dto: CreateTopicDto) => {
   if (dto.bookId) {
     const book = await prisma.book.findUnique({ where: { id: dto.bookId } });
-    if (!book) throw createError('Book not found', 404);
+    if (!book) throw createError('Kitob topilmadi.', 404);
   }
 
   return prisma.topic.create({
@@ -255,14 +263,14 @@ export const createTopic = async (dto: CreateTopicDto) => {
 
 export const updateTopic = async (id: string, dto: Partial<CreateTopicDto>) => {
   const topic = await prisma.topic.findUnique({ where: { id } });
-  if (!topic) throw createError('Topic not found', 404);
+  if (!topic) throw createError('Mavzu topilmadi.', 404);
 
   return prisma.topic.update({ where: { id }, data: dto });
 };
 
 export const deleteTopic = async (id: string) => {
   const topic = await prisma.topic.findUnique({ where: { id } });
-  if (!topic) throw createError('Topic not found', 404);
+  if (!topic) throw createError('Mavzu topilmadi.', 404);
   await prisma.topic.delete({ where: { id } });
 };
 
@@ -277,10 +285,17 @@ export const listWords = async (userId: string | undefined, query: WordListQuery
   const where: Record<string, unknown> = { ...OFFICIAL_WORDS_ONLY };
 
   if (query.search) {
+    // A Latin query may be romaji ("taberu"), so its kana spellings are
+    // searched too. Uzbek words are not romaji and only match the meaning.
+    const kana = romajiSearchVariants(query.search);
     where.OR = [
       { japaneseWord: { contains: query.search, mode: 'insensitive' } },
       { hiragana: { contains: query.search, mode: 'insensitive' } },
       { meaning: { contains: query.search, mode: 'insensitive' } },
+      ...kana.flatMap((spelling) => [
+        { japaneseWord: { contains: spelling } },
+        { hiragana: { contains: spelling } },
+      ]),
     ];
   }
 
@@ -301,6 +316,7 @@ export const listWords = async (userId: string | undefined, query: WordListQuery
     japaneseWord: true,
     hiragana: true,
     meaning: true,
+    imageUrl: true,
     ...savedWords,
   } as const;
 
@@ -418,7 +434,7 @@ export const getWordById = async (id: string, userId?: string) => {
     },
   });
 
-  if (!word) throw createError('Word not found', 404);
+  if (!word) throw createError('So‘z topilmadi.', 404);
 
   const { savedWords, wordNotes, ...rest } = word as typeof word & {
     savedWords?: { userId: string }[];
@@ -470,7 +486,7 @@ export const createWord = async (dto: CreateWordDto, authorId: string) => {
 
 export const updateWord = async (id: string, dto: Partial<CreateWordDto>) => {
   const word = await prisma.word.findUnique({ where: { id } });
-  if (!word) throw createError('Word not found', 404);
+  if (!word) throw createError('So‘z topilmadi.', 404);
 
   const { topicIds, ...wordData } = dto;
 
@@ -494,7 +510,7 @@ export const updateWord = async (id: string, dto: Partial<CreateWordDto>) => {
 
 export const deleteWord = async (id: string) => {
   const word = await prisma.word.findUnique({ where: { id } });
-  if (!word) throw createError('Word not found', 404);
+  if (!word) throw createError('So‘z topilmadi.', 404);
   await prisma.word.delete({ where: { id } });
 };
 
@@ -527,7 +543,7 @@ export const toggleSaveWord = async (userId: string, wordId: string) => {
       },
     },
   });
-  if (!word) throw createError('Word not found', 404);
+  if (!word) throw createError('So‘z topilmadi.', 404);
 
   // A user-created word is only reachable through a topic the requester is
   // allowed to see (or one they wrote themselves).
@@ -535,7 +551,7 @@ export const toggleSaveWord = async (userId: string, wordId: string) => {
     const reachable =
       word.authorId === userId ||
       word.wordTopics.some((wt) => canAccess(wt.topic, userId));
-    if (!reachable) throw createError('Word not found', 404);
+    if (!reachable) throw createError('So‘z topilmadi.', 404);
   }
 
   const existing = await prisma.savedWord.findUnique({
@@ -552,27 +568,34 @@ export const toggleSaveWord = async (userId: string, wordId: string) => {
     // Only the saving direction is capped — unsaving always works, so a user
     // at their ceiling can still tidy up their deck.
     await assertCanSaveWords(userId, 1);
-    await prisma.savedWord.create({ data: { userId, wordId } });
+    await prisma.$transaction([
+      prisma.savedWord.create({ data: { userId, wordId } }),
+      prisma.userWordProgress.upsert({
+        where: { userId_wordId: { userId, wordId } },
+        create: { userId, wordId },
+        update: {},
+      }),
+    ]);
     saved = true;
   }
 
   // For each topic this word belongs to, compute whether ALL words
   // in that topic are now saved — enables auto-sync on the frontend.
   const topicIds = word.wordTopics.map((wt) => wt.topicId);
-  const topicCompletions: { topicId: string; allSaved: boolean }[] = [];
+  const topicCompletions = await Promise.all(topicIds.map(async (topicId) => {
+    const [totalInTopic, savedInTopic] = await Promise.all([
+      prisma.wordTopic.count({ where: { topicId } }),
+      prisma.savedWord.count({
+        where: {
+          userId,
+          word: { wordTopics: { some: { topicId } } },
+        },
+      }),
+    ]);
+    return { topicId, allSaved: totalInTopic > 0 && savedInTopic >= totalInTopic };
+  }));
 
-  for (const topicId of topicIds) {
-    const totalInTopic = await prisma.wordTopic.count({ where: { topicId } });
-    const savedInTopic = await prisma.savedWord.count({
-      where: {
-        userId,
-        word: { wordTopics: { some: { topicId } } },
-      },
-    });
-
-    const allSaved = totalInTopic > 0 && savedInTopic >= totalInTopic;
-    topicCompletions.push({ topicId, allSaved });
-
+  for (const { topicId, allSaved } of topicCompletions) {
     // Keep the SavedTopic table in step with the words, so the topic shows up
     // in (or disappears from) GET /api/users/me/saved-topics.
     if (allSaved) {
@@ -630,11 +653,20 @@ export const getSavedWords = async (userId: string, page = 1, limit = 20) => {
 
 // ─── Save / Unsave Book ───────────────────────────────────────────────────────
 
+/**
+ * Saving a book is a bookmark: it puts the book in the learner's library and
+ * nothing more. Its lessons are saved one by one (toggleSaveTopic), so a free
+ * learner can follow a 1 000-word textbook lesson by lesson instead of being
+ * refused because the whole book does not fit the saved-words limit.
+ */
 export const toggleSaveBook = async (userId: string, bookId: string) => {
-  const book = await prisma.book.findUnique({ where: { id: bookId } });
-  if (!book) throw createError('Book not found', 404);
+  const book = await prisma.book.findUnique({
+    where: { id: bookId },
+    select: { authorId: true, isPublic: true },
+  });
+  if (!book) throw createError('Kitob topilmadi.', 404);
   // 404 rather than 403 — a private book should not confirm it exists.
-  if (!canAccess(book, userId)) throw createError('Book not found', 404);
+  if (!canAccess(book, userId)) throw createError('Kitob topilmadi.', 404);
 
   const existing = await prisma.savedBook.findUnique({
     where: { userId_bookId: { userId, bookId } },
@@ -645,10 +677,9 @@ export const toggleSaveBook = async (userId: string, bookId: string) => {
       where: { userId_bookId: { userId, bookId } },
     });
     return { saved: false };
-  } else {
-    await prisma.savedBook.create({ data: { userId, bookId } });
-    return { saved: true };
   }
+  await prisma.savedBook.create({ data: { userId, bookId } });
+  return { saved: true };
 };
 
 export const getSavedBooks = async (userId: string, page = 1, limit = 20) => {
@@ -663,6 +694,7 @@ export const getSavedBooks = async (userId: string, page = 1, limit = 20) => {
       include: {
         book: {
           include: {
+            author: { select: { id: true, username: true } },
             _count: { select: { topics: true } },
           },
         },
@@ -698,14 +730,14 @@ export const toggleSaveTopic = async (userId: string, topicId: string) => {
       wordTopics: { select: { wordId: true } },
     },
   });
-  if (!topic) throw createError('Topic not found', 404);
+  if (!topic) throw createError('Mavzu topilmadi.', 404);
   // 404 rather than 403 — a private topic should not confirm it exists.
-  if (!canAccess(topic, userId)) throw createError('Topic not found', 404);
+  if (!canAccess(topic, userId)) throw createError('Mavzu topilmadi.', 404);
 
   const wordIds = topic.wordTopics.map((wt) => wt.wordId);
 
   if (wordIds.length === 0) {
-    return { saved: true, savedCount: 0, message: 'No words in this topic' };
+    return { saved: true, savedCount: 0, message: 'Bu mavzuda so‘z yo‘q.' };
   }
 
   // How many of this topic's words has the user already saved?
@@ -724,7 +756,7 @@ export const toggleSaveTopic = async (userId: string, topicId: string) => {
     return {
       saved: false,
       savedCount: 0,
-      message: `Removed ${wordIds.length} words from saved`,
+      message: `${wordIds.length} ta so‘z saqlanganlardan olib tashlandi.`,
     };
   } else {
     // ── < 100% saved → FILL the missing words ────────────────────
@@ -734,6 +766,10 @@ export const toggleSaveTopic = async (userId: string, topicId: string) => {
 
     await prisma.$transaction([
       prisma.savedWord.createMany({
+        data: wordIds.map((wordId) => ({ userId, wordId })),
+        skipDuplicates: true,
+      }),
+      prisma.userWordProgress.createMany({
         data: wordIds.map((wordId) => ({ userId, wordId })),
         skipDuplicates: true,
       }),
@@ -764,6 +800,7 @@ export const getSavedTopics = async (userId: string, page = 1, limit = 20) => {
       include: {
         topic: {
           include: {
+            author: { select: { id: true, username: true } },
             book: { select: { id: true, title: true } },
             _count: { select: { wordTopics: true } },
           },
@@ -783,10 +820,28 @@ export const getSavedTopics = async (userId: string, page = 1, limit = 20) => {
 
 export const getUserProgress = async (userId: string) => {
   const now = new Date();
+  const savedWordIds = await getLearningWordIds(userId);
 
-  const [dueToday, levelBreakdown, totalSaved] = await Promise.all([
+  await ensureLearningProgress(userId, savedWordIds);
+
+  if (savedWordIds.length === 0) {
+    return {
+      dueToday: [],
+      levelBreakdown: [],
+      totalSaved: 0,
+      dueTodayCount: 0,
+      newCount: 0,
+      reviewDueCount: 0,
+    };
+  }
+
+  const [dueToday, levelBreakdown] = await Promise.all([
     prisma.userWordProgress.findMany({
-      where: { userId, nextReviewDate: { lte: now } },
+      where: {
+        userId,
+        wordId: { in: savedWordIds },
+        nextReviewDate: { lte: now },
+      },
       include: {
         word: {
           select: {
@@ -799,24 +854,26 @@ export const getUserProgress = async (userId: string) => {
       },
       orderBy: { nextReviewDate: 'asc' },
     }),
-
     prisma.userWordProgress.groupBy({
       by: ['level'],
-      where: { userId },
+      where: { userId, wordId: { in: savedWordIds } },
       _count: { level: true },
     }),
-
-    prisma.savedWord.count({ where: { userId } }),
   ]);
+
+  const newCount = dueToday.filter((progress) => progress.lastReviewedAt === null).length;
+  const reviewDueCount = dueToday.length - newCount;
 
   return {
     dueToday,
-    levelBreakdown: levelBreakdown.map((l) => ({
-      level: l.level,
-      count: l._count.level,
+    levelBreakdown: levelBreakdown.map((level) => ({
+      level: level.level,
+      count: level._count.level,
     })),
-    totalSaved,
+    totalSaved: savedWordIds.length,
     dueTodayCount: dueToday.length,
+    newCount,
+    reviewDueCount,
   };
 };
 
@@ -830,7 +887,7 @@ export const getUserBadges = async (userId: string) => {
 
 export const upsertWordNote = async (userId: string, wordId: string, note: string) => {
   const word = await prisma.word.findUnique({ where: { id: wordId } });
-  if (!word) throw createError('Word not found', 404);
+  if (!word) throw createError('So‘z topilmadi.', 404);
 
   return prisma.userWordNote.upsert({
     where: { userId_wordId: { userId, wordId } },

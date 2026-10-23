@@ -1,12 +1,11 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useCallback, useState, useEffect, useLayoutEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useAuth } from '@/context/AuthContext';
 import { NavBar } from './NavBar';
 import { Footer } from './Footer';
-import api from '@/lib/api';
 import {
   BookOpen,
   Gamepad2,
@@ -21,44 +20,129 @@ import {
   Library,
   ChevronRight,
   Crown,
-  GraduationCap
+  GraduationCap,
+  Plus,
+  Coins,
 } from 'lucide-react';
-import { cn, leagueIcon } from '@/lib/utils';
+import { cn } from '@/lib/utils';
 import { useSiteName, useMaintenance } from '@/lib/siteConfig';
 import { MaintenanceScreen } from './MaintenanceScreen';
 import { ThemeToggleButton } from './ThemeToggle';
+import { DashboardTour } from './DashboardTour';
+import { MobileActionSheet } from './MobileActionSheet';
+import { BrandMark } from '@/components/ui/BrandMark';
+import { LeagueIcon } from '@/components/ui/LeagueIcon';
+import { UserAvatar } from '@/components/profile/UserAvatar';
+import { SESSION_HINT_KEY } from '@/lib/sessionHint';
+import { NeedWordsDialog } from '@/components/games/NeedWordsDialog';
+import SetupProfileModal from '@/components/auth/SetupProfileModal';
+import { NEED_WORDS_EVENT } from '@/hooks/useGameSession';
+
+/** Pages a visitor can read without an account — the ones worth indexing. */
+const PUBLIC_EXACT = new Set(['/', '/premium', '/leaderboard', '/ai-terms', '/jlpt']);
+const PUBLIC_PREFIXES = ['/dictionary', '/tools', '/jlpt/moji', '/jlpt/bunpou', '/jlpt/dokkai', '/jlpt/choukai'];
+const isPublicPath = (pathname: string) =>
+  PUBLIC_EXACT.has(pathname) || PUBLIC_PREFIXES.some((p) => pathname === p || pathname.startsWith(`${p}/`));
+
+const useIsomorphicLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
+
+/**
+ * The guest chrome. Rendered in the same place while auth loads and after,
+ * so a visitor's page is not remounted (and does not refetch) when the
+ * check comes back "signed out".
+ */
+function GuestLayout({ children, loading }: { children: React.ReactNode; loading: boolean }) {
+  return (
+    <>
+      <div data-guest-shell className="contents">
+        <NavBar />
+        <main className="flex-1 pt-16">{children}</main>
+        <Footer />
+      </div>
+      {loading && (
+        <div data-session-spinner>
+          <LoadingScreen />
+        </div>
+      )}
+    </>
+  );
+}
+
+function LoadingScreen() {
+  return (
+    <div className="flex flex-col items-center justify-center min-h-screen bg-background text-text-primary">
+      <div className="relative">
+        <div className="w-16 h-16 rounded-full border-2 border-primary border-t-transparent animate-spin" />
+        <span className="absolute inset-0 flex items-center justify-center"><BrandMark size={26} /></span>
+      </div>
+      <p className="text-text-secondary text-sm mt-4 font-semibold animate-pulse">
+        Yuklanmoqda...
+      </p>
+    </div>
+  );
+}
 
 export function AppLayoutShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const { user, isAuthenticated, isLoading, logout } = useAuth();
   const [profileOpen, setProfileOpen] = useState(false);
+  const [mobileActionsOpen, setMobileActionsOpen] = useState(false);
   const siteName = useSiteName();
   const maintenance = useMaintenance();
 
+  const closeMobileActions = useCallback(() => setMobileActionsOpen(false), []);
+
+  const [needWords, setNeedWords] = useState<string | null>(null);
+  useEffect(() => {
+    const show = (event: Event) => setNeedWords((event as CustomEvent<string>).detail || "O‘yin uchun kamida 4 ta saqlangan so‘z kerak. Lug‘atdan so‘z yoki mavzu saqlang.");
+    window.addEventListener(NEED_WORDS_EVENT, show);
+    return () => window.removeEventListener(NEED_WORDS_EVENT, show);
+  }, []);
+
+  // Keep the session hint in step with the answer, and drop the head script's
+  // attribute before paint so the real layout is never hidden.
+  useIsomorphicLayoutEffect(() => {
+    if (isLoading) return;
+    try {
+      if (user) localStorage.setItem(SESSION_HINT_KEY, '1');
+      else localStorage.removeItem(SESSION_HINT_KEY);
+    } catch { /* storage blocked: the hint is only a nicety */ }
+    document.documentElement.removeAttribute('data-session');
+  }, [isLoading, user]);
+
+  useEffect(() => {
+    setMobileActionsOpen(false);
+    setProfileOpen(false);
+  }, [pathname]);
+
   const handleLogout = async () => {
     setProfileOpen(false);
+    setMobileActionsOpen(false);
     await logout();
   };
 
-  // If still loading auth status, show a beautiful dark loading screen to prevent layout shifts
-  if (isLoading) {
-    return (
-      <div className="flex flex-col items-center justify-center min-h-screen bg-background text-text-primary">
-        <div className="relative">
-          <div className="w-16 h-16 rounded-full border-2 border-primary border-t-transparent animate-spin" />
-          <span className="absolute inset-0 flex items-center justify-center text-xl">🎌</span>
-        </div>
-        <p className="text-text-secondary text-sm mt-4 font-semibold animate-pulse">
-          Yuklanmoqda...
-        </p>
-      </div>
-    );
+  // While the sign-in check runs, public pages render their guest version
+  // straight away — that HTML is what search engines and link previews read.
+  // A returning learner (session hint set, see SESSION_HINT_SCRIPT) sees the
+  // spinner instead, through CSS alone, so the server and first client render
+  // stay identical.
+  if (isLoading && isPublicPath(pathname)) {
+    return <GuestLayout loading>{children}</GuestLayout>;
+  }
+
+  if (isLoading && pathname !== '/course-reader' && pathname !== '/admin' && !pathname.startsWith('/admin/')) {
+    return <LoadingScreen />;
   }
 
   // Login and signup are deliberately chrome-free: the navbar's own "Kirish /
   // Boshlash" buttons and the footer links are exits from the one flow the
   // page is trying to finish.
   const isAuthRoute = pathname.startsWith('/auth');
+  const isOnboardingRoute = pathname.startsWith('/onboarding/');
+  // Staff workspaces provide their own navigation and authentication screens.
+  if (pathname === '/admin' || pathname.startsWith('/admin/') || pathname.startsWith('/course-workspace/') || pathname === '/course-reader') {
+    return <main className="flex-1 min-h-screen">{children}</main>;
+  }
 
   // ─── Maintenance gate ──────────────────────────────────────────────────────
   // Admins keep the whole app; everyone else gets the notice. The sign-in flow
@@ -72,49 +156,78 @@ export function AppLayoutShell({ children }: { children: React.ReactNode }) {
     return <MaintenanceScreen message={maintenance.message} />;
   }
 
+  // A new account without a chosen name (Google, Apple or the Telegram bot
+  // left a placeholder) sees only the "choose a name" screen — on every page,
+  // after a reload too — until it picks one. The sign-in pages stay reachable.
+  if (user?.googleProfilePending && !isAuthRoute) {
+    return (
+      <main className="min-h-screen bg-background">
+        <SetupProfileModal onClose={() => {}} />
+      </main>
+    );
+  }
+
+  // First-run lessons and the product tour are focused flows. The learner sees
+  // one action at a time, without the desktop sidebar, top header or mobile
+  // bottom navigation competing for attention.
+  if (isOnboardingRoute) {
+    return <main className="flex-1 min-h-screen bg-background">{children}</main>;
+  }
+
   // Guest Layout (unauthenticated)
   if (!isAuthenticated || !user) {
     if (isAuthRoute) {
       return <main className="flex-1">{children}</main>;
     }
 
-    return (
-      <>
-        <NavBar />
-        <main className="flex-1 pt-16">{children}</main>
-        <Footer />
-      </>
-    );
+    return <GuestLayout loading={false}>{children}</GuestLayout>;
   }
 
   // Authenticated Sidebar/Bottom-Nav Layout.
   // Profile and Premium deliberately sit outside this list — they are pinned
   // to the bottom of the sidebar rather than mixed into the main navigation.
   const navItems = [
-    { href: '/', label: 'Dashboard', icon: LayoutDashboard },
-    { href: '/dictionary', label: "Lug'at & Mavzular", icon: BookOpen },
-    { href: '/jlpt', label: 'JLPT', icon: GraduationCap },
-    { href: '/library', label: "Mening lug'atim", icon: Library },
-    { href: '/games', label: "Mashg'ulot & O'yinlar", icon: Gamepad2 },
-    { href: '/chat', label: "AI Suhbatdosh", icon: MessageCircle },
-    { href: '/leaderboard', label: 'Reyting', icon: Trophy },
+    { href: '/', label: 'Bosh sahifa', icon: LayoutDashboard },
+    { href: '/dictionary', label: "Lug‘at", icon: BookOpen },
+    { href: '/jlpt', label: 'JLPT tayyorgarlik', icon: GraduationCap },
+    { href: '/library', label: "Shaxsiy lug‘atim", icon: Library },
+    { href: '/games', label: "Mashqlar va o‘yinlar", icon: Gamepad2 },
+    { href: '/chat', label: "AI suhbat", icon: MessageCircle },
+    { href: '/leaderboard', label: 'Haftalik reyting', icon: Trophy },
     { href: '/tools', label: 'Uskunalar', icon: Wrench },
   ];
 
+  const tourKeyByHref: Record<string, string> = {
+    '/': 'dashboard',
+    '/dictionary': 'dictionary',
+    '/jlpt': 'jlpt',
+    '/library': 'library',
+    '/games': 'games',
+    '/chat': 'chat',
+    '/leaderboard': 'leaderboard',
+    '/tools': 'tools',
+    '/profile': 'profile',
+  };
+
   /** Pinned to the sidebar footer — still needs a page title in the header. */
   const footerNavItems = [
-    { href: '/profile', label: 'Mening Profilim', icon: User },
+    { href: '/profile', label: 'Profilim', icon: User },
     { href: '/premium', label: 'Premium', icon: Crown },
   ];
 
+  const hidesMobileBottomNav = (
+    (pathname.startsWith('/library/topics/') && pathname !== '/library/topics/new')
+    || pathname.startsWith('/dictionary/topics/')
+  );
+
   return (
-    <div className="min-h-screen bg-background text-text-primary flex">
+    <div className="app-layout-shell min-h-screen bg-background text-text-primary flex">
       {/* ─── 1. Desktop Sidebar ────────────────────────────────────────── */}
       <aside className="hidden lg:flex flex-col fixed top-0 bottom-0 left-0 w-56 bg-surface border-r border-border/60 z-40">
         {/* Brand logo */}
         <div className="h-16 flex items-center px-6 border-b border-border/60">
           <Link href="/" className="flex items-center gap-2 group">
-            <span className="text-2xl select-none group-hover:scale-110 transition-transform">🎌</span>
+            <BrandMark size={28} className="group-hover:scale-110 transition-transform" />
             <span className="font-extrabold text-lg tracking-tight bg-gradient-to-r from-primary to-diamond bg-clip-text text-transparent group-hover:opacity-90">
               {siteName}
             </span>
@@ -130,6 +243,7 @@ export function AppLayoutShell({ children }: { children: React.ReactNode }) {
               <Link
                 key={item.href}
                 href={item.href}
+                data-tour={tourKeyByHref[item.href] ? `nav-${tourKeyByHref[item.href]}` : undefined}
                 className={cn(
                   'flex items-center justify-between gap-1 px-3 py-2.5 rounded-xl text-[13px] font-semibold transition-all duration-200 group',
                   active
@@ -167,6 +281,7 @@ export function AppLayoutShell({ children }: { children: React.ReactNode }) {
           {/* Profile — pinned here rather than in the main nav list */}
           <Link
             href="/profile"
+            data-tour="nav-profile"
             className={cn(
               'flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-[13px] font-semibold transition-all duration-200 group',
               pathname.startsWith('/profile')
@@ -181,7 +296,7 @@ export function AppLayoutShell({ children }: { children: React.ReactNode }) {
                 pathname.startsWith('/profile') ? 'text-primary' : 'text-text-muted group-hover:text-text-primary',
               )}
             />
-            <span className="truncate">Mening Profilim</span>
+            <span className="truncate">Profilim</span>
           </Link>
 
           {/* Premium — the one call-to-action in the sidebar, so it carries
@@ -202,9 +317,12 @@ export function AppLayoutShell({ children }: { children: React.ReactNode }) {
 
           {/* User profile preview */}
           <div className="flex items-center gap-3 p-2 rounded-xl bg-surface-2/40">
-            <div className="w-9 h-9 rounded-full bg-primary/25 border border-primary/40 flex items-center justify-center font-bold text-primary text-sm uppercase">
-              {user.username[0]}
-            </div>
+            <UserAvatar
+              username={user.username}
+              avatarUrl={user.avatarUrl}
+              className="w-9 h-9 shrink-0 rounded-full bg-primary/25 border border-primary/40"
+              textClassName="text-primary text-sm"
+            />
             <div className="min-w-0 flex-1">
               <p className="text-sm font-bold text-text-primary truncate flex items-center gap-1.5">
                 {user.username}
@@ -213,7 +331,7 @@ export function AppLayoutShell({ children }: { children: React.ReactNode }) {
                 )}
               </p>
               <p className="text-[10px] text-text-muted truncate capitalize">
-                {leagueIcon(user.profile?.league ?? 'BRONZE')}{' '}
+                <LeagueIcon league={user.profile?.league ?? 'BRONZE'} size={10} />{' '}
                 {{
                   BRONZE: 'Bronza',
                   SILVER: 'Kumush',
@@ -237,14 +355,20 @@ export function AppLayoutShell({ children }: { children: React.ReactNode }) {
       </aside>
 
       {/* ─── 2. Main Page Layout (Header + Content) ────────────────────────── */}
-      <div className="flex-1 flex flex-col lg:pl-56 min-w-0 pb-16 lg:pb-0">
+      <div className={cn(
+        'app-content-column flex-1 flex flex-col lg:pl-56 min-w-0 lg:pb-0',
+        hidesMobileBottomNav ? 'pb-0' : 'pb-16',
+      )}>
         
         {/* Top Header */}
-        <header className="fixed top-0 right-0 left-0 lg:left-56 h-16 bg-background/80 backdrop-blur-xl border-b border-border/60 z-30 flex items-center justify-between px-4 sm:px-6">
+        <header className={cn(
+          'fixed top-0 right-0 left-0 lg:left-56 h-16 bg-background/80 backdrop-blur-xl border-b border-border/60 z-30 items-center justify-between px-4 sm:px-6',
+          pathname === '/' ? 'flex' : 'hidden lg:flex',
+        )}>
           {/* Mobile Logo / Page Title */}
           <div className="flex items-center gap-3">
             <Link href="/" className="lg:hidden flex items-center gap-1.5 group">
-              <span className="text-xl">🎌</span>
+              <BrandMark size={24} />
               <span className="font-black text-base bg-gradient-to-r from-primary to-diamond bg-clip-text text-transparent">
                 {siteName}
               </span>
@@ -274,8 +398,8 @@ export function AppLayoutShell({ children }: { children: React.ReactNode }) {
             </div>
 
             {/* Coins */}
-            <div className="stat-pill">
-              <span className="text-accent text-xs">🪙</span>
+            <div className="stat-pill hidden sm:flex">
+              <Coins size={14} className="text-accent" />
               <span className="text-text-primary font-bold">
                 {(user.profile?.coins ?? 0).toLocaleString()}
               </span>
@@ -285,9 +409,15 @@ export function AppLayoutShell({ children }: { children: React.ReactNode }) {
             <div className="relative">
               <button
                 onClick={() => setProfileOpen((v) => !v)}
-                className="w-8 h-8 rounded-full bg-primary/20 border border-primary/40 flex items-center justify-center font-bold text-primary text-xs uppercase hover:border-primary transition-colors cursor-pointer"
+                aria-label="Profil menyusi"
+                className="rounded-full hover:ring-2 hover:ring-primary/50 transition cursor-pointer"
               >
-                {user.username[0]}
+                <UserAvatar
+                  username={user.username}
+                  avatarUrl={user.avatarUrl}
+                  className="w-8 h-8 rounded-full bg-primary/20 border border-primary/40"
+                  textClassName="text-primary text-xs"
+                />
               </button>
 
               {profileOpen && (
@@ -333,33 +463,80 @@ export function AppLayoutShell({ children }: { children: React.ReactNode }) {
         </header>
 
         {/* Content Body */}
-        <main className="flex-1 pt-16 px-4 sm:px-6 md:px-8">
+        <main className={cn(
+          'flex-1 px-4 sm:px-6 md:px-8',
+          pathname === '/' ? 'pt-16' : 'pt-0 lg:pt-16',
+        )}>
           {children}
         </main>
       </div>
 
       {/* ─── 3. Mobile Bottom Navigation Bar ────────────────────────── */}
-      <nav className="lg:hidden fixed bottom-0 left-0 right-0 h-16 bg-surface/90 backdrop-blur-xl border-t border-border/60 z-40 flex items-center justify-around px-2 pb-safe">
-        {[...navItems, ...footerNavItems].filter(item => ['/', '/dictionary', '/games', '/chat', '/profile'].includes(item.href)).map((item) => {
+      <nav className={cn(
+        'mobile-bottom-navigation lg:hidden fixed bottom-0 left-0 right-0 z-40 h-[calc(69px+env(safe-area-inset-bottom))] grid-cols-5 items-start border-t border-border/60 bg-surface/95 px-1 pt-1.5 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl',
+        hidesMobileBottomNav ? 'hidden' : 'grid',
+      )}>
+        {[
+          { href: '/', label: 'Bosh', icon: LayoutDashboard },
+          { href: '/dictionary', label: "Lug‘at", icon: BookOpen },
+        ].map((item) => {
           const Icon = item.icon;
           const active = pathname === item.href || (item.href !== '/' && pathname.startsWith(item.href));
           return (
             <Link
               key={item.href}
               href={item.href}
+              data-tour={tourKeyByHref[item.href] ? `nav-${tourKeyByHref[item.href]}` : undefined}
               className={cn(
-                'flex flex-col items-center justify-center gap-1 flex-1 py-1 rounded-xl transition-all',
-                active ? 'text-primary' : 'text-text-secondary'
+                'flex min-w-0 flex-col items-center justify-center gap-0.5 rounded-xl py-1 text-[10px] font-bold transition-colors',
+                active ? 'text-primary' : 'text-text-secondary',
               )}
+              aria-current={active ? 'page' : undefined}
             >
-              <Icon size={20} className={cn(active && 'scale-110')} />
-              <span className="text-[10px] font-bold tracking-tight">
-                {item.href === '/' ? 'Home' : item.href === '/dictionary' ? "Lug'at" : item.href === '/games' ? "O'yinlar" : item.href === '/chat' ? 'AI Chat' : 'Profil'}
-              </span>
+              <Icon size={20} className={cn('transition-transform', active && 'scale-110')} />
+              <span className="max-w-full truncate">{item.label}</span>
+            </Link>
+          );
+        })}
+
+        <button
+          type="button"
+          aria-label="Tezkor amal"
+          aria-expanded={mobileActionsOpen}
+          onClick={() => setMobileActionsOpen(true)}
+          className="relative mx-auto -mt-8 grid h-[58px] w-[58px] place-items-center rounded-full border-[5px] border-background bg-primary text-white shadow-[0_8px_18px_rgba(136,154,63,0.28)] transition-transform active:scale-95"
+        >
+          <Plus size={28} strokeWidth={2.6} />
+        </button>
+
+        {[
+          { href: '/games', label: "O‘yinlar", icon: Gamepad2 },
+          { href: '/library', label: "Lug‘atlarim", icon: Library },
+        ].map((item) => {
+          const Icon = item.icon;
+          const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
+          return (
+            <Link
+              key={item.href}
+              href={item.href}
+              data-tour={tourKeyByHref[item.href] ? `nav-${tourKeyByHref[item.href]}` : undefined}
+              className={cn(
+                'flex min-w-0 flex-col items-center justify-center gap-0.5 rounded-xl py-1 text-[10px] font-bold transition-colors',
+                active ? 'text-primary' : 'text-text-secondary',
+              )}
+              aria-current={active ? 'page' : undefined}
+            >
+              <Icon size={20} className={cn('transition-transform', active && 'scale-110')} />
+              <span className="max-w-full truncate">{item.label}</span>
             </Link>
           );
         })}
       </nav>
+
+      <MobileActionSheet open={mobileActionsOpen} onClose={closeMobileActions} />
+      {needWords && <NeedWordsDialog message={needWords} onClose={() => setNeedWords(null)} />}
+
+      {pathname === '/' && <DashboardTour />}
     </div>
   );
 }

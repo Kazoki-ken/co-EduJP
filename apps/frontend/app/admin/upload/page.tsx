@@ -4,7 +4,8 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Upload, FileSpreadsheet, X, CheckCircle, XCircle,
-  AlertTriangle, ChevronDown, BookOpen, Download, Copy, Check
+  AlertTriangle, ChevronDown, BookOpen, Download, Copy, Check,
+  Bot,
 } from 'lucide-react';
 import api from '@/lib/api';
 import { cn } from '@/lib/utils';
@@ -352,7 +353,7 @@ Mavzu: [MAVZU NOMINI SHU YERGA YOZING, masalan: Mevalar]`;
       <div className="card-glass p-5 border border-primary/20 bg-primary/5 space-y-3">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <span className="text-lg">🤖</span>
+            <Bot size={20} className="text-primary" />
             <div>
               <h3 className="text-sm font-bold text-text-primary">{"AI yordamida yuklash"}</h3>
               <p className="text-xs text-text-muted mt-0.5">{"Gemini yoki ChatGPT-ga quyidagi promptni berib, mos jadval oling."}</p>

@@ -10,9 +10,9 @@ import { cn } from '@/lib/utils';
 type PomodoroMode = 'focus' | 'shortBreak' | 'longBreak';
 
 const MODES: { key: PomodoroMode; label: string; icon: React.ReactNode; defaultMin: number; color: string; glow: string }[] = [
-  { key: 'focus',      label: 'Focus',       icon: <Brain size={14} />,   defaultMin: 25, color: 'text-primary',  glow: 'shadow-glow-sm'  },
-  { key: 'shortBreak', label: 'Short Break', icon: <Coffee size={14} />,  defaultMin: 5,  color: 'text-success',  glow: 'shadow-[0_0_16px_rgba(16,185,129,0.4)]' },
-  { key: 'longBreak',  label: 'Long Break',  icon: <BookOpen size={14} />,defaultMin: 15, color: 'text-accent',   glow: 'shadow-glow-accent' },
+  { key: 'focus',      label: 'Ish vaqti',    icon: <Brain size={14} />,   defaultMin: 25, color: 'text-primary',  glow: 'shadow-glow-sm'  },
+  { key: 'shortBreak', label: 'Qisqa tanaffus', icon: <Coffee size={14} />,  defaultMin: 5,  color: 'text-success',  glow: 'shadow-[0_0_16px_rgba(16,185,129,0.4)]' },
+  { key: 'longBreak',  label: 'Uzun tanaffus', icon: <BookOpen size={14} />,defaultMin: 15, color: 'text-accent',   glow: 'shadow-glow-accent' },
 ];
 
 const MODE_COLORS: Record<PomodoroMode, string> = {
@@ -97,9 +97,9 @@ export default function PomodoroPage() {
       <div className="text-center mb-8">
         <h1 className="text-3xl font-extrabold text-text-primary mb-1 flex items-center justify-center gap-2.5">
           <Timer size={26} className="text-rose-400" />
-          Pomodoro Timer
+          Pomodoro taymer
         </h1>
-        <p className="text-text-muted text-sm">Stay focused. Study smarter.</p>
+        <p className="text-text-muted text-sm">Diqqat bilan, oz-ozdan, lekin har kuni.</p>
       </div>
 
       {/* Mode tabs */}
@@ -190,7 +190,7 @@ export default function PomodoroPage() {
               : 'border-border',
           )} />
         ))}
-        <span className="text-xs text-text-muted ml-2">{sessions} sessions</span>
+        <span className="text-xs text-text-muted ml-2">{sessions} ta seans</span>
       </div>
 
       {/* Settings drawer */}
@@ -204,7 +204,7 @@ export default function PomodoroPage() {
           >
             <h3 className="font-semibold text-text-primary text-sm flex items-center gap-2">
               <Settings size={15} className="text-text-muted" />
-              Timer Durations (minutes)
+              Vaqtlar (daqiqa)
             </h3>
             {MODES.map(({ key, label }) => (
               <div key={key} className="flex items-center justify-between gap-4">

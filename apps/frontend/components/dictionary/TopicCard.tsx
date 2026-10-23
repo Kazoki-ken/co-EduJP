@@ -6,6 +6,7 @@ import { Tag, ChevronRight, Bookmark, BookmarkCheck, Loader2 } from 'lucide-reac
 import { cn } from '@/lib/utils';
 import api from '@/lib/api';
 import type { Topic } from '@/lib/types';
+import { usePremiumSheet } from '@/components/premium/PremiumSheet';
 
 interface TopicCardProps {
   topic: Topic;
@@ -20,6 +21,7 @@ export function TopicCard({ topic, bookId, isAuthenticated, onShowToast }: Topic
   const [isSaved, setIsSaved] = useState(!!(topic as any).isSaved);
   const [isSaving, setIsSaving] = useState(false);
 
+  const { handlePremiumError } = usePremiumSheet();
   const handleSave = useCallback(async (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
@@ -36,12 +38,13 @@ export function TopicCard({ topic, bookId, isAuthenticated, onShowToast }: Topic
       if (onShowToast) {
         onShowToast(data.saved ? "Mavzu saqlandi!" : "Mavzu o'chirildi");
       }
-    } catch {
+    } catch (error) {
       setIsSaved(prev => !prev);
+      handlePremiumError(error, 'library');
     } finally {
       setIsSaving(false);
     }
-  }, [isSaving, isAuthenticated, topic.id, onShowToast]);
+  }, [isSaving, isAuthenticated, topic.id, onShowToast, handlePremiumError]);
 
   return (
     <div className={cn(

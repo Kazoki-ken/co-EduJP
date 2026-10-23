@@ -19,6 +19,8 @@ import {
   rejectPayment,
 } from '../services/payment.service';
 import { notifyApproved } from '../services/paymentBot.service';
+import { assertPlayBillingReady, playAccountId, syncPlayPurchase, syncUserPlaySubscriptions } from '../services/playSubscription.service';
+import { syncUserAppleSubscriptions } from '../apple/subscriptions';
 
 // ─── Pricing ──────────────────────────────────────────────────────────────────
 
@@ -90,7 +92,22 @@ export const getMyEntitlements = async (
   req: AuthenticatedRequest,
   res: Response,
 ): Promise<void> => {
+  await syncUserPlaySubscriptions(req.user!.id);
+  await syncUserAppleSubscriptions(req.user!.id);
   res.json(await getEntitlements(req.user!.id, timezoneOf(req)));
+};
+
+/** Hash supplied to Google Billing to bind a new purchase to this KitsuGO user. */
+export const getPlayAccount = async (req: AuthenticatedRequest, res: Response): Promise<void> => {
+  assertPlayBillingReady();
+  res.json({ accountId: playAccountId(req.user!.id) });
+};
+
+/** Verify a Play purchase on the server before granting Premium. */
+export const postPlayPurchase = async (req: AuthenticatedRequest, res: Response): Promise<void> => {
+  const parsed = z.object({ purchaseToken: z.string().min(10).max(4096) }).safeParse(req.body);
+  if (!parsed.success) throw createError('Xarid tokeni noto‘g‘ri', 400);
+  res.json(await syncPlayPurchase(req.user!.id, parsed.data.purchaseToken));
 };
 
 /** GET /api/premium/me/history — the caller's own grant history. */

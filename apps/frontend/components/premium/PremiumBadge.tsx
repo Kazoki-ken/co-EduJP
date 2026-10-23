@@ -8,7 +8,7 @@ import { cn } from '@/lib/utils';
  * The subscriber mark, used everywhere a username appears.
  *
  * One shape and one colour across the whole app — sidebar, profile, leaderboard,
- * community listings, admin panel — so learners come to read the gold crown as
+ * community listings, admin panel — so learners come to read the green crown as
  * "this person subscribed" rather than decoding a different hint per screen.
  *
  * The leaderboard's rank medals are emoji and its own crown was removed, so the

@@ -2,18 +2,23 @@
 
 import { useEffect, useState, useCallback } from 'react';
 import Link from 'next/link';
+import { isAxiosError } from 'axios';
 import {
-  Flame, Zap, BookOpen, Trophy, TrendingUp,
+  BookOpen, Trophy, TrendingUp,
   Bookmark, BookmarkCheck, Library, Volume2, ChevronDown, ChevronUp,
+  AlertCircle, CheckCircle2, KeyRound, Loader2,
+  NotebookPen,
+  Award,
 } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
-import api from '@/lib/api';
-import { cn, leagueColor, leagueIcon } from '@/lib/utils';
-import { PremiumBadge, PremiumMark, UpgradeChip } from '@/components/premium/PremiumBadge';
+import api, { API_BASE_URL } from '@/lib/api';
+import { cn } from '@/lib/utils';
 import { SubscriptionCard } from '@/components/premium/SubscriptionCard';
 import type { EarnedBadge, Word, Book, PaginatedResponse } from '@/lib/types';
-
-const API_BASE = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:4000/api';
+import { BadgeIcon } from '@/components/ui/BadgeIcon';
+import { DeleteAccountSection } from '@/components/auth/DeleteAccountSection';
+import { ProfileHero } from '@/components/profile/ProfileHero';
+import { useSupportTelegram } from '@/lib/siteConfig';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -39,7 +44,14 @@ const SRS_LEVELS: Record<number, { label: string; color: string; bg: string }> =
 };
 
 export default function ProfilePage() {
-  const { user, entitlements, isLoading: authLoading } = useAuth();
+  const {
+    user,
+    entitlements,
+    isLoading: authLoading,
+    setPassword,
+    changePassword,
+  } = useAuth();
+  const telegram = useSupportTelegram();
   const [badges,   setBadges]   = useState<UserBadgeEntry[]>([]);
   const [progress, setProgress] = useState<ProgressData | null>(null);
   const [loading,  setLoading]  = useState(true);
@@ -53,6 +65,14 @@ export default function ProfilePage() {
   const [savedWordsLoading, setSavedWordsLoading] = useState(false);
   const [savedBooksLoading, setSavedBooksLoading] = useState(false);
   const [expandedWordIds, setExpandedWordIds] = useState<Set<string>>(new Set());
+
+  // Account security
+  const [currentPassword, setCurrentPassword] = useState('');
+  const [newPassword, setNewPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
+  const [passwordLoading, setPasswordLoading] = useState(false);
+  const [passwordError, setPasswordError] = useState('');
+  const [passwordSuccess, setPasswordSuccess] = useState('');
 
   const toggleWordExpansion = (wordId: string) => {
     setExpandedWordIds((prev) => {
@@ -69,7 +89,7 @@ export default function ProfilePage() {
   const handleSpeak = async (e: React.MouseEvent, text: string) => {
     e.stopPropagation();
     try {
-      const url = `${API_BASE}/tts?text=${encodeURIComponent(text)}&voice=ja-JP-NanamiNeural`;
+      const url = `${API_BASE_URL}/tts?text=${encodeURIComponent(text)}&voice=ja-JP-NanamiNeural`;
       const res = await fetch(url);
       if (!res.ok) throw new Error('TTS failed');
       const blob = await res.blob();
@@ -79,6 +99,50 @@ export default function ProfilePage() {
       await audio.play();
     } catch (err) {
       console.error('TTS playback failed', err);
+    }
+  };
+
+  const handlePasswordSubmit = async (event: React.FormEvent) => {
+    event.preventDefault();
+    setPasswordError('');
+    setPasswordSuccess('');
+
+    if (newPassword.length < 8) {
+      setPasswordError('Yangi parol kamida 8 ta belgidan iborat bo‘lishi kerak.');
+      return;
+    }
+    if (newPassword !== confirmPassword) {
+      setPasswordError('Yangi parollar bir-biriga mos kelmadi.');
+      return;
+    }
+    if (user?.hasPassword && !currentPassword) {
+      setPasswordError('Joriy parolni kiriting.');
+      return;
+    }
+
+    setPasswordLoading(true);
+    try {
+      if (user?.hasPassword) {
+        await changePassword(currentPassword, newPassword);
+      } else {
+        await setPassword(newPassword);
+      }
+      setCurrentPassword('');
+      setNewPassword('');
+      setConfirmPassword('');
+      setPasswordSuccess(
+        user?.hasPassword
+          ? 'Parol yangilandi. Boshqa qurilmalardagi sessiyalar yopildi.'
+          : 'Parol muvaffaqiyatli yaratildi.',
+      );
+    } catch (error: unknown) {
+      setPasswordError(
+        isAxiosError<{ error?: string }>(error)
+          ? error.response?.data?.error ?? 'Parolni yangilab bo‘lmadi.'
+          : 'Parolni yangilab bo‘lmadi.',
+      );
+    } finally {
+      setPasswordLoading(false);
     }
   };
 
@@ -158,65 +222,89 @@ export default function ProfilePage() {
           like against the tier's limits. */}
       <SubscriptionCard className="mb-6" />
 
-      {/* ── Profile Header ─────────────────────────────────────────── */}
-      <div
-        className="card-glass p-7 flex flex-col sm:flex-row items-center sm:items-start gap-6 animate-fade-in"
-      >
-        {/* Avatar */}
-        <div className="relative">
-          <div className="w-20 h-20 rounded-2xl bg-primary/20 border-2 border-primary/50
-                          flex items-center justify-center text-3xl font-black text-primary
-                          shadow-glow animate-pulse-glow">
-            {user.username[0]?.toUpperCase()}
-          </div>
-          <span className="absolute -bottom-2 -right-2 text-2xl">
-            {leagueIcon(user.profile?.league ?? 'BRONZE')}
-          </span>
-        </div>
+      {/* ── Profile Header: cover, photo, name, headline numbers ─────── */}
+      <ProfileHero user={user} badgeCount={badges.length} />
 
-        {/* Info */}
-        <div className="flex-1 text-center sm:text-left">
-          <div className="flex items-center gap-2.5 justify-center sm:justify-start">
-            <h1 className="text-2xl font-extrabold text-text-primary">{user.username}</h1>
-            {entitlements?.isPremium && <PremiumMark size={18} />}
+      {/* ── Account Security ──────────────────────────────────────── */}
+      <section className="card-glass p-6">
+        <div className="mb-5 flex items-start gap-3">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-primary/30 bg-primary/15 text-primary">
+            <KeyRound size={19} />
           </div>
-          <p className="text-text-muted text-sm">{user.email}</p>
-          <div className="flex flex-wrap gap-3 mt-3 justify-center sm:justify-start">
-            <span className={cn('badge-chip border', leagueColor(user.profile?.league ?? 'BRONZE'))}>
-              {leagueIcon(user.profile?.league ?? 'BRONZE')}{' '}
-              {{
-                BRONZE: 'Bronza ligasi',
-                SILVER: 'Kumush ligasi',
-                GOLD: 'Oltin ligasi',
-                PLATINUM: 'Platina ligasi',
-                DIAMOND: 'Olmos ligasi',
-              }[user.profile?.league ?? 'BRONZE'] ?? (user.profile?.league ?? 'BRONZE')}
-            </span>
-            <span className="badge-chip bg-surface-2 text-text-muted border border-border">
-              {new Date(user.createdAt).getFullYear()}{" yildan beri a'zo"}
-            </span>
-            {/* The tier sits with the other identity chips — a subscriber
-                should see what they are paying for without hunting. */}
-            {entitlements?.isPremium ? <PremiumBadge /> : <UpgradeChip />}
+          <div>
+            <h2 className="font-bold text-text-primary">
+              {user.hasPassword ? 'Parolni almashtirish' : 'Parol yaratish'}
+            </h2>
+            <p className="mt-0.5 text-sm text-text-muted">
+              {user.hasPassword
+                ? 'Xavfsizlik uchun avval joriy parolingizni tasdiqlang.'
+                : 'Google orqali kirishdan tashqari parol bilan kirishni ham yoqing.'}
+            </p>
           </div>
         </div>
 
-        {/* Quick stats */}
-        <div className="grid grid-cols-2 gap-3 shrink-0">
-          {[
-            { icon: <Flame size={16} className="text-orange-400" />, val: user.profile?.streak ?? 0,   label: 'Kunlik zanjir'  },
-            { icon: <Zap   size={16} className="text-primary"     />, val: user.profile?.xp ?? 0,      label: 'Umumiy XP'    },
-            { icon: <span className="text-base">🪙</span>,             val: user.profile?.coins ?? 0,   label: 'Tangalar'       },
-            { icon: <Trophy size={16} className="text-accent"     />, val: badges.length,               label: 'Nishonlar'      },
-          ].map(({ icon, val, label }) => (
-            <div key={label} className="bg-surface-2 border border-border rounded-xl p-3 text-center">
-              <div className="flex justify-center mb-1">{icon}</div>
-              <p className="font-extrabold text-lg text-text-primary">{val.toLocaleString()}</p>
-              <p className="text-xs text-text-muted">{label}</p>
+        <form onSubmit={handlePasswordSubmit} className="grid gap-4 sm:grid-cols-3">
+          {user.hasPassword && (
+            <label className="space-y-1.5">
+              <span className="text-sm font-medium text-text-secondary">Joriy parol</span>
+              <input
+                type="password"
+                value={currentPassword}
+                onChange={(event) => setCurrentPassword(event.target.value)}
+                autoComplete="current-password"
+                className="input-field"
+                disabled={passwordLoading}
+              />
+            </label>
+          )}
+          <label className="space-y-1.5">
+            <span className="text-sm font-medium text-text-secondary">Yangi parol</span>
+            <input
+              type="password"
+              value={newPassword}
+              onChange={(event) => setNewPassword(event.target.value)}
+              autoComplete="new-password"
+              placeholder="Kamida 8 ta belgi"
+              className="input-field"
+              disabled={passwordLoading}
+            />
+          </label>
+          <label className="space-y-1.5">
+            <span className="text-sm font-medium text-text-secondary">Yangi parolni tasdiqlang</span>
+            <input
+              type="password"
+              value={confirmPassword}
+              onChange={(event) => setConfirmPassword(event.target.value)}
+              autoComplete="new-password"
+              className="input-field"
+              disabled={passwordLoading}
+            />
+          </label>
+
+          <div className="flex flex-col justify-end gap-2 sm:col-span-3 sm:flex-row sm:items-center sm:justify-between">
+            <div aria-live="polite">
+              {passwordError && (
+                <p className="flex items-center gap-1.5 text-sm text-danger">
+                  <AlertCircle size={15} /> {passwordError}
+                </p>
+              )}
+              {passwordSuccess && (
+                <p className="flex items-center gap-1.5 text-sm text-success">
+                  <CheckCircle2 size={15} /> {passwordSuccess}
+                </p>
+              )}
             </div>
-          ))}
-        </div>
-      </div>
+            <button
+              type="submit"
+              disabled={passwordLoading}
+              className="btn-primary flex items-center justify-center gap-2 px-5 py-2.5 text-sm disabled:opacity-50"
+            >
+              {passwordLoading && <Loader2 size={15} className="animate-spin" />}
+              {user.hasPassword ? 'Parolni yangilash' : 'Parol yaratish'}
+            </button>
+          </div>
+        </form>
+      </section>
 
       {/* ── Saved Words / Saved Books Tabs ──────────────────────────── */}
       <section>
@@ -271,7 +359,7 @@ export default function ProfilePage() {
               </div>
             ) : savedWords.length === 0 ? (
               <div className="py-12 text-center">
-                <p className="text-3xl mb-3">📝</p>
+                <NotebookPen size={32} className="mx-auto mb-3 text-text-muted" />
                 <p className="text-text-muted">
                   {"Hozircha saqlangan so'zlar yo'q. Lug'atni ko'rib chiqing va so'zlarni saqlash uchun xatcho'p belgisini bosing!"}
                 </p>
@@ -355,7 +443,7 @@ export default function ProfilePage() {
                     className="flex items-center justify-center w-full py-3 bg-primary/10 border border-primary/25 hover:bg-primary/15
                                text-primary-hover font-bold text-sm rounded-xl transition-all active:scale-95 text-center"
                   >
-                    Barcha saqlangan so'zlar
+                    Barcha saqlangan so‘zlar
                   </Link>
                 </div>
               </>
@@ -374,7 +462,7 @@ export default function ProfilePage() {
               </div>
             ) : savedBooks.length === 0 ? (
               <div className="py-12 text-center">
-                <p className="text-3xl mb-3">📚</p>
+                <Library size={32} className="mx-auto mb-3 text-text-muted" />
                 <p className="text-text-muted">
                   {"Hozircha saqlangan kitoblar yo'q. Lug'atga o'ting va sevimli kitoblaringizni xatcho'plarga qo'shing!"}
                 </p>
@@ -490,7 +578,7 @@ export default function ProfilePage() {
 
         {badges.length === 0 ? (
           <div className="card-glass p-10 text-center">
-            <p className="text-4xl mb-3">🏅</p>
+            <Award size={40} className="mx-auto mb-3 text-text-muted" />
             <p className="text-text-muted">{"Hozircha nishonlar yo'q. Ularni ochish uchun o'yin o'ynashda davom eting!"}</p>
           </div>
         ) : (
@@ -502,7 +590,7 @@ export default function ProfilePage() {
                            hover:border-accent/50 hover:shadow-glow-accent transition-all animate-fade-in"
                 style={{ animationDelay: `${i * 50}ms` }}
               >
-                <span className="text-4xl">{badge.icon ?? '🏅'}</span>
+                <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-accent/10 text-accent"><BadgeIcon icon={badge.icon} size={28} /></span>
                 <div>
                   <p className="font-bold text-sm text-text-primary">{badge.name}</p>
                   <p className="text-xs text-text-muted mt-0.5 leading-relaxed">{badge.description}</p>
@@ -515,6 +603,20 @@ export default function ProfilePage() {
           </div>
         )}
       </section>
+
+      {/* ── Danger zone ─────────────────────────────────────────────── */}
+      {/* ── Help ─────────────────────────────────────────────────────── */}
+      <section className="card-glass flex flex-col gap-3 p-6 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <h2 className="font-bold text-text-primary">Yordam kerakmi?</h2>
+          <p className="mt-0.5 text-sm text-text-muted">Savol, taklif yoki muammo bo‘lsa, Telegram’da yozing.</p>
+        </div>
+        <a href={telegram.url} target="_blank" rel="noopener noreferrer" className="btn-primary shrink-0 px-5 py-2.5 text-center text-sm">
+          Telegram: @{telegram.handle}
+        </a>
+      </section>
+
+      <DeleteAccountSection />
     </div>
   );
 }

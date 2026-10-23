@@ -8,14 +8,14 @@ router.get('/', async (_req, res) => {
     await prisma.$queryRaw`SELECT 1`;
     res.json({
       status: 'ok',
-      service: 'VocabJP API',
+      service: 'KitsuGO API',
       timestamp: new Date().toISOString(),
       database: 'connected',
     });
   } catch {
     res.status(503).json({
       status: 'error',
-      service: 'VocabJP API',
+      service: 'KitsuGO API',
       timestamp: new Date().toISOString(),
       database: 'disconnected',
     });

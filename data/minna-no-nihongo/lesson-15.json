@@ -1,0 +1,1427 @@
+[
+  {
+    "japaneseWord": "立ちます",
+    "hiragana": "たちます",
+    "meaning": "turmoq, o'rnidan turmoq",
+    "partOfSpeech": "fe'l",
+    "jlptLevel": "N5",
+    "frequency": "Top 1000",
+    "pitchAccent": "①",
+    "teForm": "立って",
+    "taForm": "立った",
+    "naiForm": "立たない",
+    "masuForm": "立ちます",
+    "exampleSentence": "立ってください。(たってください。)",
+    "exampleTranslation": "O'rningizdan turing.",
+    "additionalExamples": [
+      {
+        "sentence": "すみません、立ってもいいですか。(すみません、たってもいいですか。)",
+        "translation": "Kechirasiz, o'rnimdan tursam maylimi?"
+      },
+      {
+        "sentence": "ドアの前に立ってはいけません。(どあのまえにたってはいけません。)",
+        "translation": "Eshik oldida turish mumkin emas."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [
+      "座ります"
+    ],
+    "nuance": "Ⅰ guruh, ち → って: 立って. O'rnidan turish ham, bir joyda tik turish ham shu fe'l; joy 「に」 bilan: 「ドアの前に立ちます」. Qarama-qarshisi — 「座ります」. Taqiq: 「ここに立ってはいけません」.",
+    "compounds": [
+      {
+        "word": "立ち上がります",
+        "hiragana": "たちあがります",
+        "meaning": "o'rnidan turmoq, qad rostlamoq"
+      },
+      {
+        "word": "役に立ちます",
+        "hiragana": "やくにたちます",
+        "meaning": "foydasi tegmoq"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "立",
+        "meaning": "turmoq",
+        "kunReading": "ta(tsu)",
+        "onReading": "ritsu",
+        "strokes": 5
+      }
+    ]
+  },
+  {
+    "japaneseWord": "座ります",
+    "hiragana": "すわります",
+    "meaning": "o'tirmoq [いすに～ — stulga o'tirmoq]",
+    "partOfSpeech": "fe'l",
+    "jlptLevel": "N5",
+    "frequency": "Top 2000",
+    "pitchAccent": "⓪",
+    "teForm": "座って",
+    "taForm": "座った",
+    "naiForm": "座らない",
+    "masuForm": "座ります",
+    "exampleSentence": "どうぞ、いすに座ってください。(どうぞ、いすにすわってください。)",
+    "exampleTranslation": "Marhamat, stulga o'tiring.",
+    "additionalExamples": [
+      {
+        "sentence": "ここに座ってもいいですか。(ここにすわってもいいですか。)",
+        "translation": "Shu yerga o'tirsam maylimi?"
+      },
+      {
+        "sentence": "「この席に座ってもいいですか。」「すみません、ちょっと…。」(「このせきにすわってもいいですか。」「すみません、ちょっと…。」)",
+        "translation": "\"Bu joyga o'tirsam maylimi?\" — \"Kechirasiz, bu joy...\""
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [
+      "立ちます"
+    ],
+    "nuance": "Ⅰ guruh, り → って: 座って. O'tiriladigan joy 「に」 bilan: 「いすに座ります」 (を emas). Ruxsat so'rash: 「座ってもいいですか」. 2-darsdagi 「いす」 bilan ko'p keladi. Qarama-qarshisi — 「立ちます」.",
+    "compounds": [
+      {
+        "word": "座席",
+        "hiragana": "ざせき",
+        "meaning": "o'rindiq"
+      },
+      {
+        "word": "正座",
+        "hiragana": "せいざ",
+        "meaning": "tizzalab o'tirish (yaponcha o'tirish)"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "座",
+        "meaning": "o'tirmoq; o'rin",
+        "kunReading": "suwa(ru)",
+        "onReading": "za",
+        "strokes": 10
+      }
+    ]
+  },
+  {
+    "japaneseWord": "使います",
+    "hiragana": "つかいます",
+    "meaning": "ishlatmoq, foydalanmoq",
+    "partOfSpeech": "fe'l",
+    "jlptLevel": "N5",
+    "frequency": "Top 500",
+    "pitchAccent": "⓪",
+    "teForm": "使って",
+    "taForm": "使った",
+    "naiForm": "使わない",
+    "masuForm": "使います",
+    "exampleSentence": "このパソコンを使ってもいいですか。(このぱそこんをつかってもいいですか。)",
+    "exampleTranslation": "Bu kompyuterdan foydalansam maylimi?",
+    "additionalExamples": [
+      {
+        "sentence": "試験で辞書を使ってはいけません。(しけんでじしょをつかってはいけません。)",
+        "translation": "Imtihonda lug'atdan foydalanish mumkin emas."
+      },
+      {
+        "sentence": "この電話を使ってください。(このでんわをつかってください。)",
+        "translation": "Shu telefondan foydalaning."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "Ⅰ guruh, い → って: 使って. Nima ishlatilishi 「を」 bilan: 「辞書を使います」 (o'zbekchadagi \"-dan\" ga aldanmang). 7-darsdagi vosita 「で」 bilan solishtiring: 「はしで食べます」 — \"cho'p bilan yeyman\", 「はしを使います」 — \"cho'pni ishlataman\".",
+    "compounds": [
+      {
+        "word": "使い方",
+        "hiragana": "つかいかた",
+        "meaning": "ishlatish usuli"
+      },
+      {
+        "word": "大使館",
+        "hiragana": "たいしかん",
+        "meaning": "elchixona"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "使",
+        "meaning": "ishlatmoq; elchi",
+        "kunReading": "tsuka(u)",
+        "onReading": "shi",
+        "strokes": 8
+      }
+    ]
+  },
+  {
+    "japaneseWord": "置きます",
+    "hiragana": "おきます",
+    "meaning": "qo'ymoq",
+    "partOfSpeech": "fe'l",
+    "jlptLevel": "N5",
+    "frequency": "Top 1000",
+    "pitchAccent": "⓪",
+    "teForm": "置いて",
+    "taForm": "置いた",
+    "naiForm": "置かない",
+    "masuForm": "置きます",
+    "exampleSentence": "荷物はここに置いてください。(にもつはここにおいてください。)",
+    "exampleTranslation": "Yukni shu yerga qo'ying.",
+    "additionalExamples": [
+      {
+        "sentence": "かばんをいすの上に置いてもいいですか。(かばんをいすのうえにおいてもいいですか。)",
+        "translation": "Sumkani stul ustiga qo'ysam maylimi?"
+      },
+      {
+        "sentence": "ここに自転車を置いてはいけません。(ここにじてんしゃをおいてはいけません。)",
+        "translation": "Bu yerga velosiped qo'yish mumkin emas."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "Ⅰ guruh, き → いて: 置いて (置きて emas). Joy 「に」, narsa 「を」 bilan: 「机の上に本を置きます」. 10-darsdagi 「上・下・中」 kabi o'rin so'zlari bilan ko'p keladi. 起きます (turmoq, uyg'onmoq) bilan o'qilishi bir xil — kanjiga qarang.",
+    "compounds": [
+      {
+        "word": "置き場",
+        "hiragana": "おきば",
+        "meaning": "saqlash joyi"
+      },
+      {
+        "word": "物置",
+        "hiragana": "ものおき",
+        "meaning": "omborxona (narsalar saqlanadigan xona)"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "置",
+        "meaning": "qo'ymoq",
+        "kunReading": "o(ku)",
+        "onReading": "chi",
+        "strokes": 13
+      }
+    ]
+  },
+  {
+    "japaneseWord": "作ります",
+    "hiragana": "つくります",
+    "meaning": "yasamoq, tayyorlamoq (ovqat, buyum)",
+    "partOfSpeech": "fe'l",
+    "jlptLevel": "N5",
+    "frequency": "Top 500",
+    "pitchAccent": "②",
+    "teForm": "作って",
+    "taForm": "作った",
+    "naiForm": "作らない",
+    "masuForm": "作ります",
+    "exampleSentence": "きのう友達と料理を作りました。(きのうともだちとりょうりをつくりました。)",
+    "exampleTranslation": "Kecha do'stim bilan ovqat tayyorladim.",
+    "additionalExamples": [
+      {
+        "sentence": "母は毎朝お弁当を作ります。(はははまいあさおべんとうをつくります。)",
+        "translation": "Onam har kuni ertalab tushlik uchun ovqat tayyorlaydi."
+      },
+      {
+        "sentence": "このいすは父が作りました。(このいすはちちがつくりました。)",
+        "translation": "Bu stulni otam yasagan."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "Ⅰ guruh, り → って: 作って. Umumiy so'z: ovqat, buyum, hujjat, reja yasash yoki tayyorlash; 9-darsdagi 「料理」 bilan — 「料理を作ります」. Bino, kema kabi katta qurilish va sharob tayyorlashda 「造ります」 yoziladi — o'qilishi bir xil.",
+    "compounds": [
+      {
+        "word": "作文",
+        "hiragana": "さくぶん",
+        "meaning": "insho"
+      },
+      {
+        "word": "手作り",
+        "hiragana": "てづくり",
+        "meaning": "qo'lda yasalgan, uyda tayyorlangan"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "作",
+        "meaning": "yasamoq",
+        "kunReading": "tsuku(ru)",
+        "onReading": "saku, sa",
+        "strokes": 7
+      }
+    ]
+  },
+  {
+    "japaneseWord": "造ります",
+    "hiragana": "つくります",
+    "meaning": "qurmoq, ishlab chiqarmoq (bino, kema, mashina, sharob)",
+    "partOfSpeech": "fe'l",
+    "jlptLevel": "N5",
+    "frequency": "Top 5000",
+    "pitchAccent": "②",
+    "teForm": "造って",
+    "taForm": "造った",
+    "naiForm": "造らない",
+    "masuForm": "造ります",
+    "exampleSentence": "この会社は車を造っています。(このかいしゃはくるまをつくっています。)",
+    "exampleTranslation": "Bu kompaniya avtomobil ishlab chiqaradi.",
+    "additionalExamples": [
+      {
+        "sentence": "長崎では大きい船を造っています。(ながさきではおおきいふねをつくっています。)",
+        "translation": "Nagasakida katta kemalar quriladi."
+      },
+      {
+        "sentence": "フランスではいいワインを造っています。(ふらんすではいいわいんをつくっています。)",
+        "translation": "Fransiyada yaxshi sharob ishlab chiqariladi."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "Ⅰ guruh, 作ります kabi: 造って. Katta qurilish va ishlab chiqarish — bino, kema, avtomobil; 3-darsdagi 「ワイン」 ham: 「ワインを造ります」. Ovqat, kichik buyum — 「作ります」. Kundalik yozuvda ko'pincha 「作ります」 bilan almashtiriladi.",
+    "compounds": [
+      {
+        "word": "造船",
+        "hiragana": "ぞうせん",
+        "meaning": "kemasozlik"
+      },
+      {
+        "word": "酒造",
+        "hiragana": "しゅぞう",
+        "meaning": "sake tayyorlash"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "造",
+        "meaning": "qurmoq, yasamoq",
+        "kunReading": "tsuku(ru)",
+        "onReading": "zou",
+        "strokes": 10
+      }
+    ]
+  },
+  {
+    "japaneseWord": "売ります",
+    "hiragana": "うります",
+    "meaning": "sotmoq",
+    "partOfSpeech": "fe'l",
+    "jlptLevel": "N5",
+    "frequency": "Top 1000",
+    "pitchAccent": "⓪",
+    "teForm": "売って",
+    "taForm": "売った",
+    "naiForm": "売らない",
+    "masuForm": "売ります",
+    "exampleSentence": "あの店で切手を売っています。(あのみせできってをうっています。)",
+    "exampleTranslation": "Ana u do'konda pochta markasi sotiladi.",
+    "additionalExamples": [
+      {
+        "sentence": "「すみません、電池を売っていますか。」「はい、あちらです。」(「すみません、でんちをうっていますか。」「はい、あちらです。」)",
+        "translation": "\"Kechirasiz, batareya sotiladimi?\" — \"Ha, ana u tomonda.\""
+      },
+      {
+        "sentence": "古い車を売りました。(ふるいくるまをうりました。)",
+        "translation": "Eski mashinamni sotdim."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [
+      "買います"
+    ],
+    "nuance": "Ⅰ guruh, り → って: 売って. Qarama-qarshisi — 6-darsdagi 「買います」. Do'konda biror narsa borligini so'rash: 「～を売っていますか」. 3-darsdagi 「売り場」 (savdo bo'limi) shu fe'ldan.",
+    "compounds": [
+      {
+        "word": "売り場",
+        "hiragana": "うりば",
+        "meaning": "savdo bo'limi"
+      },
+      {
+        "word": "売店",
+        "hiragana": "ばいてん",
+        "meaning": "kichik do'kon, kiosk"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "売",
+        "meaning": "sotmoq",
+        "kunReading": "u(ru)",
+        "onReading": "bai",
+        "strokes": 7
+      }
+    ]
+  },
+  {
+    "japaneseWord": "知ります",
+    "hiragana": "しります",
+    "meaning": "bilib olmoq, xabar topmoq",
+    "partOfSpeech": "fe'l",
+    "jlptLevel": "N5",
+    "frequency": "Top 500",
+    "pitchAccent": "⓪",
+    "teForm": "知って",
+    "taForm": "知った",
+    "naiForm": "知らない",
+    "masuForm": "知ります",
+    "exampleSentence": "新聞でそのニュースを知りました。(しんぶんでそのにゅーすをしりました。)",
+    "exampleTranslation": "Bu yangilikdan gazeta orqali xabar topdim.",
+    "additionalExamples": [
+      {
+        "sentence": "どこでこの店を知りましたか。(どこでこのみせをしりましたか。)",
+        "translation": "Bu do'kon haqida qayerdan bildingiz?"
+      },
+      {
+        "sentence": "友達の結婚を手紙で知りました。(ともだちのけっこんをてがみでしりました。)",
+        "translation": "Do'stimning turmush qurganini xatdan bilib oldim."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "Ⅰ guruh, り → って: 知って. 「知ります」 — bilib olish lahzasi, shuning uchun ko'pincha 「知りました」. \"Bilaman\" holati — 「知っています」, inkori esa 「知りません」. 9-darsdagi 「わかります」 — ma'nosini tushunmoq.",
+    "compounds": [
+      {
+        "word": "知り合い",
+        "hiragana": "しりあい",
+        "meaning": "tanish (odam)"
+      },
+      {
+        "word": "お知らせ",
+        "hiragana": "おしらせ",
+        "meaning": "e'lon, xabarnoma"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "知",
+        "meaning": "bilmoq",
+        "kunReading": "shi(ru)",
+        "onReading": "chi",
+        "strokes": 8
+      }
+    ]
+  },
+  {
+    "japaneseWord": "住みます",
+    "hiragana": "すみます",
+    "meaning": "yashamoq, istiqomat qilmoq",
+    "partOfSpeech": "fe'l",
+    "jlptLevel": "N5",
+    "frequency": "Top 1000",
+    "pitchAccent": "①",
+    "teForm": "住んで",
+    "taForm": "住んだ",
+    "naiForm": "住まない",
+    "masuForm": "住みます",
+    "exampleSentence": "来月から大阪に住みます。(らいげつからおおさかにすみます。)",
+    "exampleTranslation": "Kelasi oydan Osakada yashayman.",
+    "additionalExamples": [
+      {
+        "sentence": "日本に住みたいです。(にほんにすみたいです。)",
+        "translation": "Yaponiyada yashagim keladi."
+      },
+      {
+        "sentence": "このアパートには学生がたくさん住んでいます。(このあぱーとにはがくせいがたくさんすんでいます。)",
+        "translation": "Bu turar-joy binosida talabalar ko'p yashaydi."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "Ⅰ guruh, み → んで: 住んで. Joy 「に」 bilan (で emas): 「大阪に住みます」. 「住みます」 — ko'chib borib yashay boshlash; hozir qayerda yashashni aytish uchun 「住んでいます」 ishlatiladi.",
+    "compounds": [
+      {
+        "word": "住所",
+        "hiragana": "じゅうしょ",
+        "meaning": "manzil"
+      },
+      {
+        "word": "住まい",
+        "hiragana": "すまい",
+        "meaning": "turar joy"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "住",
+        "meaning": "yashamoq",
+        "kunReading": "su(mu)",
+        "onReading": "juu",
+        "strokes": 7
+      }
+    ]
+  },
+  {
+    "japaneseWord": "研究します",
+    "hiragana": "けんきゅうします",
+    "meaning": "ilmiy tadqiqot qilmoq",
+    "partOfSpeech": "fe'l",
+    "jlptLevel": "N5",
+    "frequency": "Top 2000",
+    "pitchAccent": "⓪",
+    "teForm": "研究して",
+    "taForm": "研究した",
+    "naiForm": "研究しない",
+    "masuForm": "研究します",
+    "exampleSentence": "大学で何を研究していますか。(だいがくでなにをけんきゅうしていますか。)",
+    "exampleTranslation": "Universitetda nimani tadqiq qilyapsiz?",
+    "additionalExamples": [
+      {
+        "sentence": "兄は大学でロボットを研究しています。(あにはだいがくでろぼっとをけんきゅうしています。)",
+        "translation": "Akam universitetda robotlarni tadqiq qiladi."
+      },
+      {
+        "sentence": "日本で何を研究したいですか。(にほんでなにをけんきゅうしたいですか。)",
+        "translation": "Yaponiyada nimani tadqiq qilmoqchisiz?"
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "Ⅲ guruh (ot + します): 研究して. Mavzu 「を」, joy 「で」 bilan: 「大学で歴史を研究します」. Hozirgi faoliyat haqida — 「研究しています」. 1-darsdagi 「研究者」 (tadqiqotchi) shu otdan yasalgan.",
+    "compounds": [
+      {
+        "word": "研究者",
+        "hiragana": "けんきゅうしゃ",
+        "meaning": "tadqiqotchi"
+      },
+      {
+        "word": "研究室",
+        "hiragana": "けんきゅうしつ",
+        "meaning": "laboratoriya, kafedra xonasi"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "研",
+        "meaning": "charxlamoq, o'rganmoq",
+        "kunReading": "to(gu)",
+        "onReading": "ken",
+        "strokes": 9
+      },
+      {
+        "kanji": "究",
+        "meaning": "chuqur o'rganmoq",
+        "kunReading": "kiwa(meru)",
+        "onReading": "kyuu",
+        "strokes": 7
+      }
+    ]
+  },
+  {
+    "japaneseWord": "知っています",
+    "hiragana": "しっています",
+    "meaning": "bilaman, bilib turibman",
+    "partOfSpeech": "ibora",
+    "jlptLevel": "N5",
+    "frequency": "Top 500",
+    "pitchAccent": "",
+    "exampleSentence": "「ミラーさんの電話番号を知っていますか。」「いいえ、知りません。」(「みらーさんのでんわばんごうをしっていますか。」「いいえ、しりません。」)",
+    "exampleTranslation": "\"Miller janobning telefon raqamini bilasizmi?\" — \"Yo'q, bilmayman.\"",
+    "additionalExamples": [
+      {
+        "sentence": "あの人の名前を知っていますか。(あのひとのなまえをしっていますか。)",
+        "translation": "Ana u kishining ismini bilasizmi?"
+      },
+      {
+        "sentence": "いい歯医者を知っています。(いいはいしゃをしっています。)",
+        "translation": "Yaxshi tish shifokorini bilaman."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [
+      "知りません"
+    ],
+    "nuance": "\"Bilaman\" holati 「知ります」 dan 「～ています」 bilan yasaladi. Diqqat: inkori 「知りません」 — 「知っていません」 deyilmaydi! Odam, joy, raqam haqida bilish; 9-darsdagi 「わかります」 esa ma'noni tushunish.",
+    "compounds": [
+      {
+        "word": "知りません",
+        "hiragana": "しりません",
+        "meaning": "bilmayman"
+      },
+      {
+        "word": "ご存じです",
+        "hiragana": "ごぞんじです",
+        "meaning": "bilasiz (hurmat)"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "知",
+        "meaning": "bilmoq",
+        "kunReading": "shi(ru)",
+        "onReading": "chi",
+        "strokes": 8
+      }
+    ]
+  },
+  {
+    "japaneseWord": "住んでいます",
+    "hiragana": "すんでいます",
+    "meaning": "yashayman (biror joyda) [大阪に～]",
+    "partOfSpeech": "ibora",
+    "jlptLevel": "N5",
+    "frequency": "Top 1000",
+    "pitchAccent": "",
+    "exampleSentence": "わたしは大阪に住んでいます。(わたしはおおさかにすんでいます。)",
+    "exampleTranslation": "Men Osakada yashayman.",
+    "additionalExamples": [
+      {
+        "sentence": "どこに住んでいますか。(どこにすんでいますか。)",
+        "translation": "Qayerda yashaysiz?"
+      },
+      {
+        "sentence": "両親は今もタシケントに住んでいます。(りょうしんはいまもたしけんとにすんでいます。)",
+        "translation": "Ota-onam hozir ham Toshkentda yashaydi."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "Doimiy yashash joyi natija holati sifatida 「～ています」 bilan aytiladi: 「大阪に住んでいます」. Joy 「に」 bilan (で emas). Tanishuvdagi savol: 「どこに住んでいますか」. 「住みます」 deyilsa — kelajakda ko'chib borish.",
+    "compounds": [
+      {
+        "word": "住所",
+        "hiragana": "じゅうしょ",
+        "meaning": "manzil"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "住",
+        "meaning": "yashamoq",
+        "kunReading": "su(mu)",
+        "onReading": "juu",
+        "strokes": 7
+      }
+    ]
+  },
+  {
+    "japaneseWord": "資料",
+    "hiragana": "しりょう",
+    "meaning": "material, hujjatlar, ma'lumotnoma",
+    "partOfSpeech": "ot",
+    "jlptLevel": "N5",
+    "frequency": "Top 2000",
+    "pitchAccent": "①",
+    "exampleSentence": "この資料を見てもいいですか。(このしりょうをみてもいいですか。)",
+    "exampleTranslation": "Bu materiallarni ko'rsam maylimi?",
+    "additionalExamples": [
+      {
+        "sentence": "会議の資料をコピーしてください。(かいぎのしりょうをこぴーしてください。)",
+        "translation": "Majlis materiallaridan nusxa oling."
+      },
+      {
+        "sentence": "図書館で日本の歴史の資料を読みました。(としょかんでにほんのれきしのしりょうをよみました。)",
+        "translation": "Kutubxonada Yaponiya tarixiga oid materiallarni o'qidim."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "Ish yoki o'qish uchun to'plangan hujjatlar va ma'lumotlar: 「会議の資料」 — majlis materiallari, 「研究の資料」 — tadqiqot manbalari. Yaponchada ko'plik qo'shimchasi kerak emas: 「資料」 bitta hujjat ham, ko'pi ham.",
+    "compounds": [
+      {
+        "word": "参考資料",
+        "hiragana": "さんこうしりょう",
+        "meaning": "qo'shimcha manbalar"
+      },
+      {
+        "word": "資料館",
+        "hiragana": "しりょうかん",
+        "meaning": "arxiv-muzey"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "資",
+        "meaning": "mablag', manba",
+        "kunReading": "-",
+        "onReading": "shi",
+        "strokes": 13
+      },
+      {
+        "kanji": "料",
+        "meaning": "haq, ashyo",
+        "kunReading": "-",
+        "onReading": "ryou",
+        "strokes": 10
+      }
+    ]
+  },
+  {
+    "japaneseWord": "カタログ",
+    "hiragana": "カタログ",
+    "meaning": "katalog",
+    "partOfSpeech": "ot",
+    "jlptLevel": "N5",
+    "frequency": "Top 5000",
+    "pitchAccent": "⓪",
+    "exampleSentence": "新しい製品のカタログをください。(あたらしいせいひんのかたろぐをください。)",
+    "exampleTranslation": "Yangi mahsulotlar katalogini bering.",
+    "additionalExamples": [
+      {
+        "sentence": "このカタログをもらってもいいですか。(このかたろぐをもらってもいいですか。)",
+        "translation": "Bu katalogni olsam maylimi?"
+      },
+      {
+        "sentence": "カタログで服を見ました。(かたろぐでふくをみました。)",
+        "translation": "Kiyimlarni katalogdan ko'rdim."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "Mahsulotlar ro'yxati, rasmi va narxi berilgan risola. Do'kon yoki ko'rgazmada bepul olish mumkinmi deb so'rash: 「カタログをもらってもいいですか」 — 7-darsdagi 「もらいます」 bilan.",
+    "compounds": [
+      {
+        "word": "カタログ販売",
+        "hiragana": "カタログはんばい",
+        "meaning": "katalog orqali savdo"
+      }
+    ],
+    "kanjiInfo": []
+  },
+  {
+    "japaneseWord": "時刻表",
+    "hiragana": "じこくひょう",
+    "meaning": "jadval (poyezd, avtobus qatnovi)",
+    "partOfSpeech": "ot",
+    "jlptLevel": "N5",
+    "frequency": "Top 5000",
+    "pitchAccent": "⓪",
+    "exampleSentence": "駅で時刻表を見ました。(えきでじこくひょうをみました。)",
+    "exampleTranslation": "Bekatda qatnov jadvalini ko'rdim.",
+    "additionalExamples": [
+      {
+        "sentence": "新幹線の時刻表はありますか。(しんかんせんのじこくひょうはありますか。)",
+        "translation": "Shinkansen jadvali bormi?"
+      },
+      {
+        "sentence": "バスの時刻表を見てもいいですか。(ばすのじこくひょうをみてもいいですか。)",
+        "translation": "Avtobus jadvalini ko'rsam maylimi?"
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "Poyezd, avtobus, samolyotning jo'nash va kelish vaqtlari jadvali: 「時刻」 — aniq vaqt, 「表」 — jadval. 5-darsdagi 「電車」, 「新幹線」 bilan ko'p keladi. Maktabdagi dars jadvali esa — 「時間割（じかんわり）」.",
+    "compounds": [
+      {
+        "word": "時刻",
+        "hiragana": "じこく",
+        "meaning": "aniq vaqt, soat"
+      },
+      {
+        "word": "時間割",
+        "hiragana": "じかんわり",
+        "meaning": "dars jadvali"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "時",
+        "meaning": "vaqt, soat",
+        "kunReading": "toki",
+        "onReading": "ji",
+        "strokes": 10
+      },
+      {
+        "kanji": "刻",
+        "meaning": "o'ymoq; vaqt lahzasi",
+        "kunReading": "kiza(mu)",
+        "onReading": "koku",
+        "strokes": 8
+      },
+      {
+        "kanji": "表",
+        "meaning": "jadval; sirt; ifodalamoq",
+        "kunReading": "omote, arawa(su)",
+        "onReading": "hyou",
+        "strokes": 8
+      }
+    ]
+  },
+  {
+    "japaneseWord": "服",
+    "hiragana": "ふく",
+    "meaning": "kiyim",
+    "partOfSpeech": "ot",
+    "jlptLevel": "N5",
+    "frequency": "Top 2000",
+    "pitchAccent": "②",
+    "exampleSentence": "この服はどこで買いましたか。(このふくはどこでかいましたか。)",
+    "exampleTranslation": "Bu kiyimni qayerdan sotib oldingiz?",
+    "additionalExamples": [
+      {
+        "sentence": "この服を着てもいいですか。(このふくをきてもいいですか。)",
+        "translation": "Bu kiyimni kiyib ko'rsam maylimi?"
+      },
+      {
+        "sentence": "デパートの五階で子どもの服を売っています。(でぱーとのごかいでこどものふくをうっています。)",
+        "translation": "Univermagning beshinchi qavatida bolalar kiyimi sotiladi."
+      }
+    ],
+    "synonyms": [
+      "洋服"
+    ],
+    "antonyms": [],
+    "nuance": "Umuman kiyim-kechak. Aniqroq nomlar: 7-darsdagi 「シャツ」, 3-darsdagi 「靴」 (poyafzal). G'arbcha kiyim — 「洋服」, an'anaviy yapon kiyimi — 「着物」. Kiymoq — 「着ます」.",
+    "compounds": [
+      {
+        "word": "洋服",
+        "hiragana": "ようふく",
+        "meaning": "g'arbcha kiyim"
+      },
+      {
+        "word": "制服",
+        "hiragana": "せいふく",
+        "meaning": "forma (maktab, ish)"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "服",
+        "meaning": "kiyim",
+        "kunReading": "-",
+        "onReading": "fuku",
+        "strokes": 8
+      }
+    ]
+  },
+  {
+    "japaneseWord": "製品",
+    "hiragana": "せいひん",
+    "meaning": "mahsulot (ishlab chiqarilgan)",
+    "partOfSpeech": "ot",
+    "jlptLevel": "N5",
+    "frequency": "Top 2000",
+    "pitchAccent": "⓪",
+    "exampleSentence": "この会社の製品は有名です。(このかいしゃのせいひんはゆうめいです。)",
+    "exampleTranslation": "Bu kompaniyaning mahsulotlari mashhur.",
+    "additionalExamples": [
+      {
+        "sentence": "この製品はどこで作っていますか。(このせいひんはどこでつくっていますか。)",
+        "translation": "Bu mahsulot qayerda ishlab chiqariladi?"
+      },
+      {
+        "sentence": "日本の電気製品は高いですが、いいです。(にほんのでんきせいひんはたかいですが、いいです。)",
+        "translation": "Yapon elektr jihozlari qimmat, lekin sifatli."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "Zavod yoki kompaniyada ishlab chiqarilgan mahsulot. 「電気製品」 — maishiy elektr jihozlari, 「日本製」 — \"Yaponiyada ishlab chiqarilgan\". Do'kondagi sotuvdagi tovar sifatida — 「商品」.",
+    "compounds": [
+      {
+        "word": "電気製品",
+        "hiragana": "でんきせいひん",
+        "meaning": "elektr jihozlari"
+      },
+      {
+        "word": "新製品",
+        "hiragana": "しんせいひん",
+        "meaning": "yangi mahsulot"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "製",
+        "meaning": "ishlab chiqarmoq",
+        "kunReading": "-",
+        "onReading": "sei",
+        "strokes": 14
+      },
+      {
+        "kanji": "品",
+        "meaning": "buyum, mol",
+        "kunReading": "shina",
+        "onReading": "hin",
+        "strokes": 9
+      }
+    ]
+  },
+  {
+    "japaneseWord": "ソフト",
+    "hiragana": "ソフト",
+    "meaning": "dasturiy ta'minot",
+    "partOfSpeech": "ot",
+    "jlptLevel": "N5",
+    "frequency": "Top 5000",
+    "pitchAccent": "①",
+    "exampleSentence": "このソフトを使ってもいいですか。(このそふとをつかってもいいですか。)",
+    "exampleTranslation": "Bu dasturdan foydalansam maylimi?",
+    "additionalExamples": [
+      {
+        "sentence": "新しいソフトを買いました。(あたらしいそふとをかいました。)",
+        "translation": "Yangi dastur sotib oldim."
+      },
+      {
+        "sentence": "会社のパソコンにゲームのソフトを入れてはいけません。(かいしゃのぱそこんにげーむのそふとをいれてはいけません。)",
+        "translation": "Ishxona kompyuteriga o'yin dasturlarini o'rnatish mumkin emas."
+      }
+    ],
+    "synonyms": [
+      "ソフトウェア"
+    ],
+    "antonyms": [
+      "ハード"
+    ],
+    "nuance": "「ソフトウェア」 ning qisqartmasi; qarama-qarshisi — 「ハード」 (apparat qismi). 7-darsdagi 「パソコン」 bilan ko'p keladi. Boshqa ma'nosi \"yumshoq\": 「ソフトクリーム」. Telefon ilovasi odatda — 「アプリ」.",
+    "compounds": [
+      {
+        "word": "ソフトウェア",
+        "hiragana": "ソフトウェア",
+        "meaning": "dasturiy ta'minot"
+      },
+      {
+        "word": "ソフトクリーム",
+        "hiragana": "ソフトクリーム",
+        "meaning": "yumshoq muzqaymoq"
+      }
+    ],
+    "kanjiInfo": []
+  },
+  {
+    "japaneseWord": "専門",
+    "hiragana": "せんもん",
+    "meaning": "mutaxassislik, ixtisoslik",
+    "partOfSpeech": "ot",
+    "jlptLevel": "N5",
+    "frequency": "Top 2000",
+    "pitchAccent": "⓪",
+    "exampleSentence": "ご専門は何ですか。(ごせんもんはなんですか。)",
+    "exampleTranslation": "Mutaxassisligingiz nima?",
+    "additionalExamples": [
+      {
+        "sentence": "わたしの専門は経済です。(わたしのせんもんはけいざいです。)",
+        "translation": "Mening mutaxassisligim — iqtisodiyot."
+      },
+      {
+        "sentence": "専門の本はとても高いです。(せんもんのほんはとてもたかいです。)",
+        "translation": "Mutaxassislikka oid kitoblar juda qimmat."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "O'qish yoki ishdagi yo'nalish. Boshqadan so'raganda hurmat bilan 「ご専門は何ですか」 — 1-darsdagi 「お名前」 kabi oldiga hurmat qo'shimchasi qo'shiladi. 「専門学校」 — kasb-hunar kolleji.",
+    "compounds": [
+      {
+        "word": "専門学校",
+        "hiragana": "せんもんがっこう",
+        "meaning": "kasb-hunar kolleji"
+      },
+      {
+        "word": "専門家",
+        "hiragana": "せんもんか",
+        "meaning": "mutaxassis"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "専",
+        "meaning": "faqat, maxsus",
+        "kunReading": "moppa(ra)",
+        "onReading": "sen",
+        "strokes": 9
+      },
+      {
+        "kanji": "門",
+        "meaning": "darvoza; soha",
+        "kunReading": "kado",
+        "onReading": "mon",
+        "strokes": 8
+      }
+    ]
+  },
+  {
+    "japaneseWord": "歯医者",
+    "hiragana": "はいしゃ",
+    "meaning": "tish shifokori, stomatolog",
+    "partOfSpeech": "ot",
+    "jlptLevel": "N5",
+    "frequency": "Top 5000",
+    "pitchAccent": "①",
+    "exampleSentence": "きのう歯医者へ行きました。(きのうはいしゃへいきました。)",
+    "exampleTranslation": "Kecha tish shifokoriga bordim.",
+    "additionalExamples": [
+      {
+        "sentence": "いい歯医者を知っていますか。(いいはいしゃをしっていますか。)",
+        "translation": "Yaxshi tish shifokorini bilasizmi?"
+      },
+      {
+        "sentence": "姉は駅の近くで歯医者をしています。(あねはえきのちかくではいしゃをしています。)",
+        "translation": "Opam bekat yaqinida tish shifokori bo'lib ishlaydi."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "「歯」 (tish) + 1-darsdagi 「医者」. Shifokorni ham, klinikani ham bildiradi: 「歯医者へ行きます」. Kasbi haqida bu darsdagi qolip: 「歯医者をしています」. Muloyim shakli — 「歯医者さん」.",
+    "compounds": [
+      {
+        "word": "歯",
+        "hiragana": "は",
+        "meaning": "tish"
+      },
+      {
+        "word": "歯ブラシ",
+        "hiragana": "はブラシ",
+        "meaning": "tish cho'tkasi"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "歯",
+        "meaning": "tish",
+        "kunReading": "ha",
+        "onReading": "shi",
+        "strokes": 12
+      },
+      {
+        "kanji": "医",
+        "meaning": "tibbiyot, davolamoq",
+        "kunReading": "-",
+        "onReading": "i",
+        "strokes": 7
+      },
+      {
+        "kanji": "者",
+        "meaning": "kishi, shaxs",
+        "kunReading": "mono",
+        "onReading": "sha",
+        "strokes": 8
+      }
+    ]
+  },
+  {
+    "japaneseWord": "床屋",
+    "hiragana": "とこや",
+    "meaning": "sartaroshxona (erkaklar)",
+    "partOfSpeech": "ot",
+    "jlptLevel": "N5",
+    "frequency": "Boshqa",
+    "pitchAccent": "⓪",
+    "exampleSentence": "床屋で髪を切りました。(とこやでかみをきりました。)",
+    "exampleTranslation": "Sartaroshxonada soch oldirdim.",
+    "additionalExamples": [
+      {
+        "sentence": "駅の前に床屋があります。(えきのまえにとこやがあります。)",
+        "translation": "Bekat oldida sartaroshxona bor."
+      },
+      {
+        "sentence": "父は月に一回床屋へ行きます。(ちちはつきにいっかいとこやへいきます。)",
+        "translation": "Otam oyiga bir marta sartaroshxonaga boradi."
+      }
+    ],
+    "synonyms": [
+      "理髪店"
+    ],
+    "antonyms": [],
+    "nuance": "Erkaklar sartaroshxonasi; og'zaki muloyim — 「床屋さん」, rasmiy — 「理髪店」. Ayollar saloni — 「美容院」. Soch oldirish 7-darsdagi 「切ります」 bilan: 「髪を切ります」 (o'zi kesmasa ham shunday deyiladi).",
+    "compounds": [
+      {
+        "word": "美容院",
+        "hiragana": "びよういん",
+        "meaning": "go'zallik saloni"
+      },
+      {
+        "word": "理髪店",
+        "hiragana": "りはつてん",
+        "meaning": "sartaroshxona (rasmiy)"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "床",
+        "meaning": "pol; to'shak",
+        "kunReading": "toko, yuka",
+        "onReading": "shou",
+        "strokes": 7
+      },
+      {
+        "kanji": "屋",
+        "meaning": "bino, do'kon",
+        "kunReading": "ya",
+        "onReading": "oku",
+        "strokes": 9
+      }
+    ]
+  },
+  {
+    "japaneseWord": "プレイガイド",
+    "hiragana": "プレイガイド",
+    "meaning": "konsert/teatr chiptalari kassasi",
+    "partOfSpeech": "ot",
+    "jlptLevel": "N5",
+    "frequency": "Boshqa",
+    "pitchAccent": "",
+    "exampleSentence": "プレイガイドでコンサートのチケットを買いました。(ぷれいがいどでこんさーとのちけっとをかいました。)",
+    "exampleTranslation": "Chipta kassasidan konsert chiptasini sotib oldim.",
+    "additionalExamples": [
+      {
+        "sentence": "プレイガイドはデパートの七階にあります。(ぷれいがいどはでぱーとのななかいにあります。)",
+        "translation": "Chipta kassasi univermagning yettinchi qavatida."
+      },
+      {
+        "sentence": "プレイガイドで映画の券を売っていますか。(ぷれいがいどでえいがのけんをうっていますか。)",
+        "translation": "Chipta kassasida kino chiptasi sotiladimi?"
+      }
+    ],
+    "synonyms": [
+      "チケット売り場"
+    ],
+    "antonyms": [],
+    "nuance": "Yaponiyada yasalgan inglizcha so'z: konsert, teatr, sport o'yinlari chiptalarini oldindan sotadigan kassa. Ilgari 4-darsdagi 「デパート」 ichida ko'p bo'lgan; bugun ko'proq 「チケット売り場」 yoki internet orqali.",
+    "compounds": [
+      {
+        "word": "チケット",
+        "hiragana": "チケット",
+        "meaning": "chipta"
+      }
+    ],
+    "kanjiInfo": []
+  },
+  {
+    "japaneseWord": "独身",
+    "hiragana": "どくしん",
+    "meaning": "bo'ydoq, turmush qurmagan",
+    "partOfSpeech": "ot",
+    "jlptLevel": "N5",
+    "frequency": "Top 5000",
+    "pitchAccent": "⓪",
+    "exampleSentence": "「結婚していますか。」「いいえ、独身です。」(「けっこんしていますか。」「いいえ、どくしんです。」)",
+    "exampleTranslation": "\"Oilalimisiz?\" — \"Yo'q, bo'ydoqman.\"",
+    "additionalExamples": [
+      {
+        "sentence": "兄はまだ独身です。(あにはまだどくしんです。)",
+        "translation": "Akam hali uylanmagan."
+      },
+      {
+        "sentence": "会社の寮には独身の人が住んでいます。(かいしゃのりょうにはどくしんのひとがすんでいます。)",
+        "translation": "Kompaniya yotoqxonasida turmush qurmagan xodimlar yashaydi."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "Erkakka ham, ayolga ham ishlatiladi. Bu darsdagi 「結婚しています」 (oilali — natija holati) savoliga javob: 「いいえ、独身です」 yoki 「結婚していません」. Ot sifatida 「の」 bilan: 「独身の人」.",
+    "compounds": [
+      {
+        "word": "独身寮",
+        "hiragana": "どくしんりょう",
+        "meaning": "bo'ydoqlar yotoqxonasi"
+      },
+      {
+        "word": "独り",
+        "hiragana": "ひとり",
+        "meaning": "yolg'iz"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "独",
+        "meaning": "yolg'iz",
+        "kunReading": "hito(ri)",
+        "onReading": "doku",
+        "strokes": 9
+      },
+      {
+        "kanji": "身",
+        "meaning": "tana; o'zi",
+        "kunReading": "mi",
+        "onReading": "shin",
+        "strokes": 7
+      }
+    ]
+  },
+  {
+    "japaneseWord": "特に",
+    "hiragana": "とくに",
+    "meaning": "ayniqsa",
+    "partOfSpeech": "ravish",
+    "jlptLevel": "N5",
+    "frequency": "Top 500",
+    "pitchAccent": "①",
+    "exampleSentence": "スポーツが好きです。特にサッカーが好きです。(すぽーつがすきです。とくにさっかーがすきです。)",
+    "exampleTranslation": "Sportni yaxshi ko'raman. Ayniqsa futbolni.",
+    "additionalExamples": [
+      {
+        "sentence": "日本料理は何でも好きですが、特にすしが好きです。(にほんりょうりはなんでもすきですが、とくにすしがすきです。)",
+        "translation": "Yapon taomlarining hammasini yaxshi ko'raman, ayniqsa sushini."
+      },
+      {
+        "sentence": "「何か質問がありますか。」「いいえ、特にありません。」(「なにかしつもんがありますか。」「いいえ、とくにありません。」)",
+        "translation": "\"Savollar bormi?\" — \"Yo'q, alohida savolim yo'q.\""
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "Ko'p narsa ichidan birini ajratib ko'rsatadi; 9-darsdagi 「好きです」 bilan ko'p keladi: 「特に～が好きです」. Inkor bilan — \"alohida hech narsa yo'q\": 「特にありません」 — muloyim va tabiiy javob.",
+    "compounds": [
+      {
+        "word": "特別",
+        "hiragana": "とくべつ",
+        "meaning": "maxsus, alohida"
+      },
+      {
+        "word": "特急",
+        "hiragana": "とっきゅう",
+        "meaning": "ekspress poyezd"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "特",
+        "meaning": "alohida, maxsus",
+        "kunReading": "-",
+        "onReading": "toku",
+        "strokes": 10
+      }
+    ]
+  },
+  {
+    "japaneseWord": "思い出します",
+    "hiragana": "おもいだします",
+    "meaning": "eslamoq, yodga olmoq",
+    "partOfSpeech": "fe'l",
+    "jlptLevel": "N5",
+    "frequency": "Top 2000",
+    "pitchAccent": "",
+    "teForm": "思い出して",
+    "taForm": "思い出した",
+    "naiForm": "思い出さない",
+    "masuForm": "思い出します",
+    "exampleSentence": "ときどき国の家族を思い出します。(ときどきくにのかぞくをおもいだします。)",
+    "exampleTranslation": "Ba'zan vatanimdagi oilamni eslayman.",
+    "additionalExamples": [
+      {
+        "sentence": "あ、思い出しました。あの人は田中さんです。(あ、おもいだしました。あのひとはたなかさんです。)",
+        "translation": "A, esladim. U kishi — Tanaka janob."
+      },
+      {
+        "sentence": "この写真を見てください。何か思い出しましたか。(このしゃしんをみてください。なにかおもいだしましたか。)",
+        "translation": "Bu suratga qarang. Biror narsani esladingizmi?"
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [
+      "忘れます"
+    ],
+    "nuance": "Ⅰ guruh, し → して: 思い出して. Unutilgan yoki uzoqdagi narsani qayta yodga olish; nima eslangani 「を」 bilan. Doim yodda saqlash esa — 「覚えています」. Tarkibi: 「思います」 (o'ylamoq) + 「出します」 (chiqarmoq).",
+    "compounds": [
+      {
+        "word": "思い出",
+        "hiragana": "おもいで",
+        "meaning": "xotira, esdalik"
+      },
+      {
+        "word": "思います",
+        "hiragana": "おもいます",
+        "meaning": "o'ylamoq"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "思",
+        "meaning": "o'ylamoq",
+        "kunReading": "omo(u)",
+        "onReading": "shi",
+        "strokes": 9
+      },
+      {
+        "kanji": "出",
+        "meaning": "chiqmoq, chiqarmoq",
+        "kunReading": "de(ru), da(su)",
+        "onReading": "shutsu",
+        "strokes": 5
+      }
+    ]
+  },
+  {
+    "japaneseWord": "ご家族",
+    "hiragana": "ごかぞく",
+    "meaning": "oilangiz (hurmat)",
+    "partOfSpeech": "ot",
+    "jlptLevel": "N5",
+    "frequency": "Top 2000",
+    "pitchAccent": "",
+    "exampleSentence": "ご家族はお元気ですか。(ごかぞくはおげんきですか。)",
+    "exampleTranslation": "Oilangiz yaxshimi?",
+    "additionalExamples": [
+      {
+        "sentence": "ご家族は何人ですか。(ごかぞくはなんにんですか。)",
+        "translation": "Oilangiz necha kishi?"
+      },
+      {
+        "sentence": "ご家族はどちらに住んでいらっしゃいますか。(ごかぞくはどちらにすんでいらっしゃいますか。)",
+        "translation": "Oilangiz qayerda yashaydi?"
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "5-darsdagi 「家族」 ning hurmat shakli — faqat suhbatdoshning yoki boshqa kishining oilasi haqida. O'z oilangiz haqida 「ご」 qo'shilmaydi: 「わたしの家族は五人です」. Javobda ham shunday: 「家族は元気です」.",
+    "compounds": [
+      {
+        "word": "家族",
+        "hiragana": "かぞく",
+        "meaning": "oila"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "家",
+        "meaning": "uy, oila",
+        "kunReading": "ie, ya",
+        "onReading": "ka",
+        "strokes": 10
+      },
+      {
+        "kanji": "族",
+        "meaning": "urug', qavm",
+        "kunReading": "-",
+        "onReading": "zoku",
+        "strokes": 11
+      }
+    ]
+  },
+  {
+    "japaneseWord": "いらっしゃいます",
+    "hiragana": "いらっしゃいます",
+    "meaning": "bor bo'lmoq (「います」ning hurmat shakli)",
+    "partOfSpeech": "fe'l",
+    "jlptLevel": "N5",
+    "frequency": "Top 2000",
+    "pitchAccent": "④",
+    "teForm": "いらっしゃって",
+    "taForm": "いらっしゃった",
+    "naiForm": "いらっしゃらない",
+    "masuForm": "いらっしゃいます",
+    "exampleSentence": "ご家族は今どちらにいらっしゃいますか。(ごかぞくはいまどちらにいらっしゃいますか。)",
+    "exampleTranslation": "Oilangiz hozir qayerdalar?",
+    "additionalExamples": [
+      {
+        "sentence": "木村さんは今、事務所にいらっしゃいます。(きむらさんはいま、じむしょにいらっしゃいます。)",
+        "translation": "Kimura xonim hozir ofisdalar."
+      },
+      {
+        "sentence": "お子さんは何人いらっしゃいますか。(おこさんはなんにんいらっしゃいますか。)",
+        "translation": "Nechta farzandingiz bor?"
+      }
+    ],
+    "synonyms": [
+      "います"
+    ],
+    "antonyms": [],
+    "nuance": "Ⅰ guruh, lekin masu-shakli qoidadan tashqari: いらっしゃいます (いらっしゃります emas). 10-darsdagi 「います」 ning hurmat shakli — faqat boshqa kishi haqida. 7-darsdagi 「いらっしゃい」, 11-darsdagi 「いらっしゃいませ」 shu fe'ldan.",
+    "compounds": [
+      {
+        "word": "いらっしゃいませ",
+        "hiragana": "いらっしゃいませ",
+        "meaning": "Xush kelibsiz! (do'konda)"
+      },
+      {
+        "word": "またいらっしゃってください",
+        "hiragana": "またいらっしゃってください",
+        "meaning": "Yana keling."
+      }
+    ],
+    "kanjiInfo": []
+  },
+  {
+    "japaneseWord": "高校",
+    "hiragana": "こうこう",
+    "meaning": "o'rta maktab (yuqori sinflar), litsey",
+    "partOfSpeech": "ot",
+    "jlptLevel": "N5",
+    "frequency": "Top 1000",
+    "pitchAccent": "⓪",
+    "exampleSentence": "高校で英語を教えています。(こうこうでえいごをおしえています。)",
+    "exampleTranslation": "Litseyda ingliz tilidan dars beraman.",
+    "additionalExamples": [
+      {
+        "sentence": "弟は今年高校に入りました。(おとうとはことしこうこうにはいりました。)",
+        "translation": "Ukam bu yil litseyga kirdi."
+      },
+      {
+        "sentence": "この高校は野球が有名です。(このこうこうはやきゅうがゆうめいです。)",
+        "translation": "Bu maktab beysbol jamoasi bilan mashhur."
+      }
+    ],
+    "synonyms": [
+      "高等学校"
+    ],
+    "antonyms": [],
+    "nuance": "「高等学校」 ning qisqartmasi: Yaponiyada 3 yillik yuqori o'rta maktab (15–18 yosh). Bosqichlar: 小学校 → 中学校 → 高校 → 大学. O'quvchisi — 「高校生」. 5-darsdagi 「甲子園」 — litseylar beysbol chempionati o'tadigan stadion.",
+    "compounds": [
+      {
+        "word": "高校生",
+        "hiragana": "こうこうせい",
+        "meaning": "litsey o'quvchisi"
+      },
+      {
+        "word": "中学校",
+        "hiragana": "ちゅうがっこう",
+        "meaning": "o'rta maktab (7–9-sinflar)"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "高",
+        "meaning": "baland, qimmat",
+        "kunReading": "taka(i)",
+        "onReading": "kou",
+        "strokes": 10
+      },
+      {
+        "kanji": "校",
+        "meaning": "maktab",
+        "kunReading": "-",
+        "onReading": "kou",
+        "strokes": 10
+      }
+    ]
+  },
+  {
+    "japaneseWord": "日本橋",
+    "hiragana": "にっぽんばし",
+    "meaning": "Nipponbashi (Osakadagi savdo mahallasi)",
+    "partOfSpeech": "ot",
+    "jlptLevel": "N5",
+    "frequency": "Boshqa",
+    "pitchAccent": "",
+    "exampleSentence": "日本橋で新しいパソコンを買いました。(にっぽんばしであたらしいぱそこんをかいました。)",
+    "exampleTranslation": "Nipponbashidan yangi kompyuter sotib oldim.",
+    "additionalExamples": [
+      {
+        "sentence": "日本橋には電気製品の店がたくさんあります。(にっぽんばしにはでんきせいひんのみせがたくさんあります。)",
+        "translation": "Nipponbashida elektr jihozlari do'konlari ko'p."
+      },
+      {
+        "sentence": "日本橋はなんばの近くです。(にっぽんばしはなんばのちかくです。)",
+        "translation": "Nipponbashi Namba yaqinida."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "nuance": "Osakadagi elektronika, kompyuter va anime do'konlari mahallasi — Tokiodagi Akihabaraga o'xshaydi. Diqqat: Tokiodagi 「日本橋」 にほんばし deb o'qiladi — bu boshqa joy, Tokioning tarixiy savdo markazi.",
+    "compounds": [
+      {
+        "word": "橋",
+        "hiragana": "はし",
+        "meaning": "ko'prik"
+      }
+    ],
+    "kanjiInfo": [
+      {
+        "kanji": "日",
+        "meaning": "quyosh, kun",
+        "kunReading": "hi, ka",
+        "onReading": "nichi, jitsu",
+        "strokes": 4
+      },
+      {
+        "kanji": "本",
+        "meaning": "asos, kitob",
+        "kunReading": "moto",
+        "onReading": "hon",
+        "strokes": 5
+      },
+      {
+        "kanji": "橋",
+        "meaning": "ko'prik",
+        "kunReading": "hashi",
+        "onReading": "kyou",
+        "strokes": 16
+      }
+    ]
+  }
+]

@@ -2,7 +2,7 @@
 
 import type { WordTopic } from './vocabulary';
 
-export type GameType = 'TEST' | 'MATCH' | 'WRITE' | 'SHOOTER';
+export type GameType = 'FLASHCARD' | 'TEST' | 'MATCH' | 'WRITE' | 'SHOOTER' | 'BLOCKS' | 'MIXED';
 
 export interface SessionWord {
   id: string;
@@ -22,6 +22,7 @@ export interface GameSession {
 }
 
 export interface GameAnswer {
+  roundIndex?: number;
   wordId: string;
   answer: string;
   timeMs: number;
@@ -45,7 +46,7 @@ export interface EarnedBadge {
 export interface GameResult {
   sessionId: string;
   gameType: string;
-  /** Words the server put in the session — the denominator for `accuracy`. */
+  /** MIXED: TEST/WRITE rounds. Other modes: session words. */
   totalQuestions: number;
   /** Words the player actually attempted (may be lower if they ran out of lives). */
   answeredCount?: number;

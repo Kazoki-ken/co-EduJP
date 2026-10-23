@@ -1,0 +1,120 @@
+{
+  "section": "DOKKAI",
+  "number": 2,
+  "title": "Dokkai — 2-test",
+  "minutes": 20,
+  "theme": "kundalik hayot: uyqu, ovqat, uy yumushlari",
+  "groups": [
+    {
+      "n": 1,
+      "type": "READING_SHORT",
+      "instruction": "つぎの 文を 読んで、しつもんに こたえて ください。こたえは 1・2・3・4から いちばん いい ものを ひとつ えらんで ください。",
+      "instructionUz": "Matnni o'qing va savolga javob bering.",
+      "passage": "（会社の かべに おしらせが あります。）\nみんなで 毎日 会社を きれいに しましょう。朝 十時に ごみを すてます。昼 十二時から 一時まで 昼ごはんを 食べて、つくえを ふきます。夜 帰る 前に、電気を けしてください。",
+      "questions": [
+        {
+          "stem": "夜 帰る 前に、何を しますか。",
+          "choices": [
+            "つくえを ふきます。",
+            "電気を けします。",
+            "ごみを すてます。",
+            "昼ごはんを 食べます。"
+          ],
+          "answer": 2,
+          "why": "Matndagi \"夜 帰る 前に、電気を けしてください。\" (Kechasi qaytishdan oldin chiroqni o'chiring) degan gapga ko'ra, kechasi ketishdan oldin chiroq o'chirilishi kerak."
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "type": "READING_SHORT",
+      "instruction": "つぎの 文を 読んで、しつもんに こたえて ください。こたえは 1・2・3・4から いちばん いい ものを ひとつ えらんで ください。",
+      "instructionUz": "Matnni o'qing va savolga javob bering.",
+      "passage": "（まりさんから さくらさんへ メイルが あります。）\nさくらさん、こんにちは。\nわたしは 今日、朝 十時に おきました。\n朝ごはんは 食べませんでした。\nお昼は 友だちと レストランで 魚を 食べました。\n午後から うちで せんたくを します。\n夜は 勉強を します。\nまた 明日 あいましょう。",
+      "questions": [
+        {
+          "stem": "まりさんは 今日 何を 食べましたか。",
+          "choices": [
+            "朝ごはんに 魚を 食べました。",
+            "お昼に 魚を 食べました。",
+            "夜に 魚を 食べました。",
+            "何も 食べませんでした。"
+          ],
+          "answer": 2,
+          "why": "Mari bugun tushlikda baliq yedi. Matndagi 「お昼は 友だちと レストランで 魚を 食べました。」 (Tushlikda do'stim bilan restoranda baliq yedim) jumlasi buni tasdiqlaydi. U nonushta qilmagan."
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "type": "READING_SHORT",
+      "instruction": "つぎの 文を 読んで、しつもんに こたえて ください。こたえは 1・2・3・4から いちばん いい ものを ひとつ えらんで ください。",
+      "instructionUz": "Matnni o'qing va savolga javob bering.",
+      "passage": "（つくえの　上に、先生からの　メモが　あります。）\nワンさんへ。\n毎日　学校の　勉強で　いそがしいですね。\n夜は　はやく　ねてください。\n朝ごはんは　毎日　食べて、それから　学校へ　来てください。\nきょうの　そうじは　しなくても　いいです。",
+      "questions": [
+        {
+          "stem": "ワンさんは　きょう　どうしますか。",
+          "choices": [
+            "朝ごはんを　食べてから　学校へ　行きます。",
+            "学校の　そうじを　します。",
+            "夜は　おそくまで　勉強を　します。",
+            "学校へ　行ってから　朝ごはんを　食べます。"
+          ],
+          "answer": 1,
+          "why": "Matnda o'qituvchi o'quvchiga «朝ごはんは　毎日　食べて、それから　学校へ　来てください» (Nonushtani har kuni yeng, keyin maktabga keling) deb yozgan. Shuning uchun to'g'ri javob nonushta qilib keyin maktabga borishdir."
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "type": "READING_MID",
+      "instruction": "つぎの 文を 読んで、しつもんに こたえて ください。こたえは 1・2・3・4から いちばん いい ものを ひとつ えらんで ください。",
+      "instructionUz": "Matnni o'qing va savollarga javob bering.",
+      "passage": "わたしは　まいあさ　五時に　おきます。　朝の　ごはんは　いつも　パンと　たまごを　食べます。　でも、　きのうは　たくさん　しごとを　しましたから、　夜　おそくに　ねました。\n\nきょうの　朝は　八時に　おきました。　とても　いそがしかったです。　朝の　ごはんを　食べませんでした。　へやの　そうじも　しませんでした。　いそいで　会社へ　行きました。\n\nおなかが　すきましたから、　昼ごはんは　たくさん　食べました。　それから、　おなかが　いたくなりました。　今は　だいじょうぶですが、　あしたは　はやく　おきて、　朝の　ごはんを　ゆっくり　食べたいです。",
+      "questions": [
+        {
+          "stem": "どうして　きょうの　朝、　ごはんを　食べませんでしたか。",
+          "choices": [
+            "おなかが　いたかったからです。",
+            "へやの　そうじを　したからです。",
+            "八時に　おきて、　いそがしかったからです。",
+            "パンと　たまごが　なかったからです。"
+          ],
+          "answer": 3,
+          "why": "Muallif bugun odatdagidan kech - soat 8 da uyg'ongani va juda band bo'lgani sababli nonushta qilmaganini aytgan."
+        },
+        {
+          "stem": "わたしは　あした、　どうしたいですか。",
+          "choices": [
+            "八時に　おきて、　そうじを　したいです。",
+            "はやく　おきて、　ゆっくり　ごはんを　食べたいです。",
+            "昼ごはんを　たくさん　食べたいです。",
+            "おそくまで　しごとを　したいです。"
+          ],
+          "answer": 2,
+          "why": "Matnning eng oxirgi gapida muallif ertaga vaqtli uyg'onib, shoshilmasdan nonushta qilishni xohlashini aytib o'tgan."
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "type": "INFO_SEARCH",
+      "instruction": "つぎの ページを 見て、しつもんに こたえて ください。こたえは 1・2・3・4から いちばん いい ものを ひとつ えらんで ください。",
+      "instructionUz": "E'longa qarab savolga javob bering.",
+      "passage": "朝ごはんの クラス\n─────────────────\nAの クラス：土曜日 午前九時〜十時半 1,000円 はじめての 人\nBの クラス：土曜日 午後二時〜三時半 1,500円 子ども\nCの クラス：日曜日 午前九時〜十時半 1,000円 よく つくる 人\nDの クラス：日曜日 午後一時〜二時半 1,500円 はじめての 人",
+      "questions": [
+        {
+          "stem": "リーさんは 日曜日に 朝ごはんを つくりたいです。リーさんは はじめて つくります。どの クラスに 行きますか。",
+          "choices": [
+            "「Dの クラス」",
+            "「Bの クラス」",
+            "「Aの クラス」",
+            "「Cの クラス」"
+          ],
+          "answer": 1,
+          "why": "Li yakshanba kuni (日曜日) darsga bormoqchi va u ovqatni birinchi marta (はじめて) tayyorlayapti. Ushbu ikki shartga faqat D klasi mos keladi."
+        }
+      ]
+    }
+  ]
+}

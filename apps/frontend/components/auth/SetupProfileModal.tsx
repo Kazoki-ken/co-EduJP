@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { User, ArrowRight, Loader2, CheckCircle2, AlertCircle, Lock } from 'lucide-react';
+import { User, ArrowRight, Loader2, CheckCircle2, AlertCircle, Lock, UserRound } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
 
 // ─── Username Setup ───────────────────────────────────────────────────
@@ -52,7 +52,7 @@ function UsernameStep({
           transition={{ type: 'spring', bounce: 0.5, delay: 0.1 }}
           className="w-16 h-16 bg-primary/20 rounded-2xl flex items-center justify-center mx-auto mb-4 border border-primary/30 shadow-glow-sm"
         >
-          <span className="text-3xl">👤</span>
+          <UserRound size={30} className="text-primary" />
         </motion.div>
         <h2 className="text-2xl font-extrabold text-text-primary mb-2">Username tanlang</h2>
         <p className="text-text-muted text-sm">
@@ -190,7 +190,7 @@ function PasswordStep({
           transition={{ type: 'spring', bounce: 0.5, delay: 0.1 }}
           className="w-16 h-16 bg-primary/20 rounded-2xl flex items-center justify-center mx-auto mb-4 border border-primary/30 shadow-glow-sm"
         >
-          <span className="text-3xl">🔒</span>
+          <Lock size={28} className="text-primary" />
         </motion.div>
         <h2 className="text-2xl font-extrabold text-text-primary mb-2">Parol o'rnating</h2>
         <p className="text-text-muted text-sm">
@@ -312,6 +312,9 @@ function PasswordStep({
 
 export default function SetupProfileModal({ onClose }: { onClose: () => void }) {
   const [step, setStep] = useState<'USERNAME' | 'PASSWORD'>('USERNAME');
+  // Telegram sign-ups set their password in the bot; only Google/Apple ones
+  // are offered the optional password step.
+  const { user } = useAuth();
 
   return (
     <motion.div
@@ -349,7 +352,7 @@ export default function SetupProfileModal({ onClose }: { onClose: () => void }) 
 
         <AnimatePresence mode="wait">
           {step === 'USERNAME' ? (
-            <UsernameStep key="step1" onNext={() => setStep('PASSWORD')} />
+            <UsernameStep key="step1" onNext={() => (user?.hasPassword ? onClose() : setStep('PASSWORD'))} />
           ) : (
             <PasswordStep key="step2" onNext={onClose} onSkip={onClose} />
           )}

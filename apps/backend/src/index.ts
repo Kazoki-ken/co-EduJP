@@ -3,16 +3,21 @@ import 'express-async-errors';
 import app from './app';
 import { registerLeagueResetJob } from './jobs/leagueReset.job';
 import { registerCleanupJob } from './jobs/cleanup.job';
+import { registerCourseExamJob } from './jobs/courseExam.job';
+import { registerCoursePushJob } from './jobs/coursePush.job';
 
 const PORT = parseInt(process.env.PORT ?? '4000', 10);
+const HOST = process.env.HOST ?? (process.env.NODE_ENV === 'production' ? '127.0.0.1' : '0.0.0.0');
 
-const server = app.listen(PORT, () => {
-  console.log(`\n🚀 VocabJP API running on http://localhost:${PORT}`);
+const server = app.listen(PORT, HOST, () => {
+  console.log(`\n🚀 KitsuGO API running on http://${HOST}:${PORT}`);
   console.log(`📚 Environment: ${process.env.NODE_ENV ?? 'development'}\n`);
 
   // Start background jobs
   registerLeagueResetJob();
   registerCleanupJob();
+  registerCourseExamJob();
+  registerCoursePushJob();
 
   // Start the Telegram bots (each is a no-op without its own token).
   import('./services/bot.service').catch(console.error);

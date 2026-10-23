@@ -1,0 +1,80 @@
+node_modules/
+/.npm-cache/
+dist/
+.next/
+.expo/
+
+# ─── Secrets ──────────────────────────────────────────────────────────────────
+.env
+.env.*
+!.env.example
+!.env.deploy.example
+.env.deploy
+
+# ─── Logs & crash dumps ───────────────────────────────────────────────────────
+*.log
+build_log*.txt
+decompressed_log.txt
+crash_*.txt
+paramiko.log
+
+# ─── Database dumps & generated data ──────────────────────────────────────────
+*.sql.gz
+*.dump
+*_backup.sql
+generate-progress-*.json
+
+# ─── Binaries & build artefacts ───────────────────────────────────────────────
+*.apk
+*.aab
+ngrok.exe
+platform-tools.zip
+platform-tools/
+
+.DS_Store
+Thumbs.db
+
+# Yuklangan JLPT rasm va audiolari — kodga emas, serverga tegishli
+apps/backend/uploads/
+
+# Only native Expo app source is needed by EAS.
+/.pnpm-store/
+/.tmp/
+/.claude/
+/.vscode/
+/data/
+/infra/
+/scripts/
+/artifacts/
+/docs/
+/brag-output/
+/*.md
+/apps/backend/
+/apps/frontend/
+/apps/mobile/
+/jprq.exe
+*.csv
+*.sql
+*.pem
+*.jks
+*.keystore
+*.key
+*.p12
+*.p8
+*.mobileprovision
+
+**/credentials.json
+
+# Keep generated native projects and local assistant/account state out of EAS.
+/.git
+/.env.deploy.example
+/apps/expo-preview/android/
+/apps/expo-preview/ios/
+/apps/expo-preview/.claude/
+/apps/expo-preview/.vscode/
+/apps/expo-preview/credentials/
+/.codex/
+/.agents/
+/.aws/
+/GOOGLE_KIRISH_TUZATISHLAR_CHECKLIST.md
+/EXPO_GOOGLE_KIRISH_TAHLILI_2026_10_04.md

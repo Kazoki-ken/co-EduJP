@@ -14,20 +14,28 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import api from '@/lib/api';
-import { ArrowLeft, ListChecks, Loader2, Target, TrendingUp } from 'lucide-react';
+import { ArrowLeft, ListChecks, Loader2, Target, TrendingUp, Coins } from 'lucide-react';
 import { SECTION_LABELS } from '@/lib/jlpt';
 import { cn } from '@/lib/utils';
+import { useAuth } from '@/context/AuthContext';
 
 interface Attempt {
   id: string;
   score: number | null;
   maxScore: number | null;
+  coinsEarned: number;
   passed: boolean | null;
   sectionScores: Record<string, { score: number; max: number }> | null;
+  test?: { level: 'N1' | 'N2' | 'N3' | 'N4' | 'N5' } | null;
+  set?: { level: 'N1' | 'N2' | 'N3' | 'N4' | 'N5' } | null;
 }
+
+const OVERALL_PASS_MARKS = { N1: 100, N2: 90, N3: 95, N4: 90, N5: 80 } as const;
+const SECTION_FLOOR_RATIO = 19 / 60;
 
 export default function JlptResultPage({ params }: { params: { attemptId: string } }) {
   const router = useRouter();
+  const { refreshUser } = useAuth();
   const [attempt, setAttempt] = useState<Attempt | null>(null);
   const [failed, setFailed] = useState(false);
 
@@ -49,9 +57,12 @@ export default function JlptResultPage({ params }: { params: { attemptId: string
   useEffect(() => {
     api
       .get<{ attempt: Attempt }>(`/jlpt/attempts/${params.attemptId}`)
-      .then((r) => setAttempt(r.data.attempt))
+      .then(async (r) => {
+        setAttempt(r.data.attempt);
+        await refreshUser();
+      })
       .catch(() => setFailed(true));
-  }, [params.attemptId]);
+  }, [params.attemptId, refreshUser]);
 
   if (failed) {
     return (
@@ -76,6 +87,10 @@ export default function JlptResultPage({ params }: { params: { attemptId: string
   const max = attempt.maxScore ?? 0;
   const pct = max ? Math.round((score / max) * 100) : 0;
   const passed = attempt.passed === true;
+  const level = attempt.test?.level ?? attempt.set?.level;
+  const requiredPct = level
+    ? Math.round((OVERALL_PASS_MARKS[level] / 180) * 100)
+    : null;
 
   return (
     <div className="page-container max-w-2xl animate-fade-in py-8">
@@ -117,6 +132,19 @@ export default function JlptResultPage({ params }: { params: { attemptId: string
         >
           {pct}% — {passed ? 'oʻtdingiz' : 'oʻtolmadingiz'}
         </p>
+        {level && requiredPct !== null && (
+          <p className="mt-2 text-xs font-medium text-text-muted">
+            {level} uchun umumiy chegara: {OVERALL_PASS_MARKS[level]}/180 ({requiredPct}% atrofida)
+          </p>
+        )}
+      </div>
+
+      <div className="mt-4 flex items-center justify-center gap-2 rounded-xl border border-amber-400/30 bg-amber-400/10 px-4 py-3">
+        <Coins size={16} className="text-amber-400" aria-hidden="true" />
+        <span className="text-sm font-extrabold text-amber-400">
+          +{attempt.coinsEarned} tanga
+        </span>
+        <span className="text-xs font-medium text-text-muted">hisobingizga qo‘shildi</span>
       </div>
 
       {/* ── Per section ──────────────────────────────────────────────── */}
@@ -126,8 +154,7 @@ export default function JlptResultPage({ params }: { params: { attemptId: string
           <div className="space-y-2.5">
             {Object.entries(attempt.sectionScores).map(([section, s]) => {
               const p = s.max ? Math.round((s.score / s.max) * 100) : 0;
-              // The section floor mirrors the backend's 32% rule.
-              const low = s.max > 0 && s.score / s.max < 0.32;
+              const low = s.max === 0 || s.score / s.max < SECTION_FLOOR_RATIO;
               return (
                 <div key={section} className="card-glass p-4">
                   <div className="mb-2 flex items-baseline justify-between gap-2">
@@ -161,8 +188,8 @@ export default function JlptResultPage({ params }: { params: { attemptId: string
 
       <p className="mt-6 rounded-xl border border-border bg-surface-2/60 px-4 py-3 text-xs leading-relaxed text-text-muted">
         Ball taxminiy. Haqiqiy JLPTda ballar maxsus shkala bilan hisoblanadi va uni tashqaridan
-        aniq takrorlab boʻlmaydi. Bu yerdagi oʻtish qoidasi esa haqiqiysiga mos: umumiy chegara
-        va har boʻlimdan minimal ball.
+        aniq takrorlab boʻlmaydi. Bu yerdagi mezon darajaga mos umumiy chegara va rasmiy
+        baholash bloklaridagi minimal 19/60 nisbatidan foydalanadi.
       </p>
 
       {/* The review is the point of the whole screen — a score alone teaches

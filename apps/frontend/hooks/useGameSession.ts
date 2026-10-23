@@ -2,6 +2,7 @@
 
 import { useState, useCallback } from 'react';
 import api, { errorMessage, isQuotaError } from '@/lib/api';
+import { useAuth } from '@/context/AuthContext';
 import type { GameSession, GameType } from '@/lib/types';
 
 interface UseGameSessionResult {
@@ -20,7 +21,11 @@ interface UseGameSessionResult {
   reset: () => void;
 }
 
+/** Fired with the server's message when a game needs more saved words. */
+export const NEED_WORDS_EVENT = 'kitsugo:need-words';
+
 export function useGameSession(): UseGameSessionResult {
+  const { refreshUser } = useAuth();
   const [session,   setSession]   = useState<GameSession | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [error,     setError]     = useState<string | null>(null);
@@ -47,9 +52,20 @@ export function useGameSession(): UseGameSessionResult {
         },
       });
       setSession(data);
+      // Ordinary sessions spend the daily allowance when they are created,
+      // so refresh the shared entitlement counter immediately.
+      await refreshUser();
       return data;
     } catch (err: unknown) {
-      setQuotaExceeded(isQuotaError(err));
+      // Too few saved words is a normal first-day state: a dialog explains it
+      // (see NeedWordsDialog in the app shell) instead of a red error line.
+      if ((err as { response?: { data?: { code?: string } } })?.response?.data?.code === 'NOT_ENOUGH_WORDS') {
+        window.dispatchEvent(new CustomEvent(NEED_WORDS_EVENT, { detail: errorMessage(err, '') }));
+        return null;
+      }
+      const quotaError = isQuotaError(err);
+      setQuotaExceeded(quotaError);
+      if (quotaError) await refreshUser();
       setError(
         errorMessage(err, "Sessiyani boshlab bo'lmadi. Saqlangan so'zlaringiz borligini tekshiring."),
       );
@@ -57,7 +73,7 @@ export function useGameSession(): UseGameSessionResult {
     } finally {
       setIsLoading(false);
     }
-  }, []);
+  }, [refreshUser]);
 
   const reset = useCallback(() => {
     setSession(null);

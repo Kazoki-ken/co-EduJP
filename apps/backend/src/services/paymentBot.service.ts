@@ -80,7 +80,7 @@ if (!token) {
     if (!linkToken) {
       await bot!.sendMessage(
         chatId,
-        "👋 <b>VocabJP to'lov boti</b>\n\n" +
+        "👋 <b>KitsuGO to'lov boti</b>\n\n" +
           "Premium sotib olish uchun saytdagi <b>Premium</b> sahifasiga o'ting va " +
           "tarifni tanlab <b>«Telegram orqali to'lash»</b> tugmasini bosing — " +
           "shundan so'ng bu yerga avtomatik qaytasiz.",
@@ -112,7 +112,7 @@ if (!token) {
 
     await bot!.sendMessage(
       chatId,
-      `🌸 <b>${esc(request.user.username)}</b>, tarifingiz tanlandi.\n\n` +
+      `🌸 <b>${esc(request.user?.username ?? '')}</b>, tarifingiz tanlandi.\n\n` +
         `📦 Tarif: <b>${PLAN_LABELS[request.plan as PlanId] ?? request.plan}</b>\n` +
         `💰 Summa: <b>${money(request.amount)} so'm</b>\n\n` +
         `💳 Karta: <code>${esc(details.cardNumber)}</code>\n` +
@@ -160,9 +160,9 @@ if (!token) {
     await bot!.sendPhoto(adminChatId, fileId, {
       caption:
         `🧾 <b>Yangi to'lov cheki</b>\n\n` +
-        `👤 <b>${esc(updated.user.username)}</b>\n` +
-        `${updated.user.email ? `✉️ ${esc(updated.user.email)}\n` : ''}` +
-        `${updated.user.phone ? `📱 ${esc(updated.user.phone)}\n` : ''}` +
+        `👤 <b>${esc(updated.user?.username ?? 'o‘chirilgan hisob')}</b>\n` +
+        `${updated.user?.email ? `✉️ ${esc(updated.user.email)}\n` : ''}` +
+        `${updated.user?.phone ? `📱 ${esc(updated.user.phone)}\n` : ''}` +
         `📦 ${PLAN_LABELS[updated.plan as PlanId] ?? updated.plan}\n` +
         `💰 <b>${money(updated.amount)} so'm</b>`,
       parse_mode: 'HTML',

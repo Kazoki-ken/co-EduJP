@@ -5,8 +5,7 @@ import Link from 'next/link';
 import { Volume2, Bookmark, BookmarkCheck, ChevronsRight, Loader2, Eye, EyeOff } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import type { Word } from '@/lib/types';
-
-const API_BASE = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:4000/api';
+import { API_BASE_URL } from '@/lib/api';
 
 interface WordResultRowProps {
   word: Word;
@@ -33,7 +32,7 @@ export function WordResultRow({ word, isAuthenticated, onToggleSave }: WordResul
     setTtsError(false);
     try {
       const text = word.hiragana || word.japaneseWord;
-      const url = `${API_BASE}/tts?text=${encodeURIComponent(text)}&voice=ja-JP-NanamiNeural`;
+      const url = `${API_BASE_URL}/tts?text=${encodeURIComponent(text)}&voice=ja-JP-NanamiNeural`;
       const res = await fetch(url);
       if (!res.ok) throw new Error('TTS failed');
 

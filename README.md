@@ -7,9 +7,13 @@ AI practice partner. Interface language: Uzbek.
 | --- | --- | --- |
 | `apps/backend` | Express + Prisma + PostgreSQL | REST API, Telegram bot, cron jobs |
 | `apps/frontend` | Next.js 14 (App Router) + Tailwind | main web app |
-| `apps/mobile` | Expo 54 + React Native 0.81 | EasyNihongo |
-| `apps/mobile2` | Expo Router | VocabCards (early scaffold) |
+| `apps/expo-preview` | Expo + React Native | active native mobile app; see [mobile plan](tahlillar/MOBILE_APP_PLAN.md) |
+| `apps/mobile` | Capacitor + React + Vite | superseded first draft, retained for review |
 | `packages/shared` | TypeScript types | shared API contracts |
+
+## Windows 10
+
+See [Windows setup and installed tools](docs/windows-setup.md) for the local database and terminal commands.
 
 ## Setup
 
@@ -26,13 +30,20 @@ Run the apps:
 ```bash
 pnpm dev:backend
 pnpm dev:frontend
-pnpm dev:mobile
+pnpm dev:mobile                 # Expo Go preview on the same Wi-Fi
 ```
 
 ## Deployment
 
 Credentials live in `.env.deploy` (gitignored — copy `.env.deploy.example`).
 Never hardcode server passwords, bot tokens or API keys in scripts.
+
+The current VPS setup and operational checks are documented in
+[`infra/vps/README.md`](infra/vps/README.md). Its application directory is an
+archive deployment without a Git checkout, so the legacy `pnpm deploy` command
+below does not update that server.
+
+Legacy deployment helper (older server only):
 
 ```bash
 pnpm deploy
@@ -46,24 +57,13 @@ pnpm remote "pm2 logs vocabjp-backend --lines 100 --nostream"
 
 ## Monorepo notes
 
-### React versions are pinned at the root — do not remove
+### React versions
 
-The root `package.json` pins `react` and `react-dom` to **18.3.1**.
+The web and retained Capacitor draft use React 18; Expo SDK 57 uses React 19.
+Keep each workspace's React resolution separate when changing dependencies.
 
-`.npmrc` uses `node-linker=hoisted` (React Native's native build scripts need a
-flat `node_modules`), so only one version of each package can sit at the root.
-The web apps need React 18 while React Native 0.81 needs React 19. Without the
-pin, pnpm hoisted `react@19` (from mobile) next to `react-dom@18` (from the
-frontend), and `next build` crashed with
-`Cannot read properties of null (reading 'useRef')` while prerendering the
-`/404` and `/500` pages.
+### Answer grading
 
-With the pin, the root holds a matching React 18 pair and `apps/mobile` gets its
-own nested `react@19.1.0`, which Metro resolves correctly.
-
-### Answer grading is duplicated on purpose
-
-`apps/backend/src/utils/answerCheck.ts`, `apps/frontend/lib/answerCheck.ts` and
-`apps/mobile/src/utils/answerCheck.ts` are identical copies. The games show
-instant feedback before submitting, so the client must reach the same verdict as
-the server. Change all three together.
+`apps/backend/src/utils/answerCheck.ts` and `apps/frontend/lib/answerCheck.ts`
+currently mirror each other. The mobile game implementation must share or match
+this logic so instant feedback agrees with the server.

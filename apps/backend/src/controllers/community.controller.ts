@@ -63,5 +63,5 @@ export const getTopicWords = async (req: AuthenticatedRequest, res: Response): P
   const parsed = z.string().cuid().safeParse(req.params.id);
   if (!parsed.success) throw createError('Mavzu topilmadi', 404);
 
-  res.json(await getPublicTopicWords(parsed.data));
+  res.json(await getPublicTopicWords(parsed.data, req.user?.id));
 };

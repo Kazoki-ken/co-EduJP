@@ -1,6 +1,6 @@
 import prisma from '../lib/prisma';
 import { createError } from '../middleware/error.middleware';
-import { GrantSource, Tier } from '@prisma/client';
+import { GrantSource, Prisma, Tier } from '@prisma/client';
 
 /**
  * What a user is allowed to do, and how much of it they have used today.
@@ -51,9 +51,11 @@ export interface TierLimits {
  * than the subscription is worth.
  */
 export const DEFAULT_LIMITS: Record<Tier, TierLimits> = {
+  // Learning games are free and unlimited; the arcade games are gated by plan
+  // instead (game-access.service.ts). Sensei AI is Premium-only (ai/service.ts).
   FREE: {
-    dailyGames: 5,
-    dailyAiMessages: 10,
+    dailyGames: null,
+    dailyAiMessages: 0,
     maxTopics: 3,
     maxWordsPerTopic: 50,
     maxSavedWords: 500,
@@ -157,12 +159,39 @@ export const effectiveTier = (user: {
 const localDay = (at: Date, timezoneOffsetMinutes: number): number =>
   Math.floor((at.getTime() - timezoneOffsetMinutes * 60 * 1000) / (24 * 60 * 60 * 1000));
 
+/**
+ * Browser offsets are hints until a profile stores one. Keep them inside the
+ * real-world UTC-14..UTC+14 range; a forged extreme value must not move the
+ * quota calendar by weeks.
+ */
+export const normalizeTimezoneOffset = (value: number): number =>
+  Number.isInteger(value) && value >= -840 && value <= 840 ? value : 0;
+
 /** True when the stored quota counters belong to an earlier local day. */
-const quotaIsStale = (quotaDate: Date | null, timezoneOffsetMinutes: number): boolean => {
+const quotaIsStale = (
+  quotaDate: Date | null,
+  timezoneOffsetMinutes: number,
+  now = new Date(),
+): boolean => {
   if (!quotaDate) return true;
-  return (
-    localDay(quotaDate, timezoneOffsetMinutes) < localDay(new Date(), timezoneOffsetMinutes)
-  );
+  return localDay(quotaDate, timezoneOffsetMinutes) < localDay(now, timezoneOffsetMinutes);
+};
+
+/**
+ * A timezone change is safe only while both offsets still name the same
+ * calendar day. This lets a learner travel without letting a forged header
+ * manufacture an early quota reset.
+ */
+export const quotaTimezoneFor = (
+  storedOffset: number | null,
+  requestedOffset: number,
+  now = new Date(),
+): number => {
+  const requested = normalizeTimezoneOffset(requestedOffset);
+  if (storedOffset === null) return requested;
+
+  const stored = normalizeTimezoneOffset(storedOffset);
+  return localDay(now, stored) === localDay(now, requested) ? requested : stored;
 };
 
 export interface Entitlements {
@@ -171,6 +200,8 @@ export interface Entitlements {
   premiumUntil: Date | null;
   isPremium: boolean;
   limits: TierLimits;
+  /** Trusted offset used to decide when this quota day rolls over. */
+  quotaTimezoneOffset: number;
   usage: {
     gamesToday: number;
     aiMessagesToday: number;
@@ -202,23 +233,29 @@ export const getEntitlements = async (
           dailyAiCount: true,
           dailyTtsCount: true,
           quotaDate: true,
+          quotaTimezoneOffset: true,
         },
       },
       _count: { select: { topics: true, savedWords: true } },
     },
   });
 
-  if (!user) throw createError('User not found', 404);
+  if (!user) throw createError('Foydalanuvchi topilmadi.', 404);
 
   const tier = effectiveTier(user);
   const limits = await getLimits(tier);
-  const stale = quotaIsStale(user.profile?.quotaDate ?? null, timezoneOffsetMinutes);
+  const quotaTimezoneOffset = quotaTimezoneFor(
+    user.profile?.quotaTimezoneOffset ?? null,
+    timezoneOffsetMinutes,
+  );
+  const stale = quotaIsStale(user.profile?.quotaDate ?? null, quotaTimezoneOffset);
 
   return {
     tier,
     premiumUntil: tier === 'FREE' ? null : user.premiumUntil,
     isPremium: tier !== 'FREE',
     limits,
+    quotaTimezoneOffset,
     usage: {
       gamesToday: stale ? 0 : (user.profile?.dailyGameCount ?? 0),
       aiMessagesToday: stale ? 0 : (user.profile?.dailyAiCount ?? 0),
@@ -253,42 +290,78 @@ const quotaError = (message: string) => createError(message, QUOTA_STATUS);
  * The rollover happens here too, so the counters correct themselves the first
  * time they are touched on a new local day, with no cron involved.
  */
+type QuotaTransaction = Pick<
+  Prisma.TransactionClient,
+  'user' | 'profile' | '$queryRaw'
+>;
+
 const consumeDaily = async (
+  db: QuotaTransaction,
   userId: string,
   field: 'dailyGameCount' | 'dailyAiCount' | 'dailyTtsCount',
   limit: number | null,
   timezoneOffsetMinutes: number,
   onExceeded: (limit: number) => never,
 ): Promise<void> => {
-  const profile = await prisma.profile.findUnique({
+  // The lock is held until the caller's transaction commits. Concurrent quota
+  // spends for one learner therefore cannot observe the same old counter.
+  await db.$queryRaw`
+    SELECT "id"
+    FROM "profiles"
+    WHERE "user_id" = ${userId}
+    FOR UPDATE
+  `;
+
+  const profile = await db.profile.findUnique({
     where: { userId },
     select: {
       dailyGameCount: true,
       dailyAiCount: true,
       dailyTtsCount: true,
       quotaDate: true,
+      quotaTimezoneOffset: true,
     },
   });
-  if (!profile) throw createError('Profile not found', 404);
+  if (!profile) throw createError('Profil topilmadi.', 404);
 
-  const stale = quotaIsStale(profile.quotaDate, timezoneOffsetMinutes);
+  const now = new Date();
+  const quotaTimezoneOffset = quotaTimezoneFor(
+    profile.quotaTimezoneOffset,
+    timezoneOffsetMinutes,
+    now,
+  );
+  const stale = quotaIsStale(profile.quotaDate, quotaTimezoneOffset, now);
   const used = stale ? 0 : profile[field];
 
   if (limit !== null && used >= limit) onExceeded(limit);
 
-  await prisma.profile.update({
+  await db.profile.update({
     where: { userId },
     data: stale
       ? {
           // First activity of a new day — reset every counter together so they
           // always describe the same day.
-          quotaDate: new Date(),
+          quotaDate: now,
+          quotaTimezoneOffset,
           dailyGameCount: field === 'dailyGameCount' ? 1 : 0,
           dailyAiCount: field === 'dailyAiCount' ? 1 : 0,
           dailyTtsCount: field === 'dailyTtsCount' ? 1 : 0,
         }
-      : { [field]: { increment: 1 } },
+      : {
+          [field]: { increment: 1 },
+          ...(profile.quotaTimezoneOffset !== quotaTimezoneOffset && {
+            quotaTimezoneOffset,
+          }),
+        },
   });
+};
+
+const consumeWithTransaction = async (
+  transaction: QuotaTransaction | undefined,
+  action: (db: QuotaTransaction) => Promise<void>,
+): Promise<void> => {
+  if (transaction) return action(transaction);
+  await prisma.$transaction((tx) => action(tx));
 };
 
 /**
@@ -299,13 +372,29 @@ const consumeDaily = async (
 export const consumeGameQuota = async (
   userId: string,
   timezoneOffsetMinutes = 0,
+  transaction?: QuotaTransaction,
 ): Promise<void> => {
-  const { limits } = await getEntitlements(userId, timezoneOffsetMinutes);
-  await consumeDaily(userId, 'dailyGameCount', limits.dailyGames, timezoneOffsetMinutes, (n) => {
-    throw quotaError(
-      `Bugungi bepul o'yin limiti tugadi (${n} ta). ` +
-        "Ertaga yangilanadi yoki Premium bilan cheksiz o'ynang. " +
-        'Takrorlash (SRS) esa har doim cheksiz.',
+  await consumeWithTransaction(transaction, async (db) => {
+    const user = await db.user.findUnique({
+      where: { id: userId },
+      select: { tier: true, premiumUntil: true },
+    });
+    if (!user) throw createError('Foydalanuvchi topilmadi.', 404);
+
+    const limits = await getLimits(effectiveTier(user));
+    await consumeDaily(
+      db,
+      userId,
+      'dailyGameCount',
+      limits.dailyGames,
+      timezoneOffsetMinutes,
+      (n) => {
+        throw quotaError(
+          `Bugungi bepul o'yin limiti tugadi (${n} ta). ` +
+            "Ertaga yangilanadi yoki Premium bilan cheksiz o'ynang. " +
+            'Takrorlash (SRS) esa har doim cheksiz.',
+        );
+      },
     );
   });
 };
@@ -314,12 +403,28 @@ export const consumeGameQuota = async (
 export const consumeChatQuota = async (
   userId: string,
   timezoneOffsetMinutes = 0,
+  transaction?: QuotaTransaction,
 ): Promise<void> => {
-  const { limits } = await getEntitlements(userId, timezoneOffsetMinutes);
-  await consumeDaily(userId, 'dailyAiCount', limits.dailyAiMessages, timezoneOffsetMinutes, (n) => {
-    throw quotaError(
-      `Bugungi AI suhbat limiti tugadi (${n} ta xabar). ` +
-        "Ertaga yangilanadi yoki Premiumga o'ting.",
+  await consumeWithTransaction(transaction, async (db) => {
+    const user = await db.user.findUnique({
+      where: { id: userId },
+      select: { tier: true, premiumUntil: true },
+    });
+    if (!user) throw createError('Foydalanuvchi topilmadi.', 404);
+
+    const limits = await getLimits(effectiveTier(user));
+    await consumeDaily(
+      db,
+      userId,
+      'dailyAiCount',
+      limits.dailyAiMessages,
+      timezoneOffsetMinutes,
+      (n) => {
+        throw quotaError(
+          `Bugungi AI suhbat limiti tugadi (${n} ta xabar). ` +
+            "Ertaga yangilanadi yoki Premiumga o'ting.",
+        );
+      },
     );
   });
 };
@@ -334,13 +439,38 @@ export const consumeTtsQuota = async (
   userId: string,
   timezoneOffsetMinutes = 0,
 ): Promise<void> => {
-  const { limits } = await getEntitlements(userId, timezoneOffsetMinutes);
-  await consumeDaily(userId, 'dailyTtsCount', limits.dailyTts, timezoneOffsetMinutes, (n) => {
-    throw quotaError(
-      `Bugungi talaffuz limiti tugadi (${n} ta). ` +
-        "Ertaga yangilanadi yoki Premium bilan cheksiz eshiting.",
+  await consumeWithTransaction(undefined, async (db) => {
+    const user = await db.user.findUnique({
+      where: { id: userId },
+      select: { tier: true, premiumUntil: true },
+    });
+    if (!user) throw createError('Foydalanuvchi topilmadi.', 404);
+
+    const limits = await getLimits(effectiveTier(user));
+    await consumeDaily(
+      db,
+      userId,
+      'dailyTtsCount',
+      limits.dailyTts,
+      timezoneOffsetMinutes,
+      (n) => {
+        throw quotaError(
+          `Bugungi talaffuz limiti tugadi (${n} ta). ` +
+            "Ertaga yangilanadi yoki Premium bilan cheksiz eshiting.",
+        );
+      },
     );
   });
+};
+
+/** Tier limits without loading unrelated daily counters or content counts. */
+const limitsForUser = async (userId: string): Promise<TierLimits> => {
+  const user = await prisma.user.findUnique({
+    where: { id: userId },
+    select: { tier: true, premiumUntil: true },
+  });
+  if (!user) throw createError('Foydalanuvchi topilmadi.', 404);
+  return getLimits(effectiveTier(user));
 };
 
 /**
@@ -351,49 +481,60 @@ export const consumeTtsQuota = async (
  * the limit.
  */
 export const assertCanSaveWords = async (userId: string, adding = 1): Promise<void> => {
-  const { limits, usage } = await getEntitlements(userId);
+  const [limits, savedWords] = await Promise.all([
+    limitsForUser(userId),
+    prisma.savedWord.count({ where: { userId } }),
+  ]);
   if (limits.maxSavedWords === null) return;
 
-  if (usage.savedWords + adding > limits.maxSavedWords) {
-    const room = Math.max(0, limits.maxSavedWords - usage.savedWords);
+  if (savedWords + adding > limits.maxSavedWords) {
+    const room = Math.max(0, limits.maxSavedWords - savedWords);
+    const premium = await getLimits('PREMIUM');
     throw quotaError(
       `Saqlangan so'zlar chegarasi (${limits.maxSavedWords} ta) to'ldi` +
-        (adding > 1 ? ` — bu mavzuni saqlash uchun yana ${adding} ta joy kerak, ${room} ta bo'sh.` : '.') +
-        " Premium bilan cheksiz so'z saqlaysiz.",
+        (adding > 1 ? ` — buning uchun yana ${adding} ta joy kerak, ${room} ta bo'sh.` : '.') +
+        (premium.maxSavedWords === null
+          ? " Premium bilan cheksiz so'z saqlaysiz."
+          : ` Premium bilan ${premium.maxSavedWords} tagacha so'z saqlaysiz.`),
     );
   }
 };
 
 /** Throws when creating one more topic would exceed the tier's allowance. */
 export const assertCanCreateTopic = async (userId: string): Promise<void> => {
-  const { limits, usage } = await getEntitlements(userId);
+  const [limits, topics] = await Promise.all([
+    limitsForUser(userId),
+    prisma.topic.count({ where: { authorId: userId } }),
+  ]);
   if (limits.maxTopics === null) return;
 
-  if (usage.topics >= limits.maxTopics) {
+  if (topics >= limits.maxTopics) {
+    const premium = await getLimits('PREMIUM');
     throw quotaError(
       `Mavzular soni chegarasiga yetdingiz (${limits.maxTopics} ta). ` +
-        'Premium bilan 30 tagacha mavzu yaratasiz.',
+        (premium.maxTopics === null ? 'Premium bilan cheksiz mavzu yaratasiz.' : `Premium bilan ${premium.maxTopics} tagacha mavzu yaratasiz.`),
     );
   }
 };
 
 /** Throws when a topic is already at its tier's word ceiling. */
 export const assertCanAddWord = async (userId: string, topicId: string): Promise<void> => {
-  const { limits } = await getEntitlements(userId);
+  const limits = await limitsForUser(userId);
   if (limits.maxWordsPerTopic === null) return;
 
   const count = await prisma.wordTopic.count({ where: { topicId } });
   if (count >= limits.maxWordsPerTopic) {
+    const premium = await getLimits('PREMIUM');
     throw quotaError(
       `Bu mavzuda so'zlar chegarasiga yetdingiz (${limits.maxWordsPerTopic} ta). ` +
-        'Premium bilan mavzuga 200 tagacha so‘z sig‘adi.',
+        (premium.maxWordsPerTopic === null ? 'Premium bilan mavzuga cheksiz so‘z sig‘adi.' : `Premium bilan mavzuga ${premium.maxWordsPerTopic} tagacha so‘z sig‘adi.`),
     );
   }
 };
 
 /** Throws when a free user tries to publish a book or topic. */
 export const assertCanShare = async (userId: string): Promise<void> => {
-  const { limits } = await getEntitlements(userId);
+  const limits = await limitsForUser(userId);
   if (!limits.canShare) {
     throw quotaError(
       "Materialni ommaga ochish Premium imkoniyati. Yopiq mavzular bepul va cheksiz.",
@@ -423,8 +564,20 @@ export interface GrantOptions {
  * lifetime grant clears the expiry entirely and can never be shortened by a
  * later monthly one.
  */
-export const grantPremium = async (opts: GrantOptions) => {
-  const user = await prisma.user.findUnique({
+type PremiumGrantTransaction = Pick<Prisma.TransactionClient, 'user' | 'premiumGrant'>;
+
+/**
+ * The transactional half of `grantPremium`.
+ *
+ * Payment approval already owns a transaction, so it calls this helper to keep
+ * the user's entitlement and its ledger entry in the same atomic operation as
+ * the payment state change. Other callers use `grantPremium` below.
+ */
+export const grantPremiumInTransaction = async (
+  tx: PremiumGrantTransaction,
+  opts: GrantOptions,
+) => {
+  const user = await tx.user.findUnique({
     where: { id: opts.userId },
     select: { id: true, tier: true, premiumUntil: true },
   });
@@ -442,28 +595,29 @@ export const grantPremium = async (opts: GrantOptions) => {
     expiresAt = base;
   }
 
-  const [updated, grant] = await prisma.$transaction([
-    prisma.user.update({
-      where: { id: opts.userId },
-      data: { tier: 'PREMIUM', premiumUntil: expiresAt },
-      select: { id: true, username: true, tier: true, premiumUntil: true },
-    }),
-    prisma.premiumGrant.create({
-      data: {
-        userId: opts.userId,
-        tier: 'PREMIUM',
-        expiresAt,
-        source: opts.source ?? 'ADMIN',
-        amount: opts.amount ?? null,
-        externalId: opts.externalId ?? null,
-        note: opts.note ?? null,
-        grantedById: opts.grantedById ?? null,
-      },
-    }),
-  ]);
+  const updated = await tx.user.update({
+    where: { id: opts.userId },
+    data: { tier: 'PREMIUM', premiumUntil: expiresAt },
+    select: { id: true, username: true, tier: true, premiumUntil: true },
+  });
+  const grant = await tx.premiumGrant.create({
+    data: {
+      userId: opts.userId,
+      tier: 'PREMIUM',
+      expiresAt,
+      source: opts.source ?? 'ADMIN',
+      amount: opts.amount ?? null,
+      externalId: opts.externalId ?? null,
+      note: opts.note ?? null,
+      grantedById: opts.grantedById ?? null,
+    },
+  });
 
   return { user: updated, grant };
 };
+
+export const grantPremium = async (opts: GrantOptions) =>
+  prisma.$transaction((tx) => grantPremiumInTransaction(tx, opts));
 
 /** Drops a user back to FREE and marks their open grants revoked. */
 export const revokePremium = async (userId: string) => {

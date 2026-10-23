@@ -1,7 +1,7 @@
 /**
  * Round plan for the MIXED game — the combined review mode.
  *
- * A run is always MIXED_ROUNDS rounds long and each round is randomly one of
+ * A run has up to MIXED_ROUNDS rounds and each round is randomly one of
  * TEST, MATCH or WRITE. The plan is built HERE, on the server, and derived
  * purely from the session's word list, so:
  *
@@ -19,17 +19,20 @@
 
 // ─── Shape of a run ───────────────────────────────────────────────────────────
 
-/** Fixed and deliberately not configurable — the mode has no setup screen. */
+/** Maximum rounds; smaller saved-word pools produce shorter runs. */
 export const MIXED_ROUNDS = 20;
 
 /** Pairs dealt into a MATCH round when the pool is big enough. */
 export const MATCH_ROUND_PAIRS = 4;
 
+/** Maximum matching rounds in either an ordinary mixed run or SRS review. */
+export const MAX_MATCH_ROUNDS = 3;
+
 /** Below this a MATCH round has nothing to match, so it becomes a TEST round. */
 const MIN_MATCH_PAIRS = 2;
 
 /** How many saved words to pull for a run. Cycled if the learner has fewer. */
-export const MIXED_POOL_TARGET = 40;
+export const MIXED_POOL_TARGET = 20;
 
 /** Roughly a third of the pool is reserved for WRITE rounds. */
 const WRITE_BUCKET_RATIO = 1 / 3;
@@ -89,8 +92,8 @@ const shuffled = <T>(items: T[], rand: () => number): T[] => {
  * Builds the round plan for a session's word pool.
  *
  * Buckets are consumed with a wrapping cursor, so a short pool simply repeats
- * words across rounds rather than cutting the run short — 20 rounds always
- * means 20 rounds, even for a learner with only four saved words.
+ * words across rounds. The number of rounds is capped by the saved-word pool
+ * size and by MIXED_ROUNDS, so six saved words produce six rounds.
  */
 export const buildMixedPlan = (wordIds: string[]): MixedPlan => {
   if (wordIds.length === 0) return { rounds: [], writeWordIds: [] };
@@ -123,14 +126,16 @@ export const buildMixedPlan = (wordIds: string[]): MixedPlan => {
   };
 
   const rounds: MixedRound[] = [];
+  let matchRounds = 0;
 
-  for (let index = 0; index < MIXED_ROUNDS; index++) {
+  for (let index = 0; index < Math.min(MIXED_ROUNDS, wordIds.length); index++) {
     const roll = rand();
     let kind: MixedRoundKind = roll < 1 / 3 ? 'TEST' : roll < 2 / 3 ? 'MATCH' : 'WRITE';
 
     // Fall back to TEST when the pool cannot support the drawn kind.
-    if (kind === 'MATCH' && !canMatch) kind = 'TEST';
+    if (kind === 'MATCH' && (!canMatch || matchRounds >= MAX_MATCH_ROUNDS || rounds.at(-1)?.kind === 'MATCH')) kind = canWrite && rand() < 0.5 ? 'WRITE' : 'TEST';
     if (kind === 'WRITE' && !canWrite) kind = 'TEST';
+    if (kind === 'MATCH') matchRounds++;
 
     if (kind === 'WRITE') {
       const [picked, next] = take(writeWords, writeCursor, 1);
@@ -139,7 +144,19 @@ export const buildMixedPlan = (wordIds: string[]): MixedPlan => {
       continue;
     }
 
-    const count = kind === 'MATCH' ? matchSize : 1;
+    if (kind === 'MATCH') {
+      // Small pools otherwise repeat the identical four-card group each time.
+      const count = otherWords.length > MIN_MATCH_PAIRS ? MIN_MATCH_PAIRS + Math.floor(rand() * (matchSize - MIN_MATCH_PAIRS + 1)) : matchSize;
+      let picked = shuffled(otherWords, rand).slice(0, count);
+      const previous = [...rounds].reverse().find(round => round.kind === 'MATCH');
+      if (previous && picked.length === previous.wordIds.length && picked.every(id => previous.wordIds.includes(id)) && otherWords.length > MIN_MATCH_PAIRS) {
+        picked = shuffled(otherWords, rand).slice(0, count === MIN_MATCH_PAIRS ? Math.min(MIN_MATCH_PAIRS + 1, otherWords.length) : MIN_MATCH_PAIRS);
+      }
+      rounds.push({ index, kind, wordIds: picked });
+      continue;
+    }
+
+    const count = 1;
     const [picked, next] = take(otherWords, otherCursor, count);
     otherCursor = next;
     rounds.push({ index, kind, wordIds: picked });
@@ -156,3 +173,47 @@ export const buildMixedPlan = (wordIds: string[]): MixedPlan => {
  */
 export const askedWordIds = (plan: MixedPlan): Set<string> =>
   new Set(plan.rounds.flatMap((r) => r.wordIds));
+
+/**
+ * Every due word has one scored recall question. Optional matching warms up
+ * those same words and never replaces their TEST questions.
+ */
+export const buildReviewPlan = (wordIds: string[]): MixedPlan => {
+  if (wordIds.length === 0) return { rounds: [], writeWordIds: [] };
+
+  const rand = seededRandom(hashSeed(`review|${wordIds.join('|')}`));
+  const pool = shuffled(wordIds, rand);
+  const rounds: MixedRound[] = [];
+  const writeWordIds: string[] = [];
+  let cursor = 0;
+  let matchRounds = 0;
+
+  while (cursor < pool.length) {
+    const remaining = pool.length - cursor;
+    const roll = rand();
+
+    if (remaining >= MIN_MATCH_PAIRS && roll < 1 / 3 && matchRounds < MAX_MATCH_ROUNDS && rounds.length + remaining + 1 <= MIXED_ROUNDS) {
+      const count = Math.min(MATCH_ROUND_PAIRS, remaining);
+      rounds.push({
+        index: rounds.length,
+        kind: 'MATCH',
+        wordIds: pool.slice(cursor, cursor + count),
+      });
+      // Matching does not update SRS: every word in it must also be recalled.
+      for (const wordId of pool.slice(cursor, cursor + count)) {
+        rounds.push({ index: rounds.length, kind: 'TEST', wordIds: [wordId] });
+      }
+      cursor += count;
+      matchRounds++;
+      continue;
+    }
+
+    const wordId = pool[cursor]!;
+    const kind: MixedRoundKind = roll < 2 / 3 ? 'TEST' : 'WRITE';
+    if (kind === 'WRITE') writeWordIds.push(wordId);
+    rounds.push({ index: rounds.length, kind, wordIds: [wordId] });
+    cursor++;
+  }
+
+  return { rounds, writeWordIds };
+};

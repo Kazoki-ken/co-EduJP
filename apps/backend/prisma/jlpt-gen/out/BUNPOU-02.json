@@ -1,0 +1,289 @@
+{
+  "section": "BUNPOU",
+  "number": 2,
+  "title": "Bunpou — 2-test",
+  "minutes": 20,
+  "theme": "kundalik hayot: uyqu, ovqat, uy yumushlari",
+  "groups": [
+    {
+      "n": 1,
+      "type": "GRAMMAR_FILL",
+      "instruction": "（　）に 何を 入れますか。1・2・3・4から いちばん いい ものを ひとつ えらんで ください。",
+      "instructionUz": "Qavs ichiga nima qo'yiladi? 1–4 dan bittasini tanlang.",
+      "questions": [
+        {
+          "stem": "わたしは　だいどころ（　）さらを　あらいます。",
+          "choices": [
+            "を",
+            "で",
+            "に",
+            "が"
+          ],
+          "answer": 2,
+          "why": "Harakat sodir bo'layotgan joyni ko'rsatish uchun 'で' yuklamasi ishlatiladi."
+        },
+        {
+          "stem": "A「いっしょに　へやの　そうじを　（　）。」 B「いいですね。」",
+          "choices": [
+            "しません",
+            "しましょう",
+            "しますか",
+            "しました"
+          ],
+          "answer": 2,
+          "why": "Birgalikda biror ish qilishni taklif qilish yoki unga undash uchun '〜ましょう' (aylaylik) shakli ishlatiladi."
+        },
+        {
+          "stem": "わたしは　毎日　ぎゅうにゅう（　）のみます。",
+          "choices": [
+            "に",
+            "を",
+            "が",
+            "で"
+          ],
+          "answer": 2,
+          "why": "Harakat qaratilgan obyektni (vositasiz to'ldiruvchini) ko'rsatish uchun 'を' yuklamasi ishlatiladi."
+        },
+        {
+          "stem": "A「あなたは　（　）ねますか。」 B「十時に　ねます。」",
+          "choices": [
+            "だれ",
+            "どこ",
+            "いつ",
+            "なに"
+          ],
+          "answer": 3,
+          "why": "Vaqtni so'rash uchun 'いつ' (qachon) so'roq so'zi ishlatiladi."
+        },
+        {
+          "stem": "わたしは　毎日　六時半（　）おきます。",
+          "choices": [
+            "に",
+            "を",
+            "で",
+            "が"
+          ],
+          "answer": 1,
+          "why": "Harakat bajariladigan aniq vaqtni ko'rsatish uchun vaqt so'zidan keyin 'に' yuklamasi ishlatiladi."
+        },
+        {
+          "stem": "つかれましたから、はやく　（　）たいです。",
+          "choices": [
+            "ねます",
+            "ねて",
+            "ね",
+            "ねる"
+          ],
+          "answer": 3,
+          "why": "Biror harakatni bajarish istagini ifodalash uchun fe'lning 'ます' shaklidagi asosi olinib, unga '〜たいです' qo'shiladi."
+        },
+        {
+          "stem": "わたしは　友だち（　）ごはんを　つくります。",
+          "choices": [
+            "で",
+            "と",
+            "に",
+            "へ"
+          ],
+          "answer": 2,
+          "why": "Harakat birgalikda bajarilgan shaxsni ifodalash uchun 'と' (bilan) yuklamasi ishlatiladi."
+        },
+        {
+          "stem": "A「きょうの　ごはんは　（　）ですか。」 B「魚と　たまごです。」",
+          "choices": [
+            "どう",
+            "だれ",
+            "なに",
+            "どこ"
+          ],
+          "answer": 3,
+          "why": "Narsani so'rash uchun 'なに' (nima) so'roq so'zi ishlatiladi."
+        },
+        {
+          "stem": "おなかが　すきましたから、ごはんを　（　）ください。",
+          "choices": [
+            "つくって",
+            "つくり",
+            "つくります",
+            "つくる"
+          ],
+          "answer": 1,
+          "why": "Biror kishidan biror narsani qilishni iltimos qilish uchun fe'lning 'て' shakliga 'ください' qo'shiladi."
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "type": "SENTENCE_ORDER",
+      "instruction": "★ に 入る ものは どれですか。1・2・3・4から いちばん いい ものを ひとつ えらんで ください。",
+      "instructionUz": "Bo'laklarni to'g'ri tartibda joylang va ★ o'rniga tushganini tanlang.",
+      "questions": [
+        {
+          "stem": "わたしは ＿＿ ＿＿ ★ ＿＿ のみます。",
+          "choices": [
+            "あつい",
+            "あとに",
+            "コーヒーを",
+            "朝ごはんの"
+          ],
+          "answer": 1,
+          "why": "\"朝ごはんの\" (nonushtaning) birikmasi \"あとに\" (keyin) ko'makchisini aniqlab keladi. \"あつい\" (issiq) sifatidan keyin esa gapning ob'ekti bo'lgan \"コーヒーを\" (kofeni) tushum kelishigidagi ot kelishi kerak. To‘g‘ri gap: わたしは 朝ごはんの あとに あつい コーヒーを のみます。",
+          "order": {
+            "prefix": "わたしは ",
+            "suffix": "のみます。",
+            "parts": [
+              "あつい",
+              "あとに",
+              "コーヒーを",
+              "朝ごはんの"
+            ],
+            "correctOrder": [
+              4,
+              2,
+              1,
+              3
+            ],
+            "starSlot": 3
+          }
+        },
+        {
+          "stem": "わたしは 夜 ＿＿ ★ ＿＿ ＿＿ よみます。",
+          "choices": [
+            "ねる",
+            "本を",
+            "まえに",
+            "一時間"
+          ],
+          "answer": 3,
+          "why": "\"ねる\" (uxlash) fe'lining lug'at shaklidan keyin \"まえに\" (oldin) grammatikasi keladi. Vaqt davomiyligini bildiruvchi \"一時間\" (bir soat) iborasi esa harakatdan oldin joylashadi. To‘g‘ri gap: わたしは 夜 ねる まえに 一時間 本を よみます。",
+          "order": {
+            "prefix": "わたしは 夜 ",
+            "suffix": "よみます。",
+            "parts": [
+              "ねる",
+              "本を",
+              "まえに",
+              "一時間"
+            ],
+            "correctOrder": [
+              1,
+              3,
+              4,
+              2
+            ],
+            "starSlot": 2
+          }
+        },
+        {
+          "stem": "きょうは ＿＿ ＿＿ ★ ＿＿ ください。",
+          "choices": [
+            "そうじして",
+            "までに",
+            "十二時",
+            "へやを"
+          ],
+          "answer": 4,
+          "why": "\"十二時\" (soat 12) vaqtidan keyin chegarani bildiruvchi \"までに\" (gacha) ko'makchisi keladi. \"へやを\" (xonani) esa \"そうじして ください\" (iltimos tozalang) buyruq harakatining to'g'ri to'ldiruvchisidir. To‘g‘ri gap: きょうは 十二時 までに へやを そうじして ください。",
+          "order": {
+            "prefix": "きょうは ",
+            "suffix": "ください。",
+            "parts": [
+              "そうじして",
+              "までに",
+              "十二時",
+              "へやを"
+            ],
+            "correctOrder": [
+              3,
+              2,
+              4,
+              1
+            ],
+            "starSlot": 3
+          }
+        },
+        {
+          "stem": "休みの 日に ＿＿ ★ ＿＿ ＿＿ 見ます。",
+          "choices": [
+            "してから",
+            "テレビを",
+            "ゆっくり",
+            "せんたくを"
+          ],
+          "answer": 1,
+          "why": "\"せんたくを\" (kirlarni yuvish) ob'ektidan so'ng ketma-ketlikni ifodalovchi \"してから\" (qilgandan keyin) grammatikasi ishlatiladi. Harakat uslubini bildiruvchi \"ゆっくり\" (shoshilmasdan) ravishi esa oxirgi fe'l oldidan keladi. To‘g‘ri gap: 休みの 日に せんたくを してから ゆっくり テレビを 見ます。",
+          "order": {
+            "prefix": "休みの 日に ",
+            "suffix": "見ます。",
+            "parts": [
+              "してから",
+              "テレビを",
+              "ゆっくり",
+              "せんたくを"
+            ],
+            "correctOrder": [
+              4,
+              1,
+              3,
+              2
+            ],
+            "starSlot": 2
+          }
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "type": "CLOZE_PASSAGE",
+      "instruction": "14 から 17 に 何を 入れますか。文章の いみを かんがえて、1・2・3・4から いちばん いい ものを ひとつ えらんで ください。",
+      "instructionUz": "14–17 boʻsh joylarga nima mos keladi? Matnning maʼnosiga qarab tanlang.",
+      "passage": "わたしの 毎日\n\nわたしは 毎朝 六時半に おきます。 【14】、 あさごはんを つくります。 いつも パン【15】 くだものを 食べます。 昼は 学校【16】 友だちと 昼ごはんを 食べます。 夜は はやく 【17】。 あしたも 学校が ありますから。",
+      "questions": [
+        {
+          "stem": "【14】",
+          "choices": [
+            "それから",
+            "でも",
+            "だから",
+            "どうして"
+          ],
+          "answer": 1,
+          "why": "Uyg'ongandan keyin nonushta tayyorlash harakatini bog'lash uchun 'undan keyin' ma'nosidagi 'それから' bog'lovchisi ishlatiladi."
+        },
+        {
+          "stem": "【15】",
+          "choices": [
+            "と",
+            "を",
+            "に",
+            "が"
+          ],
+          "answer": 1,
+          "why": "Non va meva (パン, くだもの) otlarini birgalikda bog'lab, 'va' ma'nosini berish uchun 'と' yuklamasi ishlatiladi."
+        },
+        {
+          "stem": "【16】",
+          "choices": [
+            "に",
+            "へ",
+            "で",
+            "を"
+          ],
+          "answer": 3,
+          "why": "Maktabda (学校) tushlik qilish harakati sodir bo'layotgan joyni ko'rsatish uchun 'で' yuklamasi to'g'ri keladi."
+        },
+        {
+          "stem": "【17】",
+          "choices": [
+            "ねます",
+            "おきます",
+            "おきました",
+            "ねました"
+          ],
+          "answer": 1,
+          "why": "Gap har kungi odatiy harakat (hozirgi zamon) haqida ketayotgani va kechasi uxlash haqida bo'lgani uchun 'ねます' (uxlayman) fe'li to'g'ri keladi."
+        }
+      ]
+    }
+  ]
+}

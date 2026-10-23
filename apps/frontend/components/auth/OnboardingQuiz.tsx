@@ -11,27 +11,52 @@ import {
   Target,
   CalendarDays,
   Layers,
+  Clapperboard,
+  GraduationCap,
+  Briefcase,
+  Plane,
+  Flower2,
+  Sprout,
+  Leaf,
+  TreeDeciduous,
+  TreePine,
+  Timer,
+  AlarmClock,
+  Flame,
+  Rocket,
+  Brain,
+  Coffee,
+  Hourglass,
+  Compass,
+  Gamepad2,
+  ListChecks,
+  PenLine,
+  Bot,
+  Headphones,
+  Camera,
+  Send,
+  CirclePlay,
+  Search,
+  Handshake,
+  type LucideIcon,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import type { OnboardingAnswers } from '@/lib/onboarding';
 
 /**
  * Pre-registration onboarding.
  *
- * IMPORTANT: nothing collected here is stored. The answers live in this
- * component's state, are used only to render the summary on the last screen,
- * and are dropped the moment the component unmounts — no API call carries
- * them anywhere, by design. They exist to give the visitor a sense of a
- * personalised plan before being asked to create an account.
- *
- * If a real personalisation feature is ever built, it should re-ask these
- * questions after signup rather than smuggling the answers through here.
+ * Answers are handed to the registration page, kept locally while the visitor
+ * completes email/Google/Telegram signup, and attached to the authenticated
+ * profile afterwards. This keeps account creation retryable without losing the
+ * learner's choices.
  */
 
 // ─── Questions ────────────────────────────────────────────────────────────────
 
 interface Option {
   id: string;
-  emoji: string;
+  icon: LucideIcon;
   label: string;
   hint?: string;
   /** Marks the socially "safe" middle choice — most people pick it. */
@@ -39,7 +64,7 @@ interface Option {
 }
 
 interface Question {
-  id: 'goal' | 'level' | 'time' | 'blocker' | 'style';
+  id: 'goal' | 'level' | 'time' | 'blocker' | 'style' | 'source';
   title: string;
   subtitle?: string;
   multi?: boolean;
@@ -52,11 +77,11 @@ const QUESTIONS: Question[] = [
     title: "Yapon tilini nima uchun o'rganyapsiz?",
     subtitle: 'Maqsad aniq bo‘lsa, yo‘l ham qisqaradi.',
     options: [
-      { id: 'anime', emoji: '🎬', label: 'Anime va manga', hint: "Tarjimasiz tushunish" },
-      { id: 'jlpt', emoji: '🎓', label: 'JLPT imtihoni', hint: 'Sertifikat olish' },
-      { id: 'work', emoji: '💼', label: 'Ish va karyera', hint: 'Yapon kompaniyasi' },
-      { id: 'travel', emoji: '✈️', label: 'Yaponiyaga borish', hint: "Sayohat yoki o'qish" },
-      { id: 'fun', emoji: '🌸', label: 'Shunchaki qiziqish', hint: 'Yangi til, yangi dunyo' },
+      { id: 'anime', icon: Clapperboard, label: 'Anime va manga', hint: "Tarjimasiz tushunish" },
+      { id: 'jlpt', icon: GraduationCap, label: 'JLPT imtihoni', hint: 'Sertifikat olish' },
+      { id: 'work', icon: Briefcase, label: 'Ish va karyera', hint: 'Yapon kompaniyasi' },
+      { id: 'travel', icon: Plane, label: 'Yaponiyaga borish', hint: "Sayohat yoki o'qish" },
+      { id: 'fun', icon: Flower2, label: 'Shunchaki qiziqish', hint: 'Yangi til, yangi dunyo' },
     ],
   },
   {
@@ -64,10 +89,10 @@ const QUESTIONS: Question[] = [
     title: 'Hozirgi darajangiz qanday?',
     subtitle: "Xavotir olmang — ko'pchilik noldan boshlaydi.",
     options: [
-      { id: 'zero', emoji: '🌱', label: 'Mutlaqo noldan', hint: 'Hiragana ham tanish emas' },
-      { id: 'kana', emoji: '🍃', label: 'Alifboni bilaman', hint: "Hiragana / katakana o'qiyman" },
-      { id: 'n5', emoji: '🌿', label: 'N5–N4 atrofida', hint: "Bir necha yuz so'z bilaman" },
-      { id: 'n3', emoji: '🌳', label: 'N3 va undan yuqori', hint: "So'z boyligini kengaytirmoqchiman" },
+      { id: 'zero', icon: Sprout, label: 'Mutlaqo noldan', hint: 'Hiragana ham tanish emas' },
+      { id: 'kana', icon: Leaf, label: 'Alifboni bilaman', hint: "Hiragana / katakana o'qiyman" },
+      { id: 'n5', icon: TreeDeciduous, label: 'N5–N4 atrofida', hint: "Bir necha yuz so'z bilaman" },
+      { id: 'n3', icon: TreePine, label: 'N3 va undan yuqori', hint: "So'z boyligini kengaytirmoqchiman" },
     ],
   },
   {
@@ -75,10 +100,10 @@ const QUESTIONS: Question[] = [
     title: 'Kuniga qancha vaqt ajrata olasiz?',
     subtitle: "Ko'p emas — muntazam bo'lgani muhimroq.",
     options: [
-      { id: '5', emoji: '⏱️', label: '5 daqiqa', hint: 'Yengil sur’at' },
-      { id: '10', emoji: '⏰', label: '10 daqiqa', hint: 'Eng ko‘p tanlanadi', recommended: true },
-      { id: '20', emoji: '🔥', label: '20 daqiqa', hint: 'Jadal sur’at' },
-      { id: '30', emoji: '🚀', label: '30+ daqiqa', hint: 'Maksimal tezlik' },
+      { id: '5', icon: Timer, label: '5 daqiqa', hint: 'Yengil sur’at' },
+      { id: '10', icon: AlarmClock, label: '10 daqiqa', hint: 'Eng ko‘p tanlanadi', recommended: true },
+      { id: '20', icon: Flame, label: '20 daqiqa', hint: 'Jadal sur’at' },
+      { id: '30', icon: Rocket, label: '30+ daqiqa', hint: 'Maksimal tezlik' },
     ],
   },
   {
@@ -86,10 +111,10 @@ const QUESTIONS: Question[] = [
     title: 'Ilgari nima xalaqit bergan?',
     subtitle: "Ko'pchilik shu joyda to'xtab qoladi.",
     options: [
-      { id: 'forget', emoji: '🧠', label: 'Tez unutib qo‘yaman', hint: "Yodlagan so'zlar esdan chiqadi" },
-      { id: 'boring', emoji: '😴', label: 'Zerikarli bo‘lgan', hint: 'Kartochkalar bir xil' },
-      { id: 'time', emoji: '🕰️', label: 'Vaqt topolmaganman', hint: 'Muntazamlik yo‘q edi' },
-      { id: 'start', emoji: '🧭', label: 'Qayerdan boshlashni bilmaganman', hint: 'Tizim yo‘q edi' },
+      { id: 'forget', icon: Brain, label: 'Tez unutib qo‘yaman', hint: "Yodlagan so'zlar esdan chiqadi" },
+      { id: 'boring', icon: Coffee, label: 'Zerikarli bo‘lgan', hint: 'Kartochkalar bir xil' },
+      { id: 'time', icon: Hourglass, label: 'Vaqt topolmaganman', hint: 'Muntazamlik yo‘q edi' },
+      { id: 'start', icon: Compass, label: 'Qayerdan boshlashni bilmaganman', hint: 'Tizim yo‘q edi' },
     ],
   },
   {
@@ -98,11 +123,23 @@ const QUESTIONS: Question[] = [
     subtitle: 'Bir nechtasini tanlashingiz mumkin.',
     multi: true,
     options: [
-      { id: 'games', emoji: '🎮', label: "O'yin orqali" },
-      { id: 'test', emoji: '📝', label: 'Test yechib' },
-      { id: 'write', emoji: '✍️', label: 'Yozib mashq qilib' },
-      { id: 'ai', emoji: '🤖', label: 'AI bilan suhbatlashib' },
-      { id: 'audio', emoji: '🎧', label: 'Eshitib, talaffuz bilan' },
+      { id: 'games', icon: Gamepad2, label: "O'yin orqali" },
+      { id: 'test', icon: ListChecks, label: 'Test yechib' },
+      { id: 'write', icon: PenLine, label: 'Yozib mashq qilib' },
+      { id: 'ai', icon: Bot, label: 'AI bilan suhbatlashib' },
+      { id: 'audio', icon: Headphones, label: 'Eshitib, talaffuz bilan' },
+    ],
+  },
+  {
+    id: 'source',
+    title: 'Biz haqimizda qayerdan bildingiz?',
+    subtitle: 'Bu javob qaysi kanalda foydaliroq kontent berishimizni ko‘rsatadi.',
+    options: [
+      { id: 'instagram', icon: Camera, label: 'Instagram' },
+      { id: 'telegram', icon: Send, label: 'Telegram' },
+      { id: 'youtube', icon: CirclePlay, label: 'YouTube' },
+      { id: 'google', icon: Search, label: 'Google / internet qidiruvi' },
+      { id: 'friend', icon: Handshake, label: "Do'st yoki tanish" },
     ],
   },
 ];
@@ -126,7 +163,7 @@ interface Plan {
   months: number;
 }
 
-function buildPlan(answers: Record<string, string[]>): Plan {
+function buildPlan(answers: OnboardingAnswers): Plan {
   const perDay = WORDS_PER_DAY[answers.time?.[0] ?? '10'] ?? 10;
   const target = NEXT_TARGET[answers.level?.[0] ?? 'zero'] ?? NEXT_TARGET.zero;
   const months = Math.max(1, Math.round(target.words / (perDay * 30)));
@@ -135,11 +172,17 @@ function buildPlan(answers: Record<string, string[]>): Plan {
 
 // ─── Component ────────────────────────────────────────────────────────────────
 
-export function OnboardingQuiz({ onFinish, onSkip }: { onFinish: () => void; onSkip: () => void }) {
+export function OnboardingQuiz({
+  onFinish,
+  onSkip,
+}: {
+  onFinish: (answers: OnboardingAnswers) => void;
+  onSkip: () => void;
+}) {
   /** `step` walks the questions; then 'BUILDING', then 'PLAN'. */
   const [step, setStep] = useState(0);
   const [phase, setPhase] = useState<'QUESTIONS' | 'BUILDING' | 'PLAN'>('QUESTIONS');
-  const [answers, setAnswers] = useState<Record<string, string[]>>({});
+  const [answers, setAnswers] = useState<OnboardingAnswers>({});
 
   const question = QUESTIONS[step];
   const selected = answers[question?.id ?? ''] ?? [];
@@ -249,7 +292,9 @@ export function OnboardingQuiz({ onFinish, onSkip }: { onFinish: () => void; onS
                         : 'bg-surface/70 border-border/60 hover:border-primary/40 hover:bg-surface',
                     )}
                   >
-                    <span className="text-2xl shrink-0">{opt.emoji}</span>
+                    <span className={cn('flex h-10 w-10 shrink-0 items-center justify-center rounded-xl', active ? 'bg-primary/15 text-primary' : 'bg-surface-2 text-text-secondary')}>
+                      <opt.icon size={20} />
+                    </span>
                     <span className="flex-1 min-w-0">
                       <span className="flex items-center gap-2">
                         <span className={cn('font-bold text-sm', active ? 'text-primary' : 'text-text-primary')}>
@@ -305,14 +350,14 @@ export function OnboardingQuiz({ onFinish, onSkip }: { onFinish: () => void; onS
         )}
 
         {phase === 'PLAN' && (
-          <PlanStep key="plan" plan={buildPlan(answers)} onFinish={onFinish} />
+          <PlanStep key="plan" plan={buildPlan(answers)} onFinish={() => onFinish(answers)} />
         )}
       </div>
     </div>
   );
 }
 
-// ─── "Building your plan" beat ────────────────────────────────────────────────
+// ─── "Shaxsiy reja tuzilmoqda" bosqichi ────────────────────────────────────────────────
 
 const BUILD_LINES = [
   'Javoblaringiz tahlil qilinmoqda',

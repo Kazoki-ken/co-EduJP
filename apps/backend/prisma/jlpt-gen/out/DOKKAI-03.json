@@ -1,0 +1,100 @@
+{
+  "section": "DOKKAI",
+  "number": 3,
+  "title": "Dokkai — 3-test",
+  "minutes": 20,
+  "theme": "maktab va o‘qish: dars, kitob, sinf, o‘qituvchi",
+  "groups": [
+    {
+      "n": 1,
+      "type": "READING_SHORT",
+      "instruction": "つぎの 文を 読んで、しつもんに こたえて ください。こたえは 1・2・3・4から いちばん いい ものを ひとつ えらんで ください。",
+      "instructionUz": "Matnni o'qing va savolga javob bering.",
+      "passage": "（さくらさんが 先生に はがきを 書きました。）\nわたしは 今 きょうとに います。 毎日 朝から 昼まで 学校で 日本語を 勉強して います。 きょうしつは 少し 小さいですが、 新しい 本が たくさん あります。 午後は 友だちと 古い おてらへ 行きます。",
+      "questions": [
+        {
+          "stem": "さくらさんは 午後に 何を しますか。",
+          "choices": [
+            "先生と きょうしつに 行きます。",
+            "学校で 日本語を 勉強します。",
+            "友だちと おてらへ 行きます。",
+            "新しい 本を 買います。"
+          ],
+          "answer": 3,
+          "why": "Matnda Sakura tushdan keyin (午後) do'sti bilan eski ibodatxonaga (おてら) borishini aytgan: \"午後は 友だちと 古い おてらへ 行きます。\""
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "type": "READING_SHORT",
+      "instruction": "つぎの 文を 読んで、しつもんに こたえて ください。こたえは 1・2・3・4から いちばん いい ものを ひとつ えらんで ください。",
+      "instructionUz": "Matnni o'qing va savolga javob bering.",
+      "passage": "（つくえの 上に、田中さんの メモが あります。）\nマリアさんへ\nわたしは 今から 学校へ 行きます。 日本語の 本を へやに わすれました。 わたしの つくえの 上に あります。 一時に 二階の きょうしつへ もって きて ください。 一時半に じゅぎょうが はじまります。\n田中より",
+      "questions": [
+        {
+          "stem": "マリアさんは 本を どこに もっていきますか。",
+          "choices": [
+            "一階の きょうしつ",
+            "学校の としょかん",
+            "二階の きょうしつ",
+            "じぶんの へや"
+          ],
+          "answer": 3,
+          "why": "Matndagi \"二階の きょうしつへ もって きて ください\" (Ikkinchi qavatdagi sinf xonasiga olib keling) degan jumlaga ko'ra, to'g'ri javob ikkinchi qavatdagi sinf xonasi hisoblanadi."
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "type": "READING_SHORT",
+      "instruction": "つぎの 文を 読んで、しつもんに こたえて ください。こたえは 1・2・3・4から いちばん いい ものを ひとつ えらんで ください。",
+      "instructionUz": "Matnni o'qing va savolga javob bering.",
+      "passage": "（きょうしつの かべに おしらせが あります。）\nあしたの 日本語の じゅぎょうは 午前 十時に はじまります。きょうしつは 二階の ２０１です。みなさん、じゅぎょうの 前に 日本語の 本の 十五ページから 二十ページまで 読んで ください。辞書も もって 来て ください。",
+      "questions": [
+        {
+          "stem": "みなさんは じゅぎょうの 前に 何を しますか。",
+          "choices": [
+            "二階の ２０１で 先生と 本を 読みます。",
+            "日本語の 本の 十五ページから 二十ページまで 読みます。",
+            "日本語の 本の 一ページから 十五ページまで 読みます。",
+            "午前 十時に じしょを 買いに 行きます。"
+          ],
+          "answer": 2,
+          "why": "Matndagi \"じゅぎょうの 前に 日本語の 本の 十五ページから 二十ページまで 読んで ください\" (darsdan oldin yapon tili kitobining 15-sahifasidan 20-sahifasigacha o'qing) degan jumlaga ko'ra, to'g'ri javob darsgacha kitobning aytilgan qismini o'qishdir."
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "type": "READING_MID",
+      "instruction": "つぎの 文を 読んで、しつもんに こたえて ください。こたえは 1・2・3・4から いちばん いい ものを ひとつ えらんで ください。",
+      "instructionUz": "Matnni o'qing va savollarga javob bering.",
+      "passage": "わたしは 日本の 学校で 日本語を 勉強して います。 わたしの クラスには 十二人の 人が います。 先生は とても 親切です。\n\nきのうの じゅぎょうで むずかしい 本を 読みました。 わたしは かんじが わかりませんでしたから、 とても こまりました。 そのとき、 先生が やさしく おしえて くれました。\n\nわたしは 今、 毎日 本を 読んで います。 かんじの 勉強は おもしろいです。 わたしは この 学校と 先生が 大すきです。",
+      "questions": [
+        {
+          "stem": "きのう、 どうして わたしは こまりましたか。",
+          "choices": [
+            "日本語の 勉強が きらいでしたから。",
+            "本の かんじが わかりませんでしたから。",
+            "先生が 親切では ありませんでしたから。",
+            "学校に ともだちが いませんでしたから。"
+          ],
+          "answer": 2,
+          "why": "Muallif kecha darsda o'qigan kitobidagi kanjilarni (iyerogliflarni) tushunmaganligi sababli qiynalganini yozgan."
+        },
+        {
+          "stem": "わたしは 今、 何が 大すきですか。",
+          "choices": [
+            "日本の むずかしい 本です。",
+            "きのうの じゅぎょうです。",
+            "十二人の 人です。",
+            "この 学校と 先生です。"
+          ],
+          "answer": 4,
+          "why": "Matnning oxirgi gapida muallif hozirda ushbu maktab va o'qituvchini juda yaxshi ko'rishini aytgan."
+        }
+      ]
+    }
+  ]
+}

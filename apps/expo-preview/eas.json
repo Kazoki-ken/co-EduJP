@@ -1,0 +1,57 @@
+{
+  "build": {
+    "development": {
+      "developmentClient": true,
+      "distribution": "internal",
+      "environment": "development",
+      "android": {
+        "buildType": "apk"
+      }
+    },
+    "development-simulator": {
+      "extends": "development",
+      "ios": {
+        "simulator": true
+      }
+    },
+    "preview": {
+      "distribution": "internal",
+      "android": {
+        "buildType": "apk"
+      },
+      "env": {
+        "EXPO_PUBLIC_API_URL": "https://edujp.uz/api",
+        "EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID": "156336295197-pjb6ocbui8t994dhdg4nv827a22f8e84.apps.googleusercontent.com",
+        "EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID": "156336295197-gco1eea20e6cs2q8j1fp9ao5tkk4nkdh.apps.googleusercontent.com"
+      }
+    },
+    "production-ios": {
+      "extends": "production",
+      "ios": {
+        "autoIncrement": true
+      }
+    },
+    "production": {
+      "distribution": "store",
+      "autoIncrement": true,
+      "android": {
+        "buildType": "app-bundle"
+      },
+      "env": {
+        "EXPO_PUBLIC_API_URL": "https://edujp.uz/api",
+        "EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID": "156336295197-pjb6ocbui8t994dhdg4nv827a22f8e84.apps.googleusercontent.com",
+        "EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID": "156336295197-gco1eea20e6cs2q8j1fp9ao5tkk4nkdh.apps.googleusercontent.com"
+      }
+    }
+  },
+  "cli": {
+    "appVersionSource": "remote"
+  },
+  "submit": {
+    "production-ios": {
+      "ios": {
+        "ascAppId": "6823886636"
+      }
+    }
+  }
+}

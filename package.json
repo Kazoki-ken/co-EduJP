@@ -11,7 +11,8 @@
     "db:migrate": "pnpm --filter backend db:migrate",
     "db:seed": "pnpm --filter backend db:seed",
     "db:studio": "pnpm --filter backend db:studio",
-    "dev:mobile": "pnpm --filter mobile start",
+    "dev:mobile": "pnpm --filter expo-preview start --lan",
+    "dev:mobile:tunnel": "pnpm --filter expo-preview start --tunnel",
     "deploy": "node scripts/deploy.js",
     "remote": "node scripts/remote.js"
   },
@@ -21,8 +22,11 @@
   },
   "dependencies": {
     "node-ssh": "^13.2.1",
-    "react-native-css-interop": "^0.2.3",
     "react": "18.3.1",
     "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.30",
+    "@types/react-dom": "18.3.7"
   }
 }

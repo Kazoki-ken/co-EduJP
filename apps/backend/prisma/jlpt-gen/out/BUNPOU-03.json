@@ -1,0 +1,169 @@
+{
+  "section": "BUNPOU",
+  "number": 3,
+  "title": "Bunpou — 3-test",
+  "minutes": 20,
+  "theme": "maktab va o‘qish: dars, kitob, sinf, o‘qituvchi",
+  "groups": [
+    {
+      "n": 1,
+      "type": "GRAMMAR_FILL",
+      "instruction": "（　）に 何を 入れますか。1・2・3・4から いちばん いい ものを ひとつ えらんで ください。",
+      "instructionUz": "Qavs ichiga nima qo'yiladi? 1–4 dan bittasini tanlang.",
+      "questions": [
+        {
+          "stem": "わたしは きょうしつ（　） 本を よみます。",
+          "choices": [
+            "が",
+            "に",
+            "で",
+            "を"
+          ],
+          "answer": 3,
+          "why": "Harakat sodir bo'layotgan joyni ko'rsatish uchun \"で\" yuklamasi ishlatiladi."
+        },
+        {
+          "stem": "A: 「あの 先生は （　）ですか。」 B: 「たなか先生です。」",
+          "choices": [
+            "どこ",
+            "いつ",
+            "なに",
+            "だれ"
+          ],
+          "answer": 4,
+          "why": "Javobda \"Tanaka o'qituvchi\" deb shaxs ko'rsatilgani uchun \"kim\" (だれ) so'rog'i to'g'ri keladi."
+        },
+        {
+          "stem": "いっしょに 日本語を 勉強（　）。",
+          "choices": [
+            "します",
+            "しません",
+            "しましょう",
+            "しました"
+          ],
+          "answer": 3,
+          "why": "Birgalikda biror ishni qilishni taklif etishda fe'lning \"〜ましょう\" formasi ishlatiladi."
+        },
+        {
+          "stem": "つくえの 上に 本（　） ノートが あります。",
+          "choices": [
+            "を",
+            "で",
+            "に",
+            "と"
+          ],
+          "answer": 4,
+          "why": "Ikkita otni \"va\" bog'lovchisi bilan bog'lash uchun \"と\" yuklamasi qo'llaniladi."
+        },
+        {
+          "stem": "A: 「あなたの じしょは （　）ですか。」 B: 「この 青い じしょです。」",
+          "choices": [
+            "どこ",
+            "なに",
+            "どれ",
+            "だれ"
+          ],
+          "answer": 3,
+          "why": "Bir nechta narsalar ichidan tanlashda \"qaysi biri\" ma'nosini ifodalash uchun \"どれ\" so'roq so'zi ishlatiladi."
+        },
+        {
+          "stem": "この ノートに 名前を （　）ください。",
+          "choices": [
+            "かかない",
+            "かきました",
+            "かきます",
+            "かいて"
+          ],
+          "answer": 4,
+          "why": "Iltimos yoki buyruq ma'nosini ifodalash uchun fe'lning \"て\" formasi + \"ください\" ishlatiladi."
+        },
+        {
+          "stem": "日本語の じゅぎょうは 九時半（　） はじまります。",
+          "choices": [
+            "が",
+            "で",
+            "に",
+            "を"
+          ],
+          "answer": 3,
+          "why": "Aniq vaqtni ko'rsatish uchun vaqt so'zlaridan keyin \"に\" yuklamasi ishlatiladi."
+        },
+        {
+          "stem": "この おもしろい 本を （　）です。",
+          "choices": [
+            "よみます",
+            "よみ",
+            "よんで",
+            "よみたい"
+          ],
+          "answer": 4,
+          "why": "Biror harakatni bajarish istagini ifodalash uchun fe'lning \"〜たい\" formasi qo'llaniladi."
+        },
+        {
+          "stem": "学校は 午前九時から 午後三時（　）です。",
+          "choices": [
+            "から",
+            "へ",
+            "まで",
+            "に"
+          ],
+          "answer": 3,
+          "why": "Harakat yoki vaqt chegarasining yakunini, ya'ni \"...gacha\" ma'nosini ifodalash uchun \"まで\" yuklamasi ishlatiladi."
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "type": "CLOZE_PASSAGE",
+      "instruction": "10 から 13 に 何を 入れますか。文章の いみを かんがえて、1・2・3・4から いちばん いい ものを ひとつ えらんで ください。",
+      "instructionUz": "10–13 boʻsh joylarga nima mos keladi? Matnning maʼnosiga qarab tanlang.",
+      "passage": "わたしの 学校\n\nわたしは 毎日 学校で 日本語を 勉強します。 きょうしつの 中には いろいろな 国の 人が 【10】。 みんな とても 元気です。 じゅぎょうは 午前九時から 午後三時【11】です。 先生は とても 【12】、 おもしろい です。 学校の としょかんには たくさん 本が あります。 【13】、 わたしは 毎日 本を 読みます。",
+      "questions": [
+        {
+          "stem": "【10】",
+          "choices": [
+            "あります",
+            "きます",
+            "います",
+            "します"
+          ],
+          "answer": 3,
+          "why": "Odamlar (tirik mavjudotlar) borligini ifodalash uchun 'います' fe'li ishlatiladi. 'あります' esa jonsiz narsalar uchun qo'llaniladi."
+        },
+        {
+          "stem": "【11】",
+          "choices": [
+            "から",
+            "で",
+            "に",
+            "まで"
+          ],
+          "answer": 4,
+          "why": "Vaqt oralig'ini ifodalashda boshlanish nuqtasi uchun 'から' (dan), tugash nuqtasi uchun esa 'まで' (gacha) ishlatiladi."
+        },
+        {
+          "stem": "【12】",
+          "choices": [
+            "親切の",
+            "親切な",
+            "親切で",
+            "親切に"
+          ],
+          "answer": 3,
+          "why": "Na-sifatlarni gap o'rtasida bog'lab kelish (va ma'nosini berish) uchun ularning '-で' shakli ishlatiladi."
+        },
+        {
+          "stem": "【13】",
+          "choices": [
+            "では",
+            "だから",
+            "それから",
+            "でも"
+          ],
+          "answer": 2,
+          "why": "Sabab-natija munosabatini bog'lash uchun 'shuning uchun' ma'nosidagi 'だから' bog'lovchisi ishlatiladi."
+        }
+      ]
+    }
+  ]
+}

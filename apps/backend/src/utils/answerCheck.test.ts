@@ -109,9 +109,32 @@ describe('the three copies have not drifted', () => {
     return src.slice(start).trim();
   };
 
-  it('backend, frontend and mobile grade identically', () => {
-    const backend = body('answerCheck.ts');
-    expect(body('../../../../apps/frontend/lib/answerCheck.ts')).toBe(backend);
-    expect(body('../../../../apps/mobile/src/utils/answerCheck.ts')).toBe(backend);
+  it('backend and web share the same source', () => {
+    expect(body('../../../../apps/frontend/lib/answerCheck.ts')).toBe(body('answerCheck.ts'));
+  });
+
+  // The Expo copy is written in a different style, so it is compared by what
+  // it decides rather than by its text.
+  it('the mobile app grades every sample exactly like the backend', async () => {
+    const backend = await import('./answerCheck');
+    // A computed path keeps the Expo file out of the backend's TypeScript build.
+    const mobilePath = '../../../expo-preview/src/lib/answer-check';
+    const mobile = (await import(/* @vite-ignore */ mobilePath)) as typeof backend;
+    const words = [
+      { japaneseWord: '食べる', hiragana: 'たべる', meaning: 'yemoq' },
+      { japaneseWord: 'コーヒー', hiragana: 'こーひー', meaning: 'qahva; kofe' },
+      { japaneseWord: '学校', hiragana: 'がっこう', meaning: 'maktab (o‘quv yurti)' },
+      { japaneseWord: 'ﾃﾚﾋﾞ', hiragana: null, meaning: "televizor, TV" },
+    ];
+    const answers = ['yemoq', 'Yemoq ', 'たべる', 'タベル', '食べる', 'qahva', 'kofe', 'こーひー', 'コーヒー',
+      'maktab', "o'quv yurti", 'がっこう', 'テレビ', 'televizor', 'tv', 'noto‘g‘ri', ''];
+    for (const word of words) {
+      for (const direction of ['toMeaning', 'toJapanese'] as const) {
+        for (const answer of answers) {
+          expect(mobile.isAnswerCorrect(word, answer, direction), `${word.japaneseWord} ${direction} "${answer}"`)
+            .toBe(backend.isAnswerCorrect(word, answer, direction));
+        }
+      }
+    }
   });
 });

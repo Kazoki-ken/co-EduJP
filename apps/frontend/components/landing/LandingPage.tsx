@@ -24,9 +24,15 @@ import {
   Trophy,
   Volume2,
   Zap,
+  ListChecks,
+  PenLine,
+  Link2,
+  Puzzle,
+  Rocket,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useSiteName } from '@/lib/siteConfig';
+import { BrandMark } from '@/components/ui/BrandMark';
 
 /**
  * The signed-out landing page.
@@ -431,7 +437,7 @@ function FeaturesSection() {
             className="md:col-span-2"
             icon={Gamepad2}
             title={"6 o'yin rejimi"}
-            desc={"Test, yozish, juftlik moslash, bloklar, Space Shooter va aralash rejim."}
+            desc={"Test, yozish, juftlik moslash, blok jumboq, kosmik otishma va aralash rejim."}
           />
 
           {/* AI */}
@@ -568,12 +574,12 @@ function HowItWorksSection() {
 // ─── 5. Games showcase ────────────────────────────────────────────────────────
 
 const GAMES = [
-  { emoji: '📝', name: 'Test', desc: "To'rt variantli tezkor savol" },
-  { emoji: '✍️', name: 'Yozish', desc: "So'zni o'zingiz yozib tekshirasiz" },
-  { emoji: '🔗', name: 'Juftlik', desc: "So'z va tarjimani moslashtirish" },
-  { emoji: '🧩', name: 'Bloklar', desc: "Bo'g'inlardan so'z yig'ish" },
-  { emoji: '🚀', name: 'Shooter', desc: "To'g'ri javobni otib tushiring" },
-  { emoji: '🎯', name: 'Aralash', desc: "Barcha rejimlar bitta seansda" },
+  { Icon: ListChecks, name: 'Test', desc: "To'rt variantli tezkor savol" },
+  { Icon: PenLine, name: 'Yozish', desc: "So'zni o'zingiz yozib tekshirasiz" },
+  { Icon: Link2, name: 'Juftlik', desc: "So'z va tarjimani moslashtirish" },
+  { Icon: Puzzle, name: 'Blok jumboq', desc: "Shakllarni joylab, qatorlarni tozalang" },
+  { Icon: Rocket, name: 'Kosmik otishma', desc: "Tez orada — to'g'ri javobni otib tushiring" },
+  { Icon: Target, name: 'Aralash', desc: "Barcha rejimlar bitta seansda" },
 ];
 
 function GamesSection() {
@@ -598,13 +604,13 @@ function GamesSection() {
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-            {GAMES.map(({ emoji, name, desc }) => (
+            {GAMES.map(({ Icon, name, desc }) => (
               <div
                 key={name}
                 className="card-glass p-5 border-border/50 text-center hover:border-primary/40
                            hover:-translate-y-0.5 transition-all duration-200"
               >
-                <span className="text-3xl block mb-3">{emoji}</span>
+                <span className="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary"><Icon size={22} /></span>
                 <p className="font-black text-sm text-text-primary">{name}</p>
                 <p className="text-[11px] text-text-muted mt-1 leading-snug">{desc}</p>
               </div>
@@ -720,8 +726,8 @@ function PricingSection() {
               {[
                 "Cheksiz SRS takrorlash",
                 "10 000+ so'zlik lug'at",
-                "Kunlik o'yin limiti bilan barcha rejimlar",
-                "JLPT bo'limlari va reyting",
+                "O'rganish o'yinlari — cheksiz",
+                "Haftalik reyting va ligalar",
               ].map((t) => (
                 <li key={t} className="flex items-start gap-2.5 text-sm text-text-secondary">
                   <Check size={15} className="text-success shrink-0 mt-0.5" strokeWidth={3} />
@@ -742,10 +748,10 @@ function PricingSection() {
               <Crown size={13} className="text-accent" />
             </div>
             <p className="relative text-3xl font-black text-text-primary mb-1">{"Cheklovsiz"}</p>
-            <p className="relative text-[13px] text-text-muted mb-6">{"Oylik, yillik yoki umrbod"}</p>
+            <p className="relative text-[13px] text-text-muted mb-6">{"Oylik yoki yillik"}</p>
             <ul className="relative space-y-2.5 flex-1">
               {[
-                "Kunlik o'yin limiti yo'q",
+                "Blok jumboq va Kosmik otishma",
                 "AI suhbatdosh bilan kengaytirilgan muloqot",
                 "Kattaroq shaxsiy lug'at va kitoblar",
                 "Lug'atingizni boshqalar bilan ulashish",
@@ -795,7 +801,7 @@ const FAQ = [
   },
   {
     q: "O'z so'zlarimni qo'sha olamanmi?",
-    a: "Ha. Shaxsiy lug'at bo'limida o'z kitob va mavzularingizni yaratib, istalgan so'zni qo'shishingiz va ular bilan o'ynashingiz mumkin.",
+    a: "Ha. Saytda «Shaxsiy lug'atim», ilovada «Lug'atlarim» bo'limida o'z kitob va mavzularingizni yaratib, istalgan so'zni qo'shishingiz va ular bilan o'ynashingiz mumkin.",
   },
   {
     q: "Telefonda ishlaydimi?",
@@ -864,7 +870,7 @@ function FinalCta() {
           <div className="absolute -top-20 left-1/2 -translate-x-1/2 w-96 h-96 bg-primary/15 blur-3xl rounded-full" aria-hidden="true" />
 
           <div className="relative">
-            <span className="text-4xl block mb-5">🎌</span>
+            <BrandMark size={48} className="mx-auto mb-5" />
             <h2 className="text-3xl md:text-[2.6rem] font-black text-text-primary leading-tight tracking-tight mb-4">
               {"Birinchi 10 ta so'zingizni bugun yodlang"}
             </h2>

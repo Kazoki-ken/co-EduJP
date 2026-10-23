@@ -17,13 +17,16 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
+import { isAxiosError } from 'axios';
 import {
   ArrowLeft,
   ArrowRight,
   Check,
+  CloudOff,
   Flag,
   Loader2,
   LogOut,
+  Save,
   Timer,
 } from 'lucide-react';
 import {
@@ -69,6 +72,8 @@ interface Loaded {
   groups: (JlptGroup & { section: string | null })[];
 }
 
+type SaveStatus = 'saved' | 'saving' | 'offline';
+
 export function ExamRunner({
   mode,
   id,
@@ -85,12 +90,15 @@ export function ExamRunner({
   const [answers, setAnswers] = useState<Record<string, number>>({});
   const [index, setIndex] = useState(0);
   const [error, setError] = useState<string | null>(null);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [confirmFinish, setConfirmFinish] = useState(false);
+  const [saveStatus, setSaveStatus] = useState<SaveStatus>('saved');
 
   /** Question ids answered since the last successful flush. */
   const dirty = useRef<Set<string>>(new Set());
   const answersRef = useRef(answers);
+  const flushQueue = useRef<Promise<boolean>>(Promise.resolve(true));
   answersRef.current = answers;
 
   // ── Load paper + open attempt ──
@@ -109,8 +117,13 @@ export function ExamRunner({
               t.groups.map((g) => ({ ...g, section: t.section })),
             ),
           });
+          if (a.attempt.status !== 'IN_PROGRESS') {
+            router.replace(`/jlpt/result/${a.attempt.id}`);
+            return;
+          }
           setAttemptId(a.attempt.id);
           setRemaining(a.timing?.remainingSeconds ?? p.minutes * 60);
+          setAnswers(restoredAnswers(a.attempt.answers));
         } else {
           const [p, a] = await Promise.all([fetchPaper(id), startAttempt(id)]);
           if (cancelled) return;
@@ -120,13 +133,18 @@ export function ExamRunner({
             minutes: p.minutes,
             groups: p.groups.map((g) => ({ ...g, section: null })),
           });
+          if (a.attempt.status !== 'IN_PROGRESS') {
+            router.replace(`/jlpt/result/${a.attempt.id}`);
+            return;
+          }
           setAttemptId(a.attempt.id);
           setRemaining(a.timing?.remainingSeconds ?? p.minutes * 60);
+          setAnswers(restoredAnswers(a.attempt.answers));
         }
-      } catch (e: any) {
+      } catch (error: unknown) {
         if (cancelled) return;
         setError(
-          e?.response?.status === 402
+          isAxiosError(error) && error.response?.status === 402
             ? 'Bu boʻlim faqat Premium obuna bilan ochiladi.'
             : 'Imtihonni ochib boʻlmadi.',
         );
@@ -135,7 +153,7 @@ export function ExamRunner({
     return () => {
       cancelled = true;
     };
-  }, [id, mode]);
+  }, [id, mode, router]);
 
   const flat: Flat[] = useMemo(
     () =>
@@ -158,20 +176,36 @@ export function ExamRunner({
   const answeredCount = Object.keys(answers).length;
 
   // ── Flush answers ──
-  const flush = useCallback(async () => {
-    if (!attemptId || dirty.current.size === 0) return;
-    const batch = Array.from(dirty.current).map((questionId) => ({
+  const runFlush = useCallback(async (): Promise<boolean> => {
+    if (!attemptId) return false;
+    if (dirty.current.size === 0) return true;
+
+    const questionIds = Array.from(dirty.current);
+    const batch = questionIds.map((questionId) => ({
       questionId,
       chosen: answersRef.current[questionId] ?? null,
     }));
-    dirty.current.clear();
+    questionIds.forEach((questionId) => dirty.current.delete(questionId));
+    setSaveStatus('saving');
+
     try {
       await saveAnswers(attemptId, batch);
+      setSaveStatus(dirty.current.size === 0 ? 'saved' : 'saving');
+      return true;
     } catch {
-      // Put them back so the next tick retries rather than losing the answers.
-      batch.forEach((b) => dirty.current.add(b.questionId));
+      // Restore the ids, but read their latest values on retry. A choice made
+      // while this request was in flight must not be replaced by the old batch.
+      questionIds.forEach((questionId) => dirty.current.add(questionId));
+      setSaveStatus('offline');
+      return false;
     }
   }, [attemptId]);
+
+  const flush = useCallback((): Promise<boolean> => {
+    const next = flushQueue.current.then(runFlush, runFlush);
+    flushQueue.current = next;
+    return next;
+  }, [runFlush]);
 
   useEffect(() => {
     const t = setInterval(flush, FLUSH_MS);
@@ -185,13 +219,27 @@ export function ExamRunner({
   const submit = useCallback(async () => {
     if (!attemptId || submitting) return;
     setSubmitting(true);
-    await flush();
+    setSubmitError(null);
+    const saved = await flush();
+    if (!saved) {
+      setSubmitting(false);
+      setSubmitError('Javoblar serverga saqlanmadi. Internetni tekshirib, yana yakunlang.');
+      return;
+    }
+
     try {
-      await finishAttempt(attemptId);
+      await finishAttempt(
+        attemptId,
+        Object.entries(answersRef.current).map(([questionId, chosen]) => ({
+          questionId,
+          chosen,
+        })),
+      );
       router.replace(`/jlpt/result/${attemptId}`);
     } catch {
       setSubmitting(false);
-      setError('Yuborib boʻlmadi. Qayta urinib koʻring.');
+      setSaveStatus('offline');
+      setSubmitError('Yuborib boʻlmadi. Javoblaringiz saqlanib turibdi, qayta urinib koʻring.');
     }
   }, [attemptId, flush, router, submitting]);
 
@@ -209,12 +257,15 @@ export function ExamRunner({
   const choose = useCallback(
     (n: number) => {
       if (!current) return;
+      if (submitting) return;
       setAnswers((a) => ({ ...a, [current.q.id]: n }));
       dirty.current.add(current.q.id);
+      setSaveStatus('saving');
+      setSubmitError(null);
       // Move on by itself — on a 35-question paper the extra tap is friction.
       setTimeout(() => setIndex((i) => Math.min(i + 1, flat.length - 1)), 180);
     },
-    [current, flat.length],
+    [current, flat.length, submitting],
   );
 
   // ── Keyboard: 1–4 to answer, arrows to move ──
@@ -279,6 +330,30 @@ export function ExamRunner({
           </div>
 
           <div
+            role="status"
+            aria-live="polite"
+            className={cn(
+              'flex shrink-0 items-center gap-1.5 text-xs font-semibold',
+              saveStatus === 'offline' ? 'text-warning' : 'text-text-muted',
+            )}
+          >
+            {saveStatus === 'saving' ? (
+              <Loader2 size={14} className="animate-spin" />
+            ) : saveStatus === 'offline' ? (
+              <CloudOff size={14} />
+            ) : (
+              <Save size={14} />
+            )}
+            <span className="hidden sm:inline">
+              {saveStatus === 'saving'
+                ? 'Saqlanmoqda'
+                : saveStatus === 'offline'
+                  ? 'Internet kutilyapti'
+                  : 'Saqlandi'}
+            </span>
+          </div>
+
+          <div
             className={cn(
               'flex items-center gap-2 rounded-xl border px-3 py-2 font-mono text-lg font-bold tabular-nums',
               urgent
@@ -300,6 +375,16 @@ export function ExamRunner({
             style={{ width: `${((index + 1) / flat.length) * 100}%` }}
           />
         </div>
+        {saveStatus === 'offline' && (
+          <p className="border-t border-warning/20 bg-warning/10 px-4 py-2 text-center text-xs font-medium text-warning">
+            Internet qaytganda javoblar qayta saqlanadi. Sahifani yopmang.
+          </p>
+        )}
+        {submitError && (
+          <p role="alert" className="border-t border-danger/20 bg-danger/10 px-4 py-2 text-center text-xs font-medium text-danger">
+            {submitError}
+          </p>
+        )}
       </header>
 
       {/* ── The question ────────────────────────────────────────────── */}
@@ -533,5 +618,15 @@ function Centered({ children }: { children: React.ReactNode }) {
     <div className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-background px-6 text-center">
       {children}
     </div>
+  );
+}
+
+function restoredAnswers(
+  answers: { questionId: string; chosen: number | null }[] | undefined,
+): Record<string, number> {
+  return Object.fromEntries(
+    (answers ?? [])
+      .filter((answer): answer is { questionId: string; chosen: number } => answer.chosen !== null)
+      .map((answer) => [answer.questionId, answer.chosen]),
   );
 }

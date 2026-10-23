@@ -6,6 +6,8 @@ import {
   getMyGrants,
   getMyPayments,
   postCheckout,
+  getPlayAccount,
+  postPlayPurchase,
 } from '../controllers/premium.controller';
 
 const router = Router();
@@ -39,5 +41,8 @@ router.get('/me/payments', authenticate, getMyPayments);
  * receipt to the bot; an admin approves it there and premium is granted.
  */
 router.post('/checkout', authenticate, postCheckout);
+
+router.get('/play/account', authenticate, getPlayAccount);
+router.post('/play/verify', authenticate, postPlayPurchase);
 
 export default router;

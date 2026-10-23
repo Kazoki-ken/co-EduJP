@@ -1,9 +1,10 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { Home, RotateCcw, Star, Zap, Target, Trophy } from 'lucide-react';
-import { cn, leagueIcon } from '@/lib/utils';
+import { Home, RotateCcw, Zap, Target, Trophy, PartyPopper, CircleCheck, CircleX, Dumbbell } from 'lucide-react';
+import { cn } from '@/lib/utils';
 import type { GameResult } from '@/lib/types';
+import { BadgeIcon } from '@/components/ui/BadgeIcon';
 
 const SRS_LEVEL_LABELS: Record<number, string> = {
   1: 'Yangi', 2: 'Tanish', 3: 'Mashq qilingan', 4: "Ilg'or", 5: "O'zlashtirilgan",
@@ -17,8 +18,8 @@ interface GameResultsProps {
 
 export function GameResults({ result, onPlayAgain, onGoHome }: GameResultsProps) {
   const isPerfect = result.accuracy === 100;
-
-  const isMatchGame = result.gameType === 'MATCH';
+  const awardsXp = result.gameType === 'SHOOTER' || result.gameType === 'BLOCKS';
+  const affectsSrs = !['FLASHCARD', 'MATCH', 'SHOOTER', 'BLOCKS'].includes(result.gameType);
 
   return (
     <motion.div
@@ -35,39 +36,35 @@ export function GameResults({ result, onPlayAgain, onGoHome }: GameResultsProps)
           transition={{ type: 'spring', stiffness: 260, damping: 20, delay: 0.2 }}
           className="text-6xl mb-3"
         >
-          {isPerfect ? '🎉' : result.accuracy >= 70 ? '✅' : '💪'}
+          {isPerfect
+            ? <PartyPopper size={60} className="mx-auto text-accent" />
+            : result.accuracy >= 70
+              ? <CircleCheck size={60} className="mx-auto text-success" />
+              : <Dumbbell size={60} className="mx-auto text-primary" />}
         </motion.div>
         <h2 className="text-3xl font-extrabold text-text-primary">
           {isPerfect ? "Ajoyib!" : result.accuracy >= 70 ? "Barakalla!" : "Mashqni davom ettiring!"}
         </h2>
         <p className="text-text-muted mt-1">
-          {result.totalCorrect}/{result.totalQuestions} to'g'ri
+          {result.totalCorrect}/{result.totalQuestions} to‘g‘ri
         </p>
       </div>
 
       {/* Stat cards */}
-      <div className={cn("grid gap-3 mb-6", isMatchGame ? "grid-cols-1 max-w-xs mx-auto" : "grid-cols-3")}>
+      <div className={cn('grid gap-3 mb-6', awardsXp ? 'grid-cols-2' : 'grid-cols-1 max-w-xs mx-auto')}>
         <StatCard
           icon={<Target size={18} className="text-primary" />}
           label="Aniqlik"
           value={`${result.accuracy}%`}
           delay={0.15}
         />
-        {!isMatchGame && (
-          <>
-            <StatCard
-              icon={<Zap size={18} className="text-accent" />}
-              label="Olingan XP"
-              value={`+${result.xpEarned}`}
-              delay={0.25}
-            />
-            <StatCard
-              icon={<span className="text-lg">🪙</span>}
-              label="Tangalar"
-              value={`+${result.coinsEarned}`}
-              delay={0.35}
-            />
-          </>
+        {awardsXp && (
+          <StatCard
+            icon={<Zap size={18} className="text-accent" />}
+            label="Olingan XP"
+            value={`+${result.xpEarned}`}
+            delay={0.25}
+          />
         )}
       </div>
 
@@ -92,7 +89,7 @@ export function GameResults({ result, onPlayAgain, onGoHome }: GameResultsProps)
                 className="flex items-center gap-2 px-3 py-2 rounded-xl
                            bg-accent/10 border border-accent/30"
               >
-                <span className="text-xl">{badge.icon ?? '🏅'}</span>
+                <BadgeIcon icon={badge.icon} size={22} className="text-accent" />
                 <div>
                   <p className="text-xs font-bold text-accent">{badge.name}</p>
                   <p className="text-xs text-text-muted">{badge.description}</p>
@@ -104,7 +101,7 @@ export function GameResults({ result, onPlayAgain, onGoHome }: GameResultsProps)
       )}
 
       {/* SRS updates summary */}
-      {result.srsUpdates.length > 0 && !isMatchGame && (
+      {result.srsUpdates.length > 0 && affectsSrs && (
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -119,7 +116,7 @@ export function GameResults({ result, onPlayAgain, onGoHome }: GameResultsProps)
                   'flex items-center gap-1.5 font-medium',
                   u.correct ? 'text-success' : 'text-danger',
                 )}>
-                  {u.correct ? '✅' : '❌'}
+                  {u.correct ? <CircleCheck size={16} /> : <CircleX size={16} />}
                 </span>
                 <div className="flex items-center gap-1.5">
                   <span className="text-text-muted">Lv {u.oldLevel}</span>

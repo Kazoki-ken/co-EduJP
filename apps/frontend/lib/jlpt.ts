@@ -1,11 +1,9 @@
 /**
- * JLPT section metadata — DESIGN PREVIEW DATA.
+ * JLPT section metadata: labels, colours and the exam format of each section.
  *
- * The schema has no exam bank yet (only a `jlptLevel` tag on words), so every
- * test count and score below is illustrative. The timings and question counts
- * follow the published JLPT format closely enough to design against, but they
- * are approximations, not a syllabus — replace this file with API data once
- * the exam models exist.
+ * Timings and question counts follow the published JLPT format and are
+ * approximations, not a syllabus. Which tests exist comes from the API
+ * (lib/useJlptLevelTests.ts), never from this file.
  */
 
 import { BookOpen, Headphones, PenLine, SpellCheck, type LucideIcon } from 'lucide-react';
@@ -52,8 +50,8 @@ export interface Section {
   glow: string;
   /** How the section is examined — shown as the "Test formati" list. */
   format: string[];
-  /** Per level: minutes, question count and how many mock tests exist. */
-  byLevel: Record<LevelId, { minutes: number; questions: number; tests: number }>;
+  /** Per level: official section minutes and approximate question count. */
+  byLevel: Record<LevelId, { minutes: number; questions: number }>;
 }
 
 export const SECTIONS: Section[] = [
@@ -77,11 +75,11 @@ export const SECTIONS: Section[] = [
       "So'zning to'g'ri ishlatilishi (用法)",
     ],
     byLevel: {
-      N5: { minutes: 20, questions: 25, tests: 30 },
-      N4: { minutes: 25, questions: 28, tests: 26 },
-      N3: { minutes: 30, questions: 32, tests: 22 },
-      N2: { minutes: 35, questions: 32, tests: 18 },
-      N1: { minutes: 40, questions: 30, tests: 14 },
+      N5: { minutes: 20, questions: 25 },
+      N4: { minutes: 25, questions: 28 },
+      N3: { minutes: 30, questions: 32 },
+      N2: { minutes: 35, questions: 32 },
+      N1: { minutes: 40, questions: 30 },
     },
   },
   {
@@ -102,11 +100,11 @@ export const SECTIONS: Section[] = [
       "Matn ichidagi bo'shliqlarni to'ldirish (文章の文法)",
     ],
     byLevel: {
-      N5: { minutes: 20, questions: 20, tests: 24 },
-      N4: { minutes: 25, questions: 23, tests: 22 },
-      N3: { minutes: 30, questions: 23, tests: 20 },
-      N2: { minutes: 35, questions: 22, tests: 16 },
-      N1: { minutes: 40, questions: 20, tests: 12 },
+      N5: { minutes: 20, questions: 20 },
+      N4: { minutes: 25, questions: 23 },
+      N3: { minutes: 30, questions: 23 },
+      N2: { minutes: 35, questions: 22 },
+      N1: { minutes: 40, questions: 20 },
     },
   },
   {
@@ -120,7 +118,7 @@ export const SECTIONS: Section[] = [
     solid: 'bg-gradient-to-br from-rose-500 to-red-700',
     tile: 'bg-rose-500/10 border-rose-500/25',
     text: 'text-rose-600 dark:text-rose-400',
-    glow: 'hover:shadow-[0_0_24px_rgba(232,57,41,0.3)]',
+    glow: 'hover:shadow-[0_0_24px_rgba(166,186,87,0.3)]',
     format: [
       "Qisqa matnlar (短文) — kundalik e'lon va xat",
       "O'rta matnlar (中文) — maqola parchalari",
@@ -128,11 +126,11 @@ export const SECTIONS: Section[] = [
       "Ma'lumot izlash (情報検索) — jadval va varaqadan topish",
     ],
     byLevel: {
-      N5: { minutes: 20, questions: 10, tests: 18 },
-      N4: { minutes: 30, questions: 14, tests: 18 },
-      N3: { minutes: 40, questions: 18, tests: 16 },
-      N2: { minutes: 70, questions: 22, tests: 14 },
-      N1: { minutes: 70, questions: 26, tests: 10 },
+      N5: { minutes: 20, questions: 10 },
+      N4: { minutes: 30, questions: 14 },
+      N3: { minutes: 40, questions: 18 },
+      N2: { minutes: 70, questions: 22 },
+      N1: { minutes: 70, questions: 26 },
     },
   },
   {
@@ -146,7 +144,7 @@ export const SECTIONS: Section[] = [
     solid: 'bg-gradient-to-br from-amber-400 to-orange-600',
     tile: 'bg-amber-500/10 border-amber-500/25',
     text: 'text-amber-600 dark:text-amber-400',
-    glow: 'hover:shadow-[0_0_24px_rgba(245,158,11,0.28)]',
+    glow: 'hover:shadow-[0_0_24px_rgba(160,181,75,0.28)]',
     format: [
       "Vazifani tushunish (課題理解) — keyin nima qilish kerak",
       "Muhim nuqtani tushunish (ポイント理解)",
@@ -155,11 +153,11 @@ export const SECTIONS: Section[] = [
       "Audio bir marta eshitiladi — haqiqiy imtihondagidek",
     ],
     byLevel: {
-      N5: { minutes: 30, questions: 24, tests: 20 },
-      N4: { minutes: 35, questions: 28, tests: 18 },
-      N3: { minutes: 40, questions: 28, tests: 16 },
-      N2: { minutes: 50, questions: 32, tests: 12 },
-      N1: { minutes: 60, questions: 36, tests: 10 },
+      N5: { minutes: 30, questions: 24 },
+      N4: { minutes: 35, questions: 28 },
+      N3: { minutes: 40, questions: 28 },
+      N2: { minutes: 50, questions: 32 },
+      N1: { minutes: 60, questions: 36 },
     },
   },
 ];
@@ -177,4 +175,8 @@ export const SECTION_LABELS: Record<string, string> = {
   BUNPOU: 'Grammatika',
   DOKKAI: "O'qish",
   CHOUKAI: 'Tinglash',
+  LANGUAGE_KNOWLEDGE: 'Til bilimlari (lug‘at va grammatika)',
+  LANGUAGE_READING: 'Til bilimlari va o‘qish',
+  READING: 'O‘qish',
+  LISTENING: 'Tinglash',
 };

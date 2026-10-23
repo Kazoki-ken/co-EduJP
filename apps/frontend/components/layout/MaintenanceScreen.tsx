@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { Wrench } from 'lucide-react';
 import { useSiteName } from '@/lib/siteConfig';
+import { BrandMark } from '@/components/ui/BrandMark';
 
 /**
  * Full-screen notice shown to everyone except admins while the site is closed
@@ -16,7 +17,7 @@ export function MaintenanceScreen({ message }: { message: string }) {
   return (
     <div className="min-h-screen bg-background text-text-primary flex flex-col items-center justify-center px-6 py-16 text-center">
       <div className="flex items-center gap-2 mb-10">
-        <span className="text-2xl select-none">🎌</span>
+        <BrandMark size={28} />
         <span className="font-extrabold text-lg tracking-tight bg-gradient-to-r from-primary to-diamond bg-clip-text text-transparent">
           {siteName}
         </span>

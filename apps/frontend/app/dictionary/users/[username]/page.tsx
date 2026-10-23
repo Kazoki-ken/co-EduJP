@@ -11,18 +11,22 @@ import {
   Flame,
   Loader2,
   Tag,
-  Users,
+  SearchX,
 } from 'lucide-react';
 import api from '@/lib/api';
 import { PremiumBadge } from '@/components/premium/PremiumBadge';
-import { cn, leagueIcon } from '@/lib/utils';
+import { cn } from '@/lib/utils';
 import { useAuth } from '@/context/AuthContext';
 import type { Book, CommunityProfile, Topic } from '@/lib/types';
+import { LeagueIcon } from '@/components/ui/LeagueIcon';
+import { ReportMenu } from '@/components/report/ReportMenu';
+import { UserAvatar } from '@/components/profile/UserAvatar';
+import { usePremiumSheet } from '@/components/premium/PremiumSheet';
 
 export default function CommunityProfilePage() {
   const params = useParams();
   const username = String(params.username ?? '');
-  const { isAuthenticated } = useAuth();
+  const { isAuthenticated, user: viewer } = useAuth();
 
   const [profile, setProfile] = useState<CommunityProfile | null>(null);
   const [isLoading, setIsLoading] = useState(true);
@@ -56,7 +60,7 @@ export default function CommunityProfilePage() {
   if (error || !profile) {
     return (
       <div className="page-container py-24 text-center">
-        <div className="text-5xl mb-4">🔍</div>
+        <SearchX size={48} className="mx-auto mb-4 text-text-muted" />
         <h1 className="text-xl font-bold text-text-primary mb-2">{error}</h1>
         <Link href="/dictionary" className="btn-ghost inline-block mt-4">{"Lug'atga qaytish"}</Link>
       </div>
@@ -64,22 +68,28 @@ export default function CommunityProfilePage() {
   }
 
   const { user, books, topics } = profile;
+  const isOwn = viewer?.username === user.username;
 
   return (
     <div className="page-container py-10 animate-fade-in">
-      <Link
-        href="/dictionary"
-        className="inline-flex items-center gap-2 text-sm text-text-muted hover:text-text-primary transition-colors mb-6"
-      >
-        <ArrowLeft size={15} /> {"Foydalanuvchilar"}
-      </Link>
+      <div className="mb-6 flex items-center justify-between gap-3">
+        <Link
+          href="/dictionary"
+          className="inline-flex items-center gap-2 text-sm text-text-muted hover:text-text-primary transition-colors"
+        >
+          <ArrowLeft size={15} /> {"Foydalanuvchilar"}
+        </Link>
+        {!isOwn && <ReportMenu targetType="USER" targetId={user.id} />}
+      </div>
 
       {/* ── Profile header ──────────────────────────────────────────── */}
       <div className="card-glass p-6 flex flex-col sm:flex-row sm:items-center gap-5">
-        <div className="w-16 h-16 rounded-full bg-primary/20 border-2 border-primary/40
-                        flex items-center justify-center font-extrabold text-primary text-2xl uppercase shrink-0">
-          {user.username[0]}
-        </div>
+        <UserAvatar
+          username={user.username}
+          avatarUrl={user.avatarUrl}
+          className="w-16 h-16 rounded-full bg-primary/20 border-2 border-primary/40 shrink-0"
+          textClassName="font-extrabold text-primary text-2xl"
+        />
 
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2.5 min-w-0">
@@ -91,7 +101,7 @@ export default function CommunityProfilePage() {
               <Flame size={13} className={user.streak > 0 ? 'text-orange-400' : ''} />
               {user.streak} kunlik seriya
             </span>
-            <span>{leagueIcon(user.league as never)} {user.xp.toLocaleString()} XP</span>
+            <span className="inline-flex items-center gap-1"><LeagueIcon league={user.league} /> {user.xp.toLocaleString()} XP</span>
             <span>
               {new Date(user.createdAt).toLocaleDateString('uz-UZ', {
                 year: 'numeric',
@@ -162,6 +172,7 @@ export default function CommunityProfilePage() {
                 key={book.id}
                 book={book}
                 isAuthenticated={isAuthenticated}
+                canReport={!isOwn}
                 onSaved={load}
               />
             ))}
@@ -194,6 +205,7 @@ function SharedTopicCard({
 }) {
   const [saved, setSaved] = useState(!!topic.isSaved);
   const [busy, setBusy] = useState(false);
+  const { handlePremiumError } = usePremiumSheet();
   const [message, setMessage] = useState<string | null>(null);
 
   const toggle = async () => {
@@ -209,7 +221,8 @@ function SharedTopicCard({
       setMessage(data.saved ? "Saqlandi — o'yinlarda ishlatishingiz mumkin" : "O'chirildi");
       setTimeout(() => setMessage(null), 2500);
       onSaved();
-    } catch {
+    } catch (error) {
+      if (handlePremiumError(error, 'library')) return;
       setMessage('Xatolik yuz berdi');
       setTimeout(() => setMessage(null), 2500);
     } finally {
@@ -219,15 +232,16 @@ function SharedTopicCard({
 
   return (
     <div className="card-glass p-4">
-      <div className="flex items-start gap-3">
-        <div className="flex-1 min-w-0">
+      <Link href={`/dictionary/topics/${topic.id}`} className="group flex items-start gap-3">
+        <div className="min-w-0 flex-1">
           <p className="font-bold text-text-primary truncate">{topic.name}</p>
           {topic.book && (
-            <p className="text-xs text-text-muted mt-1 truncate">📕 {topic.book.title}</p>
+            <p className="mt-1 flex items-center gap-1 text-xs text-text-muted truncate"><BookOpen size={11} /> {topic.book.title}</p>
           )}
           <p className="text-xs text-text-muted mt-2">{topic._count.wordTopics} ta so&rsquo;z</p>
         </div>
-      </div>
+        <span className="text-sm text-text-muted transition-transform group-hover:translate-x-0.5 group-hover:text-primary">→</span>
+      </Link>
 
       {isAuthenticated && (
         <button
@@ -261,15 +275,18 @@ function SharedTopicCard({
 function SharedBookCard({
   book,
   isAuthenticated,
+  canReport,
   onSaved,
 }: {
   book: Book;
   isAuthenticated: boolean;
+  canReport: boolean;
   onSaved: () => void;
 }) {
   const [saved, setSaved] = useState(!!book.isSaved);
   const [busy, setBusy] = useState(false);
 
+  const { handlePremiumError } = usePremiumSheet();
   const toggle = async () => {
     if (busy || !isAuthenticated) return;
     setBusy(true);
@@ -277,6 +294,8 @@ function SharedBookCard({
       const { data } = await api.post<{ saved: boolean }>(`/books/${book.id}/save`);
       setSaved(data.saved);
       onSaved();
+    } catch (error) {
+      handlePremiumError(error, 'library');
     } finally {
       setBusy(false);
     }
@@ -284,7 +303,10 @@ function SharedBookCard({
 
   return (
     <div className="card-glass p-4">
-      <p className="font-bold text-text-primary truncate">{book.title}</p>
+      <div className="flex items-start justify-between gap-2">
+        <p className="font-bold text-text-primary truncate">{book.title}</p>
+        {canReport && <ReportMenu targetType="BOOK" targetId={book.id} className="-mr-1 -mt-1 shrink-0" />}
+      </div>
       {book.description && (
         <p className="text-sm text-text-muted mt-1 line-clamp-2">{book.description}</p>
       )}
