@@ -7,6 +7,8 @@ import { Modal, Platform, Pressable, StyleSheet, Text, View } from 'react-native
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ApiError } from '../lib/api';
 import { useAuth } from '../lib/auth';
+import { FEATURES } from '../lib/features';
+import { aiOpen, premiumFeaturesOpen } from '../lib/premium';
 import { radius, useTheme, type ThemeColors } from '../lib/theme';
 
 /**
@@ -29,6 +31,19 @@ const COPY: Record<PremiumReason, { title: string; detail: string; hero: number 
   share: { title: 'Lug‘atingizni ulashing', detail: 'Mavzu va kitoblarni boshqalarga ochish Premium bilan.', hero: require('../../assets/premium/share.webp') },
   premium: { title: 'KitsuGO Premium', detail: 'Blok jumboq, ko‘proq AI, rasmli kartochkalar va kengroq lug‘at.', hero: require('../../assets/premium/premium.webp') },
 };
+
+/** Titles while Premium is hidden (FEATURES.premium): a limit, never an offer. */
+const LIMIT_TITLE: Record<PremiumReason, string> = {
+  games: 'Bugungi limit tugadi',
+  ai: 'AI suhbat',
+  jlpt: 'JLPT sinovlari',
+  images: 'Kartochka rasmlari',
+  profile: 'Profil dizayni',
+  library: 'Chegaraga yetdingiz',
+  share: 'Ulashish',
+  premium: 'Chegaraga yetdingiz',
+};
+const LIMIT_DETAIL = 'Bu imkoniyat hozircha mavjud emas. Keyinroq qayta urinib ko‘ring.';
 
 interface Request {
   reason: PremiumReason;
@@ -59,7 +74,8 @@ export function usePremiumSheet(): PremiumSheetValue {
 export function usePremiumGate(reason: PremiumReason, enabled = true): boolean {
   const { user } = useAuth();
   const { openPremium } = usePremiumSheet();
-  const locked = enabled && !!user && !user.entitlements?.isPremium && user.role !== 'ADMIN';
+  // AI follows the free daily AI allowance; everything else the server's "Tekin davr".
+  const locked = enabled && !!user && (reason === 'ai' ? !aiOpen(user) : !premiumFeaturesOpen(user));
   useFocusEffect(useCallback(() => {
     if (!locked) return;
     openPremium(reason, { onDismiss: () => (router.canGoBack() ? router.back() : router.replace('/(tabs)')) });
@@ -119,10 +135,20 @@ function Paywall({ request, onClose, onUpgrade, onDismissed }: { request: Reques
       <Pressable accessibilityRole="button" accessibilityLabel="Yopish" onPress={onClose} style={[styles.close, { top: insets.top + 10 }]}>
         <Ionicons name="close" size={30} color="#FFFFFF" />
       </Pressable>
-      <Text style={[styles.title, { marginTop: insets.top + 62 }]}>{copy.title.toLocaleUpperCase('uz')}</Text>
+      <Text style={[styles.title, { marginTop: insets.top + 62 }]}>{(FEATURES.premium ? copy.title : LIMIT_TITLE[request?.reason ?? 'premium']).toLocaleUpperCase('uz')}</Text>
       <Image source={copy.hero} contentFit="contain" style={styles.hero} accessibilityIgnoresInvertColors />
 
-      <View style={[styles.sheet, { paddingBottom: Math.max(insets.bottom, 16) + 8 }]}>
+      {/* Premium hidden (1.0.3): the same sheet only explains the limit, with no plans or upgrade. */}
+      {!FEATURES.premium ? <View style={[styles.sheet, { paddingBottom: Math.max(insets.bottom, 16) + 8 }]}>
+        <Text style={styles.detail}>{request?.detail ?? LIMIT_DETAIL}</Text>
+        <Pressable accessibilityRole="button" onPress={onClose} style={({ pressed }) => [styles.cta, pressed && styles.pressed]}>
+          <Text style={styles.ctaText}>Tushunarli</Text>
+        </Pressable>
+        <View style={styles.note}>
+          <Ionicons name="repeat-outline" size={14} color={colors.muted} />
+          <Text style={styles.noteText}>O‘rganish o‘yinlari va takrorlash doim bepul.</Text>
+        </View>
+      </View> : <View style={[styles.sheet, { paddingBottom: Math.max(insets.bottom, 16) + 8 }]}>
         <Text style={styles.detail}>{request?.detail ?? copy.detail}</Text>
         <View style={styles.plans}>
           <View style={[styles.plan, styles.freePlan]}>
@@ -147,7 +173,7 @@ function Paywall({ request, onClose, onUpgrade, onDismissed }: { request: Reques
           <Ionicons name="repeat-outline" size={14} color={colors.muted} />
           <Text style={styles.noteText}>O‘rganish o‘yinlari va takrorlash doim bepul.</Text>
         </View>
-      </View>
+      </View>}
     </View>
   </Modal>;
 }

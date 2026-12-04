@@ -1,6 +1,7 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { LinearGradient } from 'expo-linear-gradient';
-import { router, useFocusEffect } from 'expo-router';
+import { Redirect, router, useFocusEffect } from 'expo-router';
+import { FEATURES } from '../../lib/features';
 import { useCallback, useRef } from 'react';
 import { Animated, Easing, Platform, Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -53,7 +54,12 @@ function ChapterMap({ chapter, index, width, pulse, currentId }: { chapter: MapC
   </View>;
 }
 
-export default function LessonsScreen() {
+/** Hidden in 1.0.3 (FEATURES.videoLessons): a deep link lands on the home tab. */
+export default function LessonsTab() {
+  return FEATURES.videoLessons ? <LessonsScreen /> : <Redirect href="/(tabs)" />;
+}
+
+function LessonsScreen() {
   const { colors, mode }=useTheme();
   const {map,chapters,hasAccess,loading,error,retry,refresh}=useCourseProgress();
   const summary={completed:map?.lessons.filter(lesson=>lesson.percent===100).length??0,percent:map?.lessons.length?Math.floor(map.lessons.reduce((sum,lesson)=>sum+lesson.percent,0)/map.lessons.length):0};

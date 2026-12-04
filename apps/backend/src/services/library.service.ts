@@ -1,6 +1,7 @@
 import prisma from '../lib/prisma';
 import { createError } from '../middleware/error.middleware';
 import { assertOwnedCardImage as assertOwnedImage, removeUnusedCardImages } from './card-image.service';
+import { assertCleanText } from '../lib/moderation';
 import {
   assertCanAddWord,
   assertCanCreateTopic,
@@ -55,6 +56,25 @@ const ownedBook = async (userId: string, bookId: string) => {
   return book;
 };
 
+// ─── Shared-text filter (Apple 1.2) ──────────────────────────────
+
+/** The text of a card other learners see once its topic is public. */
+const wordTexts = (word: Partial<LibraryWordDto>) =>
+  [word.japaneseWord, word.hiragana, word.meaning, word.exampleSentence, word.exampleTranslation];
+
+/** Every card of a topic, checked when the topic is about to become public. */
+const assertTopicWordsClean = async (topicId: string) => {
+  const links = await prisma.wordTopic.findMany({
+    where: { topicId },
+    select: { word: { select: { japaneseWord: true, hiragana: true, meaning: true, exampleSentence: true, exampleTranslation: true } } },
+  });
+  await assertCleanText(links.flatMap((link) => wordTexts(link.word)), 'Kartochkalarda');
+};
+
+/** Whether a learner's own card sits in at least one public topic. */
+const inPublicTopic = async (wordId: string) =>
+  (await prisma.wordTopic.count({ where: { wordId, topic: { isPublic: true } } })) > 0;
+
 const ownedTopic = async (userId: string, topicId: string) => {
   const topic = await prisma.topic.findFirst({ where: { id: topicId, authorId: userId } });
   if (!topic) throw createError('Mavzu topilmadi', 404);
@@ -74,6 +94,7 @@ export const listMyBooks = async (userId: string) => {
 export const createMyBook = async (userId: string, dto: LibraryBookDto) => {
   // Books themselves are unlimited — only publishing one is a paid feature.
   if (dto.isPublic) await assertCanShare(userId);
+  if (dto.isPublic) await assertCleanText([dto.title, dto.description], 'Kitob nomi yoki tavsifida');
 
   return prisma.book.create({
     data: {
@@ -91,8 +112,11 @@ export const updateMyBook = async (
   bookId: string,
   dto: Partial<LibraryBookDto>,
 ) => {
-  await ownedBook(userId, bookId);
+  const book = await ownedBook(userId, bookId);
   if (dto.isPublic) await assertCanShare(userId);
+  if (dto.isPublic ?? book.isPublic) {
+    await assertCleanText([dto.title ?? book.title, dto.description !== undefined ? dto.description : book.description], 'Kitob nomi yoki tavsifida');
+  }
 
   return prisma.book.update({
     where: { id: bookId },
@@ -130,6 +154,7 @@ export const createMyTopic = async (userId: string, dto: LibraryTopicDto) => {
   if (dto.bookId) await ownedBook(userId, dto.bookId);
   await assertCanCreateTopic(userId);
   if (dto.isPublic) await assertCanShare(userId);
+  if (dto.isPublic) await assertCleanText([dto.name, dto.description], 'Mavzu nomi yoki tavsifida');
 
   return prisma.topic.create({
     data: {
@@ -154,13 +179,17 @@ export const createMyTopicWithWords = async (
   if (dto.bookId) await ownedBook(userId, dto.bookId);
   await assertCanCreateTopic(userId);
   if (dto.isPublic) await assertCanShare(userId);
+  if (dto.isPublic) {
+    await assertCleanText([dto.name, dto.description], 'Mavzu nomi yoki tavsifida');
+    await assertCleanText(dto.words.flatMap(wordTexts), 'Kartochkalarda');
+  }
 
   const entitlements = await getEntitlements(userId);
   const maxWords = entitlements.limits.maxWordsPerTopic;
   if (maxWords !== null && dto.words.length > maxWords) {
     throw createError(`Bepul tarifda mavzuga ko‘pi bilan ${maxWords} ta so‘z qo‘shish mumkin.`, 402);
   }
-  if (!entitlements.isPremium && dto.words.some((word) => word.imageUrl)) {
+  if (!entitlements.featuresOpen && dto.words.some((word) => word.imageUrl)) {
     throw createError('Kartaga rasm qo‘shish faqat Premium obunachilar uchun', 402);
   }
   dto.words.forEach((word) => assertOwnedImage(userId, word.imageUrl));
@@ -218,9 +247,13 @@ export const updateMyTopic = async (
   topicId: string,
   dto: Partial<LibraryTopicDto>,
 ) => {
-  await ownedTopic(userId, topicId);
+  const topic = await ownedTopic(userId, topicId);
   if (dto.bookId) await ownedBook(userId, dto.bookId);
   if (dto.isPublic) await assertCanShare(userId);
+  if (dto.isPublic ?? topic.isPublic) {
+    await assertCleanText([dto.name ?? topic.name, dto.description !== undefined ? dto.description : topic.description], 'Mavzu nomi yoki tavsifida');
+  }
+  if (dto.isPublic && !topic.isPublic) await assertTopicWordsClean(topicId);
 
   return prisma.topic.update({
     where: { id: topicId },
@@ -253,6 +286,10 @@ export const replaceMyTopicWithWords = async (
   if (dto.bookId) await ownedBook(userId, dto.bookId);
   // Turning sharing on is the paid step; keeping a topic public that already is, is not.
   if (dto.isPublic && !topic.isPublic) await assertCanShare(userId);
+  if (dto.isPublic) {
+    await assertCleanText([dto.name, dto.description], 'Mavzu nomi yoki tavsifida');
+    await assertCleanText(dto.words.flatMap(wordTexts), 'Kartochkalarda');
+  }
 
   const links = await prisma.wordTopic.findMany({
     where: { topicId },
@@ -294,7 +331,7 @@ export const replaceMyTopicWithWords = async (
   if (maxWords !== null && dto.words.length > maxWords) {
     throw createError(`Bepul tarifda mavzuga ko‘pi bilan ${maxWords} ta so‘z qo‘shish mumkin.`, 402);
   }
-  if (!entitlements.isPremium && newImages.length > 0) {
+  if (!entitlements.featuresOpen && newImages.length > 0) {
     throw createError('Kartaga rasm qo‘shish faqat Premium obunachilar uchun', 402);
   }
   newImages.forEach((word) => assertOwnedImage(userId, word.imageUrl));
@@ -439,9 +476,10 @@ export const addWordToMyTopic = async (
   topicId: string,
   dto: LibraryWordDto,
 ) => {
-  await ownedTopic(userId, topicId);
+  const topic = await ownedTopic(userId, topicId);
   await assertCanAddWord(userId, topicId);
-  if (dto.imageUrl && !(await getEntitlements(userId)).isPremium) {
+  if (topic.isPublic) await assertCleanText(wordTexts(dto), 'Kartochkada');
+  if (dto.imageUrl && !(await getEntitlements(userId)).featuresOpen) {
     throw createError('Kartaga rasm qo‘shish faqat Premium obunachilar uchun', 402);
   }
   assertOwnedImage(userId, dto.imageUrl);
@@ -488,8 +526,9 @@ export const updateMyWord = async (
   dto: Partial<LibraryWordDto>,
 ) => {
   const before = await ownedWord(userId, wordId);
+  if (await inPublicTopic(wordId)) await assertCleanText(wordTexts(dto), 'Kartochkada');
   const imageChanged = dto.imageUrl !== undefined && (dto.imageUrl ?? null) !== before.imageUrl;
-  if (imageChanged && dto.imageUrl && !(await getEntitlements(userId)).isPremium) {
+  if (imageChanged && dto.imageUrl && !(await getEntitlements(userId)).featuresOpen) {
     throw createError('Kartaga rasm qo‘shish faqat Premium obunachilar uchun', 402);
   }
   if (imageChanged) assertOwnedImage(userId, dto.imageUrl);

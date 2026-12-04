@@ -1,0 +1,149 @@
+/* KitsuGO App Store screenshots - Variant A "Matcha light, playful"
+   Canvas: 1320 x 2868 px (iPhone 6.9" App Store size) */
+:root {
+  --cream: #F6F3EA;
+  --m1: #EEF3DC;
+  --m2: #E4ECC6;
+  --matcha: #9AAE47;
+  --dark: #85983D;
+  --deep: #586625;
+  --light: #C3D383;
+  --ink: #20251A;
+  --sub: #4A5238;
+  --appbg: #161514;
+}
+
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  width: 1320px;
+  height: 2868px;
+  overflow: hidden;
+}
+body {
+  position: relative;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: 'Nunito', 'M PLUS Rounded 1c', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Continuous background strip (5 slides wide), shifted per slide */
+.strip {
+  position: absolute;
+  top: 0;
+  left: calc(var(--i) * -1320px);
+  width: 6600px;
+  height: 2868px;
+  z-index: 0;
+}
+
+.layer { position: absolute; inset: 0; z-index: 1; }
+
+/* ---------- Headline block ---------- */
+.head {
+  position: absolute;
+  left: 80px;
+  right: 80px;
+  top: 190px;
+  text-align: center;
+  z-index: 5;
+}
+.h1 {
+  margin: 0;
+  font-weight: 900;
+  font-size: 156px;
+  line-height: 1.02;
+  letter-spacing: -2.5px;
+  color: var(--ink);
+}
+.h1 .k { color: var(--dark); }
+.sub {
+  margin: 40px auto 0;
+  font-weight: 800;
+  font-size: 58px;
+  line-height: 1.22;
+  color: var(--sub);
+  max-width: 1080px;
+}
+
+/* ---------- Phone frame ---------- */
+.phone {
+  position: absolute;
+  z-index: 3;
+  background: #0d0d0c;
+  border-radius: 150px;
+  padding: 26px;
+  box-shadow:
+    0 0 0 5px #2a2a28,
+    0 0 0 8px #6b6b66,
+    0 0 0 10px #2a2a28,
+    0 70px 120px -20px rgba(52, 62, 20, 0.38),
+    0 30px 60px -10px rgba(52, 62, 20, 0.22);
+}
+.phone .screen {
+  position: relative;
+  border-radius: 124px;
+  overflow: hidden;
+  background: var(--appbg);
+  line-height: 0;
+}
+.phone .screen img { width: 100%; display: block; }
+.phone .island {
+  position: absolute;
+  top: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 31%;
+  height: 84px;
+  border-radius: 50px;
+  background: #000;
+}
+.phone .btn {
+  position: absolute;
+  width: 10px;
+  background: #3b3b38;
+  border-radius: 6px;
+}
+.phone .btn.l1 { left: -18px; top: 300px; height: 90px; }
+.phone .btn.l2 { left: -18px; top: 430px; height: 160px; }
+.phone .btn.l3 { left: -18px; top: 620px; height: 160px; }
+.phone .btn.r1 { right: -18px; top: 480px; height: 240px; }
+
+/* ---------- Mascot sticker ---------- */
+.sticker {
+  position: absolute;
+  z-index: 6;
+  filter:
+    drop-shadow(8px 0 0 #fff)
+    drop-shadow(-8px 0 0 #fff)
+    drop-shadow(0 8px 0 #fff)
+    drop-shadow(0 -8px 0 #fff)
+    drop-shadow(0 34px 40px rgba(48, 58, 18, 0.30));
+}
+
+/* ---------- Chips & floating cards ---------- */
+.chip {
+  position: absolute;
+  z-index: 7;
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  padding: 26px 44px;
+  border-radius: 999px;
+  font-weight: 900;
+  font-size: 50px;
+  line-height: 1;
+  color: #fff;
+  box-shadow: 0 24px 40px -12px rgba(40, 48, 14, 0.35);
+  white-space: nowrap;
+}
+.card {
+  position: absolute;
+  z-index: 7;
+  background: #fff;
+  border-radius: 48px;
+  box-shadow: 0 34px 60px -16px rgba(40, 48, 14, 0.35), 0 0 0 3px rgba(154, 174, 71, 0.18);
+}
+
+.sparkle { position: absolute; z-index: 4; }

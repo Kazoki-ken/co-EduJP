@@ -24,7 +24,8 @@ export interface AuthUser {
   hasPassword?: boolean;
   hasAppleLogin?: boolean;
   googleProfilePending?: boolean;
-  entitlements?: { isPremium?: boolean };
+  /** featuresOpen: Premium-only features are usable (Premium, or the server's "Tekin davr"). */
+  entitlements?: { isPremium?: boolean; featuresOpen?: boolean; limits?: { dailyAiMessages?: number | null } };
 }
 
 interface AuthContextValue {

@@ -2,6 +2,7 @@ import type { GameType } from '@prisma/client';
 import prisma from '../lib/prisma';
 import { createError } from '../middleware/error.middleware';
 import { effectiveTier } from './entitlement.service';
+import { isFreeLaunch } from './free-launch.service';
 
 /**
  * The learning games (flashcards, test, match, write, mixed) are free and
@@ -18,5 +19,6 @@ export async function assertGameAccess(userId: string, gameType: GameType): Prom
   });
   if (user?.role === 'ADMIN') return;
   if (gameType === 'SHOOTER') throw createError('Kosmik hozircha yopiq. O‘yin sinov bosqichida.', 403);
+  if (await isFreeLaunch()) return; // "Tekin davr": Blok jumboq is open to everyone.
   if (!user || effectiveTier(user) === 'FREE') throw createError('Blok jumboq Premium bilan ochiladi.', 402);
 }

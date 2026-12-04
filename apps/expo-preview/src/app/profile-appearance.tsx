@@ -6,6 +6,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { AppBackground } from '../components/app-background';
 import { BackHeader } from '../components/back-header';
 import { PremiumIcon } from '../components/premium-icon';
+import { FEATURES } from '../lib/features';
 import { usePremiumSheet } from '../components/premium-sheet';
 import { ProfileHeader } from '../components/profile-header';
 import { Notice, PrimaryButton } from '../components/ui';
@@ -17,7 +18,7 @@ import { useTheme, type ThemeColors, themeColor } from '../lib/theme';
 export default function ProfileAppearanceScreen() {
   const { colors, styles } = useTheme(createStyles);
   const { user, updateProfileImages } = useAuth();
-  const [entitlement, setEntitlement] = useState<(ProfileImages & { isPremium: boolean; profileGifEnabled: boolean }) | null>(null);
+  const [entitlement, setEntitlement] = useState<(ProfileImages & { isPremium: boolean; designOpen?: boolean; profileGifEnabled: boolean }) | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
@@ -28,12 +29,13 @@ export default function ProfileAppearanceScreen() {
   const scroll = useRef<ScrollView>(null);
   const load = useCallback(async () => {
     setLoading(true); setError('');
-    try { const result = await api<ProfileImages & { isPremium: boolean; profileGifEnabled: boolean }>('/profile/design-access'); if (mounted.current) { setEntitlement(result); updateProfileImages(result); } }
+    try { const result = await api<ProfileImages & { isPremium: boolean; designOpen?: boolean; profileGifEnabled: boolean }>('/profile/design-access'); if (mounted.current) { setEntitlement(result); updateProfileImages(result); } }
     catch (cause) { if (mounted.current) setError(cause instanceof Error ? cause.message : 'Hisob holati yuklanmadi.'); }
     finally { if (mounted.current) setLoading(false); }
   }, [updateProfileImages]);
   useFocusEffect(useCallback(() => { mounted.current = true; void load(); return () => { mounted.current = false; }; }, [load]));
-  const isPremium = entitlement?.isPremium === true;
+  // designOpen: pictures are allowed now (Premium, or the server's "Tekin davr").
+  const isPremium = entitlement?.isPremium === true || entitlement?.designOpen === true;
   const gifEnabled = entitlement?.profileGifEnabled === true;
   const { openPremium } = usePremiumSheet();
   useEffect(() => { if (removeKind) scroll.current?.scrollToEnd({ animated: true }); }, [removeKind]);
@@ -51,7 +53,7 @@ export default function ProfileAppearanceScreen() {
       if (mounted.current) { setSuccess(kind === 'avatar' ? 'Profil rasmi yangilandi.' : 'Profil foni yangilandi.'); scroll.current?.scrollTo({ y: 0, animated: true }); }
     } catch (cause) {
       if (mounted.current) {
-        if (cause instanceof ApiError && cause.status === 402) { setEntitlement(current => current ? { ...current, isPremium: false } : null); setError(''); openPremium('profile'); }
+        if (cause instanceof ApiError && cause.status === 402) { setEntitlement(current => current ? { ...current, isPremium: false, designOpen: false } : null); setError(''); openPremium('profile'); }
         else if (gif && cause instanceof ApiError && cause.status === 403) {
           setEntitlement(current => current ? { ...current, profileGifEnabled: false } : null);
           updateProfileImages({ avatarUrl: user?.avatarUrl?.endsWith('.gif') ? null : user?.avatarUrl ?? null, coverUrl: user?.coverUrl?.endsWith('.gif') ? null : user?.coverUrl ?? null });
@@ -77,7 +79,7 @@ export default function ProfileAppearanceScreen() {
   return <SafeAreaView edges={['top']} style={styles.root}><AppBackground /><BackHeader title="Profil dizayni" /><ScrollView ref={scroll} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
     {error ? <Notice message={error} /> : null}{success ? <Notice tone="info" message={success} /> : null}
     <ProfileHeader username={user?.username ?? ''} avatarUrl={user?.avatarUrl} coverUrl={user?.coverUrl} testIDPrefix="appearance-profile" onAvatarPress={() => void choose('avatar', !isPremium && gifEnabled)} onCoverPress={() => void choose('cover', !isPremium && gifEnabled)} premiumLocked={!isPremium && !gifEnabled} editingDisabled={!!busy || loading || !entitlement}
-      badge={<View style={styles.badge}><PremiumIcon size={15} /><Text style={styles.badgeText}>{gifEnabled && !isPremium ? 'GIF dizayn' : 'Premium dizayn'}</Text></View>}
+      badge={<View style={styles.badge}>{FEATURES.premium ? <PremiumIcon size={15} /> : null}<Text style={styles.badgeText}>{gifEnabled && !isPremium ? 'GIF dizayn' : FEATURES.premium ? 'Premium dizayn' : 'Profil dizayni'}</Text></View>}
       subtitle={<Text style={styles.email} numberOfLines={1}>{user?.email}</Text>}
       statistics={[
         { id: 'streak', icon: 'flame', color: colors.primary, value: user?.profile?.streak ?? 0, label: 'Seriya' },

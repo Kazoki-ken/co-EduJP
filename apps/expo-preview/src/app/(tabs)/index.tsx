@@ -11,6 +11,7 @@ import { AppTour, type TourRect, type TourStep } from '../../components/app-tour
 import { ProfileAvatar } from '../../components/profile-avatar';
 import { MasteryStats } from '../../components/mastery-stats';
 import { api } from '../../lib/api';
+import { FEATURES } from '../../lib/features';
 import { useAuth } from '../../lib/auth';
 import { useTheme, type ThemeColors, themeColor } from '../../lib/theme';
 
@@ -31,14 +32,16 @@ const quickLinks = [
   { title: 'Lug‘atlarim', detail: 'Saqlanganlar', tourKey: 'library' as const, image: require('../../../assets/home/library-v2.png'), href: '/library' as const },
   { title: 'Asboblar', detail: 'Taymer, kana', tourKey: null, image: require('../../../assets/home/tools-v2.png'), href: '/tools' as const },
   { title: 'Qaydlar', detail: 'Dars yozuvlari', tourKey: null, image: require('../../../assets/home/study-notes-v1.png'), href: '/study-notes' as const },
-];
+].filter(link => link.href !== '/lessons' || FEATURES.videoLessons);
+/** Four cards per row; a shorter last row keeps the same card width. */
+const LINK_COLUMNS = 4, LINK_GAP = 9;
 
 type TourKey = 'review' | 'dictionary' | 'games' | 'jlpt' | 'library' | 'profile';
 const tourSteps: (TourStep & { key: TourKey })[] = [
   { key: 'review', title: 'Bugungi vazifangiz', description: 'Yangi so‘zlarni o‘rganish va vaqti kelganlarini takrorlashni shu yerdan boshlang.' },
   { key: 'dictionary', title: 'Lug‘at', description: 'Yaponcha yoki o‘zbekcha so‘zni qidiring. Kerakli so‘zlarni saqlab, keyin yana mashq qiling.' },
   { key: 'games', title: 'O‘yinlar', description: 'O‘rgangan so‘zlaringizni flashcard, test va boshqa qisqa mashqlarda mustahkamlang.' },
-  { key: 'jlpt', title: 'JLPT tayyorgarlik', description: 'Darajangizga mos N5–N1 sinovlarini tanlab, imtihonga tayyorlaning.' },
+  { key: 'jlpt', title: 'JLPT tayyorgarlik', description: 'Rasmiy imtihon uslubidagi sinovlarni yechib, JLPT’ga tayyorlaning.' },
   { key: 'library', title: 'Lug‘atlarim', description: 'Yaratgan kitob va mavzularingiz, boshqalardan saqlagan materiallar ham shu yerda turadi.' },
   { key: 'profile', title: 'Profilim', description: 'Natijalar, kun yoki tun rejimi hamda hisob sozlamalarini profil orqali boshqaring.' },
 ];
@@ -48,6 +51,8 @@ export default function HomeScreen() {
   const { user, refreshUser } = useAuth();
   const [progress, setProgress] = useState<Progress | null>(null);
   const [loading, setLoading] = useState(true);
+  const [gridWidth, setGridWidth] = useState(0);
+  const cardWidth = gridWidth ? (gridWidth - LINK_GAP * (LINK_COLUMNS - 1)) / LINK_COLUMNS : undefined;
   const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState('');
   const [screenFocused, setScreenFocused] = useState(false);
@@ -184,8 +189,8 @@ export default function HomeScreen() {
 
       <View style={styles.section}>
         <View style={styles.sectionHeader}><Text style={styles.sectionTitle}>Tezkor kirish</Text><Pressable onPress={() => router.push('/tools')}><Text style={styles.sectionAction}>Barchasi →</Text></Pressable></View>
-        <View style={styles.linkGrid}>
-          {quickLinks.map((link) => <View key={link.href} ref={node => { if (link.tourKey) targets.current[link.tourKey] = node; }} collapsable={false} style={styles.linkCardWrap}>
+        <View style={styles.linkGrid} onLayout={event => setGridWidth(event.nativeEvent.layout.width)}>
+          {quickLinks.map((link) => <View key={link.href} ref={node => { if (link.tourKey) targets.current[link.tourKey] = node; }} collapsable={false} style={[styles.linkCardWrap, cardWidth ? { width: cardWidth, flexGrow: 0 } : null]}>
             <Pressable testID={`home-card-${link.href.slice(1)}`} accessibilityRole="button" accessibilityLabel={`${link.title}. ${link.detail}`} onPress={() => router.push(link.href)} style={({ pressed }) => [styles.linkCard, pressed && styles.pressed]}>
               <View pointerEvents="none" style={styles.linkArt}>
                 <View style={styles.linkArtBox} />
@@ -242,7 +247,7 @@ const createStyles = (colors: ThemeColors) => StyleSheet.create({
   sectionHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   sectionTitle: { color: colors.text, fontSize: 16, fontWeight: '900' },
   sectionAction: { color: colors.primary, fontSize: 11, fontWeight: '800' },
-  linkGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 9 },
+  linkGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: LINK_GAP },
   linkCardWrap: { width: '22%', flexGrow: 1 },
   linkCard: { flex: 1, minHeight: 93, paddingTop: 4, paddingBottom: 6, alignItems: 'center', gap: 7 },
   linkArt: { width: '100%', height: 62, alignItems: 'center', justifyContent: 'flex-end' },

@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Plus, Trash2, Save, Eye, EyeOff, CheckCircle, AlertCircle, RefreshCw, Wrench } from 'lucide-react';
+import { Plus, Trash2, Save, Eye, EyeOff, CheckCircle, AlertCircle, RefreshCw, Wrench, Gift } from 'lucide-react';
 import api from '@/lib/api';
 import { cn } from '@/lib/utils';
 
@@ -100,16 +100,16 @@ const KNOWN_KEYS: { key: string; label: string; desc: string; sensitive: boolean
   {
     key:         'limit_free_dailyGames',
     label:       'Bepul — kunlik o‘yin',
-    desc:        "Bepul tarifda kuniga nechta o'yin. Standart: 5. SRS takrorlash baribir cheklanmaydi.",
+    desc:        "Bepul tarifda kuniga nechta o'yin. Standart: cheksiz. Raqam yozsangiz limit qo'yiladi. SRS takrorlash baribir cheklanmaydi.",
     sensitive:   false,
-    placeholder: '5',
+    placeholder: 'cheksiz',
   },
   {
     key:         'limit_free_dailyAiMessages',
-    label:       'Bepul — kunlik AI xabar',
-    desc:        'Standart: 10.',
+    label:       'Bepul — kunlik AI javob',
+    desc:        "Bepul foydalanuvchi kuniga nechta AI javob oladi. Standart: 0 — AI yopiq. 1.0.3 uchun 12 qo'yilgan. Diqqat: maydonni bo'sh qoldirsangiz yoki \"cheksiz\" yozsangiz AI cheklovsiz bo'ladi.",
     sensitive:   false,
-    placeholder: '10',
+    placeholder: '0',
   },
   {
     key:         'limit_free_maxTopics',
@@ -170,6 +170,75 @@ const KNOWN_KEYS: { key: string; label: string; desc: string; sensitive: boolean
 const MAINTENANCE_KEY = 'maintenance_mode';
 const MAINTENANCE_MESSAGE_KEY = 'maintenance_message';
 const MAINTENANCE_KEYS = [MAINTENANCE_KEY, MAINTENANCE_MESSAGE_KEY];
+
+// ─── Tekin davr (free launch) ────────────────────────────────────────────────
+// The 1.0.3 app hides Premium, so while it is in use this switch must stay on.
+// It gets a panel of its own for the same reason as maintenance mode.
+
+const FREE_LAUNCH_KEY = 'free_launch';
+const FREE_LAUNCH_ON = new Set(['1', 'on', 'true', 'yes', 'ha', 'enabled']);
+
+function FreeLaunchPanel({
+  config, onSave,
+}: {
+  config: Record<string, string>;
+  onSave: (k: string, v: string) => Promise<void>;
+}) {
+  const isOn = FREE_LAUNCH_ON.has((config[FREE_LAUNCH_KEY] ?? '').trim().toLowerCase());
+  const [toggling, setToggling] = useState(false);
+
+  const handleToggle = async () => {
+    if (isOn && !window.confirm('Tekin davrni o‘chirsangiz, 1.0.3 ilovadagi foydalanuvchilarga Blok jumboq, JLPT, rasmlar va ulashish yopiladi, ilova esa buning sababini ko‘rsata olmaydi. Davom etasizmi?')) return;
+    setToggling(true);
+    await onSave(FREE_LAUNCH_KEY, isOn ? 'off' : 'on');
+    setToggling(false);
+  };
+
+  return (
+    <div className={cn('card-glass p-5 space-y-4 border', isOn ? 'border-success/50 bg-success/5' : 'border-border')}>
+      <div className="flex items-start gap-3">
+        <div
+          className={cn(
+            'w-10 h-10 rounded-xl flex items-center justify-center shrink-0 border',
+            isOn ? 'bg-success/15 border-success/30 text-success' : 'bg-surface-2 border-border text-text-muted',
+          )}
+        >
+          <Gift size={18} />
+        </div>
+        <div className="min-w-0 flex-1">
+          <p className="font-semibold text-text-primary text-sm">Tekin davr</p>
+          <p className="text-xs text-text-muted mt-1 leading-relaxed">
+            Yoqilganda Blok jumboq, JLPT sinovlari, kartochkaga rasm qo‘yish, profil rasmi va muqovasi hamda
+            mavzularni ulashish hammaga bepul ochiladi: ilovada ham, saytda ham. Bepul limitlar (mavzular,
+            so‘zlar, saqlangan so‘zlar, talaffuz) va AI o‘z sozlamalari bilan qoladi. Limit xabarlarida
+            “Premium bilan…” taklifi chiqmaydi. 1.0.3 ilova ishlatilayotgan paytda yoqiq turishi shart.
+          </p>
+        </div>
+      </div>
+
+      <div className="flex items-center justify-between gap-3 p-3 rounded-xl bg-surface-2/50 border border-border/50">
+        <span className="text-sm font-semibold">
+          Holat:{' '}
+          <span className={isOn ? 'text-success' : 'text-text-muted'}>
+            {isOn ? 'YOQIQ — funksiyalar bepul' : 'O‘CHIQ — Premium funksiyalar yopiq'}
+          </span>
+        </span>
+        <button
+          onClick={handleToggle}
+          disabled={toggling}
+          className={cn(
+            'px-4 py-2 rounded-lg text-sm font-bold border transition-all shrink-0 disabled:opacity-60',
+            isOn ? 'bg-surface-2 border-border text-text-primary hover:border-danger/50' : 'bg-success border-success text-white hover:opacity-90',
+          )}
+        >
+          {toggling
+            ? <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+            : isOn ? 'O‘chirish' : 'Yoqish'}
+        </button>
+      </div>
+    </div>
+  );
+}
 
 const DEFAULT_MAINTENANCE_MESSAGE =
   "Saytda texnik ko'rik ketyapti. Iltimos, birozdan so'ng qayta urinib ko'ring.";
@@ -459,7 +528,7 @@ export default function AdminConfigPage() {
   // The maintenance keys are excluded — they have their own panel above.
   const knownKeysInDb    = KNOWN_KEYS.filter((k) => k.key in config);
   const unknownKeysInDb  = Object.keys(config).filter(
-    (k) => !KNOWN_KEYS.find((m) => m.key === k) && !MAINTENANCE_KEYS.includes(k),
+    (k) => !KNOWN_KEYS.find((m) => m.key === k) && !MAINTENANCE_KEYS.includes(k) && k !== FREE_LAUNCH_KEY,
   );
   const knownKeysNotInDb = KNOWN_KEYS.filter((k) => !(k.key in config));
 
@@ -505,6 +574,7 @@ export default function AdminConfigPage() {
         <>
           {/* Maintenance mode — its own panel, always first */}
           <MaintenancePanel config={config} onSave={handleSave} />
+          <FreeLaunchPanel config={config} onSave={handleSave} />
 
           {/* Known keys that ARE set */}
           {knownKeysInDb.map(({ key }) => (

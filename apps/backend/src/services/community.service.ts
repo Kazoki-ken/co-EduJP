@@ -1,6 +1,7 @@
 import prisma from '../lib/prisma';
 import { createError } from '../middleware/error.middleware';
 import { effectiveTier } from './entitlement.service';
+import { blockedIdsFor, isBlockedBy } from './block.service';
 
 /**
  * Browsing other learners' shared material.
@@ -30,10 +31,13 @@ const PUBLIC_USER_FIELDS = {
 
 // ─── Directory ────────────────────────────────────────────────────────────────
 
-export const listPublicAuthors = async (search?: string, page = 1, limit = 24) => {
+export const listPublicAuthors = async (search?: string, page = 1, limit = 24, viewerId?: string) => {
   const skip = (page - 1) * limit;
+  const blocked = await blockedIdsFor(viewerId);
 
   const where = {
+    // Learners the viewer blocked are not listed for them.
+    ...(blocked.length ? { id: { notIn: blocked } } : {}),
     // Same rule as the profile below: a learner is only listed once they have
     // something worth opening — a topic with words in it, or a book.
     OR: [
@@ -93,7 +97,8 @@ export const listPublicAuthors = async (search?: string, page = 1, limit = 24) =
  * saved anything yet, and an empty "popular" strip is worse than one ordered
  * by how much material each author has actually shared.
  */
-export const listPopularAuthors = async (limit = 6) => {
+export const listPopularAuthors = async (limit = 6, viewerId?: string) => {
+  const blocked = new Set(await blockedIdsFor(viewerId));
   const rows = await prisma.$queryRaw<
     {
       id: string;
@@ -132,10 +137,10 @@ export const listPopularAuthors = async (limit = 6) => {
      AND st.user_id <> u.id
     GROUP BY u.id
     ORDER BY "saves" DESC, "publicTopics" DESC, u.username ASC
-    LIMIT ${limit}
+    LIMIT ${limit + blocked.size}
   `;
 
-  return rows.map((r) => ({
+  return rows.filter((r) => !blocked.has(r.id)).slice(0, limit).map((r) => ({
     id: r.id,
     username: r.username,
     avatarUrl: r.avatarUrl,
@@ -168,6 +173,18 @@ export const getPublicProfile = async (username: string, viewerId?: string) => {
   });
 
   if (!user) throw createError('Foydalanuvchi topilmadi', 404);
+
+  if (await isBlockedBy(viewerId, user.id)) {
+    return {
+      blocked: true,
+      user: {
+        id: user.id, username: user.username, avatarUrl: null, coverUrl: null, createdAt: user.createdAt,
+        isPremium: false, streak: 0, xp: 0, league: 'BRONZE', publicTopics: 0, publicBooks: 0, totalWords: 0,
+      },
+      books: [],
+      topics: [],
+    };
+  }
 
   const [books, topics, wordCount] = await Promise.all([
     prisma.book.findMany({
@@ -210,6 +227,7 @@ export const getPublicProfile = async (username: string, viewerId?: string) => {
   }
 
   return {
+    blocked: false,
     user: {
       id: user.id,
       username: user.username,
@@ -273,6 +291,9 @@ export const getPublicTopicWords = async (topicId: string, viewerId?: string) =>
   });
 
   if (!topic) throw createError('Mavzu topilmadi', 404);
+  if (topic.author && (await isBlockedBy(viewerId, topic.author.id))) {
+    throw createError('Bu muallifni bloklagansiz. Mavzuni ko‘rish uchun avval blokdan chiqaring.', 403);
+  }
 
   return {
     id: topic.id,

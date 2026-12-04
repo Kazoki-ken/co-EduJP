@@ -1,6 +1,7 @@
 import prisma from '../lib/prisma';
 import { createError } from '../middleware/error.middleware';
 import { GrantSource, Prisma, Tier } from '@prisma/client';
+import { isFreeLaunch, premiumFeaturesOpen } from './free-launch.service';
 
 /**
  * What a user is allowed to do, and how much of it they have used today.
@@ -125,7 +126,8 @@ export const getLimits = async (tier: Tier): Promise<TierLimits> => {
     maxWordsPerTopic: parseNumeric(get('maxWordsPerTopic'), defaults.maxWordsPerTopic),
     maxSavedWords: parseNumeric(get('maxSavedWords'), defaults.maxSavedWords),
     dailyTts: parseNumeric(get('dailyTts'), defaults.dailyTts),
-    canShare: parseBool(get('canShare'), defaults.canShare),
+    // Sharing is one of the features "Tekin davr" opens to the free tier.
+    canShare: parseBool(get('canShare'), defaults.canShare) || (tier === 'FREE' && await isFreeLaunch()),
   };
 };
 
@@ -199,6 +201,11 @@ export interface Entitlements {
   /** null when the grant is lifetime or the user is on the free tier. */
   premiumUntil: Date | null;
   isPremium: boolean;
+  /**
+   * Premium-only features (Blok jumboq, JLPT, card images, profile pictures)
+   * are usable: a paying user, or anyone during "Tekin davr" (free-launch.service).
+   */
+  featuresOpen: boolean;
   limits: TierLimits;
   /** Trusted offset used to decide when this quota day rolls over. */
   quotaTimezoneOffset: number;
@@ -254,6 +261,7 @@ export const getEntitlements = async (
     tier,
     premiumUntil: tier === 'FREE' ? null : user.premiumUntil,
     isPremium: tier !== 'FREE',
+    featuresOpen: await premiumFeaturesOpen(tier !== 'FREE'),
     limits,
     quotaTimezoneOffset,
     usage: {
@@ -278,6 +286,13 @@ export const getEntitlements = async (
 export const QUOTA_STATUS = 402;
 
 const quotaError = (message: string) => createError(message, QUOTA_STATUS);
+
+/**
+ * The Premium upsell appended to a limit message. The 1.0.3 app has no Premium
+ * to offer, so during "Tekin davr" a limit only says when it renews.
+ */
+const premiumTip = async (premiumText: string, freeText = ''): Promise<string> =>
+  (await isFreeLaunch()) ? freeText : premiumText;
 
 /**
  * Checks a daily allowance and spends one unit of it in a single write.
@@ -382,6 +397,7 @@ export const consumeGameQuota = async (
     if (!user) throw createError('Foydalanuvchi topilmadi.', 404);
 
     const limits = await getLimits(effectiveTier(user));
+    const gameTip = await premiumTip("Ertaga yangilanadi yoki Premium bilan cheksiz o'ynang. ", 'Ertaga yangilanadi. ');
     await consumeDaily(
       db,
       userId,
@@ -391,7 +407,7 @@ export const consumeGameQuota = async (
       (n) => {
         throw quotaError(
           `Bugungi bepul o'yin limiti tugadi (${n} ta). ` +
-            "Ertaga yangilanadi yoki Premium bilan cheksiz o'ynang. " +
+            gameTip +
             'Takrorlash (SRS) esa har doim cheksiz.',
         );
       },
@@ -413,6 +429,7 @@ export const consumeChatQuota = async (
     if (!user) throw createError('Foydalanuvchi topilmadi.', 404);
 
     const limits = await getLimits(effectiveTier(user));
+    const aiTip = await premiumTip("Ertaga yangilanadi yoki Premiumga o'ting.", 'Ertaga yangilanadi.');
     await consumeDaily(
       db,
       userId,
@@ -422,7 +439,7 @@ export const consumeChatQuota = async (
       (n) => {
         throw quotaError(
           `Bugungi AI suhbat limiti tugadi (${n} ta xabar). ` +
-            "Ertaga yangilanadi yoki Premiumga o'ting.",
+            aiTip,
         );
       },
     );
@@ -447,6 +464,7 @@ export const consumeTtsQuota = async (
     if (!user) throw createError('Foydalanuvchi topilmadi.', 404);
 
     const limits = await getLimits(effectiveTier(user));
+    const ttsTip = await premiumTip('Ertaga yangilanadi yoki Premium bilan cheksiz eshiting.', 'Ertaga yangilanadi.');
     await consumeDaily(
       db,
       userId,
@@ -456,7 +474,7 @@ export const consumeTtsQuota = async (
       (n) => {
         throw quotaError(
           `Bugungi talaffuz limiti tugadi (${n} ta). ` +
-            "Ertaga yangilanadi yoki Premium bilan cheksiz eshiting.",
+            ttsTip,
         );
       },
     );
@@ -493,7 +511,7 @@ export const assertCanSaveWords = async (userId: string, adding = 1): Promise<vo
     throw quotaError(
       `Saqlangan so'zlar chegarasi (${limits.maxSavedWords} ta) to'ldi` +
         (adding > 1 ? ` — buning uchun yana ${adding} ta joy kerak, ${room} ta bo'sh.` : '.') +
-        (premium.maxSavedWords === null
+        await premiumTip(premium.maxSavedWords === null
           ? " Premium bilan cheksiz so'z saqlaysiz."
           : ` Premium bilan ${premium.maxSavedWords} tagacha so'z saqlaysiz.`),
     );
@@ -512,7 +530,7 @@ export const assertCanCreateTopic = async (userId: string): Promise<void> => {
     const premium = await getLimits('PREMIUM');
     throw quotaError(
       `Mavzular soni chegarasiga yetdingiz (${limits.maxTopics} ta). ` +
-        (premium.maxTopics === null ? 'Premium bilan cheksiz mavzu yaratasiz.' : `Premium bilan ${premium.maxTopics} tagacha mavzu yaratasiz.`),
+        await premiumTip(premium.maxTopics === null ? 'Premium bilan cheksiz mavzu yaratasiz.' : `Premium bilan ${premium.maxTopics} tagacha mavzu yaratasiz.`),
     );
   }
 };
@@ -527,7 +545,7 @@ export const assertCanAddWord = async (userId: string, topicId: string): Promise
     const premium = await getLimits('PREMIUM');
     throw quotaError(
       `Bu mavzuda so'zlar chegarasiga yetdingiz (${limits.maxWordsPerTopic} ta). ` +
-        (premium.maxWordsPerTopic === null ? 'Premium bilan mavzuga cheksiz so‘z sig‘adi.' : `Premium bilan mavzuga ${premium.maxWordsPerTopic} tagacha so‘z sig‘adi.`),
+        await premiumTip(premium.maxWordsPerTopic === null ? 'Premium bilan mavzuga cheksiz so‘z sig‘adi.' : `Premium bilan mavzuga ${premium.maxWordsPerTopic} tagacha so‘z sig‘adi.`),
     );
   }
 };

@@ -21,7 +21,7 @@ describe('generic site configuration editor', () => {
   it('never lists the AI key or the AI settings blob', async () => {
     await getAllConfig();
     expect(mocks.prisma.siteConfiguration.findMany).toHaveBeenCalledWith(expect.objectContaining({
-      where: { key: { notIn: ['gemini_api_key', 'sensei_ai_v2'] } },
+      where: { key: { notIn: ['gemini_api_key', 'azure_speech_key', 'openai_api_key', 'elevenlabs_api_key', 'sensei_ai_v2'] } },
     }));
   });
 

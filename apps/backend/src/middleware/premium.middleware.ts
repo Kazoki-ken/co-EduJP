@@ -3,6 +3,7 @@ import { AuthenticatedRequest } from './auth.middleware';
 import { createError } from './error.middleware';
 import prisma from '../lib/prisma';
 import { effectiveTier } from '../services/entitlement.service';
+import { isFreeLaunch } from '../services/free-launch.service';
 
 /**
  * Gate for features that are premium-only outright, rather than quota-limited.
@@ -28,7 +29,8 @@ export const requirePremium = async (
 
   // `tier` can be stale between the nightly downgrade job runs, so the date is
   // what actually decides.
-  if (effectiveTier(user) === 'FREE') {
+  // "Tekin davr" opens these features to every signed-in account.
+  if (effectiveTier(user) === 'FREE' && !(await isFreeLaunch())) {
     return next(
       createError('Bu boʻlim faqat Premium obuna bilan ochiladi', 402),
     );

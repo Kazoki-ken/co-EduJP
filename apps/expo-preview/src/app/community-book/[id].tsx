@@ -44,7 +44,7 @@ export default function CommunityBookScreen() {
     finally { setBusy(false); }
   }
 
-  return <SafeAreaView edges={['top']} style={styles.root}><BackHeader title="Ochiq kitob" action={book && username !== user?.username ? <ReportMenuButton targetType="BOOK" targetId={id} /> : undefined} />
+  return <SafeAreaView edges={['top']} style={styles.root}><BackHeader title="Ochiq kitob" action={book && username !== user?.username ? <ReportMenuButton targetType="BOOK" targetId={id} blockUsername={username} onBlocked={() => router.canGoBack() ? router.back() : router.replace('/(tabs)/dictionary')} /> : undefined} />
     {loading ? <CenterState title="Yuklanmoqda" busy /> : !book ? <CenterState title="Kitob topilmadi" detail={error} action="Qayta urinish" onAction={() => void load()} /> : <ScrollView contentContainerStyle={styles.content}>
       {error ? <Notice message={error} /> : null}
       <Card style={styles.hero}><Ionicons name="book" size={40} color={colors.accent} /><Text style={styles.title}>{book.title}</Text>{book.description ? <Text style={styles.description}>{book.description}</Text> : null}<Text style={styles.description}>{username} · {topics.length} ta ochiq mavzu</Text></Card>

@@ -1,14 +1,15 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { router } from 'expo-router';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { BackHeader } from '../components/back-header';
 import { usePremiumGate } from '../components/premium-sheet';
-import { Card, CenterState, Screen, Title } from '../components/ui';
+import { CenterState, Screen, Title } from '../components/ui';
 import { api } from '../lib/api';
 import { radius, useTheme, type ThemeColors, themeColor } from '../lib/theme';
 
 type Level = 'N5'|'N4'|'N3'|'N2'|'N1';
+const LEVELS: Level[] = ['N5', 'N4', 'N3', 'N2', 'N1'];
 interface Test { id: string; section: string; number: number; title: string; minutes: number; questionCount: number; best: { score: number; maxScore: number }|null }
 interface SetSummary { id: string; title: string; tests: { minutes: number }[] }
 interface SetInfo { id: string; title: string; totalMinutes: number; totalQuestions: number; best: { score: number; maxScore: number }|null }
@@ -17,29 +18,39 @@ const sections: Record<string,string> = { MOJI_GOI: 'So‘z va ierogliflar', BUN
 
 export default function JlptScreen() {
   const { styles } = useTheme(createStyles);
-  const [level, setLevel] = useState<Level>('N5');
+  const [level, setLevel] = useState<Level | null>(null);
+  // The level the learner picked; load() reads it without re-running on its own setLevel.
+  const picked = useRef<Level | null>(null);
+  // Levels that have at least one test. Empty levels are not shown at all:
+  // a level that only says "tests are coming" is a placeholder (Apple 2.1).
+  const [available, setAvailable] = useState<Level[] | null>(null);
   const [catalogue, setCatalogue] = useState<Catalogue|null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const load = useCallback(async () => {
     setLoading(true); setError('');
     try {
-      const result = await api<{ tests: Test[]; sets: SetSummary[] }>(`/jlpt/levels/${level}`);
+      const all = await Promise.all(LEVELS.map((item) => api<{ tests: Test[]; sets: SetSummary[] }>(`/jlpt/levels/${item}`)));
+      const filled = LEVELS.filter((_, i) => all[i].tests.length > 0 || all[i].sets.length > 0);
+      const current = picked.current && filled.includes(picked.current) ? picked.current : filled[0] ?? null;
+      setAvailable(filled); setLevel(current);
+      const result = current ? all[LEVELS.indexOf(current)] : { tests: [], sets: [] };
       const sets = await Promise.all(result.sets.map((set) => api<SetInfo>(`/jlpt/sets/${set.id}/info`)));
       setCatalogue({ tests: result.tests, sets });
     }
     catch (cause) { setError(cause instanceof Error ? cause.message : 'Testlar yuklanmadi.'); }
     finally { setLoading(false); }
-  }, [level]);
+  }, []);
   useEffect(() => { void load(); }, [load]);
-  // JLPT is a Premium section: free learners see it behind the paywall.
+  const pick = (item: Level) => { if (item === level) return; picked.current = item; void load(); };
+  // Locked only when the server keeps JLPT Premium-only (see premiumFeaturesOpen).
   usePremiumGate('jlpt');
   return <Screen decorative><BackHeader title="JLPT" /><Title subtitle="Rasmiy imtihon uslubida tayyorlaning">JLPT sinovlari</Title>
-    <View style={styles.levels}>{(['N5','N4','N3','N2','N1'] as Level[]).map((item) => <Pressable key={item} onPress={() => setLevel(item)} style={[styles.level, level === item && styles.levelActive]}><Text style={[styles.levelText, level === item && styles.levelTextActive]}>{item}</Text></Pressable>)}</View>
-    {loading ? <CenterState title="Yuklanmoqda" busy /> : error ? <CenterState title="Yuklanmadi" detail={error} action="Qayta urinish" onAction={() => void load()} /> : catalogue ? <>
+    {available && available.length > 1 ? <View style={styles.levels}>{available.map((item) => <Pressable key={item} onPress={() => pick(item)} style={[styles.level, level === item && styles.levelActive]}><Text style={[styles.levelText, level === item && styles.levelTextActive]}>{item}</Text></Pressable>)}</View> : null}
+    {loading ? <CenterState title="Yuklanmoqda" busy /> : error ? <CenterState title="Yuklanmadi" detail={error} action="Qayta urinish" onAction={() => void load()} /> : !level ? <CenterState title="Testlar topilmadi" detail="Hozircha JLPT testlari yo‘q." action="Qayta urinish" onAction={() => void load()} /> : catalogue ? <>
+      {available && available.length === 1 ? <Text style={styles.heading}>JLPT {level}</Text> : null}
       {catalogue.sets.length ? <><Text style={styles.heading}>To‘liq imtihonlar</Text>{catalogue.sets.map((set) => <TestCard key={set.id} title={set.title} subtitle={`${set.totalQuestions} savol · ${set.totalMinutes} daqiqa`} best={set.best} onPress={() => router.push({ pathname: '/jlpt-test/[id]', params: { id: set.id, kind: 'set' } })} />)}</> : null}
-      <Text style={styles.heading}>Bo‘lim testlari</Text>
-      {catalogue.tests.length ? catalogue.tests.map((test) => <TestCard key={test.id} title={test.title || `${sections[test.section] || test.section} ${test.number}`} subtitle={`${sections[test.section] || test.section} · ${test.questionCount} savol · ${test.minutes} daqiqa`} best={test.best} onPress={() => router.push({ pathname: '/jlpt-test/[id]', params: { id: test.id, kind: 'test' } })} />) : <Card><Text style={styles.empty}>Bu daraja uchun testlar tez orada qo‘shiladi.</Text></Card>}
+      {catalogue.tests.length ? <><Text style={styles.heading}>Bo‘lim testlari</Text>{catalogue.tests.map((test) => <TestCard key={test.id} title={test.title || `${sections[test.section] || test.section} ${test.number}`} subtitle={`${sections[test.section] || test.section} · ${test.questionCount} savol · ${test.minutes} daqiqa`} best={test.best} onPress={() => router.push({ pathname: '/jlpt-test/[id]', params: { id: test.id, kind: 'test' } })} />)}</> : null}
     </> : null}
   </Screen>;
 }

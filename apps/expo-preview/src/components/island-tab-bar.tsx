@@ -4,11 +4,12 @@ import { Tabs } from 'expo-router';
 import { type ComponentProps, useEffect, useRef, useState } from 'react';
 import { AccessibilityInfo, Animated, Keyboard, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { FEATURES } from '../lib/features';
 import { useTheme, type ThemeColors } from '../lib/theme';
 
 type TabBarProps = Parameters<NonNullable<ComponentProps<typeof Tabs>['tabBar']>>[0];
 type Props = TabBarProps & { reducedMotion: boolean };
-const visibleTabs = ['index', 'dictionary', 'lessons', 'games', 'library'];
+const visibleTabs = ['index', 'companions', 'lessons', 'games', 'library'].filter(name => name !== 'lessons' || FEATURES.videoLessons);
 
 export function useReducedMotion() {
   const [reducedMotion, setReducedMotion] = useState(false);

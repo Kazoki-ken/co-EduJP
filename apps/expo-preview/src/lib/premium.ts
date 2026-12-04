@@ -35,3 +35,26 @@ export function annualSavings(prices: PremiumPlans['prices']) {
 export function defaultPremiumPlan(prices: PremiumPlans['prices']): PremiumPlanId | undefined {
   return annualSavings(prices) > 0 ? 'yearly' : premiumPlanIds.find(id => prices[id] > 0);
 }
+
+/**
+ * Whether this account may use the Premium-only features (Blok jumboq, JLPT,
+ * card images, profile pictures, sharing): admins, paying users, and everyone
+ * while the server's "Tekin davr" switch is on (`entitlements.featuresOpen`).
+ * The server decides in the end; this only keeps locks and badges in step.
+ */
+export function premiumFeaturesOpen(user: { role?: string; entitlements?: { isPremium?: boolean; featuresOpen?: boolean } } | null | undefined): boolean {
+  if (!user) return false;
+  return user.role === 'ADMIN' || !!user.entitlements?.isPremium || !!user.entitlements?.featuresOpen;
+}
+
+/**
+ * Whether this account may talk to the AI: admins, Premium, or a free tier with
+ * a daily AI allowance (admin panel «Bepul — kunlik AI xabar»; 0 keeps it closed,
+ * null means no cap). Mirrors the server's ai/access.ts.
+ */
+export function aiOpen(user: { role?: string; entitlements?: { isPremium?: boolean; limits?: { dailyAiMessages?: number | null } } } | null | undefined): boolean {
+  if (!user) return false;
+  if (user.role === 'ADMIN' || user.entitlements?.isPremium) return true;
+  const daily = user.entitlements?.limits?.dailyAiMessages;
+  return daily !== undefined && daily !== 0;
+}

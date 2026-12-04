@@ -3,6 +3,7 @@ import { AppState } from 'react-native';
 import { useAuth } from './auth';
 import { ApiError } from './api';
 import { courseApi, type CourseMap } from './course-api';
+import { FEATURES } from './features';
 import type { CourseProgress } from './course-progress';
 import { mapChapters, type MapChapter } from './course-model';
 
@@ -17,7 +18,8 @@ export function CourseProgressProvider({ children }: { children: ReactNode }) {
   const epoch = useRef(0), owner = useRef(userId); owner.current = userId;
   const [state, setState] = useState<{ owner: string | null; map: CourseMap | null; hasAccess: boolean; expiresAt: string | null; loading: boolean; error: string | null }>({ owner: null, map: null, hasAccess: false, expiresAt: null, loading: true, error: null });
   const refresh = useCallback(async () => {
-    if (!userId) return;
+    // Hidden course (1.0.3): nothing reads the map, so don't call the course API.
+    if (!userId || !FEATURES.videoLessons) return;
     const ticket = ++epoch.current;
     try {
       const catalog = await courseApi.catalog();
@@ -31,7 +33,7 @@ export function CourseProgressProvider({ children }: { children: ReactNode }) {
   }, [userId]);
   useEffect(() => {
     const invalidate = () => { epoch.current++; };
-    epoch.current++; setState({ owner: userId, map: null, hasAccess: false, expiresAt: null, loading: !!userId, error: null });
+    epoch.current++; setState({ owner: userId, map: null, hasAccess: false, expiresAt: null, loading: !!userId && FEATURES.videoLessons, error: null });
     void refresh();
     const listener = AppState.addEventListener('change', next => { if (next === 'active') void refresh(); });
     return () => { invalidate(); listener.remove(); };

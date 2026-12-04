@@ -1,5 +1,6 @@
 import './lib/zodUz';
 import express from 'express';
+import { optionalAuth } from './middleware/auth.middleware';
 import path from 'path';
 import cors from 'cors';
 import helmet from 'helmet';
@@ -19,6 +20,7 @@ import gameRoutes from './routes/game.routes';
 import adminRoutes from './routes/admin.routes';
 import utilityRoutes from './routes/utility.routes';
 import aiRoutes from './ai/routes';
+import { AI_MEDIA_ROOT } from './ai/companions';
 import libraryRoutes from './routes/library.routes';
 import communityRoutes from './routes/community.routes';
 import reportRoutes from './routes/report.routes';
@@ -199,10 +201,20 @@ app.use(
     setHeaders: (res) => res.setHeader('Cross-Origin-Resource-Policy', 'cross-origin'),
   }),
 );
+// Pictures on the AI topic cards. Public and cross-origin like word-media.
+app.use(
+  '/api/ai-media',
+  express.static(AI_MEDIA_ROOT, {
+    maxAge: '30d',
+    fallthrough: false,
+    setHeaders: (res) => res.setHeader('Cross-Origin-Resource-Policy', 'cross-origin'),
+  }),
+);
 app.use('/api/admin', adminRoutes);
 app.use('/api', utilityRoutes);
 app.use('/api/ai', aiRoutes);
-app.get('/api/leaderboard', getLeaderboardHandler);
+// optionalAuth: a signed-in viewer does not see the learners they blocked.
+app.get('/api/leaderboard', optionalAuth, getLeaderboardHandler);
 
 // ─── 404 Handler ─────────────────────────────────────────────────────────────
 app.use((req, res) => {

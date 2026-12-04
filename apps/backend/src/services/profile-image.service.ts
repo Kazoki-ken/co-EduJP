@@ -5,6 +5,7 @@ import sharp from 'sharp';
 import prisma from '../lib/prisma';
 import { createError } from '../middleware/error.middleware';
 import { effectiveTier } from './entitlement.service';
+import { premiumFeaturesOpen } from './free-launch.service';
 
 export type ProfileImageKind = 'avatar' | 'cover';
 export const PROFILE_MEDIA_ROOT = path.resolve(process.env.PROFILE_MEDIA_ROOT || path.join(process.cwd(), 'uploads', 'profiles'));
@@ -98,7 +99,7 @@ export async function changeProfileImage(userId: string, kind: ProfileImageKind,
       const user = await tx.user.findUnique({ where: { id: userId }, select: { avatarUrl: true, coverUrl: true, tier: true, premiumUntil: true, profileGifEnabled: true } });
       if (!user) throw createError('Foydalanuvchi topilmadi.', 404);
       if (image && format === 'gif' && !user.profileGifEnabled) throw createError('GIF uchun adminning alohida ruxsati kerak.', 403);
-      if (image && format !== 'gif' && effectiveTier(user) === 'FREE') throw createError('Profil rasmini o‘zgartirish Premium imkoniyati.', 402);
+      if (image && format !== 'gif' && !(await premiumFeaturesOpen(effectiveTier(user) !== 'FREE'))) throw createError('Profil rasmini o‘zgartirish Premium imkoniyati.', 402);
       previous = user[field];
       if (image && file) {
         await fs.mkdir(path.dirname(file), { recursive: true });

@@ -42,3 +42,6 @@ yarn-error.*
 
 # Local Android signing credentials
 /credentials.json
+
+# Supertonic voice model (145 MB): fetched by scripts/fetch-supertonic.cjs, also on EAS
+/assets/supertonic/

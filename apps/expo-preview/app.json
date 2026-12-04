@@ -4,7 +4,7 @@
     "slug": "vocabjp-preview",
     "owner": "edujp",
     "scheme": "vocabjp-preview",
-    "version": "1.0.2",
+    "version": "1.0.3",
     "orientation": "portrait",
     "icon": "./assets/kitsugo-app-icon.png",
     "userInterfaceStyle": "automatic",
@@ -12,7 +12,7 @@
       "typedRoutes": true
     },
     "ios": {
-      "supportsTablet": true,
+      "supportsTablet": false,
       "bundleIdentifier": "uz.edujp.app",
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false
@@ -28,7 +28,7 @@
       "permissions": [
         "android.permission.MODIFY_AUDIO_SETTINGS"
       ],
-      "versionCode": 3
+      "versionCode": 4
     },
     "web": {
       "favicon": "./assets/kitsugo-mark.png"

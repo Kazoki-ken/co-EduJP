@@ -7,7 +7,9 @@ import { Animated, Easing, Pressable, ScrollView, StyleSheet, Text, View } from 
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { api } from '../../lib/api';
 import { useAuth } from '../../lib/auth';
-import { isGameLocked, isPremiumGame } from '../../lib/games';
+import { isGameHidden, isGameLocked, isPremiumGame } from '../../lib/games';
+import { FEATURES } from '../../lib/features';
+import { premiumFeaturesOpen } from '../../lib/premium';
 import { usePremiumSheet } from '../../components/premium-sheet';
 import { useTheme, type ThemeColors, themeColor } from '../../lib/theme';
 
@@ -23,8 +25,8 @@ const games = [
 
 /** Shown first, above the full list. */
 const RECOMMENDED: readonly string[] = ['FLASHCARD', 'BLOCKS'];
-const recommendedGames = games.filter((game) => RECOMMENDED.includes(game.type));
-const otherGames = games.filter((game) => !RECOMMENDED.includes(game.type));
+const recommendedGames = games.filter((game) => RECOMMENDED.includes(game.type) && !isGameHidden(game.type));
+const otherGames = games.filter((game) => !RECOMMENDED.includes(game.type) && !isGameHidden(game.type));
 
 interface GameQuota {
   isPremium: boolean;
@@ -37,7 +39,7 @@ function GameCard({ game }: { game: (typeof games)[number] }) {
   const { user } = useAuth();
   const { openPremium } = usePremiumSheet();
   const locked = isGameLocked(game.type, user?.role);
-  const needsPremium = !locked && isPremiumGame(game.type) && !user?.entitlements?.isPremium && user?.role !== 'ADMIN';
+  const needsPremium = !locked && isPremiumGame(game.type) && !premiumFeaturesOpen(user);
   return <Pressable accessibilityRole="button" accessibilityLabel={game.title} accessibilityHint={locked ? 'Tez orada' : needsPremium ? 'Premium bilan ochiladi' : undefined} accessibilityState={{ disabled: locked }} disabled={locked} onPress={() => needsPremium ? openPremium('games') : router.push({ pathname: '/game/[type]', params: { type: game.type } })} style={({ pressed }) => [styles.gameCard, locked && styles.locked, pressed && styles.pressed]}>
     <LinearGradient colors={game.gradient} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.gameGradient}>
       <View pointerEvents="none" style={styles.gameDecoration}><Ionicons name={game.icon} size={64} color="rgba(255,255,255,0.12)" /></View>
@@ -95,7 +97,7 @@ export default function GamesScreen() {
         <View style={styles.quotaHeading}><Text style={styles.quotaLabel}>Bugungi o‘yinlar</Text><Text style={styles.quotaValue}>{quota.used}/{quota.limit}</Text></View>
         <View style={styles.quotaTrack}><View style={[styles.quotaFill, { width: `${quotaPercent}%`, backgroundColor: quota.used >= quota.limit ? colors.danger : quota.limit - quota.used <= 1 ? colors.accent : colors.primary }]} /></View>
       </View>
-      <Pressable accessibilityRole="button" onPress={() => router.push('/premium')}><Text style={styles.quotaAction}>Cheksiz →</Text></Pressable>
+      {FEATURES.premium ? <Pressable accessibilityRole="button" onPress={() => router.push('/premium')}><Text style={styles.quotaAction}>Cheksiz →</Text></Pressable> : null}
     </View> : null}
 
     <Text style={styles.sectionTitle}>Tavsiya etiladi</Text>

@@ -1,5 +1,6 @@
 import crypto from 'crypto';
 import bcrypt from 'bcryptjs';
+import { assertCleanText } from '../lib/moderation';
 import jwt from 'jsonwebtoken';
 import { Prisma } from '@prisma/client';
 import { verifyGoogleIdentity, type GoogleIdentity } from './googleIdentity.service';
@@ -155,6 +156,7 @@ export const registerUser = async (dto: RegisterDto) => {
     throw createError('Bu email allaqachon ishlatilgan.', 409);
   }
 
+  await assertCleanText([dto.username], 'Loginda');
   const existingUsername = await prisma.user.findUnique({
     where: { username: dto.username },
   });
@@ -568,6 +570,7 @@ export const changePasswordService = async (
 };
 
 export const setUsernameService = async (userId: string, username: string) => {
+  await assertCleanText([username], 'Loginda');
   // Username mavjudligini tekshirish
   const existing = await prisma.user.findUnique({ where: { username } });
   if (existing && existing.id !== userId) {

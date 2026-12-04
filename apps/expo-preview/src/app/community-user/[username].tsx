@@ -11,12 +11,14 @@ import { Card, CenterState, Notice, SectionTitle } from '../../components/ui';
 import { api } from '../../lib/api';
 import { useAuth } from '../../lib/auth';
 import { ReportMenuButton } from '../../components/report-sheet';
+import { blockApi } from '../../lib/blocks';
 import { radius, useTheme, type ThemeColors, themeColor } from '../../lib/theme';
 import { usePremiumSheet } from '../../components/premium-sheet';
+import { FEATURES } from '../../lib/features';
 
 interface CommunityTopic { id: string; name: string; bookId: string|null; isSaved: boolean; _count: { wordTopics: number } }
 interface CommunityBook { id: string; title: string; description: string|null; isSaved: boolean; _count: { topics: number } }
-interface Profile { user: { id: string; username: string; avatarUrl?: string|null; coverUrl?: string|null; isPremium: boolean; streak: number; xp: number; publicTopics: number; publicBooks: number; totalWords: number }; topics: CommunityTopic[]; books: CommunityBook[] }
+interface Profile { blocked?: boolean; user: { id: string; username: string; avatarUrl?: string|null; coverUrl?: string|null; isPremium: boolean; streak: number; xp: number; publicTopics: number; publicBooks: number; totalWords: number }; topics: CommunityTopic[]; books: CommunityBook[] }
 
 export default function CommunityUserScreen() {
   const { colors, styles } = useTheme(createStyles);
@@ -25,6 +27,7 @@ export default function CommunityUserScreen() {
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState<string|null>(null);
   const { handlePremiumError } = usePremiumSheet();
+  const showPremium = FEATURES.premium && !!profile?.user.isPremium;
   const [error, setError] = useState('');
   const { user } = useAuth();
   const load = useCallback(async () => {
@@ -34,6 +37,14 @@ export default function CommunityUserScreen() {
     finally { setLoading(false); }
   }, [username]);
   useEffect(() => { void load(); }, [load]);
+
+  async function unblock() {
+    if (!profile || busy) return;
+    setBusy('unblock'); setError('');
+    try { await blockApi.unblock(profile.user.username); await load(); }
+    catch (cause) { setError(cause instanceof Error ? cause.message : 'Blokdan chiqarib bo‘lmadi.'); }
+    finally { setBusy(null); }
+  }
 
   async function toggle(kind: 'topic'|'book', id: string) {
     if (busy) return;
@@ -49,11 +60,11 @@ export default function CommunityUserScreen() {
     finally { setBusy(null); }
   }
 
-  return <SafeAreaView edges={['top']} style={styles.root}><AppBackground /><BackHeader title="Muallif" action={profile && profile.user.id && profile.user.username !== user?.username ? <ReportMenuButton targetType="USER" targetId={profile.user.id} /> : undefined} />
-    {loading ? <CenterState title="Yuklanmoqda" busy /> : !profile ? <CenterState title="Profil topilmadi" detail={error} action="Qayta urinish" onAction={() => void load()} /> : <ScrollView contentContainerStyle={styles.content}>
+  return <SafeAreaView edges={['top']} style={styles.root}><AppBackground /><BackHeader title="Muallif" action={profile && !profile.blocked && profile.user.id && profile.user.username !== user?.username ? <ReportMenuButton targetType="USER" targetId={profile.user.id} blockUsername={profile.user.username} onBlocked={() => void load()} /> : undefined} />
+    {loading ? <CenterState title="Yuklanmoqda" busy /> : !profile ? <CenterState title="Profil topilmadi" detail={error} action="Qayta urinish" onAction={() => void load()} /> : profile.blocked ? <CenterState icon="ban-outline" title={`@${profile.user.username} bloklangan`} detail={error || 'Siz bu foydalanuvchini bloklagansiz. Uning profili va materiallari sizga ko‘rinmaydi.'} action={busy ? undefined : 'Blokdan chiqarish'} onAction={() => void unblock()} /> : <ScrollView contentContainerStyle={styles.content}>
       {error ? <Notice message={error} /> : null}
       <ProfileHeader username={profile.user.username} avatarUrl={profile.user.avatarUrl} coverUrl={profile.user.coverUrl} testIDPrefix="author-profile"
-        badge={<View style={[styles.authorBadge, profile.user.isPremium && styles.premiumBadge]}>{profile.user.isPremium ? <PremiumIcon size={16} /> : <Ionicons name="person-outline" size={14} color={colors.muted} />}<Text style={[styles.badgeText, profile.user.isPremium && styles.premiumText]}>{profile.user.isPremium ? 'Premium' : 'Muallif'}</Text></View>}
+        badge={<View style={[styles.authorBadge, showPremium && styles.premiumBadge]}>{showPremium ? <PremiumIcon size={16} /> : <Ionicons name="person-outline" size={14} color={colors.muted} />}<Text style={[styles.badgeText, showPremium && styles.premiumText]}>{showPremium ? 'Premium' : 'Muallif'}</Text></View>}
         subtitle={<View style={styles.activity}><View style={styles.activityItem}><Ionicons name="flame" size={13} color={colors.primary} /><Text style={styles.activityText}>{profile.user.streak} kun</Text></View><View style={styles.activityItem}><Ionicons name="sparkles" size={13} color={colors.accent} /><Text style={styles.activityText}>{profile.user.xp.toLocaleString()} XP</Text></View></View>}
         statistics={[
           { id: 'topics', icon: 'layers', color: colors.primary, value: profile.user.publicTopics, label: 'Mavzu' },

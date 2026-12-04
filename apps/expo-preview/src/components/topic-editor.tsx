@@ -13,7 +13,7 @@ import { pickCardImage, uploadCardImage, type CardImageAsset } from '../lib/card
 import { radius, useTheme, type ThemeColors } from '../lib/theme';
 
 interface Book { id: string; title: string }
-interface Entitlement { isPremium: boolean; limits: { maxWordsPerTopic: number | null } }
+interface Entitlement { isPremium: boolean; featuresOpen?: boolean; limits: { maxWordsPerTopic: number | null } }
 interface SavedTopic { id: string; name: string; description?: string | null; bookId?: string | null; isPublic: boolean }
 interface SavedWord { id: string; japaneseWord: string; hiragana?: string | null; meaning: string; imageUrl?: string | null }
 /**
@@ -69,7 +69,9 @@ export default function TopicEditor() {
   const focused = useRef<{ id: string; field: CardField } | null>(null);
   const pendingFocus = useRef<string | null>(null);
   const activeIndex = Math.max(0, cards.findIndex(card => card.id === activeId));
-  const imageNeedsPremium = entitlement?.isPremium === false;
+  // featuresOpen: Premium, or the server's "Tekin davr" (older servers omit it).
+  const imageOpen = !!entitlement && (entitlement.isPremium || !!entitlement.featuresOpen);
+  const imageNeedsPremium = !!entitlement && !imageOpen;
   const { openPremium, handlePremiumError } = usePremiumSheet();
   const dirty = editId
     ? !loadingTopic && !loadError && snapshot({ name, description, bookId, isPublic, cards }) !== savedSnapshot.current
@@ -191,7 +193,7 @@ export default function TopicEditor() {
     if (busy) return;
     setError('');
     if (!entitlement) { setError('Hisob holati yuklanmadi. Birozdan keyin yana urinib ko‘ring.'); return; }
-    if (!entitlement.isPremium) { openPremium('images'); return; }
+    if (!imageOpen) { openPremium('images'); return; }
     const targetId = activeId;
     try {
       const image = await pickCardImage();

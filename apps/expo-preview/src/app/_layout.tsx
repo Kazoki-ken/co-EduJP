@@ -7,6 +7,7 @@ import { AuthProvider, useAuth } from '../lib/auth';
 import { ThemeProvider } from '../lib/theme-provider';
 import { useTheme } from '../lib/theme';
 import { CourseProgressProvider } from '../lib/course-progress-provider';
+import { FEATURES } from '../lib/features';
 import { installAppErrorReporter, reportAppError } from '../lib/error-reporter';
 import { UpdateGate } from '../components/update-gate';
 import { PremiumSheetProvider } from '../components/premium-sheet';
@@ -40,7 +41,7 @@ function RootNavigator() {
       if (!mounted) return;
       Notifications.setNotificationHandler({ handleNotification: async () => ({ shouldShowBanner: true, shouldShowList: true, shouldPlaySound: false, shouldSetBadge: false }) });
       const open = (response: { notification: { request: { content: { data?: Record<string, unknown> } } } }) => {
-        if (response.notification.request.content.data?.route === '/lessons') router.push('/(tabs)/lessons');
+        if (FEATURES.videoLessons && response.notification.request.content.data?.route === '/lessons') router.push('/(tabs)/lessons');
       };
       const previous = Notifications.getLastNotificationResponse(); if (previous) open(previous);
       const listener = Notifications.addNotificationResponseReceivedListener(open);
@@ -63,6 +64,11 @@ function RootNavigator() {
       <Stack.Screen name="(tabs)" />
       <Stack.Screen name="search" options={{ animation: 'fade', animationDuration: 220 }} />
       <Stack.Screen name="chat" />
+      <Stack.Screen name="companion/[id]" />
+      <Stack.Screen name="companion-favorites" />
+      {/* Sections switched off in features.ts are also left out of the bundle by
+          metro.config.js (Apple 2.5.19), so their screens are not declared at all. */}
+      {FEATURES.comingSoon ? <Stack.Screen name="coming-soon" /> : null}
       <Stack.Screen name="ai-terms" />
       <Stack.Screen name="change-password" />
       <Stack.Screen name="delete-account" />
@@ -70,14 +76,15 @@ function RootNavigator() {
       <Stack.Screen name="jlpt-test/[id]" />
       <Stack.Screen name="jlpt-review/[id]" />
       <Stack.Screen name="leaderboard" />
-      <Stack.Screen name="premium" />
-      <Stack.Screen name="video-course" />
-      <Stack.Screen name="video-lesson/[id]" />
-      <Stack.Screen name="lesson-section/[id]/[section]" />
+      {FEATURES.premium ? <Stack.Screen name="premium" /> : null}
+      {FEATURES.videoLessons ? <Stack.Screen name="video-course" /> : null}
+      {FEATURES.videoLessons ? <Stack.Screen name="video-lesson/[id]" /> : null}
+      {FEATURES.videoLessons ? <Stack.Screen name="lesson-section/[id]/[section]" /> : null}
+      {FEATURES.videoLessons ? <Stack.Screen name="course-reminders" /> : null}
       <Stack.Screen name="profile" />
       <Stack.Screen name="profile-appearance" />
-      <Stack.Screen name="course-reminders" />
       <Stack.Screen name="saved-words" />
+      <Stack.Screen name="blocked-users" />
       <Stack.Screen name="tools" />
       <Stack.Screen name="tools/kana" />
       <Stack.Screen name="tools/pomodoro" />

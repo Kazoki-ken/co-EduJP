@@ -51,7 +51,7 @@ export default function PremiumScreen() {
   const premium = plans?.tiers.PREMIUM.limits;
   const features: Feature[] = free && premium ? [
     { title: 'O‘rganish o‘yinlari', detail: 'Flashcard, test, juftlik, yozish, aralash', icon: 'game-controller-outline', free: true, premium: true },
-    { title: 'Blok jumboq', detail: 'Kosmik otishma ham — tez orada', icon: 'grid-outline', free: false, premium: true },
+    { title: 'Blok jumboq', detail: 'Bloklardan so‘z yig‘ish o‘yini', icon: 'grid-outline', free: false, premium: true },
     { title: 'AI bilan suhbat', detail: 'Sensei AI, kuniga', icon: 'chatbubbles-outline', free: false, premium: premium.dailyAiMessages },
     { title: 'AI ovozli javob', detail: 'Sensei ovozida, kuniga', icon: 'volume-medium-outline', free: false, premium: premium.dailyTts },
     { title: 'Shaxsiy mavzular', detail: 'O‘z lug‘atingizni yarating', icon: 'albums-outline', free: free.maxTopics, premium: premium.maxTopics },
@@ -60,7 +60,7 @@ export default function PremiumScreen() {
     { title: 'Rasmli kartochkalar', detail: 'So‘zlarni rasmlar bilan yodlang', icon: 'image-outline', free: false, premium: true },
     { title: 'Profil dizayni', detail: 'Avatar va profil foniga rasm qo‘ying', icon: 'color-palette-outline', free: false, premium: true },
     { title: 'Mavzularni ulashish', detail: 'Lug‘atingizni boshqalarga oching', icon: 'share-social-outline', free: free.canShare, premium: premium.canShare },
-    { title: 'JLPT sinovlari', detail: 'Tez orada', icon: 'school-outline', free: false, premium: true },
+    { title: 'JLPT sinovlari', detail: 'Rasmiy uslubdagi imtihonlar', icon: 'school-outline', free: false, premium: true },
   ] : [];
   const preferred = plans ? Platform.OS !== 'web' ? 'monthly' : defaultPremiumPlan(plans.prices) : undefined;
   const savings = plans && Platform.OS === 'web' ? annualSavings(plans.prices) : 0;

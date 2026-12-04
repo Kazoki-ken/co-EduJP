@@ -1,3 +1,5 @@
+import { FEATURES } from './features';
+
 export type GameType = 'FLASHCARD' | 'TEST' | 'MATCH' | 'WRITE' | 'SHOOTER' | 'BLOCKS' | 'MIXED';
 
 /** Kosmik is temporarily available only to administrators during testing. */
@@ -49,3 +51,6 @@ export interface GameResult {
   coinsEarned: number;
   badgesEarned: { id: string; name: string; icon?: string | null }[];
 }
+
+/** Games left out of every list in this build (FEATURES.kosmik); a deep link to one goes back. */
+export const isGameHidden = (type: string): boolean => type === 'SHOOTER' && !FEATURES.kosmik;

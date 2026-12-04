@@ -10,6 +10,7 @@ import { PremiumIcon } from '../../components/premium-icon';
 import { TopicGameLinks, TopicInfo, TopicManagement, TopicStudyCards, TopicToolbar, createTopicPageStyles } from '../../components/topic-study';
 import { CenterState, Notice, PrimaryButton } from '../../components/ui';
 import { usePremiumSheet } from '../../components/premium-sheet';
+import { premiumFeaturesOpen } from '../../lib/premium';
 import { api, jsonBody } from '../../lib/api';
 import { useAuth } from '../../lib/auth';
 import { pickCardImage, uploadCardImage, type CardImageAsset } from '../../lib/card-images';
@@ -42,7 +43,8 @@ export default function MyTopicScreen() {
   const [editImage, setEditImage] = useState<CardImageAsset | null>(null);
   const [editImageRemoved, setEditImageRemoved] = useState(false);
   const loaded = useRef(false);
-  const isPremium = !!user?.entitlements?.isPremium;
+  // Card images and sharing: Premium, or free during the server's "Tekin davr".
+  const isPremium = premiumFeaturesOpen(user);
   const { openPremium, handlePremiumError } = usePremiumSheet();
 
   // Coming back from the full editor reloads quietly, without the loading screen.
@@ -149,9 +151,8 @@ export default function MyTopicScreen() {
     <Stack.Screen options={{ gestureEnabled: false }} />
     <TopicToolbar actions={[
       { title: 'Tahrirlash', icon: 'pencil-outline', disabled: !topic || busy, onPress: () => router.push({ pathname: '/edit-topic', params: { topicId: id } }) },
-      { title: topic?.isPublic ? 'Yopiq qilish' : 'Odamlarga ochish', icon: topic?.isPublic ? 'lock-closed-outline' : 'globe-outline', premium: !topic?.isPublic, disabled: !topic || busy, onPress: () => void toggleVisibility() },
+      { title: topic?.isPublic ? 'Yopiq qilish' : 'Odamlarga ochish', icon: topic?.isPublic ? 'lock-closed-outline' : 'globe-outline', premium: !topic?.isPublic && !isPremium, disabled: !topic || busy, onPress: () => void toggleVisibility() },
       { title: 'Linkni nusxalash', icon: 'share-social-outline', disabled: !topic || busy, onPress: () => void copyLink() },
-      { title: 'Report', icon: 'flag-outline', disabled: true, soon: true },
       { title: 'O‘chirish', icon: 'trash-outline', destructive: true, separator: true, disabled: !topic || busy, onPress: confirmDeleteTopic },
     ]} />
     {loading ? <CenterState title="Yuklanmoqda" busy /> : !topic ? <CenterState title="Mavzu ochilmadi" detail={error} action="Qayta urinish" onAction={() => void load()} /> : <ScrollView contentContainerStyle={topicPageStyles.content} showsVerticalScrollIndicator={false}>

@@ -13,18 +13,23 @@ import { AppleAuthButton } from '../components/apple-auth-button';
 import { getAppleProof } from '../lib/apple-signin';
 import { api, apiBaseUrl, jsonBody } from '../lib/api';
 import { useAuth } from '../lib/auth';
+import { FEATURES } from '../lib/features';
+import { premiumFeaturesOpen } from '../lib/premium';
 import { radius, useTheme, type ThemeColors, themeColor } from '../lib/theme';
 
 const sections = [
   { title: 'Profil dizayni', icon: 'color-palette-outline' as const, href: '/profile-appearance' as const },
   { title: 'Saqlangan so‘zlar', icon: 'bookmark-outline' as const, href: '/saved-words' as const },
-  { title: 'Dars eslatmalari', icon: 'notifications-outline' as const, href: '/course-reminders' as const },
+  ...(FEATURES.videoLessons ? [{ title: 'Dars eslatmalari', icon: 'notifications-outline' as const, href: '/course-reminders' as const }] : []),
   { title: 'AI suhbat', icon: 'chatbubbles-outline' as const, href: '/chat' as const },
   { title: 'Uskunalar', icon: 'construct-outline' as const, href: '/tools' as const },
   { title: 'Haftalik reyting', icon: 'trophy-outline' as const, href: '/leaderboard' as const },
-  { title: 'Premium', icon: 'premium' as const, href: '/premium' as const },
+  ...(FEATURES.premium ? [{ title: 'Premium', icon: 'premium' as const, href: '/premium' as const }] : []),
   { title: 'Parolni boshqarish', icon: 'lock-closed-outline' as const, href: '/change-password' as const },
+  { title: 'Bloklanganlar', icon: 'ban-outline' as const, href: '/blocked-users' as const },
 ];
+
+const SUPPORT_EMAIL = 'kazokiken@gmail.com';
 
 export default function ProfileScreen() {
   const { colors, styles, mode, setMode, storageError } = useTheme(createStyles);
@@ -68,8 +73,8 @@ export default function ProfileScreen() {
 
   return <SafeAreaView edges={['top']} style={styles.root}><AppBackground /><BackHeader title="Profilim" /><ScrollView contentContainerStyle={styles.content}>
     {error ? <Notice message={error} /> : null}
-    <ProfileHeader username={user?.username ?? ''} avatarUrl={user?.avatarUrl} coverUrl={user?.coverUrl} onAvatarPress={() => router.push('/profile-appearance')} onCoverPress={() => router.push('/profile-appearance')} premiumLocked={!isPremium}
-      badge={<Pressable accessibilityRole="button" accessibilityLabel="Obuna holatini ko‘rish" onPress={() => router.push('/premium')} style={({ pressed }) => [styles.tierBadge, pressed && { opacity: 0.7 }]}>{isPremium ? <PremiumIcon size={16} /> : null}<Text style={styles.tier}>{isPremium ? 'Premium' : 'Bepul hisob'}</Text><Ionicons name="chevron-forward" size={12} color={colors.accent} /></Pressable>}
+    <ProfileHeader username={user?.username ?? ''} avatarUrl={user?.avatarUrl} coverUrl={user?.coverUrl} onAvatarPress={() => router.push('/profile-appearance')} onCoverPress={() => router.push('/profile-appearance')} premiumLocked={!premiumFeaturesOpen(user)}
+      badge={!FEATURES.premium ? undefined : <Pressable accessibilityRole="button" accessibilityLabel="Obuna holatini ko‘rish" onPress={() => router.push('/premium')} style={({ pressed }) => [styles.tierBadge, pressed && { opacity: 0.7 }]}>{isPremium ? <PremiumIcon size={16} /> : null}<Text style={styles.tier}>{isPremium ? 'Premium' : 'Bepul hisob'}</Text><Ionicons name="chevron-forward" size={12} color={colors.accent} /></Pressable>}
       subtitle={<Text testID="profile-email" style={styles.email} numberOfLines={1}>{user?.email}</Text>}
       statistics={[
         { id: 'streak', icon: 'flame', color: colors.primary, value: user?.profile?.streak ?? 0, label: 'Seriya' },
@@ -87,6 +92,8 @@ export default function ProfileScreen() {
     {!user?.hasAppleLogin ? <AppleAuthButton busy={busy} onPress={() => void connectApple()} /> : <Text style={styles.email}>Apple hisobi ulangan</Text>}
     {sections.map((section) => <Pressable key={section.href} onPress={() => router.push(section.href as Href)} style={styles.row}>{section.icon === 'premium' ? <PremiumIcon size={23} /> : <Ionicons name={section.icon} size={21} color={colors.primary} />}<Text style={styles.rowText}>{section.title}</Text>{section.href === '/profile-appearance' ? <PremiumIcon size={18} /> : null}<Ionicons name="chevron-forward" size={18} color={colors.muted} /></Pressable>)}
     <Pressable accessibilityRole="link" onPress={() => void Linking.openURL(`https://t.me/${telegram}`)} style={styles.row}><Ionicons name="paper-plane-outline" size={21} color={colors.primary} /><Text style={styles.rowText}>Yordam: Telegram @{telegram}</Text><Ionicons name="open-outline" size={18} color={colors.muted} /></Pressable>
+    {/* Published support contact (Apple 1.2 / 1.5): the same address as edujp.uz/support.html. */}
+    <Pressable accessibilityRole="link" onPress={() => void Linking.openURL(`mailto:${SUPPORT_EMAIL}`)} style={styles.row}><Ionicons name="mail-outline" size={21} color={colors.primary} /><Text style={styles.rowText}>Yordam: {SUPPORT_EMAIL}</Text><Ionicons name="open-outline" size={16} color={colors.muted} /></Pressable>
     <Pressable accessibilityRole="link" onPress={() => void Linking.openURL('https://edujp.uz/terms.html')} style={styles.row}><Ionicons name="document-text-outline" size={21} color={colors.primary} /><Text style={styles.rowText}>Foydalanish shartlari</Text><Ionicons name="open-outline" size={18} color={colors.muted} /></Pressable>
     <Pressable accessibilityRole="link" onPress={() => void Linking.openURL('https://edujp.uz/privacy.html')} style={styles.row}><Ionicons name="shield-checkmark-outline" size={21} color={colors.primary} /><Text style={styles.rowText}>Maxfiylik siyosati</Text><Ionicons name="open-outline" size={18} color={colors.muted} /></Pressable>
     <Pressable accessibilityRole="button" onPress={() => router.push('/delete-account')} style={styles.row}><Ionicons name="trash-outline" size={21} color={colors.danger} /><Text style={styles.rowText}>Hisobni o‘chirish</Text><Ionicons name="chevron-forward" size={18} color={colors.muted} /></Pressable>

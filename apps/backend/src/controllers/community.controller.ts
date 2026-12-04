@@ -37,11 +37,11 @@ export const getAuthors = async (req: AuthenticatedRequest, res: Response): Prom
   const { search, page, limit, sort } = parsed.data;
 
   if (sort === 'popular') {
-    res.json({ data: await listPopularAuthors(limit) });
+    res.json({ data: await listPopularAuthors(limit, req.user?.id) });
     return;
   }
 
-  res.json(await listPublicAuthors(search || undefined, page, limit));
+  res.json(await listPublicAuthors(search || undefined, page, limit, req.user?.id));
 };
 
 /**

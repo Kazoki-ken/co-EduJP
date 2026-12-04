@@ -1,5 +1,6 @@
 import prisma from '../lib/prisma';
 import { createError } from '../middleware/error.middleware';
+import { blockedIdsFor } from './block.service';
 import { Badge, BadgeType, GameType, League, Prisma } from '@prisma/client';
 import { isAnswerCorrect, type AnswerDirection } from '../utils/answerCheck';
 import {
@@ -950,7 +951,7 @@ export const evaluateBadges = async (
  * Returns the current week's leaderboard for a given league tier,
  * sorted by (coinsEarned + xpEarned * 2) descending.
  */
-export const getLeaderboard = async (league?: League) => {
+export const getLeaderboard = async (league?: League, viewerId?: string) => {
   const { start } = getCurrentWeekBounds();
 
   const stats = await prisma.weeklyStat.findMany({
@@ -985,6 +986,8 @@ export const getLeaderboard = async (league?: League) => {
     .sort((a, b) => score(b) - score(a) || b.xpEarned - a.xpEarned || b.gamesPlayed - a.gamesPlayed)
     .slice(0, 100);
 
+  // Rows of learners the viewer blocked are dropped; the others keep their rank.
+  const blocked = new Set(await blockedIdsFor(viewerId));
   return ranked.map((s, index) => ({
     rank: index + 1,
     userId: s.userId,
@@ -998,5 +1001,5 @@ export const getLeaderboard = async (league?: League) => {
     weeklyXp: s.xpEarned,
     weeklyGames: s.gamesPlayed,
     score: score(s),
-  }));
+  })).filter((row) => !blocked.has(row.userId));
 };

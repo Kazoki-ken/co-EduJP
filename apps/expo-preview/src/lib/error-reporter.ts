@@ -10,12 +10,13 @@ const sent = new Set<string>();
 const MAX_PER_SESSION = 10;
 const APP_VERSION = Constants.expoConfig?.version ?? null;
 
-export function reportAppError(error: unknown, location?: string) {
+/** `always`: keep network failures too (the voice call reports its failed uploads). */
+export function reportAppError(error: unknown, location?: string, always = false) {
   const base = apiBaseUrl();
   if (!base) return;
   const err = error instanceof Error ? error : new Error(typeof error === 'string' ? error : 'Unknown error');
   const message = err.message || 'Unknown error';
-  if (/AbortError|aborted|Network request failed/i.test(message)) return;
+  if (!always && /AbortError|aborted|Network request failed/i.test(message)) return;
   const key = `${message}|${location ?? ''}`;
   if (sent.has(key) || sent.size >= MAX_PER_SESSION) return;
   sent.add(key);

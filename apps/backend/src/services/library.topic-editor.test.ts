@@ -53,7 +53,7 @@ describe('saving the whole topic editor', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     mocks.prisma.topic.findFirst.mockResolvedValue({ id: 'topic-1', authorId: 'user-1', isPublic: false });
-    mocks.getEntitlements.mockResolvedValue({ isPremium: true, limits: { maxWordsPerTopic: null } });
+    mocks.getEntitlements.mockResolvedValue({ isPremium: true, featuresOpen: true, limits: { maxWordsPerTopic: null } });
     mocks.tx.word.create.mockResolvedValue({ id: 'w-new' });
     mocks.tx.topic.update.mockResolvedValue({ id: 'topic-1', name: 'Yangi nom' });
     mocks.prisma.wordTopic.findMany.mockImplementation(async ({ where }: { where: { topicId: unknown } }) =>

@@ -101,7 +101,8 @@ async function rawRequest<T>(path: string, init: ApiRequestInit = {}, token?: st
     if (error instanceof ApiError) throw error;
     // Cancelled on purpose: pass the AbortError through so the caller can ignore it.
     if (callerSignal?.aborted) throw error;
-    throw new ApiError('Serverga ulanib bo‘lmadi. Internet aloqasini tekshiring.', 0);
+    // The original error rides along, so crash reports say what really failed.
+    throw Object.assign(new ApiError('Serverga ulanib bo‘lmadi. Internet aloqasini tekshiring.', 0), { cause: error });
   } finally {
     clearTimeout(timeout);
     callerSignal?.removeEventListener('abort', cancel);
@@ -180,4 +181,15 @@ export function currentAccessToken(): string | null { return accessToken; }
 
 export async function authorizedToken(): Promise<string | null> {
   return accessToken ?? refreshAccessToken();
+}
+
+/** The current access token if it stays valid for another minute, else a refreshed one. */
+export async function freshAccessToken(): Promise<string | null> {
+  if (accessToken) {
+    try {
+      const payload = JSON.parse(atob(accessToken.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))) as { exp?: number };
+      if (payload.exp && payload.exp * 1000 - Date.now() > 60_000) return accessToken;
+    } catch { /* An unreadable token is simply refreshed. */ }
+  }
+  return refreshAccessToken();
 }

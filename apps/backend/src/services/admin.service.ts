@@ -4,6 +4,8 @@ import prisma from '../lib/prisma';
 import { createError } from '../middleware/error.middleware';
 import { Role } from '@prisma/client';
 import { invalidateMaintenanceCache } from '../middleware/maintenance.middleware';
+import { invalidateFreeLaunchCache } from './free-launch.service';
+import { invalidateModerationCache } from '../lib/moderation';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -526,7 +528,7 @@ export const deleteUser = async (targetUserId: string, requestingUserId: string)
  * return the Gemini key in plain text, and a hand-edited sensei_ai_v2 with
  * broken JSON took the whole AI down.
  */
-export const PROTECTED_CONFIG_KEYS = new Set(['gemini_api_key', 'sensei_ai_v2']);
+export const PROTECTED_CONFIG_KEYS = new Set(['gemini_api_key', 'azure_speech_key', 'openai_api_key', 'elevenlabs_api_key', 'sensei_ai_v2']);
 
 const assertEditable = (key: string) => {
   if (PROTECTED_CONFIG_KEYS.has(key)) {
@@ -570,6 +572,8 @@ export const upsertConfig = async (
   // The gate caches its flag for a few seconds; drop it so an admin flipping
   // maintenance mode sees the effect on the very next request.
   invalidateMaintenanceCache();
+  invalidateFreeLaunchCache();
+  invalidateModerationCache();
 
   return getAllConfig();
 };
@@ -580,6 +584,7 @@ export const deleteConfig = async (key: string) => {
   if (!config) throw createError(`"${key}" sozlamasi topilmadi.`, 404);
   await prisma.siteConfiguration.delete({ where: { key } });
   invalidateMaintenanceCache();
+  invalidateFreeLaunchCache();
 };
 
 // ─── 5. Platform Statistics ───────────────────────────────────────────────────

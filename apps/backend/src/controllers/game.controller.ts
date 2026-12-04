@@ -130,6 +130,6 @@ export const getLeaderboardHandler = async (
     return;
   }
 
-  const result = await getLeaderboard(leagueParsed.data as League | undefined);
+  const result = await getLeaderboard(leagueParsed.data as League | undefined, req.user?.id);
   res.json(result);
 };

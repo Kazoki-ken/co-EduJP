@@ -18,12 +18,14 @@ const { connect, APP_DIR } = require('./lib/ssh');
 const root = path.resolve(__dirname, '..');
 const reportFile = path.join(root, 'artifacts/kitsugo-release/release.json');
 const SETS = {
-  backend: { local: 'apps/backend', dirs: ['src', 'prisma'], keep: [] },
+  backend: { local: 'apps/backend', prefix: 'apps/backend', dirs: ['src', 'prisma'], keep: [] },
   frontend: {
-    local: 'apps/frontend',
+    local: 'apps/frontend', prefix: 'apps/frontend',
     dirs: ['app', 'components', 'context', 'hooks', 'lib', 'public', 'next.config.mjs', 'tailwind.config.ts', 'postcss.config.mjs'],
     keep: [],
   },
+  // Types shared by the web admin and the backend; a release keeps its copy in packages/.
+  shared: { local: 'packages/shared', prefix: 'packages/shared', dirs: ['src'], keep: [] },
 };
 const TEXT = /\.(tsx?|jsx?|mjs|cjs|css|json|md|prisma|sql|html|txt|svg)$/;
 const SKIP = new Set(['node_modules', '.next', 'dist', 'tsconfig.tsbuildinfo', 'uploads']);
@@ -53,6 +55,7 @@ async function main() {
       const active = JSON.parse(await run(`const cp=require('child_process');const w=s=>cp.execFileSync('systemctl',['show',s,'--property=WorkingDirectory','--value'],{encoding:'utf8'}).trim();console.log(JSON.stringify({backend:w('vocabjp-backend'),frontend:w('vocabjp-frontend')}))`));
       for (const dir of Object.values(active)) if (!/^\/var\/www\/vocabjp\/\.[a-z]+-releases\/[a-z]+-\d{8}T\d{9}Z\/apps\/(backend|frontend)$/.test(dir)) throw Error('Unexpected active release ' + dir);
 
+      active.shared = active.backend.replace(/\/apps\/backend$/, '/packages/shared');
       const files = {};
       const baseline = {};
       // Files removed locally on purpose; anything else missing locally stops the deploy.
@@ -62,13 +65,13 @@ async function main() {
         const remote = JSON.parse(await run(`${HASH_TREE};console.log(JSON.stringify(hashTree(${JSON.stringify(active[name])},${JSON.stringify(set.dirs)})))`));
         const local = hashTree(path.join(root, set.local), set.dirs);
         const onlyRemote = Object.keys(remote).filter((f) => !(f in local));
-        const unexpected = onlyRemote.filter((f) => !allowDelete.has(`apps/${name}/${f}`));
-        if (unexpected.length) throw Error(`${name}: files exist only on the server: ${unexpected.join(', ')} (pass --allow-delete=apps/${name}/<file> if removed on purpose)`);
-        deletions.push(...onlyRemote.map((f) => `apps/${name}/${f}`));
+        const unexpected = onlyRemote.filter((f) => !allowDelete.has(`${set.prefix}/${f}`));
+        if (unexpected.length) throw Error(`${name}: files exist only on the server: ${unexpected.join(', ')} (pass --allow-delete=${set.prefix}/<file> if removed on purpose)`);
+        deletions.push(...onlyRemote.map((f) => `${set.prefix}/${f}`));
         for (const [rel, hash] of Object.entries(local)) {
           if (remote[rel] === hash) continue;
-          files[`apps/${name}/${rel}`] = fs.readFileSync(path.join(root, set.local, rel)).toString('base64');
-          baseline[`apps/${name}/${rel}`] = remote[rel] ?? null;
+          files[`${set.prefix}/${rel}`] = fs.readFileSync(path.join(root, set.local, rel)).toString('base64');
+          baseline[`${set.prefix}/${rel}`] = remote[rel] ?? null;
         }
       }
       console.log(`Uploading ${Object.keys(files).length} changed files`);
@@ -121,7 +124,7 @@ const freePort=()=>new Promise((res,rej)=>{const s=net.createServer();s.once('er
 (async()=>{
  progress('verify baseline');
  for(const [rel,hash]of Object.entries(baseline)){
-  const app=rel.startsWith('apps/backend/')?'backend':'frontend';const file=active[app]+'/'+rel.slice(('apps/'+app+'/').length);
+  const file=rel.startsWith('packages/shared/')?backendRoot+'/'+rel:(()=>{const app=rel.startsWith('apps/backend/')?'backend':'frontend';return active[app]+'/'+rel.slice(('apps/'+app+'/').length);})();
   const now=fs.existsSync(file)?(()=>{let b=fs.readFileSync(file);if(/\.(tsx?|jsx?|mjs|cjs|css|json|md|prisma|sql|html|txt|svg)$/.test(file))b=Buffer.from(b.toString('utf8').replace(/\r\n/g,'\n'));return crypto.createHash('sha1').update(b).digest('hex');})():null;
   if(now!==hash)throw Error('Server file changed since comparison: '+rel);
  }
@@ -131,8 +134,8 @@ const freePort=()=>new Promise((res,rej)=>{const s=net.createServer();s.once('er
  fs.cpSync(active.frontend,stage+'/apps/frontend',{recursive:true,dereference:false,verbatimSymlinks:true,filter:s=>!(s===active.frontend+'/.next'||s===active.frontend+'/node_modules'||s.endsWith('tsconfig.tsbuildinfo'))});
  fs.symlinkSync(oldFrontend+'/node_modules',stage+'/apps/frontend/node_modules','dir');
  progress('write changed files');
- for(const rel of deletions){if(rel.includes('..')||!/^apps\/(backend|frontend)\//.test(rel))throw Error('Bad path '+rel);fs.rmSync(stage+'/'+rel,{force:true});}
- for(const [rel,b64]of Object.entries(files)){if(rel.includes('..')||!/^apps\/(backend|frontend)\//.test(rel))throw Error('Bad path '+rel);const target=stage+'/'+rel;fs.mkdirSync(path.dirname(target),{recursive:true});fs.writeFileSync(target,Buffer.from(b64,'base64'));}
+ for(const rel of deletions){if(rel.includes('..')||!/^(apps\/(backend|frontend)|packages\/shared)\//.test(rel))throw Error('Bad path '+rel);fs.rmSync(stage+'/'+rel,{force:true});}
+ for(const [rel,b64]of Object.entries(files)){if(rel.includes('..')||!/^(apps\/(backend|frontend)|packages\/shared)\//.test(rel))throw Error('Bad path '+rel);const target=stage+'/'+rel;fs.mkdirSync(path.dirname(target),{recursive:true});fs.writeFileSync(target,Buffer.from(b64,'base64'));}
  const schema=stage+'/apps/backend/prisma/schema.prisma';let text=fs.readFileSync(schema,'utf8');
  text=text.replace(/\n\s*output\s*=.*\n/,'\n').replace('provider = "prisma-client-js"','provider = "prisma-client-js"\n  output = '+JSON.stringify(stage+'/node_modules/.prisma/client'));
  fs.writeFileSync(schema,text);

@@ -8,6 +8,7 @@ import { CenterState, Notice } from '../../components/ui';
 import { api } from '../../lib/api';
 import { useAuth } from '../../lib/auth';
 import { ReportSheet } from '../../components/report-sheet';
+import { confirmBlock } from '../../lib/blocks';
 import { useTheme, type ThemeColors } from '../../lib/theme';
 import { usePremiumSheet } from '../../components/premium-sheet';
 
@@ -55,6 +56,7 @@ export default function CommunityTopicScreen() {
     <TopicToolbar actions={[
       { title: saved ? 'Saqlanganlardan olish' : 'Mavzuni saqlash', icon: saved ? 'bookmark' : 'bookmark-outline', disabled: busy || !topic, onPress: () => void toggle() },
       ...(isOwn ? [] : [{ title: 'Shikoyat qilish', icon: 'flag-outline' as const, destructive: true, separator: true, disabled: !topic, onPress: () => setReporting(true) }]),
+      ...(isOwn || !topic?.author ? [] : [{ title: 'Muallifni bloklash', icon: 'ban-outline' as const, destructive: true, onPress: () => { const author = topic.author!.username; void confirmBlock(author).then(done => { if (!done) return; if (router.canGoBack()) router.back(); else router.replace('/(tabs)/dictionary'); }); } }]),
     ]} />
     <ReportSheet visible={reporting} targetType="TOPIC" targetId={id} onClose={() => setReporting(false)} />
     {loading ? <CenterState title="Yuklanmoqda" busy /> : !topic ? <CenterState title="Mavzu topilmadi" detail={error} action="Qayta urinish" onAction={() => void load()} /> : <ScrollView contentContainerStyle={topicPageStyles.content} showsVerticalScrollIndicator={false}>

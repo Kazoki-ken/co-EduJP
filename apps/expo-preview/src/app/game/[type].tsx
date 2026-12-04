@@ -20,7 +20,8 @@ import type { BlocksRecord } from '../../lib/blocks-record';
 import { blocksRecordStore } from '../../lib/blocks-record-storage';
 import { useGameSounds } from '../../lib/game-sounds';
 import type { ArcadeSummary, GameAnswer, GameResult, GameSession, GameType } from '../../lib/games';
-import { isGameLocked, isPremiumGame } from '../../lib/games';
+import { isGameHidden, isGameLocked, isPremiumGame } from '../../lib/games';
+import { FEATURES } from '../../lib/features';
 import { useTheme, type ThemeColors, themeColor } from '../../lib/theme';
 
 const labels: Record<GameType, string> = { FLASHCARD: 'Flashcard', TEST: 'Test', MATCH: 'Juftlik moslash', WRITE: 'Yozish mashqi', SHOOTER: 'Space Shooter', BLOCKS: 'Blok jumboq', MIXED: 'Aralash mashq' };
@@ -37,7 +38,9 @@ export default function GameScreen() {
   const startsImmediately = directStartLimit !== undefined || (type === 'MIXED' && (routeDueOnly === 'true' || !!courseLessonId));
   const autoStartKey = startsImmediately ? `${type}:${topicId ?? ''}:${bookId ?? ''}:${routeDueOnly ?? ''}:${courseLessonId ?? ''}` : null;
   const { refreshUser, user } = useAuth();
-  const locked = !!type && isGameLocked(type, user?.role);
+  // A game hidden in this build (lib/games isGameHidden) never starts, even from a deep link.
+  const hidden = !!type && isGameHidden(type);
+  const locked = !!type && (hidden || isGameLocked(type, user?.role));
   const [limit, setLimit] = useState(10);
   const [dueOnly, setDueOnly] = useState(routeDueOnly === 'true');
   const [session, setSession] = useState<GameSession | null>(null);
@@ -150,7 +153,7 @@ export default function GameScreen() {
     finally { await recordSaving; setBusy(false); }
   }
 
-  if (!type) return <SafeAreaView edges={['top']} style={styles.root}><BackHeader title="O‘yin" /><CenterState title="O‘yin topilmadi" /></SafeAreaView>;
+  if (!type || hidden) return <SafeAreaView edges={['top']} style={styles.root}><BackHeader title="O‘yin" /><CenterState title="O‘yin topilmadi" /></SafeAreaView>;
   if (locked) return <SafeAreaView edges={['top']} style={styles.root}><BackHeader title="Kosmik" /><CenterState icon="lock-closed-outline" title="Kosmik hozircha yopiq" detail="O‘yin sinov bosqichida." action="O‘yinlarga qaytish" onAction={() => router.replace('/(tabs)/games')} /></SafeAreaView>;
   const resultAccuracy = result?.answerStats?.accuracy ?? result?.accuracy ?? 0;
   const recordCard = type === 'BLOCKS' && blocksRecord ? <View testID="blocks-record" style={styles.recordCard}>
@@ -161,7 +164,7 @@ export default function GameScreen() {
   </View> : null;
   // Audio can buffer again during replay. Keep the game mounted so questions,
   // answers and swipe animations survive those status changes.
-  const gameContent = quotaExceeded ? <CenterState icon="diamond-outline" title="Premium kerak" detail="Bu o‘yin Premium bilan ochiladi." action="Premiumni ko‘rish" onAction={() => openPremium('games')} /> : <>
+  const gameContent = quotaExceeded ? (FEATURES.premium ? <CenterState icon="diamond-outline" title="Premium kerak" detail="Bu o‘yin Premium bilan ochiladi." action="Premiumni ko‘rish" onAction={() => openPremium('games')} /> : <CenterState icon="time-outline" title="Bugungi limit tugadi" detail="Ertaga yana o‘ynashingiz mumkin." action="Orqaga" onAction={() => router.canGoBack() ? router.back() : router.replace('/(tabs)/games')} />) : <>
       {soundError ? <Notice message={soundError} /> : null}
       {courseLessonId && result ? <Text style={{ color: result.coursePassed ? colors.success : colors.danger, textAlign: 'center', fontWeight: '800', marginVertical: 12 }}>{result.coursePassed ? 'Vokabulyar bo‘limi tugallandi · +25%' : 'O‘tish uchun kamida 60% kerak. Qayta mashq qiling.'}</Text> : null}
       {error ? <Notice message={error} /> : null}

@@ -8,6 +8,7 @@ import { CenterState, Notice } from '../components/ui';
 import { api } from '../lib/api';
 import { useAuth } from '../lib/auth';
 import { radius, useTheme, type ThemeColors, themeColor } from '../lib/theme';
+import { FEATURES } from '../lib/features';
 
 interface Entry { rank: number; userId: string; username: string; league: string; streak: number; weeklyXp: number; score: number; isPremium?: boolean }
 const leagues = ['ALL', 'BRONZE', 'SILVER', 'GOLD', 'PLATINUM', 'DIAMOND'] as const;
@@ -31,7 +32,7 @@ export default function LeaderboardScreen() {
     <View style={styles.intro}><Ionicons name="trophy" size={42} color={colors.primary} /><Text style={styles.title}>Shon-sharaf zali</Text><Text style={styles.subtitle}>Haftalik natijalar bo‘yicha eng faol o‘quvchilar</Text></View>
     <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.filters}>{leagues.map((item) => <Pressable key={item} onPress={() => setLeague(item)} style={[styles.filter, league === item && styles.filterActive]}><Text style={[styles.filterText, league === item && styles.filterTextActive]}>{item === 'ALL' ? 'Barchasi' : item}</Text></Pressable>)}</ScrollView>
     {error ? <Notice message={error} /> : null}
-    {loading ? <CenterState title="Yuklanmoqda" busy /> : entries.length ? entries.map((entry) => <View key={entry.userId} style={[styles.row, entry.userId === user?.id && styles.myRow]}>{entry.rank <= 3 ? <View style={styles.rankMedal}><Ionicons name="medal" size={22} color={entry.rank === 1 ? '#E3B341' : entry.rank === 2 ? '#A8B0BA' : '#C27C47'} /></View> : <Text style={styles.rank}>#{entry.rank}</Text>}<View style={styles.avatar}><Text style={styles.avatarText}>{entry.username[0]?.toUpperCase()}</Text></View><View style={{ flex: 1 }}><Text style={styles.username}>{entry.username} {entry.isPremium ? '✦' : ''}</Text><View style={styles.detailRow}><Text style={styles.detail}>{entry.league} · </Text><Ionicons name="flame" size={11} color={colors.muted} /><Text style={styles.detail}> {entry.streak}</Text></View></View><Text style={styles.score}>{entry.score}</Text></View>) : <CenterState title="Hali natija yo‘q" icon="trophy-outline" />}
+    {loading ? <CenterState title="Yuklanmoqda" busy /> : entries.length ? entries.map((entry) => <View key={entry.userId} style={[styles.row, entry.userId === user?.id && styles.myRow]}>{entry.rank <= 3 ? <View style={styles.rankMedal}><Ionicons name="medal" size={22} color={entry.rank === 1 ? '#E3B341' : entry.rank === 2 ? '#A8B0BA' : '#C27C47'} /></View> : <Text style={styles.rank}>#{entry.rank}</Text>}<View style={styles.avatar}><Text style={styles.avatarText}>{entry.username[0]?.toUpperCase()}</Text></View><View style={{ flex: 1 }}><Text style={styles.username}>{entry.username} {FEATURES.premium && entry.isPremium ? '✦' : ''}</Text><View style={styles.detailRow}><Text style={styles.detail}>{entry.league} · </Text><Ionicons name="flame" size={11} color={colors.muted} /><Text style={styles.detail}> {entry.streak}</Text></View></View><Text style={styles.score}>{entry.score}</Text></View>) : <CenterState title="Hali natija yo‘q" icon="trophy-outline" />}
   </ScrollView></SafeAreaView>;
 }
 

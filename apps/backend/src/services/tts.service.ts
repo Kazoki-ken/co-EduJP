@@ -93,6 +93,7 @@ export const synthesise = async (
   text: string,
   voice?: string,
   rate?: string,
+  maxLength = MAX_TEXT_LENGTH,
 ): Promise<Buffer> => {
   // Resolve voice
   const resolvedVoice =
@@ -101,7 +102,7 @@ export const synthesise = async (
   const resolvedRate = rate ?? rateForVoice(resolvedVoice);
 
   // Sanitise text
-  const sanitisedText = text.trim().slice(0, MAX_TEXT_LENGTH);
+  const sanitisedText = text.trim().slice(0, maxLength);
   if (!sanitisedText) {
     throw new Error('Text cannot be empty');
   }
@@ -257,8 +258,10 @@ export const synthesiseDialogue = async (
   japaneseVoice?: string,
   otherVoice?: string,
   rate?: string,
+  /** A whole AI reply can be longer than a single word card. */
+  maxLength = MAX_TEXT_LENGTH,
 ): Promise<Buffer> => {
-  const cleaned = stripForSpeech(text).slice(0, MAX_TEXT_LENGTH);
+  const cleaned = stripForSpeech(text).slice(0, maxLength);
   if (!cleaned) throw new Error('Text cannot be empty');
 
   const segments = segmentByLanguage(
@@ -275,7 +278,7 @@ export const synthesiseDialogue = async (
 
   if (segments.length <= 1) {
     const only = segments[0]?.voice ?? otherVoice ?? UZBEK_VOICE;
-    return synthesise(cleaned, only, rateFor(only));
+    return synthesise(cleaned, only, rateFor(only), maxLength);
   }
 
   // Sequential, not parallel: Edge TTS drops connections when a single client
@@ -285,7 +288,7 @@ export const synthesiseDialogue = async (
     const trimmed = segment.text.trim();
     if (!trimmed) continue;
     try {
-      buffers.push(await synthesise(trimmed, segment.voice, rateFor(segment.voice)));
+      buffers.push(await synthesise(trimmed, segment.voice, rateFor(segment.voice), maxLength));
     } catch {
       // One unpronounceable run should not silence the whole sentence.
     }

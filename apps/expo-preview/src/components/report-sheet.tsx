@@ -1,8 +1,9 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { useEffect, useState } from 'react';
-import { KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { useEffect, useRef, useState } from 'react';
+import { KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { api } from '../lib/api';
+import { confirmBlock } from '../lib/blocks';
 import { useTheme, type ThemeColors } from '../lib/theme';
 import { Notice, PrimaryButton } from './ui';
 
@@ -107,16 +108,59 @@ const createStyles = (colors: ThemeColors) => StyleSheet.create({
   reasonDetail: { color: colors.muted, fontSize: 12, marginTop: 2 },
   input: { minHeight: 76, maxHeight: 140, borderRadius: 16, borderWidth: 1, borderColor: colors.border, padding: 12, color: colors.text, fontSize: 14, textAlignVertical: 'top', backgroundColor: colors.background },
   done: { alignItems: 'center', gap: 10, paddingHorizontal: 22, paddingVertical: 18 },
+  // Same small top-right popover as the topic screen's ⋯ menu.
+  popover: { position: 'absolute', width: 224, padding: 6, borderRadius: 24, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, elevation: 8, shadowColor: '#000', shadowOpacity: 0.12, shadowRadius: 14, shadowOffset: { width: 0, height: 6 } },
+  popoverAction: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 12, paddingVertical: 10 },
+  popoverText: { flex: 1, color: colors.text, fontSize: 13, fontWeight: '700' },
+  popoverSeparator: { height: 1, backgroundColor: colors.border, marginVertical: 4 },
 });
 
-/** The ⋯ button for screen headers whose only menu item is the report. */
-export function ReportMenuButton({ targetType, targetId }: { targetType: ReportTarget; targetId: string }) {
-  const { colors } = useTheme();
+/**
+ * The ⋯ button for screen headers: report the content and, when the author is
+ * known, block them (Apple 1.2). `onBlocked` runs once the block is saved.
+ */
+export function ReportMenuButton({ targetType, targetId, blockUsername, onBlocked }: { targetType: ReportTarget; targetId: string; blockUsername?: string; onBlocked?: () => void }) {
+  const { colors, styles } = useTheme(createStyles);
+  const { width: windowWidth } = useWindowDimensions();
+  const button = useRef<View>(null);
+  // Where the popover hangs: right under the ⋯ button, aligned to its right edge.
+  const [anchor, setAnchor] = useState({ top: 64, right: 16 });
+  const [menu, setMenu] = useState(false);
   const [open, setOpen] = useState(false);
+  const [pending, setPending] = useState<'report' | 'block' | null>(null);
+  // iOS cannot show the next modal or alert while this one is still closing.
+  function afterMenu() {
+    const next = pending; setPending(null);
+    if (next === 'report') setOpen(true);
+    if (next === 'block' && blockUsername) void confirmBlock(blockUsername).then(done => { if (done) onBlocked?.(); });
+  }
+  function choose(next: 'report' | 'block') {
+    setPending(next); setMenu(false);
+    if (Platform.OS !== 'ios') setTimeout(() => { setPending(null); if (next === 'report') setOpen(true); else if (blockUsername) void confirmBlock(blockUsername).then(done => { if (done) onBlocked?.(); }); }, 0);
+  }
+  function openMenu() {
+    if (!button.current) { setMenu(true); return; }
+    button.current.measureInWindow((x, y, width, height) => {
+      setAnchor({ top: y + height + 6, right: Math.max(12, windowWidth - (x + width)) });
+      setMenu(true);
+    });
+  }
   return <>
-    <Pressable accessibilityRole="button" accessibilityLabel="Shikoyat qilish" onPress={() => setOpen(true)} style={{ width: 40, height: 40, alignItems: 'center', justifyContent: 'center' }}>
-      <Ionicons name="ellipsis-horizontal" size={23} color={colors.secondary} />
-    </Pressable>
+    <View ref={button} collapsable={false}>
+      <Pressable accessibilityRole="button" accessibilityLabel={blockUsername ? 'Shikoyat qilish yoki bloklash' : 'Shikoyat qilish'} accessibilityState={{ expanded: menu }} onPress={() => blockUsername ? openMenu() : setOpen(true)} style={{ width: 40, height: 40, alignItems: 'center', justifyContent: 'center' }}>
+        <Ionicons name="ellipsis-horizontal" size={23} color={colors.secondary} />
+      </Pressable>
+    </View>
+    {blockUsername ? <Modal visible={menu} transparent animationType="fade" onRequestClose={() => setMenu(false)} onDismiss={afterMenu} statusBarTranslucent>
+      <View style={{ flex: 1 }}>
+        <Pressable accessibilityLabel="Menyuni yopish" style={StyleSheet.absoluteFill} onPress={() => setMenu(false)} />
+        <View style={[styles.popover, anchor]}>
+          <Pressable accessibilityRole="button" accessibilityLabel="Shikoyat qilish" onPress={() => choose('report')} style={({ pressed }) => [styles.popoverAction, pressed && { opacity: 0.6 }]}><Ionicons name="flag-outline" size={17} color={colors.primary} /><Text style={styles.popoverText}>Shikoyat qilish</Text></Pressable>
+          <View style={styles.popoverSeparator} />
+          <Pressable accessibilityRole="button" accessibilityLabel={`@${blockUsername}ni bloklash`} onPress={() => choose('block')} style={({ pressed }) => [styles.popoverAction, pressed && { opacity: 0.6 }]}><Ionicons name="ban-outline" size={17} color={colors.danger} /><Text style={[styles.popoverText, { color: colors.danger }]} numberOfLines={1}>@{blockUsername}ni bloklash</Text></Pressable>
+        </View>
+      </View>
+    </Modal> : null}
     <ReportSheet visible={open} targetType={targetType} targetId={targetId} onClose={() => setOpen(false)} />
   </>;
 }

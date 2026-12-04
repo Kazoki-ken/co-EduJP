@@ -4,6 +4,7 @@ import rateLimit from 'express-rate-limit';
 import { authenticate, AuthenticatedRequest } from '../middleware/auth.middleware';
 import prisma from '../lib/prisma';
 import { effectiveTier } from '../services/entitlement.service';
+import { premiumFeaturesOpen } from '../services/free-launch.service';
 import { createError } from '../middleware/error.middleware';
 import { changeProfileImage, encodeProfileGif, encodeProfileImage, MAX_PROFILE_UPLOAD_BYTES, profileMediaPath, ProfileImageKind } from '../services/profile-image.service';
 
@@ -39,7 +40,7 @@ const validateKind = (req: Request, _res: Response, next: NextFunction) => {
 const requireProfileUpload = async (req: AuthenticatedRequest, _res: Response, next: NextFunction) => {
   const user = await prisma.user.findUnique({ where: { id: req.user!.id }, select: { tier: true, premiumUntil: true, profileGifEnabled: true } });
   if (!user) return next(createError('Foydalanuvchi topilmadi.', 404));
-  if (effectiveTier(user) === 'FREE' && !user.profileGifEnabled) return next(createError('Profil rasmi uchun Premium yoki GIFga admin ruxsati kerak.', 402));
+  if (!(await premiumFeaturesOpen(effectiveTier(user) !== 'FREE')) && !user.profileGifEnabled) return next(createError('Profil rasmi uchun Premium yoki GIFga admin ruxsati kerak.', 402));
   next();
 };
 
@@ -47,7 +48,9 @@ const requireProfileUpload = async (req: AuthenticatedRequest, _res: Response, n
 router.get('/design-access', authenticate, async (req: AuthenticatedRequest, res) => {
   const user = await prisma.user.findUnique({ where: { id: req.user!.id }, select: { tier: true, premiumUntil: true, profileGifEnabled: true, avatarUrl: true, coverUrl: true } });
   if (!user) throw createError('Foydalanuvchi topilmadi.', 404);
-  res.json({ isPremium: effectiveTier(user) !== 'FREE', profileGifEnabled: user.profileGifEnabled, avatarUrl: user.avatarUrl, coverUrl: user.coverUrl });
+  const isPremium = effectiveTier(user) !== 'FREE';
+  // designOpen: pictures are allowed (Premium, or the free launch period).
+  res.json({ isPremium, designOpen: await premiumFeaturesOpen(isPremium), profileGifEnabled: user.profileGifEnabled, avatarUrl: user.avatarUrl, coverUrl: user.coverUrl });
 });
 router.get('/media/:userId/:filename', (req, res) => {
   const file = profileMediaPath(req.params.userId, req.params.filename);
@@ -66,7 +69,7 @@ router.post('/images/:kind', authenticate, validateKind, requireProfileUpload, i
     const user = await prisma.user.findUnique({ where: { id: req.user!.id }, select: { tier: true, premiumUntil: true, profileGifEnabled: true } });
     if (!user) throw createError('Foydalanuvchi topilmadi.', 404);
     if (gif && !user.profileGifEnabled) throw createError('GIF uchun adminning alohida ruxsati kerak.', 403);
-    if (!gif && effectiveTier(user) === 'FREE') throw createError('Oddiy profil rasmi Premium imkoniyati.', 402);
+    if (!gif && !(await premiumFeaturesOpen(effectiveTier(user) !== 'FREE'))) throw createError('Oddiy profil rasmi Premium imkoniyati.', 402);
     const image = gif ? await encodeProfileGif(req.file.buffer, kind) : await encodeProfileImage(req.file.buffer, req.file.mimetype, kind);
     res.status(201).json(await changeProfileImage(req.user!.id, kind, image, gif ? 'gif' : 'webp'));
   } finally { activeWork.delete(req); releaseSlots.get(req)?.(); }

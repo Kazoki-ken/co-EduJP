@@ -9,7 +9,7 @@ import { CardImage } from './card-image';
 import { Notice } from './ui';
 import { usePronunciation } from '../lib/pronunciation';
 import { useAuth } from '../lib/auth';
-import { isGameLocked } from '../lib/games';
+import { isGameHidden, isGameLocked } from '../lib/games';
 
 type Icon = keyof typeof Ionicons.glyphMap;
 export interface StudyWord { id: string; japaneseWord: string; hiragana?: string | null; meaning: string; imageUrl?: string | null }
@@ -113,7 +113,7 @@ const games: { type: string; title: string; icon: Icon; min: number }[] = [
 export function TopicGameLinks({ topicId, count, saved = true }: { topicId: string; count: number; saved?: boolean }) {
   const { colors, styles } = useTheme(createStyles);
   const { user } = useAuth();
-  return <View style={styles.gamesSection}><Text style={styles.sectionTitle}>O‘YINLAR</Text><View style={styles.games}>{games.map((game) => {
+  return <View style={styles.gamesSection}><Text style={styles.sectionTitle}>O‘YINLAR</Text><View style={styles.games}>{games.filter((game) => !isGameHidden(game.type)).map((game) => {
     const locked = isGameLocked(game.type, user?.role);
     const disabled = locked || count < game.min || !saved;
     return <Pressable key={game.type} accessibilityRole="button" accessibilityLabel={game.title} accessibilityState={{ disabled }} disabled={disabled} onPress={() => router.push({ pathname: '/game/[type]', params: { type: game.type, topicId } })} style={({ pressed }) => [styles.game, pressed && { opacity: 0.7 }]}><View style={styles.gameIcon}><Ionicons name={locked ? 'lock-closed-outline' : game.icon} size={19} color={locked ? colors.muted : colors.primary} /></View><View style={styles.gameLabel}><Text style={[styles.gameTitle, disabled && { color: colors.secondary }]}>{game.title}</Text><Text style={styles.gameHint}>{locked ? 'Hozircha yopiq' : count < game.min ? `Kamida ${game.min} ta so‘z` : !saved ? 'Avval mavzuni saqlang' : game.type === 'SHOOTER' ? 'Admin sinovi' : 'Mashqni boshlash'}</Text></View></Pressable>;
