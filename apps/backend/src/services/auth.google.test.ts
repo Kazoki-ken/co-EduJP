@@ -4,6 +4,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 const mocks = vi.hoisted(() => ({
   verify: vi.fn(),
   entitlements: vi.fn(),
+  pickName: vi.fn(),
+  settleName: vi.fn(),
   prisma: {
     user: { findUnique: vi.fn(), create: vi.fn(), update: vi.fn(), updateMany: vi.fn() },
     refreshToken: { create: vi.fn() },
@@ -13,6 +15,7 @@ vi.mock('../lib/prisma', () => ({ default: mocks.prisma }));
 vi.mock('./googleIdentity.service', () => ({ verifyGoogleIdentity: mocks.verify }));
 vi.mock('./streak.service', () => ({ updateStreakOnLogin: vi.fn(), syncStreakAndDailyCounts: vi.fn() }));
 vi.mock('./entitlement.service', () => ({ getEntitlements: mocks.entitlements }));
+vi.mock('./auto-username.service', () => ({ pickAutoUsername: mocks.pickName, settlePendingUsername: mocks.settleName }));
 import { getMe, googleAuth, setUsernameService } from './auth.service';
 
 const identity = { googleId: '12345678google-1', email: 'student@gmail.com', canLinkByEmail: true };
@@ -28,21 +31,22 @@ describe('Google account creation and linking', () => {
     vi.stubEnv('JWT_REFRESH_SECRET', 'test-refresh-secret');
     mocks.verify.mockResolvedValue(identity);
     mocks.entitlements.mockResolvedValue({ tier: 'FREE' });
+    mocks.pickName.mockResolvedValue('student');
+    mocks.settleName.mockResolvedValue('student_42');
     mocks.prisma.user.findUnique.mockResolvedValue(null);
     mocks.prisma.user.create.mockImplementation(async ({ data }) => ({ ...user, ...data, profile: null }));
   });
   afterEach(() => vi.unstubAllEnvs());
 
-  it('creates a pending profile with a random placeholder unrelated to the Google ID prefix', async () => {
-    const first = await googleAuth('token');
-    const second = await googleAuth('token');
-    expect(first).toMatchObject({ isNewUser: true, needsUsername: true, user: { googleProfilePending: true } });
-    expect(first.user.username).toMatch(/^user_[a-f0-9]{20}$/);
-    expect(first.user.username).not.toBe(second.user.username);
+  it('names a new account from its email instead of asking for a name', async () => {
+    const result = await googleAuth('token');
+    expect(result).toMatchObject({ isNewUser: true, needsUsername: false, user: { username: 'student', googleProfilePending: false } });
+    expect(mocks.pickName).toHaveBeenCalledWith(identity.email);
   });
-  it('resumes profile setup for an existing Google identity', async () => {
-    mocks.prisma.user.findUnique.mockResolvedValue({ ...user, googleProfilePending: true });
-    expect(await googleAuth('token')).toMatchObject({ isNewUser: false, needsUsername: true });
+  it('names an existing account that still carried a placeholder', async () => {
+    mocks.prisma.user.findUnique.mockResolvedValue({ ...user, username: 'user_0123456789abcdef0123', googleProfilePending: true });
+    expect(await googleAuth('token')).toMatchObject({ isNewUser: false, needsUsername: false, user: { username: 'student_42' } });
+    expect(mocks.settleName).toHaveBeenCalledWith(user.id, identity.email);
     expect(mocks.prisma.user.findUnique).toHaveBeenCalledTimes(1);
   });
   it('rejects linking by a third-party email before issuing tokens', async () => {
@@ -84,9 +88,9 @@ describe('Google account creation and linking', () => {
     expect(await googleAuth('token')).toMatchObject({ isNewUser: false });
     expect(mocks.prisma.user.create).toHaveBeenCalledTimes(1);
   });
-  it('returns the persistent profile state when a session is restored', async () => {
+  it('names a placeholder account when a session is restored', async () => {
     mocks.prisma.user.findUnique.mockResolvedValue({ ...user, googleProfilePending: true });
-    expect(await getMe(user.id)).toMatchObject({ googleProfilePending: true });
+    expect(await getMe(user.id)).toMatchObject({ username: 'student_42', googleProfilePending: false });
     expect(mocks.prisma.user.findUnique).toHaveBeenCalledWith(expect.objectContaining({ select: expect.objectContaining({ googleProfilePending: true }) }));
   });
   it('clears the pending flag only after a username is saved', async () => {

@@ -11,6 +11,7 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import SetupProfileModal from '@/components/auth/SetupProfileModal';
+import { useLeaveAuthPageWhenSignedIn } from '@/hooks/useLeaveAuthPageWhenSignedIn';
 import { OnboardingQuiz } from '@/components/auth/OnboardingQuiz';
 import api from '@/lib/api';
 import {
@@ -52,6 +53,7 @@ export default function RegisterPage() {
   const [isLoading, setIsLoading] = useState(false);
   const [googleLoading, setGoogleLoading] = useState(false);
   const [showModal, setShowModal] = useState(false);
+  useLeaveAuthPageWhenSignedIn(showModal, setShowModal);
 
   const { googleLogin, needsUsername, setTokensAndUser } = useAuth();
   const router = useRouter();
@@ -130,14 +132,16 @@ export default function RegisterPage() {
       setError('');
       try {
         /**
-         * A brand-new Google account gets a placeholder username server-side,
-         * so the modal that asks for a real one is not optional here — it is
-         * the rest of the signup.
+         * A brand-new Google account is named by the server (from the email),
+         * so it goes straight to the first lesson. The "choose a name" modal
+         * is only for an account the server left without a name.
          */
-        const isNewUser = await googleLogin(undefined, tokenResponse.access_token);
+        const { isNewUser, needsUsername: needsName } = await googleLogin(undefined, tokenResponse.access_token);
         await syncPendingOnboarding();
-        if (isNewUser) {
+        if (needsName) {
           setShowModal(true);
+        } else if (isNewUser) {
+          router.push('/onboarding/first-lesson');
         } else {
           // This Google account already existed. First-run teaching belongs to
           // account creation only, so returning users go straight home.

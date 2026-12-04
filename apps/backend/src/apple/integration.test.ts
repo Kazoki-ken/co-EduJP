@@ -52,7 +52,7 @@ describe.skipIf(!url)('Apple auth and billing on isolated PostgreSQL / HTTP', ()
   });
   it('creates an Apple account and rejects replayed login challenges', async () => {
     const p = await proof(); const result = await request('/auth/apple', 'POST', p, false);
-    expect(result.status).toBe(200); expect(result.body.user).toMatchObject({ hasAppleLogin: true, hasPassword: false, googleProfilePending: true });
+    expect(result.status).toBe(200); expect(result.body.user).toMatchObject({ hasAppleLogin: true, hasPassword: false, googleProfilePending: false });
     expect(JSON.stringify(result.body)).not.toContain('encrypted-only');
     expect((await request('/auth/apple', 'POST', p, false)).status).toBe(401);
   });

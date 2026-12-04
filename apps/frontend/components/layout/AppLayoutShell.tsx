@@ -156,6 +156,15 @@ export function AppLayoutShell({ children }: { children: React.ReactNode }) {
     return <MaintenanceScreen message={maintenance.message} />;
   }
 
+  // The sign-in pages keep the same chrome-free tree after the sign-in
+  // succeeds. Swapping in the sidebar layout here remounted the page, which
+  // lost its "choose a name" modal and left a signed-in learner looking at
+  // the login form until they clicked away. The pages themselves move a
+  // signed-in learner on (see useLeaveAuthPageWhenSignedIn).
+  if (isAuthRoute) {
+    return <main className="flex-1">{children}</main>;
+  }
+
   // A new account without a chosen name (Google, Apple or the Telegram bot
   // left a placeholder) sees only the "choose a name" screen — on every page,
   // after a reload too — until it picks one. The sign-in pages stay reachable.

@@ -65,7 +65,8 @@ interface AuthContextValue {
   pendingGoogleToken: string | null;
   login: (email: string, password: string) => Promise<void>;
   register: (username: string, email: string, password: string) => Promise<void>;
-  googleLogin: (idToken?: string, accessToken?: string) => Promise<boolean>;
+  /** isNewUser: the account was made just now. needsUsername: it still has a placeholder name. */
+  googleLogin: (idToken?: string, accessToken?: string) => Promise<{ isNewUser: boolean; needsUsername: boolean }>;
   setUsername: (username: string) => Promise<void>;
   setPassword: (password: string) => Promise<void>;
   changePassword: (currentPassword: string, newPassword: string) => Promise<void>;
@@ -197,7 +198,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   );
 
   // ── Google Login ─────────────────────────────────────────────────────────
-  const googleLogin = useCallback(async (idToken?: string, accessToken?: string): Promise<boolean> => {
+  const googleLogin = useCallback(async (idToken?: string, accessToken?: string): Promise<{ isNewUser: boolean; needsUsername: boolean }> => {
     const epoch = ++authEpoch.current;
     const { data } = await api.post<{
       accessToken?: string;
@@ -206,20 +207,15 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       needsUsername?: boolean;
     }>('/auth/google', { idToken, accessToken });
 
-    if (epoch !== authEpoch.current) return false;
-    if (data.needsUsername ?? data.isNewUser) {
-      // Yangi foydalanuvchi — username setup kerak
-      if (data.accessToken) setAccessToken(data.accessToken);
-      if (data.user) setUser(data.user);
-      setNeedsUsername(true);
-      return true; // caller modal ko'rsatadi
-    } else if (data.accessToken && data.user) {
-      setAccessToken(data.accessToken);
-      setUser(data.user);
-      setNeedsUsername(false);
-      return false; // caller redirect qiladi
-    }
-    return false;
+    const none = { isNewUser: false, needsUsername: false };
+    if (epoch !== authEpoch.current || !data.accessToken || !data.user) return none;
+    // The server names new accounts itself; only an account it could not
+    // name still carries the pending flag and gets the "choose a name" modal.
+    const needs = Boolean(data.user.googleProfilePending ?? data.needsUsername);
+    setAccessToken(data.accessToken);
+    setUser(data.user);
+    setNeedsUsername(needs);
+    return { isNewUser: Boolean(data.isNewUser), needsUsername: needs };
   }, []);
 
   // ── Phone Login (External Update) ────────────────────────────────────────
@@ -227,7 +223,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     authEpoch.current++;
     setAccessToken(newAccessToken);
     setUser(newUser);
-    if (isNew) {
+    if (isNew && newUser.googleProfilePending) {
       setNeedsUsername(true);
     }
   }, []);

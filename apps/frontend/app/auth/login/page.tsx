@@ -8,6 +8,7 @@ import { useAuth } from '@/context/AuthContext';
 import { useGoogleLogin } from '@react-oauth/google';
 import { Lock, ArrowRight, Loader2, AlertCircle, Phone, Send, UserRound } from 'lucide-react';
 import SetupProfileModal from '@/components/auth/SetupProfileModal';
+import { useLeaveAuthPageWhenSignedIn } from '@/hooks/useLeaveAuthPageWhenSignedIn';
 import api from '@/lib/api';
 import { BrandMark } from '@/components/ui/BrandMark';
 import { LegalConsent, hasAcceptedLegal } from '@/components/auth/LegalConsent';
@@ -48,6 +49,7 @@ export default function LoginPage() {
   const [isLoading, setIsLoading] = useState(false);
   const [googleLoading, setGoogleLoading] = useState(false);
   const [showModal, setShowModal] = useState(false);
+  useLeaveAuthPageWhenSignedIn(showModal, setShowModal);
   
   const { login, googleLogin, needsUsername, setTokensAndUser } = useAuth();
   const router = useRouter();
@@ -78,10 +80,10 @@ export default function LoginPage() {
           if (pollingInterval.current) clearInterval(pollingInterval.current);
           setIsPolling(false);
           setTokensAndUser(res.data.accessToken, res.data.user, res.data.isNewUser);
-          if (!res.data.isNewUser) {
-            router.push('/');
-          } else {
+          if (res.data.user?.googleProfilePending) {
             setShowModal(true);
+          } else {
+            router.push('/');
           }
         }
       } catch (err: any) {
@@ -169,8 +171,8 @@ export default function LoginPage() {
       setGoogleLoading(true);
       setError('');
       try {
-        const isNewUser = await googleLogin(undefined, tokenResponse.access_token);
-        if (isNewUser) {
+        const { needsUsername: needsName } = await googleLogin(undefined, tokenResponse.access_token);
+        if (needsName) {
           setShowModal(true);
         } else {
           router.push('/');

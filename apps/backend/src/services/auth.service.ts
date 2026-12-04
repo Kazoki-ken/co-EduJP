@@ -8,6 +8,7 @@ import prisma from '../lib/prisma';
 import { createError } from '../middleware/error.middleware';
 import { updateStreakOnLogin, syncStreakAndDailyCounts } from './streak.service';
 import { getEntitlements } from './entitlement.service';
+import { pickAutoUsername, settlePendingUsername } from './auto-username.service';
 import { issueSingleSession, logoutSingleSession, refreshSingleSession, singleSessionEnabled } from './single-session.service';
 
 interface RegisterDto {
@@ -249,6 +250,11 @@ export const loginUser = async (dto: LoginDto, timezoneOffset: number = 0) => {
     throw createError("Login, telefon yoki parol noto'g'ri.", 401);
   }
 
+  if (user.googleProfilePending) {
+    // A phone account from before names were automatic is named now.
+    user = { ...user, username: await settlePendingUsername(user.id, user.email), googleProfilePending: false };
+  }
+
   // Update streak and daily reset
   const updatedProfile = await updateStreakOnLogin(user.id, user.profile, timezoneOffset);
 
@@ -366,6 +372,12 @@ export const getMe = async (userId: string, timezoneOffset: number = 0) => {
   });
 
   if (!user) throw createError('Foydalanuvchi topilmadi.', 404);
+  if (user.googleProfilePending) {
+    // A signed-in account from before names were automatic gets one now,
+    // so it is not held on the "choose a name" screen.
+    user.username = await settlePendingUsername(user.id, user.email);
+    user.googleProfilePending = false;
+  }
 
   // The entitlement snapshot rides along with /me so the shell knows the tier
   // and today's usage on first paint, without a second round trip. It is
@@ -428,10 +440,10 @@ export const googleAuth = async (idToken?: string, accessToken?: string, timezon
       try {
         user = await prisma.user.create({
           data: {
-            username: 'user_' + crypto.randomBytes(10).toString('hex'),
+            username: await pickAutoUsername(identity.email),
             email: identity.email,
             googleId: identity.googleId,
-            googleProfilePending: true,
+            googleProfilePending: false,
             avatarUrl: identity.picture ?? null,
             profile: { create: { streak: 0, lastLoginDate: new Date() } },
           },
@@ -449,6 +461,10 @@ export const googleAuth = async (idToken?: string, accessToken?: string, timezon
     }
   }
   if (!user) throw createError('Hisobni yaratib bo‘lmadi.', 409);
+  if (user.googleProfilePending) {
+    // Made while names were still chosen by hand: name it now instead.
+    user = { ...user, username: await settlePendingUsername(user.id, user.email), googleProfilePending: false };
+  }
   if (user.profile) await updateStreakOnLogin(user.id, user.profile, timezoneOffset);
   const tokens = await issueTokens({ id: user.id, email: user.email, username: user.username, role: user.role });
   const { passwordHash, ...safeUser } = user;
@@ -695,9 +711,12 @@ export const checkPhoneAuthStatusService = async (token: string, timezoneOffset 
       });
     }
 
-    // The bot only takes a password now; a new account still has to choose
-    // its name, on the same screen Google and Apple sign-ups use.
-    const isNewUser = Boolean(user?.googleProfilePending);
+    // The bot names new accounts itself; an older account still carrying a
+    // placeholder is named here, so nobody lands on a "choose a name" screen.
+    if (user?.googleProfilePending) {
+      user = { ...user, username: await settlePendingUsername(user.id, user.email), googleProfilePending: false };
+    }
+    const isNewUser = false;
 
     // Streak yangilash
     if (user && user.profile) {

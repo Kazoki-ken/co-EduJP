@@ -4,6 +4,7 @@ import { createError } from '../middleware/error.middleware';
 import { issueTokens } from '../services/auth.service';
 import { exchangeAppleCode, revokeAppleIdentity, verifyAppleIdentity } from './identity';
 import { removeOwnedProfileImage } from '../services/profile-image.service';
+import { pickAutoUsername, settlePendingUsername } from '../services/auto-username.service';
 
 export type AppleProof = { identityToken: string; authorizationCode: string; nonce: string };
 export type ApplePurpose = 'LOGIN' | 'LINK' | 'DELETE';
@@ -31,15 +32,19 @@ export async function loginApple(proof: AppleProof, userAgent?: string) {
     const email = identity.email?.toLowerCase();
     if (email && await tx.user.findUnique({ where: { email } })) throw createError('Bu email bilan KitsuGO hisobi bor. Avval o‘sha hisobga kiring, Profil orqali Apple hisobini ulang.', 409);
     return tx.user.create({ data: {
-      username: 'user_' + crypto.randomBytes(10).toString('hex'), email,
-      googleProfilePending: true,
+      username: await pickAutoUsername(email, tx), email,
+      googleProfilePending: false,
       appleIdentity: { create: { subject: identity.sub, refreshTokenEncrypted: encrypted } },
       profile: { create: { streak: 0, lastLoginDate: new Date() } },
     } });
   });
-  const tokens = await issueTokens(user, userAgent);
-  const { passwordHash, ...safe } = user;
-  return { ...tokens, user: { ...safe, hasAppleLogin: true, hasPassword: !!passwordHash }, needsUsername: user.googleProfilePending };
+  // An account made while names were chosen by hand is named now instead.
+  const named = user.googleProfilePending
+    ? { ...user, username: await settlePendingUsername(user.id, user.email), googleProfilePending: false }
+    : user;
+  const tokens = await issueTokens(named, userAgent);
+  const { passwordHash, ...safe } = named;
+  return { ...tokens, user: { ...safe, hasAppleLogin: true, hasPassword: !!passwordHash }, needsUsername: false };
 }
 export async function linkApple(userId: string, proof: AppleProof) {
   const identity = await prove(proof, 'LINK', userId);

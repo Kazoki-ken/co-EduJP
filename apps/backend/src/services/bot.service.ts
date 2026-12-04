@@ -1,8 +1,8 @@
 import TelegramBot from 'node-telegram-bot-api';
 import prisma from '../lib/prisma';
 import bcrypt from 'bcryptjs';
-import crypto from 'node:crypto';
 import { revokeAllUserTokens } from './auth.service';
+import { pickAutoUsername } from './auto-username.service';
 
 /**
  * The sign-in bot. The app opens it with `?start=<token>`; the learner shares
@@ -268,12 +268,12 @@ if (token && isPrimaryInstance) {
         await revokeAllUserTokens(user.id);
         userId = user.id;
       } else {
-        // A placeholder name until the learner picks one in the app; the
-        // pending flag keeps them on the "choose a name" screen until then.
+        // Named straight away from the Telegram @username (or "kitsu" plus
+        // digits); the learner can start learning without a name screen.
         const user = await prisma.user.create({
           data: {
-            username: 'user_' + crypto.randomBytes(10).toString('hex'),
-            googleProfilePending: true,
+            username: await pickAutoUsername(msg.from?.username),
+            googleProfilePending: false,
             phone: state.phone,
             telegramId,
             passwordHash,
@@ -294,7 +294,7 @@ if (token && isPrimaryInstance) {
         chatId,
         state.step === 'WAITING_NEW_PASSWORD'
           ? "🎉 <b>Parol yangilandi!</b>\n\nEndi ilovaga qayting — o'zi kiradi."
-          : "🎉 <b>Tayyor! Hisob ochildi.</b>\n\nEndi ilovaga qayting — u yerda o'zingizga nom tanlaysiz.",
+          : "🎉 <b>Tayyor! Hisob ochildi.</b>\n\nEndi ilovaga qayting — o'zi kiradi.",
         backToApp,
       );
     } catch (err) {
