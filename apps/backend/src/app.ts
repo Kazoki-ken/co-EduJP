@@ -20,7 +20,6 @@ import gameRoutes from './routes/game.routes';
 import adminRoutes from './routes/admin.routes';
 import utilityRoutes from './routes/utility.routes';
 import aiRoutes from './ai/routes';
-import { AI_MEDIA_ROOT } from './ai/companions';
 import libraryRoutes from './routes/library.routes';
 import communityRoutes from './routes/community.routes';
 import reportRoutes from './routes/report.routes';
@@ -196,15 +195,6 @@ app.use(
 app.use(
   '/api/word-media',
   express.static(path.resolve(process.cwd(), 'uploads', 'words'), {
-    maxAge: '30d',
-    fallthrough: false,
-    setHeaders: (res) => res.setHeader('Cross-Origin-Resource-Policy', 'cross-origin'),
-  }),
-);
-// Pictures on the AI topic cards. Public and cross-origin like word-media.
-app.use(
-  '/api/ai-media',
-  express.static(AI_MEDIA_ROOT, {
     maxAge: '30d',
     fallthrough: false,
     setHeaders: (res) => res.setHeader('Cross-Origin-Resource-Policy', 'cross-origin'),

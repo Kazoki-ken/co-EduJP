@@ -33,14 +33,3 @@ export interface AiAdminConfig {
   azureRegion: string; azureVoiceJaFemale: string; azureVoiceJaMale: string; azureVoiceUzFemale: string; azureVoiceUzMale: string; azureRate: number; azurePricePerMChars: number;
   personas: (AiPersona & { character: string; uzWords: string; enabled: boolean; ttsVoice: string; ttsStyle: string })[];
 }
-
-/** A conversation card in the app's "Suhbat" tab. */
-export interface AiTopic {
-  id: string; title: string; description: string; imageUrl: string | null; color: string;
-  language: 'ja' | 'uz' | 'mix'; favorite: boolean;
-}
-export interface AiCharacter { id: string; name: string; description: string; color: string }
-export interface AiCompanions {
-  enabled: boolean; premium: boolean; sessionMinutes: number;
-  topics: AiTopic[]; characters: AiCharacter[]; characterId: string | null;
-}

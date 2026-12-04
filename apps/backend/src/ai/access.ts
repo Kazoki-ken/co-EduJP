@@ -4,7 +4,7 @@ import { effectiveTier, getLimits } from '../services/entitlement.service';
 import type { AiConfig } from './config';
 
 /**
- * Who may talk to the AI (Sensei and topic companions): admins, Premium users,
+ * Who may talk to Sensei AI: admins, Premium users,
  * and free users while the free tier has a daily AI allowance. The admin panel
  * setting «Bepul — kunlik AI xabar» decides it: 0 keeps AI Premium-only, a
  * number opens it with that many replies a day (counted by consumeChatQuota),

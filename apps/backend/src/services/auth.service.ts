@@ -11,12 +11,6 @@ import { getEntitlements } from './entitlement.service';
 import { pickAutoUsername, settlePendingUsername } from './auto-username.service';
 import { issueSingleSession, logoutSingleSession, refreshSingleSession, singleSessionEnabled } from './single-session.service';
 
-interface RegisterDto {
-  username: string;
-  email: string;
-  password: string;
-}
-
 interface LoginDto {
   email: string;
   password: string;
@@ -149,105 +143,30 @@ export const revokeAllUserTokens = async (userId: string): Promise<void> => {
 
 // ─── Auth Service Methods ─────────────────────────────────────────────────────
 
-export const registerUser = async (dto: RegisterDto) => {
-  const existingEmail = await prisma.user.findUnique({
-    where: { email: dto.email.toLowerCase() },
-  });
-  if (existingEmail) {
-    throw createError('Bu email allaqachon ishlatilgan.', 409);
-  }
-
-  await assertCleanText([dto.username], 'Loginda');
-  const existingUsername = await prisma.user.findUnique({
-    where: { username: dto.username },
-  });
-  if (existingUsername) {
-    throw createError('Bu login band. Boshqasini tanlang.', 409);
-  }
-
-  const passwordHash = await bcrypt.hash(dto.password, 12);
-
-  const user = await prisma.user.create({
-    data: {
-      username: dto.username,
-      email: dto.email.toLowerCase(),
-      passwordHash,
-      profile: {
-        create: {
-          streak: 0,
-          lastLoginDate: new Date(),
-        },
-      },
-    },
-    select: {
-      id: true,
-      username: true,
-      email: true,
-      role: true,
-      createdAt: true,
-      profile: true,
-      _count: {
-        select: {
-          savedWords: true,
-          badges: true,
-        },
-      },
-    },
-  });
-
-  const tokens = await issueTokens({
-    id: user.id,
-    email: user.email,
-    username: user.username,
-    role: user.role,
-  });
-
-  return { user: { ...user, hasPassword: true }, tokens };
-};
-
+/**
+ * Username + password sign-in. Only staff use it now (the admin and course
+ * workspaces, the app's "Login bilan kirish"); learners sign in with a phone
+ * (Telegram), Google or Apple and have no password.
+ */
 export const loginUser = async (dto: LoginDto, timezoneOffset: number = 0) => {
   const identifier = dto.email.trim();
-  if (identifier.includes('@')) {
-    throw createError("Email bilan kirish yopilgan. Telefon (Telegram), Google yoki login bilan kiring.", 400);
-  }
-
-  let user;
-  if (/^(?=.*[a-zA-Z_])[a-zA-Z0-9_]{3,30}$/.test(identifier)) {
-    user = await prisma.user.findUnique({
+  let user = /^(?=.*[a-zA-Z_])[a-zA-Z0-9_]{3,30}$/.test(identifier)
+    ? await prisma.user.findUnique({
       where: { username: identifier },
       include: {
         profile: true,
         _count: { select: { savedWords: true, badges: true } },
       },
-    });
-  } else {
-    const cleanPhone = identifier.replace(/\D/g, '');
-    const phoneToSearch = cleanPhone.startsWith('998') ? `+${cleanPhone}` : `+${cleanPhone}`;
-    user = await prisma.user.findUnique({
-      where: { phone: phoneToSearch },
-      include: {
-        profile: true,
-        _count: {
-          select: {
-            savedWords: true,
-            badges: true,
-          },
-        },
-      },
-    });
-  }
+    })
+    : null;
 
-  if (!user) {
-    throw createError("Login, telefon yoki parol noto'g'ri.", 401);
-  }
-
-  if (!user.passwordHash) {
-    throw createError('Bu hisobda parol yo\'q. Google yoki Apple bilan kiring.', 401);
+  if (!user || !user.passwordHash) {
+    throw createError("Login yoki parol noto'g'ri.", 401);
   }
 
   const isPasswordValid = await bcrypt.compare(dto.password, user.passwordHash);
   if (!isPasswordValid) {
-    throw createError("Login, telefon yoki parol noto'g'ri.", 401);
+    throw createError("Login yoki parol noto'g'ri.", 401);
   }
 
   if (user.googleProfilePending) {
@@ -478,113 +397,6 @@ export const googleAuth = async (idToken?: string, accessToken?: string, timezon
 
 // ─── Set Username (social login yangi foydalanuvchilar uchun) ─────────────────
 
-const passwordUserSelect = {
-  id: true,
-  username: true,
-  email: true,
-  role: true,
-  createdAt: true,
-  avatarUrl: true,
-  coverUrl: true,
-  profileGifEnabled: true,
-  profile: true,
-  _count: { select: { savedWords: true, badges: true } },
-} satisfies Prisma.UserSelect;
-
-const revokeOtherSessions = async (
-  tx: Prisma.TransactionClient,
-  userId: string,
-  currentRefreshToken?: string,
-) => {
-  const currentTokenHash = currentRefreshToken
-    ? hashToken(currentRefreshToken)
-    : null;
-
-  await tx.refreshToken.updateMany({
-    where: {
-      userId,
-      revokedAt: null,
-      ...(currentTokenHash && { tokenHash: { not: currentTokenHash } }),
-    },
-    data: { revokedAt: revokedOutsideGrace() },
-  });
-};
-
-/** First password creation for an account that currently has no password. */
-export const setPasswordService = async (
-  userId: string,
-  password: string,
-  currentRefreshToken?: string,
-) => {
-  return prisma.$transaction(async (tx) => {
-    await tx.$queryRaw`
-      SELECT "id"
-      FROM "users"
-      WHERE "id" = ${userId}
-      FOR UPDATE
-    `;
-
-    const existing = await tx.user.findUnique({
-      where: { id: userId },
-      select: { passwordHash: true },
-    });
-    if (!existing) throw createError('Foydalanuvchi topilmadi.', 404);
-    if (existing.passwordHash) {
-      throw createError('Parol allaqachon o‘rnatilgan. Uni almashtirish uchun joriy parolni kiriting.', 409);
-    }
-
-    const passwordHash = await bcrypt.hash(password, 12);
-    const user = await tx.user.update({
-      where: { id: userId },
-      data: { passwordHash },
-      select: passwordUserSelect,
-    });
-    await revokeOtherSessions(tx, userId, currentRefreshToken);
-    return { ...user, hasPassword: true };
-  });
-};
-
-/** Change an existing password after verifying the current password. */
-export const changePasswordService = async (
-  userId: string,
-  currentPassword: string,
-  newPassword: string,
-  currentRefreshToken?: string,
-) => {
-  return prisma.$transaction(async (tx) => {
-    await tx.$queryRaw`
-      SELECT "id"
-      FROM "users"
-      WHERE "id" = ${userId}
-      FOR UPDATE
-    `;
-
-    const existing = await tx.user.findUnique({
-      where: { id: userId },
-      select: { passwordHash: true },
-    });
-    if (!existing) throw createError('Foydalanuvchi topilmadi.', 404);
-    if (!existing.passwordHash) {
-      throw createError('Bu hisobda hali parol yo‘q. Avval parol yarating.', 409);
-    }
-
-    const currentMatches = await bcrypt.compare(currentPassword, existing.passwordHash);
-    if (!currentMatches) throw createError('Joriy parol noto‘g‘ri', 403);
-
-    const unchanged = await bcrypt.compare(newPassword, existing.passwordHash);
-    if (unchanged) throw createError('Yangi parol joriy paroldan farq qilishi kerak', 400);
-
-    const newPasswordHash = await bcrypt.hash(newPassword, 12);
-    const user = await tx.user.update({
-      where: { id: userId },
-      data: { passwordHash: newPasswordHash },
-      select: passwordUserSelect,
-    });
-    await revokeOtherSessions(tx, userId, currentRefreshToken);
-    return { ...user, hasPassword: true };
-  });
-};
-
 export const setUsernameService = async (userId: string, username: string) => {
   await assertCleanText([username], 'Loginda');
   // Username mavjudligini tekshirish
@@ -649,29 +461,6 @@ export const startPhoneAuthService = async (phone: string) => {
   });
 
   return session;
-};
-
-/**
- * Starts a password reset through the Telegram bot. The number must already
- * have an account; the bot then asks for a new password and the app signs in.
- */
-export const startPhoneResetService = async (phone: string) => {
-  const cleanPhone = phone.replace(/\D/g, '');
-  if (!cleanPhone.startsWith('998') || cleanPhone.length !== 12) {
-    throw createError("Faqat +998 bilan boshlanuvchi O'zbekiston raqamlari qabul qilinadi", 400);
-  }
-  const user = await prisma.user.findUnique({ where: { phone: `+${cleanPhone}` }, select: { id: true } });
-  if (!user) throw createError("Bu raqamga hisob topilmadi.", 404);
-
-  await prisma.authSession.deleteMany({ where: { phone: `+${cleanPhone}`, status: 'PENDING' } });
-  return prisma.authSession.create({
-    data: {
-      token: crypto.randomBytes(32).toString('base64url'),
-      phone: `+${cleanPhone}`,
-      purpose: 'RESET',
-      expiresAt: new Date(Date.now() + 5 * 60 * 1000),
-    },
-  });
 };
 
 export const checkPhoneAuthStatusService = async (token: string, timezoneOffset = 0) => {

@@ -42,7 +42,7 @@ const supertonicVoice = z.object({ voice: z.number().int().min(0).max(9), speed:
 /** An Azure neural voice name, e.g. ja-JP-NanamiNeural or ja-JP-MasaruMultilingualNeural. */
 const AZURE_VOICE = /^[a-z]{2,3}-[A-Z]{2}-[A-Za-z0-9]{2,60}Neural$/;
 
-/** Both languages in one reply; shared by Sensei and the topic companions. */
+/** Both languages in one reply. */
 export const MIX_LANGUAGE_RULE = 'Every reply uses both languages and always starts in Japanese, even when the learner speaks or writes Uzbek: 1–2 short Japanese sentences in Japanese script (hiragana, katakana, kanji) at JLPT N5–N3 level, each followed by one short, natural Uzbek sentence in Latin script that explains or translates it. At most 4 short sentences in total. Never put the Uzbek in parentheses and never write Romaji: the reply is read aloud. End with a Japanese question and its short Uzbek version.';
 
 /** The answer's spoken fields in mixed mode: the schema makes the model fill both. */
@@ -118,6 +118,9 @@ export const configSchema = z.object({
 });
 export type AiConfig = z.infer<typeof configSchema>;
 export type Persona = AiConfig['personas'][number];
+/** `mixed`: the reply comes as a Japanese and an Uzbek field (see MIX_REPLY_FIELDS). */
+/** `voiceId`: the persona id, which picks its Supertonic voice (config.supertonicVoices). */
+export type SessionVoice = { prompt: string; audioCue: string; ttsVoice: string; ttsStyle: string; stripRomaji: boolean; mixed: boolean; voiceId?: string };
 export const DEFAULT_CONFIG: AiConfig = {
   enabled: true, model: 'gemini-3.5-flash-lite', dailyReplies: 200, sessionMinutes: 15, maxReplyTokens: 1024,
   uzFrequency: 'often', adultMode: true, adultWords: 'eshak, ablah, nodon', tokenLimitsEnabled: false,

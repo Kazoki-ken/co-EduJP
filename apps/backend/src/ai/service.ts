@@ -2,11 +2,10 @@ import prisma from '../lib/prisma';
 import { createError } from '../middleware/error.middleware';
 import { consumeChatQuota, consumeTtsQuota, getEntitlements } from '../services/entitlement.service';
 import { requirePremiumAi } from './access';
-import { topicVoice, type SessionVoice } from './companions';
 import { female, speak, voiceFingerprint } from './voices';
 import { openSpeechStream, SentenceCutter } from './speech-stream';
 import { createHash } from 'crypto';
-import { buildPrompt, expressionRule, getAiConfig, periodStart, publicPersona, replyFields, TERMS, TERMS_VERSION, type AiConfig } from './config';
+import { buildPrompt, expressionRule, getAiConfig, periodStart, publicPersona, replyFields, TERMS, TERMS_VERSION, type AiConfig, type SessionVoice } from './config';
 import { generateReply, resolveApiKey, type Content } from './gemini';
 
 export async function usageFor(userId: string, config: AiConfig) {
@@ -20,7 +19,7 @@ export async function getMe(userId: string) {
   const config = await getAiConfig();
   const [profile, usage, sessions, entitlements] = await Promise.all([
     prisma.aiProfile.findUnique({ where: { userId } }), usageFor(userId, config),
-    prisma.aiSession.findMany({ where: { userId, kind: 'SENSEI', deletedAt: null }, orderBy: { startedAt: 'desc' }, take: 10, select: { id: true, personaId: true, adult: true, startedAt: true } }),
+    prisma.aiSession.findMany({ where: { userId, deletedAt: null }, orderBy: { startedAt: 'desc' }, take: 10, select: { id: true, personaId: true, adult: true, startedAt: true } }),
     getEntitlements(userId, -300),
   ]);
   return {
@@ -45,12 +44,8 @@ async function checkAccess(userId: string, config: AiConfig, personaId: string, 
   if (adult && (!config.adultMode || !persona.adultAllowed || profile.adultVersion !== TERMS_VERSION || profile.termsVersion !== TERMS_VERSION)) throw createError('18+ rejim uchun alohida rozilik va yosh tasdig‘i kerak.', 403);
   return { profile, persona };
 }
-/** The prompt and voice of a session: a Sensei persona, or a topic with the learner's character. */
-export async function sessionVoice(userId: string, config: AiConfig, session: { kind: string; personaId: string; topicId: string | null; adult: boolean }): Promise<SessionVoice> {
-  if (session.kind === 'TOPIC') {
-    await requirePremiumAi(userId, config, 'AI suhbatdosh Premium bilan ochiladi.');
-    return topicVoice(session);
-  }
+/** The prompt and voice of a session: its Sensei persona. */
+export async function sessionVoice(userId: string, config: AiConfig, session: { personaId: string; adult: boolean }): Promise<SessionVoice> {
   const { persona } = await checkAccess(userId, config, session.personaId, session.adult);
   return {
     prompt: buildPrompt(config, persona, session.adult),

@@ -32,7 +32,7 @@ export function AdminGuard({ children }: { children: React.ReactNode }) {
       setError(
         errorMessage(
           err,
-          'Kirish amalga oshmadi. Email va parolni tekshiring.',
+          'Kirish amalga oshmadi. Login va parolni tekshiring.',
         ),
       );
     } finally {
@@ -98,7 +98,7 @@ export function AdminGuard({ children }: { children: React.ReactNode }) {
               <ShieldAlert className="mb-5 text-danger" size={36} />
               <h2 className="text-2xl font-bold">Admin huquqi kerak</h2>
               <p className="my-4 text-sm text-text-secondary">
-                {user.email} hisobida bu sahifaga kirish huquqi yo‘q.
+                {user.username} hisobida bu sahifaga kirish huquqi yo‘q.
                 Administrator hisobingiz bilan kiring.
               </p>
               <button
@@ -121,19 +121,21 @@ export function AdminGuard({ children }: { children: React.ReactNode }) {
               <form onSubmit={signIn} className="space-y-5">
                 <div>
                   <label
-                    htmlFor="admin-email"
+                    htmlFor="admin-login"
                     className="mb-2 block text-sm font-semibold"
                   >
-                    Email manzil
+                    Login
                   </label>
                   <input
-                    id="admin-email"
-                    type="email"
+                    id="admin-login"
+                    type="text"
+                    autoCapitalize="none"
+                    spellCheck={false}
                     autoComplete="username"
                     required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    placeholder="admin@example.com"
+                    placeholder="admin"
                     className="input-field"
                   />
                 </div>

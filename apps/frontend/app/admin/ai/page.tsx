@@ -91,7 +91,7 @@ export default function AiAdminPage() {
 
   return <div className="space-y-6 pb-28">
     <header className="flex justify-between items-start gap-4 flex-wrap">
-      <div><h1 className="text-2xl font-bold">AI boshqaruvi</h1><p className="text-sm text-text-secondary mt-1">Sensei va <Link className="underline" href="/admin/ai-suhbat">AI suhbatdoshlar</Link> uchun umumiy sozlamalar · <Link className="underline" href="/admin/ai/reports">Hisobot va limitlar</Link></p></div>
+      <div><h1 className="text-2xl font-bold">AI boshqaruvi</h1><p className="text-sm text-text-secondary mt-1">Sensei AI sozlamalari · <Link className="underline" href="/admin/ai/reports">Hisobot va limitlar</Link></p></div>
     </header>
 
     <section className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
@@ -107,7 +107,7 @@ export default function AiAdminPage() {
     {error && <p role="alert" className="text-danger bg-danger/10 rounded-xl p-4">{error}</p>}{notice && <p role="status" className="text-success bg-success/10 rounded-xl p-4">{notice}</p>}
 
     {tab === 'general' && <section className="card-glass p-5 space-y-5">
-      <Toggle checked={config.enabled} onChange={v => update('enabled', v)} label="AI xizmatini yoqish (Sensei va suhbatdoshlar)" />
+      <Toggle checked={config.enabled} onChange={v => update('enabled', v)} label="AI xizmatini yoqish (Sensei)" />
       <Field label="Suhbat usuli" hint={config.engine === 'stream' ? 'Javob yozilayotgan paytdayoq birinchi gapdan boshlab ovozga aylanadi va bitta uzluksiz ovoz bo‘lib keladi. Tezroq. Ilovaning 1.0.2 (13) va undan yangi versiyalarida ishlaydi; eskilari Klassik usulda qoladi.' : 'Butun javob va uning ovozi tayyor bo‘lgach o‘qiladi. Sekinroq, lekin barcha ilova versiyalarida ishlaydi.'}><select className="input-field w-full" value={config.engine} onChange={e => update('engine', e.target.value as AiAdminConfig['engine'])}><option value="classic">Klassik</option><option value="stream">Oqimli (tez)</option><option value="live">Live (Gemini Live, real vaqt)</option></select></Field>
       {config.engine === 'live' && <div className="rounded-2xl border border-border p-4 space-y-4"><p className="text-sm text-text-secondary">Live: mikrofon gapirayotgan paytdayoq Gemini Live’ga oqib boradi, model o‘zi eshitadi va o‘z ovozi bilan javob beradi. «Ovoz (TTS)» bo‘limidagi servis bu rejimda ishlatilmaydi — ovozni xarakterning Gemini ovozi (Kore, Puck…) beradi. Narxi Oqimli rejimdan ~10 barobar qimmat. Ilovaning 1.0.2 (14) va yangi versiyalarida ishlaydi; eskilari Oqimli usulga o‘tadi.</p><div className="grid sm:grid-cols-3 gap-4"><Field label="Live modeli" hint="Sinovda eng tezi: gemini-3.8-live (~2 s)"><select className="input-field w-full" value={config.liveModel} onChange={e => update('liveModel', e.target.value)}>{['gemini-3.8-live', 'gemini-3.1-flash-live-preview', 'gemini-2.5-flash-native-audio-latest'].map(m => <option key={m} value={m}>{m}</option>)}</select></Field>{numeric('livePriceAudioIn', 'Audio kirish ($ / 1 mln token)', '3.8 Live: 3.00', 0, 1000, 0.01)}{numeric('livePriceAudioOut', 'Audio chiqish ($ / 1 mln token)', '3.8 Live: 12.00', 0, 1000, 0.01)}{numeric('livePriceTextIn', 'Matn kirish ($ / 1 mln token)', '3.8 Live: 0.75', 0, 1000, 0.01)}{numeric('livePriceTextOut', 'Matn chiqish va fikrlash ($ / 1 mln token)', '3.8 Live: 4.50', 0, 1000, 0.01)}</div></div>}
       <div className="grid sm:grid-cols-2 gap-4">
@@ -166,7 +166,7 @@ export default function AiAdminPage() {
           <Field label="Erkak ovozi ID"><input className="input-field w-full font-mono text-sm" value={config.elevenVoiceMale} onChange={e => update('elevenVoiceMale', e.target.value)} /></Field>
         </div>}
         <CostCalculator config={config} />
-        <p className="text-xs text-text-muted">Xarakter ovozi va talaffuz uslubi Sensei xarakterlarida hamda AI suhbatdoshlar sahifasida boshqariladi.</p>
+        <p className="text-xs text-text-muted">Xarakter ovozi va talaffuz uslubi Sensei xarakterlarida boshqariladi.</p>
       </div>
     </section>}
 

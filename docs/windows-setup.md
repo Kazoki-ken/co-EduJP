@@ -10,7 +10,6 @@ Loyiha tuzilishi, paket manifestlari, lockfile, Prisma, mobil build skriptlari v
 | apps/backend | TypeScript, Express 4, Prisma 5, PostgreSQL 16 | Auth, lug'at, SRS, o'yinlar, JLPT, Premium, Telegram, Gemini, TTS |
 | apps/frontend | Next.js 14, React 18, Tailwind CSS 3 | Asosiy veb va admin panel |
 | apps/expo-preview | Expo SDK 57, React Native 0.86, React 19, Expo Router | Faol native Android/iOS ilova |
-| apps/mobile | Capacitor 8, React, Vite | Saqlangan avvalgi tajriba |
 | packages/shared | TypeScript | Umumiy API tiplari |
 | infra/vps | Bash, nginx, systemd | Linux server infratuzilmasi |
 
@@ -76,7 +75,6 @@ iOS'ni mahalliy kompilyatsiya qilish macOS/Xcode muhitida bajariladi. Windows'da
 - Node va Git boshida faqat Codex'ning ichki runtime'ida bor edi; oddiy Windows terminali uchun mustaqil vositalar o'rnatildi.
 - PostgreSQL yo'q edi; yangi lokal klaster mavjud backend .env qiymatlari bilan yaratildi. Avvalgi SQL backup avtomatik tiklanmadi.
 - README'da faol Expo ilova eski WebView tavsifi bilan berilgan; amaldagi kod native React Native ekranlardan iborat.
-- Backend javob baholash testi o'chirilgan apps/mobile/src/utils/answerCheck.ts yo'liga murojaat qiladi. Bu testdagi eskirgan yo'l alohida kod kamchiligi.
 - Ishchi papkada avvaldan ko'p commit qilinmagan o'zgarishlar bor.
 
 ## Yakuniy tekshiruv natijalari

@@ -62,7 +62,7 @@ function release() {
   // Only what the server builds: backend, web, shared types, workspace files.
   execFileSync('git', ['archive', '--format=tar.gz', '-o', archive, 'HEAD',
     'package.json', 'pnpm-lock.yaml', 'pnpm-workspace.yaml', '.npmrc', 'tsconfig.json',
-    'apps/backend', 'apps/frontend', 'packages/shared', 'apps/expo-preview/package.json', 'apps/mobile/package.json'], { cwd: root });
+    'apps/backend', 'apps/frontend', 'packages/shared', 'apps/expo-preview/package.json'], { cwd: root });
   console.log(`Uploading ${sha} (${(fs.statSync(archive).size / 1e6).toFixed(1)} MB) to ${HOST}`);
   scp([archive, infra('release.sh')], '/tmp/');
   fs.rmSync(archive);

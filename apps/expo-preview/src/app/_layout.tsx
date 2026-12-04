@@ -64,13 +64,9 @@ function RootNavigator() {
       <Stack.Screen name="(tabs)" />
       <Stack.Screen name="search" options={{ animation: 'fade', animationDuration: 220 }} />
       <Stack.Screen name="chat" />
-      <Stack.Screen name="companion/[id]" />
-      <Stack.Screen name="companion-favorites" />
       {/* Sections switched off in features.ts are also left out of the bundle by
           metro.config.js (Apple 2.5.19), so their screens are not declared at all. */}
-      {FEATURES.comingSoon ? <Stack.Screen name="coming-soon" /> : null}
       <Stack.Screen name="ai-terms" />
-      <Stack.Screen name="change-password" />
       <Stack.Screen name="delete-account" />
       <Stack.Screen name="jlpt" />
       <Stack.Screen name="jlpt-test/[id]" />

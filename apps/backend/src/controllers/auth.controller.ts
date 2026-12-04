@@ -2,17 +2,13 @@ import { Request, Response } from 'express';
 import { timezoneOffsetOf } from '../utils/timezone';
 import { z } from 'zod';
 import {
-  registerUser,
   loginUser,
   refreshTokens,
   revokeRefreshToken,
   getMe,
   googleAuth,
   setUsernameService,
-  setPasswordService,
-  changePasswordService,
   startPhoneAuthService,
-  startPhoneResetService,
   checkPhoneAuthStatusService,
   checkPhoneExistsService,
 } from '../services/auth.service';
@@ -20,19 +16,6 @@ import { AuthenticatedRequest } from '../middleware/auth.middleware';
 import { createError } from '../middleware/error.middleware';
 
 // ─── Validation Schemas ───────────────────────────────────────────────────────
-
-const RegisterSchema = z.object({
-  username: z
-    .string()
-    .min(3, 'Login kamida 3 ta belgidan iborat bo‘lsin.')
-    .max(30, 'Login ko‘pi bilan 30 ta belgi bo‘lsin.')
-    .regex(/^[a-zA-Z0-9_]+$/, 'Login faqat lotin harflari, raqam va pastki chiziqdan (_) iborat bo‘lsin.'),
-  email: z.string().email('Invalid email address'),
-  password: z
-    .string()
-    .min(8, 'Parol kamida 8 ta belgidan iborat bo‘lsin.')
-    .max(100, 'Parol juda uzun.'),
-});
 
 const LoginSchema = z.object({
   email: z.string().min(1, 'Login yoki telefon raqamni kiriting'),
@@ -52,29 +35,6 @@ const setRefreshCookie = (res: Response, token: string): void => {
 };
 
 // ─── Controllers ─────────────────────────────────────────────────────────────
-
-export const register = async (req: Request, res: Response): Promise<void> => {
-  // Email sign-up is closed; new accounts come through Telegram, Google or Apple.
-  if (process.env.ALLOW_EMAIL_SIGNUP !== 'true') {
-    res.status(410).json({ error: "Email orqali ro'yxatdan o'tish yopilgan. Telefon (Telegram), Google yoki Apple bilan ro'yxatdan o'ting." });
-    return;
-  }
-  const parsed = RegisterSchema.safeParse(req.body);
-  if (!parsed.success) {
-    res.status(400).json({ error: parsed.error.errors[0]?.message });
-    return;
-  }
-
-  const { user, tokens } = await registerUser(parsed.data);
-  setRefreshCookie(res, tokens.refreshToken);
-
-  res.status(201).json({
-    message: 'Ro‘yxatdan o‘tildi.',
-    accessToken: tokens.accessToken,
-    refreshToken: tokens.refreshToken,
-    user,
-  });
-};
 
 export const login = async (req: Request, res: Response): Promise<void> => {
   const parsed = LoginSchema.safeParse(req.body);
@@ -210,70 +170,6 @@ export const setUsername = async (
   res.json({ message: 'Login saqlandi.', user });
 };
 
-// ─── Set Password Controller (Google login users) ────────────────────────
-
-const SetPasswordSchema = z.object({
-  password: z
-    .string()
-    .min(8, 'Parol kamida 8 ta belgidan iborat bo‘lsin.')
-    .max(100, 'Parol juda uzun.'),
-  refreshToken: z.string().min(1).optional(),
-});
-
-const ChangePasswordSchema = z.object({
-  currentPassword: z.string().min(1, 'Joriy parolni kiriting').max(100),
-  newPassword: z
-    .string()
-    .min(8, 'Yangi parol kamida 8 ta belgidan iborat bo‘lishi kerak')
-    .max(100, 'Parol juda uzun.'),
-  refreshToken: z.string().min(1).optional(),
-});
-
-export const setPassword = async (
-  req: AuthenticatedRequest,
-  res: Response,
-): Promise<void> => {
-  if (!req.user) throw createError('Avval tizimga kiring.', 401);
-
-  const parsed = SetPasswordSchema.safeParse(req.body);
-  if (!parsed.success) {
-    res.status(400).json({ error: parsed.error.errors[0]?.message });
-    return;
-  }
-
-  const currentRefreshToken = parsed.data.refreshToken
-    ?? (req.cookies?.refreshToken as string | undefined);
-  const user = await setPasswordService(
-    req.user.id,
-    parsed.data.password,
-    currentRefreshToken,
-  );
-  res.json({ message: 'Parol o‘rnatildi.', user });
-};
-
-export const changePassword = async (
-  req: AuthenticatedRequest,
-  res: Response,
-): Promise<void> => {
-  if (!req.user) throw createError('Avval tizimga kiring.', 401);
-
-  const parsed = ChangePasswordSchema.safeParse(req.body);
-  if (!parsed.success) {
-    res.status(400).json({ error: parsed.error.errors[0]?.message });
-    return;
-  }
-
-  const currentRefreshToken = parsed.data.refreshToken
-    ?? (req.cookies?.refreshToken as string | undefined);
-  const user = await changePasswordService(
-    req.user.id,
-    parsed.data.currentPassword,
-    parsed.data.newPassword,
-    currentRefreshToken,
-  );
-  res.json({ message: 'Parol yangilandi.', user });
-};
-
 // ─── Google Login Only (card game uchun — yangi hisob yaratilmaydi) ──────────
 
 // ─── Telegram Phone Auth ───────────────────────────────────────────
@@ -295,19 +191,6 @@ export const startPhoneAuth = async (req: Request, res: Response): Promise<void>
     message: 'Sessiya yaratildi',
     token: session.token,
     botUsername: process.env.TELEGRAM_BOT_USERNAME || 'edujp_auth_bot', // Yoki env dan
-  });
-};
-
-export const startPhoneReset = async (req: Request, res: Response): Promise<void> => {
-  const parsed = StartPhoneAuthSchema.safeParse(req.body);
-  if (!parsed.success) {
-    res.status(400).json({ error: parsed.error.errors[0]?.message });
-    return;
-  }
-  const session = await startPhoneResetService(parsed.data.phone);
-  res.status(200).json({
-    token: session.token,
-    botUsername: process.env.TELEGRAM_BOT_USERNAME || 'edujp_auth_bot',
   });
 };
 

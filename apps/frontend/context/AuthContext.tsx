@@ -43,7 +43,6 @@ export interface AuthUser {
   premiumUntil?: string | null;
   /** Tier limits and today's usage, so the shell knows both on first paint. */
   entitlements?: Entitlements;
-  hasPassword: boolean;
   /** Uploaded photo/cover (`/api/profile/media/…`) or a Google picture. */
   avatarUrl?: string | null;
   coverUrl?: string | null;
@@ -64,12 +63,9 @@ interface AuthContextValue {
   needsUsername: boolean;
   pendingGoogleToken: string | null;
   login: (email: string, password: string) => Promise<void>;
-  register: (username: string, email: string, password: string) => Promise<void>;
   /** isNewUser: the account was made just now. needsUsername: it still has a placeholder name. */
   googleLogin: (idToken?: string, accessToken?: string) => Promise<{ isNewUser: boolean; needsUsername: boolean }>;
   setUsername: (username: string) => Promise<void>;
-  setPassword: (password: string) => Promise<void>;
-  changePassword: (currentPassword: string, newPassword: string) => Promise<void>;
   logout: () => Promise<void>;
   refreshUser: () => Promise<void>;
   setTokensAndUser: (newAccessToken: string, newUser: AuthUser, isNew: boolean) => void;
@@ -181,22 +177,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     [],
   );
 
-  // ── Register ─────────────────────────────────────────────────────────────
-  const register = useCallback(
-    async (username: string, email: string, password: string): Promise<void> => {
-      const epoch = ++authEpoch.current;
-      const { data } = await api.post<{
-        accessToken: string;
-        user: AuthUser;
-      }>('/auth/register', { username, email, password });
-
-      if (epoch !== authEpoch.current) return;
-      setAccessToken(data.accessToken);
-      setUser(data.user);
-    },
-    [],
-  );
-
   // ── Google Login ─────────────────────────────────────────────────────────
   const googleLogin = useCallback(async (idToken?: string, accessToken?: string): Promise<{ isNewUser: boolean; needsUsername: boolean }> => {
     const epoch = ++authEpoch.current;
@@ -239,23 +219,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     setPendingGoogleToken(null);
   }, []);
 
-  // ── Set Password (after Google login, optional) ──────────────────────
-  const setPassword = useCallback(async (password: string): Promise<void> => {
-    const { data } = await api.patch<{ user: AuthUser }>('/auth/set-password', { password });
-    setUser(data.user);
-  }, []);
-
-  const changePassword = useCallback(async (
-    currentPassword: string,
-    newPassword: string,
-  ): Promise<void> => {
-    const { data } = await api.patch<{ user: AuthUser }>('/auth/change-password', {
-      currentPassword,
-      newPassword,
-    });
-    setUser(data.user);
-  }, []);
-
   // ── Logout ───────────────────────────────────────────────────────────────
   const logout = useCallback(async (): Promise<void> => {
     const epoch = ++authEpoch.current;
@@ -282,11 +245,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         needsUsername,
         pendingGoogleToken,
         login,
-        register,
         googleLogin,
         setUsername,
-        setPassword,
-        changePassword,
         logout,
         refreshUser,
         setTokensAndUser,

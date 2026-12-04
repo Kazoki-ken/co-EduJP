@@ -4,7 +4,7 @@ import vm from 'vm';
 import prisma from '../lib/prisma';
 import { createError } from '../middleware/error.middleware';
 import { consumeChatQuota, consumeTtsQuota, getEntitlements } from '../services/entitlement.service';
-import type { SessionVoice } from './companions';
+import type { SessionVoice } from './config';
 import { getAiConfig, type AiConfig } from './config';
 import { resolveApiKey } from './gemini';
 import { getSession, sessionVoice, usageFor } from './service';

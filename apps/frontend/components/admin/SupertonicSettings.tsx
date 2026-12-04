@@ -1,8 +1,5 @@
 'use client';
 
-import { useEffect, useState } from 'react';
-import api from '@/lib/api';
-import { aiError } from '@/lib/ai';
 import type { AiAdminConfig, AiExpressionTag } from '../../../../packages/shared/src/types/ai';
 
 /** Supertonic 3's ten voice styles: 0–4 female (F1–F5), 5–9 male (M1–M5). */
@@ -16,7 +13,6 @@ const FALLBACKS: { id: AiAdminConfig['supertonicFallback']; label: string }[] = 
   { id: 'edge', label: 'Microsoft Edge (bepul)' }, { id: 'azure', label: 'Azure Speech' }, { id: 'gemini', label: 'Google Gemini TTS' },
   { id: 'openai', label: 'OpenAI' }, { id: 'elevenlabs', label: 'ElevenLabs' },
 ];
-type Character = { id: string; name: string; enabled: boolean; ttsVoice: string };
 const FEMALE = new Set(['Kore', 'Aoede']);
 
 /**
@@ -28,13 +24,7 @@ export default function SupertonicSettings({ config, update }: {
   config: AiAdminConfig;
   update: <K extends keyof AiAdminConfig>(name: K, value: AiAdminConfig[K]) => void;
 }) {
-  const [characters, setCharacters] = useState<Character[]>([]);
-  const [error, setError] = useState('');
-  useEffect(() => { api.get<{ characters: Character[] }>('/ai/admin/companions').then(r => setCharacters(r.data.characters)).catch(e => setError(aiError(e))); }, []);
-  const people = [
-    ...config.personas.map(p => ({ id: p.id, name: p.name, group: 'Sensei', female: FEMALE.has(p.ttsVoice), enabled: p.enabled })),
-    ...characters.map(c => ({ id: c.id, name: c.name, group: 'Suhbatdosh', female: FEMALE.has(c.ttsVoice), enabled: c.enabled })),
-  ];
+  const people = config.personas.map(p => ({ id: p.id, name: p.name, group: 'Sensei', female: FEMALE.has(p.ttsVoice), enabled: p.enabled }));
   const voiceOf = (id: string, female: boolean) => config.supertonicVoices[id] ?? { voice: female ? 0 : 6, speed: 1 };
   const setVoice = (id: string, female: boolean, patch: Partial<{ voice: number; speed: number }>) =>
     update('supertonicVoices', { ...config.supertonicVoices, [id]: { ...voiceOf(id, female), ...patch } });
@@ -61,7 +51,6 @@ export default function SupertonicSettings({ config, update }: {
     </Field>
     <div className="space-y-2">
       <h3 className="font-semibold">Xarakterlar ovozi</h3>
-      {error && <p role="alert" className="text-danger bg-danger/10 rounded-xl p-3 text-sm">{error}</p>}
       <div className="divide-y divide-border rounded-2xl border border-border">
         {people.map(p => {
           const v = voiceOf(p.id, p.female);

@@ -2,11 +2,9 @@
 
 import { useEffect, useState, useCallback } from 'react';
 import Link from 'next/link';
-import { isAxiosError } from 'axios';
 import {
   BookOpen, Trophy, TrendingUp,
   Bookmark, BookmarkCheck, Library, Volume2, ChevronDown, ChevronUp,
-  AlertCircle, CheckCircle2, KeyRound, Loader2,
   NotebookPen,
   Award,
 } from 'lucide-react';
@@ -48,8 +46,6 @@ export default function ProfilePage() {
     user,
     entitlements,
     isLoading: authLoading,
-    setPassword,
-    changePassword,
   } = useAuth();
   const telegram = useSupportTelegram();
   const [badges,   setBadges]   = useState<UserBadgeEntry[]>([]);
@@ -65,14 +61,6 @@ export default function ProfilePage() {
   const [savedWordsLoading, setSavedWordsLoading] = useState(false);
   const [savedBooksLoading, setSavedBooksLoading] = useState(false);
   const [expandedWordIds, setExpandedWordIds] = useState<Set<string>>(new Set());
-
-  // Account security
-  const [currentPassword, setCurrentPassword] = useState('');
-  const [newPassword, setNewPassword] = useState('');
-  const [confirmPassword, setConfirmPassword] = useState('');
-  const [passwordLoading, setPasswordLoading] = useState(false);
-  const [passwordError, setPasswordError] = useState('');
-  const [passwordSuccess, setPasswordSuccess] = useState('');
 
   const toggleWordExpansion = (wordId: string) => {
     setExpandedWordIds((prev) => {
@@ -99,50 +87,6 @@ export default function ProfilePage() {
       await audio.play();
     } catch (err) {
       console.error('TTS playback failed', err);
-    }
-  };
-
-  const handlePasswordSubmit = async (event: React.FormEvent) => {
-    event.preventDefault();
-    setPasswordError('');
-    setPasswordSuccess('');
-
-    if (newPassword.length < 8) {
-      setPasswordError('Yangi parol kamida 8 ta belgidan iborat bo‘lishi kerak.');
-      return;
-    }
-    if (newPassword !== confirmPassword) {
-      setPasswordError('Yangi parollar bir-biriga mos kelmadi.');
-      return;
-    }
-    if (user?.hasPassword && !currentPassword) {
-      setPasswordError('Joriy parolni kiriting.');
-      return;
-    }
-
-    setPasswordLoading(true);
-    try {
-      if (user?.hasPassword) {
-        await changePassword(currentPassword, newPassword);
-      } else {
-        await setPassword(newPassword);
-      }
-      setCurrentPassword('');
-      setNewPassword('');
-      setConfirmPassword('');
-      setPasswordSuccess(
-        user?.hasPassword
-          ? 'Parol yangilandi. Boshqa qurilmalardagi sessiyalar yopildi.'
-          : 'Parol muvaffaqiyatli yaratildi.',
-      );
-    } catch (error: unknown) {
-      setPasswordError(
-        isAxiosError<{ error?: string }>(error)
-          ? error.response?.data?.error ?? 'Parolni yangilab bo‘lmadi.'
-          : 'Parolni yangilab bo‘lmadi.',
-      );
-    } finally {
-      setPasswordLoading(false);
     }
   };
 
@@ -224,87 +168,6 @@ export default function ProfilePage() {
 
       {/* ── Profile Header: cover, photo, name, headline numbers ─────── */}
       <ProfileHero user={user} badgeCount={badges.length} />
-
-      {/* ── Account Security ──────────────────────────────────────── */}
-      <section className="card-glass p-6">
-        <div className="mb-5 flex items-start gap-3">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-primary/30 bg-primary/15 text-primary">
-            <KeyRound size={19} />
-          </div>
-          <div>
-            <h2 className="font-bold text-text-primary">
-              {user.hasPassword ? 'Parolni almashtirish' : 'Parol yaratish'}
-            </h2>
-            <p className="mt-0.5 text-sm text-text-muted">
-              {user.hasPassword
-                ? 'Xavfsizlik uchun avval joriy parolingizni tasdiqlang.'
-                : 'Google orqali kirishdan tashqari parol bilan kirishni ham yoqing.'}
-            </p>
-          </div>
-        </div>
-
-        <form onSubmit={handlePasswordSubmit} className="grid gap-4 sm:grid-cols-3">
-          {user.hasPassword && (
-            <label className="space-y-1.5">
-              <span className="text-sm font-medium text-text-secondary">Joriy parol</span>
-              <input
-                type="password"
-                value={currentPassword}
-                onChange={(event) => setCurrentPassword(event.target.value)}
-                autoComplete="current-password"
-                className="input-field"
-                disabled={passwordLoading}
-              />
-            </label>
-          )}
-          <label className="space-y-1.5">
-            <span className="text-sm font-medium text-text-secondary">Yangi parol</span>
-            <input
-              type="password"
-              value={newPassword}
-              onChange={(event) => setNewPassword(event.target.value)}
-              autoComplete="new-password"
-              placeholder="Kamida 8 ta belgi"
-              className="input-field"
-              disabled={passwordLoading}
-            />
-          </label>
-          <label className="space-y-1.5">
-            <span className="text-sm font-medium text-text-secondary">Yangi parolni tasdiqlang</span>
-            <input
-              type="password"
-              value={confirmPassword}
-              onChange={(event) => setConfirmPassword(event.target.value)}
-              autoComplete="new-password"
-              className="input-field"
-              disabled={passwordLoading}
-            />
-          </label>
-
-          <div className="flex flex-col justify-end gap-2 sm:col-span-3 sm:flex-row sm:items-center sm:justify-between">
-            <div aria-live="polite">
-              {passwordError && (
-                <p className="flex items-center gap-1.5 text-sm text-danger">
-                  <AlertCircle size={15} /> {passwordError}
-                </p>
-              )}
-              {passwordSuccess && (
-                <p className="flex items-center gap-1.5 text-sm text-success">
-                  <CheckCircle2 size={15} /> {passwordSuccess}
-                </p>
-              )}
-            </div>
-            <button
-              type="submit"
-              disabled={passwordLoading}
-              className="btn-primary flex items-center justify-center gap-2 px-5 py-2.5 text-sm disabled:opacity-50"
-            >
-              {passwordLoading && <Loader2 size={15} className="animate-spin" />}
-              {user.hasPassword ? 'Parolni yangilash' : 'Parol yaratish'}
-            </button>
-          </div>
-        </form>
-      </section>
 
       {/* ── Saved Words / Saved Books Tabs ──────────────────────────── */}
       <section>

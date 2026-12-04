@@ -3,7 +3,7 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { LinearGradient } from 'expo-linear-gradient';
 import * as Haptics from 'expo-haptics';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Animated, Easing, PanResponder, Platform, Pressable, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import { Animated, Easing, PanResponder, Platform, Pressable, StyleSheet, Text, View, useWindowDimensions, type ViewStyle } from 'react-native';
 import { isAnswerCorrect } from '../../lib/answer-check';
 import { useBlockSounds } from '../../lib/block-sounds';
 import type { BlocksRecord } from '../../lib/blocks-record';
@@ -16,7 +16,7 @@ type Stats = { score: number; lines: number; placed: number; combo: number; maxC
 type Phase = 'playing' | 'settling' | 'question' | 'answer-feedback' | 'over';
 const STARTING_LIVES = 3;
 
-const webInteractionStyle = Platform.OS === 'web' ? { touchAction: 'none' as const, overscrollBehavior: 'none' as const, userSelect: 'none' as const } : undefined;
+const webInteractionStyle = Platform.OS === 'web' ? { touchAction: 'none' as const, overscrollBehavior: 'none' as const, userSelect: 'none' as const } as unknown as ViewStyle : undefined; // web-only CSS, not in RN's ViewStyle type
 
 function Piece({ shape, cell, glow = false }: { shape: BlockShape; cell: number; glow?: boolean }) {
   const { styles } = useTheme(createStyles);

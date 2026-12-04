@@ -9,7 +9,7 @@ import { useTheme, type ThemeColors } from '../lib/theme';
 
 type TabBarProps = Parameters<NonNullable<ComponentProps<typeof Tabs>['tabBar']>>[0];
 type Props = TabBarProps & { reducedMotion: boolean };
-const visibleTabs = ['index', 'companions', 'lessons', 'games', 'library'].filter(name => name !== 'lessons' || FEATURES.videoLessons);
+const visibleTabs = ['index', 'dictionary', 'lessons', 'games', 'library'].filter(name => name !== 'lessons' || FEATURES.videoLessons);
 
 export function useReducedMotion() {
   const [reducedMotion, setReducedMotion] = useState(false);

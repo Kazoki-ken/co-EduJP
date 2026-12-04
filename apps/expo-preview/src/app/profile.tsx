@@ -25,7 +25,6 @@ const sections = [
   { title: 'Uskunalar', icon: 'construct-outline' as const, href: '/tools' as const },
   { title: 'Haftalik reyting', icon: 'trophy-outline' as const, href: '/leaderboard' as const },
   ...(FEATURES.premium ? [{ title: 'Premium', icon: 'premium' as const, href: '/premium' as const }] : []),
-  { title: 'Parolni boshqarish', icon: 'lock-closed-outline' as const, href: '/change-password' as const },
   { title: 'Bloklanganlar', icon: 'ban-outline' as const, href: '/blocked-users' as const },
 ];
 

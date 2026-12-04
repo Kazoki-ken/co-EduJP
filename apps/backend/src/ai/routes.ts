@@ -8,11 +8,7 @@ import { requireAdmin } from '../middleware/admin.middleware';
 import { createError } from '../middleware/error.middleware';
 import { configSchema, DEFAULT_CONFIG, getAiConfig, periodStart, TTS_PROVIDERS } from './config';
 import { PROVIDER_KEYS } from './voices';
-import { MAX_CARD_UPLOAD_BYTES } from '../services/card-image.service';
-import {
-  adminList, characterSample, characterSchema, chooseCharacter, companionsMe, previewVoice, createCharacter, createTopic, deleteCharacter, deleteTopic,
-  reorder, setFavorite, setTopicImage, startTopicSession, topicSchema, updateCharacter, updateTopic,
-} from './companions';
+import { previewVoice } from './voice-preview';
 import { audioMime, consent, deleteSession, getMe, getSession, greet, sendTurn, speechFor, speechPart, startSession, streamTurn, turnForRequest, usageFor, type PhoneVoice } from './service';
 import { speechStreamByTicket } from './speech-stream';
 import { listDeviceVoices, saveDeviceVoices } from './device-voices';
@@ -134,53 +130,13 @@ router.get('/turns/:id/speech', limiter, async (req, res) => {
   res.type(audio.mimeType).send(audio.buffer);
 });
 
-// ─── Topic companions (the app's "Suhbat" tab) ───────────────────────────────
-const idParam = z.string().min(1).max(40);
-router.get('/companions', async (req, res) => { res.json(await companionsMe(uid(req))); });
-router.put('/companions/character', async (req, res) => {
-  const { characterId } = validate(z.object({ characterId: idParam }).strict(), req.body);
-  res.json(await chooseCharacter(uid(req), characterId));
-});
-router.put('/companions/favorites/:topicId', async (req, res) => { res.json(await setFavorite(uid(req), validate(idParam, req.params.topicId), true)); });
-router.delete('/companions/favorites/:topicId', async (req, res) => { res.json(await setFavorite(uid(req), validate(idParam, req.params.topicId), false)); });
-// The picker's voice preview: a stored file, so the browser/app may keep it a while.
-router.get('/companions/characters/:id/sample', async (req, res) => {
-  const sample = await characterSample(validate(idParam, req.params.id));
-  if (sample.buffer) { res.setHeader('Cache-Control', 'no-store'); res.type(sample.mimeType).send(sample.buffer); return; }
-  res.setHeader('Cache-Control', 'private, max-age=2592000');
-  res.type(sample.mimeType).sendFile(sample.file);
-});
-router.post('/companions/sessions', limiter, async (req, res) => {
-  const { topicId } = validate(z.object({ topicId: idParam }).strict(), req.body);
-  res.status(201).json(await startTopicSession(uid(req), topicId));
-});
-
 // Settings, prompt text and credentials are never sent by the student routes.
 router.use('/admin', requireAdmin);
-router.get('/admin/companions', async (_req, res) => { res.json(await adminList()); });
-router.post('/admin/companions/topics', async (req, res) => { res.status(201).json(await createTopic(validate(topicSchema, req.body))); });
-router.put('/admin/companions/topics/:id', async (req, res) => { res.json(await updateTopic(req.params.id, validate(topicSchema, req.body))); });
-router.delete('/admin/companions/topics/:id', async (req, res) => { await deleteTopic(req.params.id); res.json({ ok: true }); });
-const imageUpload = multer({ storage: multer.memoryStorage(), limits: { fileSize: MAX_CARD_UPLOAD_BYTES, files: 1, fields: 0 } }).single('image');
-router.post('/admin/companions/topics/:id/image', (req, res, next) => {
-  imageUpload(req, res, error => error ? next(createError(error instanceof multer.MulterError && error.code === 'LIMIT_FILE_SIZE' ? 'Rasm 10 MB dan oshmasin.' : 'Rasm yuklanmadi.', 400)) : next());
-}, async (req, res) => {
-  if (!req.file?.buffer.length) throw createError('Rasm tanlang.', 400);
-  res.json(await setTopicImage(req.params.id, req.file));
-});
-router.delete('/admin/companions/topics/:id/image', async (req, res) => { res.json(await setTopicImage(req.params.id, null)); });
-router.post('/admin/companions/characters', async (req, res) => { res.status(201).json(await createCharacter(validate(characterSchema, req.body))); });
-router.put('/admin/companions/characters/:id', async (req, res) => { res.json(await updateCharacter(req.params.id, validate(characterSchema, req.body))); });
-router.delete('/admin/companions/characters/:id', async (req, res) => { await deleteCharacter(req.params.id); res.json({ ok: true }); });
 router.post('/admin/tts-preview', limiter, async (req, res) => {
   // `provider`: the service picked on the page, so it can be heard before saving.
   const body = validate(z.object({ voice: z.enum(['Kore', 'Puck', 'Charon', 'Fenrir', 'Aoede']), provider: z.enum(TTS_PROVIDERS).optional() }).strict(), req.body);
   const audio = await previewVoice(body.voice, body.provider);
   res.type(audio.mimeType).send(audio.buffer);
-});
-router.put('/admin/companions/order', async (req, res) => {
-  const body = validate(z.object({ model: z.enum(['topics', 'characters']), ids: z.array(idParam).max(500) }).strict(), req.body);
-  await reorder(body.model, body.ids); res.json({ ok: true });
 });
 // Only whether each key exists is sent back, never the key itself.
 const KEY_ROWS = { gemini: ['gemini_api_key', 'GEMINI_API_KEY'], azure: [PROVIDER_KEYS.azure, 'AZURE_SPEECH_KEY'], openai: [PROVIDER_KEYS.openai, 'OPENAI_API_KEY'], elevenlabs: [PROVIDER_KEYS.elevenlabs, 'ELEVENLABS_API_KEY'] } as const;

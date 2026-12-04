@@ -21,7 +21,6 @@ export interface AuthUser {
   } | null;
   _count?: { savedWords: number; badges: number };
   tier?: string;
-  hasPassword?: boolean;
   hasAppleLogin?: boolean;
   googleProfilePending?: boolean;
   /** featuresOpen: Premium-only features are usable (Premium, or the server's "Tekin davr"). */
@@ -33,7 +32,6 @@ interface AuthContextValue {
   loading: boolean;
   connectionError: string | null;
   login: (email: string, password: string) => Promise<void>;
-  register: (username: string, email: string, password: string) => Promise<void>;
   googleLogin: (idToken: string) => Promise<boolean>;
   appleLogin: (proof: AppleProof) => Promise<boolean>;
   completePhoneLogin: (tokens: AuthTokens, user: AuthUser) => Promise<void>;
@@ -122,10 +120,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     await acceptAuth(result, result.user);
   }, [acceptAuth]);
 
-  const register = useCallback(async (username: string, email: string, password: string) => {
-    const result = await api<AuthTokens & { user: AuthUser }>('/auth/register', jsonBody({ username, email, password }), false);
-    await acceptAuth(result, result.user);
-  }, [acceptAuth]);
 
 
   const googleLogin = useCallback(async (idToken: string) => {
@@ -170,9 +164,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const value = useMemo(() => ({
-    user, loading, connectionError, login, register, googleLogin, appleLogin,
+    user, loading, connectionError, login, googleLogin, appleLogin,
     completePhoneLogin: acceptAuth, refreshUser, updateProfileImages, retryRestore: restore, logout,
-  }), [user, loading, connectionError, login, register, googleLogin, appleLogin, acceptAuth, refreshUser, updateProfileImages, restore, logout]);
+  }), [user, loading, connectionError, login, googleLogin, appleLogin, acceptAuth, refreshUser, updateProfileImages, restore, logout]);
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }

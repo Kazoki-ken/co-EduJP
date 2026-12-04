@@ -6,7 +6,7 @@ import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useAuth } from '@/context/AuthContext';
 import { useGoogleLogin } from '@react-oauth/google';
-import { Lock, ArrowRight, Loader2, AlertCircle, Phone, Send, UserRound } from 'lucide-react';
+import { ArrowRight, Loader2, AlertCircle, Phone, Send } from 'lucide-react';
 import SetupProfileModal from '@/components/auth/SetupProfileModal';
 import { useLeaveAuthPageWhenSignedIn } from '@/hooks/useLeaveAuthPageWhenSignedIn';
 import api from '@/lib/api';
@@ -27,23 +27,15 @@ const GoogleIcon = () => (
 // ─── Login Page ───────────────────────────────────────────────────────────────
 
 export default function LoginPage() {
-  // LOGIN is a username + password form for staff and store review accounts;
-  // everyone else signs in with a phone (Telegram) or Google.
-  const [authMode, setAuthMode] = useState<'PHONE' | 'LOGIN'>('PHONE');
-
+  // Learners sign in with a phone (Telegram) or Google; staff use /admin.
   const [legalAccepted, setLegalAccepted] = useState(false);
   useEffect(() => { if (hasAcceptedLegal()) setLegalAccepted(true); }, []);
-  const [username, setUsername] = useState('');
-  const [password, setPassword] = useState('');
 
   // Phone form
   const [phone, setPhone] = useState('+998');
   const [phoneToken, setPhoneToken] = useState<string | null>(null);
   const [botUsername, setBotUsername] = useState<string>('');
   const [isPolling, setIsPolling] = useState(false);
-  const [showPasswordInput, setShowPasswordInput] = useState(false);
-  /** The Telegram wait screen is for a password reset, not a sign-up. */
-  const [resetting, setResetting] = useState(false);
 
   const [error, setError] = useState('');
   const [isLoading, setIsLoading] = useState(false);
@@ -51,7 +43,7 @@ export default function LoginPage() {
   const [showModal, setShowModal] = useState(false);
   useLeaveAuthPageWhenSignedIn(showModal, setShowModal);
   
-  const { login, googleLogin, needsUsername, setTokensAndUser } = useAuth();
+  const { googleLogin, needsUsername, setTokensAndUser } = useAuth();
   const router = useRouter();
   const prevNeedsUsername = useRef(needsUsername);
   const pollingInterval = useRef<NodeJS.Timeout | null>(null);
@@ -109,58 +101,18 @@ export default function LoginPage() {
     if (needsConsent()) return;
     setIsLoading(true);
     try {
-      if (showPasswordInput) {
-        await login(phone, password);
-        router.push('/');
+      const checkRes = await api.post('/auth/phone/check', { phone });
+      if (checkRes.data.exists) {
+        // A known number signs in through the Telegram bot.
+        const { data } = await api.post('/auth/phone/start', { phone });
+        setBotUsername(String(data.botUsername).replace(/^@/, ''));
+        setPhoneToken(data.token);
+        startPolling(data.token);
       } else {
-        const checkRes = await api.post('/auth/phone/check', { phone });
-        if (checkRes.data.exists) {
-          // A known number signs in through the Telegram bot — no password.
-          const { data } = await api.post('/auth/phone/start', { phone });
-          setBotUsername(String(data.botUsername).replace(/^@/, ''));
-          setPhoneToken(data.token);
-          setResetting(false);
-          startPolling(data.token);
-        } else {
-          setError("Bunday foydalanuvchi mavjud emas. Iltimos, ro'yxatdan o'ting.");
-        }
+        setError("Bunday foydalanuvchi mavjud emas. Iltimos, ro'yxatdan o'ting.");
       }
     } catch (err: any) {
       setError(err.response?.data?.error || "Xatolik yuz berdi");
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
-  // Forgotten password: the bot confirms the number and takes a new password,
-  // then the polling below signs the learner in.
-  const handleForgotPassword = async () => {
-    setError('');
-    setIsLoading(true);
-    try {
-      const { data } = await api.post('/auth/phone/reset/start', { phone });
-      setBotUsername(String(data.botUsername).replace(/^@/, ''));
-      setPhoneToken(data.token);
-      setResetting(true);
-      startPolling(data.token);
-      window.open(`https://t.me/${String(data.botUsername).replace(/^@/, '')}?start=${data.token}`, '_blank', 'noopener');
-    } catch (err: any) {
-      setError(err.response?.data?.error || "Xatolik yuz berdi");
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
-  const handleLoginSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setError('');
-    if (needsConsent()) return;
-    setIsLoading(true);
-    try {
-      await login(username.trim(), password);
-      router.push('/');
-    } catch (err: any) {
-      setError(err.response?.data?.error || "Kirish muvaffaqiyatsiz tugadi. Iltimos, ma'lumotlaringizni tekshiring.");
     } finally {
       setIsLoading(false);
     }
@@ -273,169 +225,26 @@ export default function LoginPage() {
             <div className="flex-1 h-px bg-border" />
           </div>
 
-          {authMode === 'PHONE' ? (
-            !phoneToken ? (
-              <form onSubmit={handlePhoneSubmit} className="space-y-5">
-                <div className="space-y-1.5">
-                  <label className="text-sm font-medium text-text-secondary pl-1">Telefon raqam</label>
-                  <div className="relative group">
-                    <Phone className="absolute left-3.5 top-1/2 -translate-y-1/2 text-text-muted group-focus-within:text-primary transition-colors" size={18} />
-                    <input
-                      id="login-phone"
-                      type="tel"
-                      required
-                      disabled={showPasswordInput}
-                      value={phone}
-                      onChange={(e) => setPhone(e.target.value)}
-                      className="input-field pl-10 py-3 disabled:opacity-60"
-                      placeholder="+998 90 123 45 67"
-                    />
-                  </div>
-                </div>
-
-                {showPasswordInput && (
-                  <motion.div
-                    initial={{ opacity: 0, y: -10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    className="space-y-1.5"
-                  >
-                    <label className="text-sm font-medium text-text-secondary pl-1">Parol</label>
-                    <div className="relative group">
-                      <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 text-text-muted group-focus-within:text-primary transition-colors" size={18} />
-                      <input
-                        id="login-phone-password"
-                        type="password"
-                        required
-                        value={password}
-                        onChange={(e) => setPassword(e.target.value)}
-                        className="input-field pl-10 py-3"
-                        placeholder="••••••••"
-                      />
-                    </div>
-                  </motion.div>
-                )}
-
-                <button
-                  type="submit"
-                  disabled={isLoading}
-                  className="btn-primary w-full py-3.5 flex items-center justify-center gap-2 mt-2 group shadow-glow-md"
-                >
-                  {isLoading ? (
-                    <Loader2 className="animate-spin" size={20} />
-                  ) : showPasswordInput ? (
-                    <>
-                      Tizimga kirish
-                      <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
-                    </>
-                  ) : (
-                    <>
-                      Davom etish
-                      <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
-                    </>
-                  )}
-                </button>
-
-                {showPasswordInput && (
-                  <button
-                    type="button"
-                    onClick={() => void handleForgotPassword()}
-                    disabled={isLoading}
-                    className="text-sm font-semibold text-primary hover:text-primary-hover transition-colors block mx-auto"
-                  >
-                    Parolni unutdingizmi?
-                  </button>
-                )}
-
-                {showPasswordInput && (
-                  <button
-                    type="button"
-                    onClick={() => { setShowPasswordInput(false); setPassword(''); setError(''); }}
-                    className="text-xs text-text-muted hover:text-primary transition-colors mt-2 block mx-auto"
-                  >
-                    Raqamni o'zgartirish
-                  </button>
-                )}
-              </form>
-            ) : (
-              <div className="space-y-5 text-center">
-                <div className="p-4 bg-primary/10 rounded-xl border border-primary/20">
-                  <p className="text-sm text-text-secondary mb-2">Raqamingiz:</p>
-                  <p className="text-xl font-bold tracking-wider text-text-primary">{phone}</p>
-                </div>
-                
-                <p className="text-sm text-text-muted">
-                  {resetting
-                    ? "Telegram botda raqamingizni tasdiqlang va yangi parol yozing. Keyin shu yerda avtomatik kirasiz."
-                    : "Tizimga kirish uchun Telegram botimizga o'ting va raqamingizni tasdiqlang."}
-                </p>
-
-                <a
-                  href={`https://t.me/${botUsername}?start=${phoneToken}`}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="btn-primary w-full py-3.5 flex items-center justify-center gap-2 mt-2 group shadow-glow-md"
-                >
-                  <Send size={18} />
-                  Telegramga o'tish
-                </a>
-
-                {isPolling && (
-                  <div className="flex items-center justify-center gap-2 text-sm text-text-muted mt-4">
-                    <Loader2 className="animate-spin" size={16} />
-                    Botdagi tasdiq kutilmoqda...
-                  </div>
-                )}
-                
-                <button
-                  onClick={() => {
-                    if (pollingInterval.current) clearInterval(pollingInterval.current);
-                    setIsPolling(false); setPhoneToken(null); setResetting(false); setShowPasswordInput(false); setPassword('');
-                  }}
-                  className="text-xs text-text-muted hover:text-primary transition-colors mt-4 block mx-auto"
-                >
-                  Raqamni o'zgartirish
-                </button>
-              </div>
-            )
-          ) : (
-            <form onSubmit={handleLoginSubmit} className="space-y-5">
+          {!phoneToken ? (
+            <form onSubmit={handlePhoneSubmit} className="space-y-5">
               <div className="space-y-1.5">
-                <label className="text-sm font-medium text-text-secondary pl-1">Login</label>
+                <label className="text-sm font-medium text-text-secondary pl-1">Telefon raqam</label>
                 <div className="relative group">
-                  <UserRound className="absolute left-3.5 top-1/2 -translate-y-1/2 text-text-muted group-focus-within:text-primary transition-colors" size={18} />
+                  <Phone className="absolute left-3.5 top-1/2 -translate-y-1/2 text-text-muted group-focus-within:text-primary transition-colors" size={18} />
                   <input
-                    id="login-username"
-                    type="text"
+                    id="login-phone"
+                    type="tel"
                     required
-                    autoCapitalize="none"
-                    autoComplete="username"
-                    value={username}
-                    onChange={(e) => setUsername(e.target.value)}
+                    value={phone}
+                    onChange={(e) => setPhone(e.target.value)}
                     className="input-field pl-10 py-3"
-                    placeholder="Foydalanuvchi nomi"
-                  />
-                </div>
-              </div>
-
-              <div className="space-y-1.5">
-                <label className="text-sm font-medium text-text-secondary pl-1">Parol</label>
-                <div className="relative group">
-                  <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 text-text-muted group-focus-within:text-primary transition-colors" size={18} />
-                  <input
-                    id="login-password"
-                    type="password"
-                    required
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    className="input-field pl-10 py-3"
-                    placeholder="••••••••"
+                    placeholder="+998 90 123 45 67"
                   />
                 </div>
               </div>
 
               <button
                 type="submit"
-                id="login-submit-btn"
                 disabled={isLoading}
                 className="btn-primary w-full py-3.5 flex items-center justify-center gap-2 mt-2 group shadow-glow-md"
               >
@@ -443,21 +252,51 @@ export default function LoginPage() {
                   <Loader2 className="animate-spin" size={20} />
                 ) : (
                   <>
-                    Tizimga kirish
+                    Davom etish
                     <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
                   </>
                 )}
               </button>
             </form>
-          )}
+          ) : (
+            <div className="space-y-5 text-center">
+              <div className="p-4 bg-primary/10 rounded-xl border border-primary/20">
+                <p className="text-sm text-text-secondary mb-2">Raqamingiz:</p>
+                <p className="text-xl font-bold tracking-wider text-text-primary">{phone}</p>
+              </div>
 
-          <button
-            type="button"
-            onClick={() => { setAuthMode(authMode === 'PHONE' ? 'LOGIN' : 'PHONE'); setError(''); setPassword(''); setShowPasswordInput(false); }}
-            className="text-xs font-semibold text-text-muted hover:text-primary transition-colors mt-6 block mx-auto"
-          >
-            {authMode === 'PHONE' ? 'Login bilan kirish' : 'Telefon bilan kirish'}
-          </button>
+              <p className="text-sm text-text-muted">
+                {"Tizimga kirish uchun Telegram botimizga o'ting va raqamingizni tasdiqlang."}
+              </p>
+
+              <a
+                href={`https://t.me/${botUsername}?start=${phoneToken}`}
+                target="_blank"
+                rel="noreferrer"
+                className="btn-primary w-full py-3.5 flex items-center justify-center gap-2 mt-2 group shadow-glow-md"
+              >
+                <Send size={18} />
+                {"Telegramga o'tish"}
+              </a>
+
+              {isPolling && (
+                <div className="flex items-center justify-center gap-2 text-sm text-text-muted mt-4">
+                  <Loader2 className="animate-spin" size={16} />
+                  Botdagi tasdiq kutilmoqda...
+                </div>
+              )}
+
+              <button
+                onClick={() => {
+                  if (pollingInterval.current) clearInterval(pollingInterval.current);
+                  setIsPolling(false); setPhoneToken(null);
+                }}
+                className="text-xs text-text-muted hover:text-primary transition-colors mt-4 block mx-auto"
+              >
+                {"Raqamni o'zgartirish"}
+              </button>
+            </div>
+          )}
 
           <p className="text-center text-sm text-text-muted mt-6">
             <span className="block text-xs mb-3">Yangi qurilmada kirish avvalgi qurilmadagi sessiyani yakunlaydi.</span>

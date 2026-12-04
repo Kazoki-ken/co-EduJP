@@ -2,12 +2,12 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import * as Haptics from 'expo-haptics';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { Animated, Easing, PanResponder, Platform, Pressable, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import { Animated, Easing, PanResponder, Platform, Pressable, StyleSheet, Text, View, useWindowDimensions, type ViewStyle } from 'react-native';
 import type { GameAnswer, SessionWord } from '../../lib/games';
 import { useTheme, type ThemeColors, themeColor } from '../../lib/theme';
 import { GameProgressBar } from './game-progress-bar';
 
-const webInteractionStyle = Platform.OS === 'web' ? { touchAction: 'none' as const, overscrollBehavior: 'none' as const, userSelect: 'none' as const } : undefined;
+const webInteractionStyle = Platform.OS === 'web' ? { touchAction: 'none' as const, overscrollBehavior: 'none' as const, userSelect: 'none' as const } as unknown as ViewStyle : undefined; // web-only CSS, not in RN's ViewStyle type
 const nativeAnimation = Platform.OS !== 'web';
 
 export function FlashcardGame({ words, onComplete, onFeedback }: { words: SessionWord[]; onComplete: (answers: GameAnswer[]) => void; onFeedback: (correct: boolean) => void }) {

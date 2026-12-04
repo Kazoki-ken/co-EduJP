@@ -8,7 +8,6 @@ AI practice partner. Interface language: Uzbek.
 | `apps/backend` | Express + Prisma + PostgreSQL | REST API, Telegram bot, cron jobs |
 | `apps/frontend` | Next.js 14 (App Router) + Tailwind | main web app |
 | `apps/expo-preview` | Expo + React Native | active native mobile app; see [mobile plan](tahlillar/MOBILE_APP_PLAN.md) |
-| `apps/mobile` | Capacitor + React + Vite | superseded first draft, retained for review |
 | `packages/shared` | TypeScript types | shared API contracts |
 
 ## Windows 10

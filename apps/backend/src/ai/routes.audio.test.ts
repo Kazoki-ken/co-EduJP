@@ -8,7 +8,6 @@ vi.mock('../middleware/auth.middleware', () => ({ authenticate: (req: { user?: u
 vi.mock('../middleware/admin.middleware', () => ({ requireAdmin: (_req: unknown, _res: unknown, next: () => void) => next() }));
 const saved = vi.hoisted(() => ({ config: null as string | null }));
 vi.mock('../lib/prisma', () => ({ default: { siteConfiguration: { findUnique: async ({ where }: { where: { key: string } }) => where.key === 'sensei_ai_v2' && saved.config ? { value: saved.config } : null } } }));
-vi.mock('./companions', () => ({}));
 vi.mock('./service', async () => ({ ...(await vi.importActual<typeof import('./service')>('./service')), sendTurn }));
 import router from './routes';
 import { DEFAULT_CONFIG } from './config';

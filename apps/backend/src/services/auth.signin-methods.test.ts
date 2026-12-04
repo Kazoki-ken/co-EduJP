@@ -15,26 +15,22 @@ vi.mock('../apple/identity', () => ({
 }));
 vi.mock('./profile-image.service', () => ({ removeOwnedProfileImage: mocks.removeImage }));
 
-import { loginUser, startPhoneResetService } from './auth.service';
+import { loginUser } from './auth.service';
 import { deleteOwnAccount } from '../apple/auth';
 
 describe('sign-in methods', () => {
   beforeEach(() => vi.clearAllMocks());
 
-  it('refuses an email address as a login', async () => {
-    await expect(loginUser({ email: 'someone@example.com', password: 'secret123' }))
-      .rejects.toMatchObject({ statusCode: 400 });
+  it('only takes a username: an email or a phone number is refused without a lookup', async () => {
+    for (const login of ['someone@example.com', '+998 90 123 45 67', '998901234567']) {
+      await expect(loginUser({ email: login, password: 'secret123' })).rejects.toMatchObject({ statusCode: 401 });
+    }
     expect(mocks.prisma.user.findUnique).not.toHaveBeenCalled();
   });
 
-  it('starts a password reset only for a number that has an account', async () => {
-    mocks.prisma.user.findUnique.mockResolvedValueOnce(null);
-    await expect(startPhoneResetService('+998 90 123 45 67')).rejects.toMatchObject({ statusCode: 404 });
-
-    mocks.prisma.user.findUnique.mockResolvedValueOnce({ id: 'user-1' });
-    mocks.prisma.authSession.create.mockImplementation(async ({ data }: any) => data);
-    const session = await startPhoneResetService('+998 90 123 45 67');
-    expect(session).toMatchObject({ phone: '+998901234567', purpose: 'RESET' });
+  it('refuses an account that has no password (phone, Google or Apple)', async () => {
+    mocks.prisma.user.findUnique.mockResolvedValueOnce({ id: 'user-1', username: 'student', passwordHash: null });
+    await expect(loginUser({ email: 'student', password: 'secret123' })).rejects.toMatchObject({ statusCode: 401 });
   });
 });
 

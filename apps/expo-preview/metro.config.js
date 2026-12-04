@@ -9,7 +9,7 @@ const escaped = value => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 // their server packages, Next.js caches, and legacy native build directories.
 // The Windows crawler uses backslashes; its fallback watcher normalizes to '/'.
 // Match both, including the directory itself, so watcher startup skips these roots.
-const excluded = ['apps/backend', 'apps/frontend', 'apps/mobile', 'apps/expo-preview/android', '.pnpm-store', '.tmp']
+const excluded = ['apps/backend', 'apps/frontend', 'apps/expo-preview/android', '.pnpm-store', '.tmp']
   .map(folder => {
     const segments = path.join(workspaceRoot, folder).replaceAll('\\', '/').split('/');
     return new RegExp(`^${segments.map(escaped).join('[\\\\/]')}(?:[\\\\/]|$)`);
@@ -36,7 +36,6 @@ const FEATURE_FILES = {
     'src/components/play-premium-sheet.tsx', 'src/components/play-premium-sheet.ios.tsx', 'src/components/play-premium-sheet.android.tsx',
     'src/lib/apple-purchase-queue.ts',
   ],
-  comingSoon: ['src/app/coming-soon.tsx'],
 };
 const strippedFeatures = Object.keys(FEATURE_FILES).filter(name => !featureOn(name));
 for (const name of strippedFeatures) for (const file of FEATURE_FILES[name]) {

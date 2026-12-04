@@ -23,10 +23,4 @@ export const FEATURES = {
   adultAi: false,
   /** "Kosmik otishma": still in testing (admins only on the server), so not listed at all. */
   kosmik: false,
-  /**
-   * The "Yana imkoniyatlar" cards on the Suhbat tab (Rolli o'yin, Kunlik mavzu,
-   * Talaffuz murabbiyi) and their /coming-soon screen. They are announcements
-   * of features that do not exist yet, which Apple treats as placeholders.
-   */
-  comingSoon: false,
 } as const;

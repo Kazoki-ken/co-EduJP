@@ -21,13 +21,11 @@ export default function AppTabs() {
     tabBarHideOnKeyboard: true,
   }}>
     <Tabs.Screen name="index" options={{ title: 'Bosh', tabBarIcon: ({ color, focused }) => <Ionicons name={focused ? 'grid' : 'grid-outline'} size={22} color={color} /> }} />
-    <Tabs.Screen name="companions" options={{ title: 'Suhbat', tabBarIcon: ({ color, focused }) => <Ionicons name={focused ? 'chatbubbles' : 'chatbubbles-outline'} size={22} color={color} /> }} />
+    <Tabs.Screen name="dictionary" options={{ title: 'Lug‘at', tabBarIcon: ({ color, focused }) => <Ionicons name={focused ? 'book' : 'book-outline'} size={22} color={color} /> }} />
     {/* Off: metro.config.js leaves lessons.tsx out of the bundle, so the screen is not declared. */}
     {FEATURES.videoLessons ? <Tabs.Screen name="lessons" options={{ title: 'Darslar', tabBarAccessibilityLabel: 'Video darslar' }} /> : null}
     <Tabs.Screen name="games" options={{ title: 'O‘yinlar', tabBarIcon: ({ color, focused }) => <Ionicons name={focused ? 'game-controller' : 'game-controller-outline'} size={23} color={color} /> }} />
     <Tabs.Screen name="library" options={{ title: 'Lug‘atlarim', tabBarIcon: ({ color, focused }) => <Ionicons name={focused ? 'library' : 'library-outline'} size={22} color={color} /> }} />
-    {/* The dictionary left the tab bar for "Suhbat"; the home grid and search still open it. */}
-    <Tabs.Screen name="dictionary" options={{ href: null, title: 'Lug‘at' }} />
     <Tabs.Screen name="actions" options={{ href: null }} />
   </Tabs>;
 }
