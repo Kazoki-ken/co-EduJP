@@ -170,7 +170,7 @@ Users can publish their own topics and books. We provide:
 - Contact: Profile > Yordam (kazokiken@gmail.com) and https://edujp.uz/support.html.
 
 FEATURES NOT IN THIS BUILD
-A video course and paid subscriptions exist on our website and in App Store Connect, but they are not included in this binary at all and cannot be enabled remotely. We will submit them for review in a future version with full notes.
+Paid subscriptions exist in App Store Connect, but they are not included in this binary at all and cannot be enabled remotely. We will submit them for review in a future version with full notes.
 
 The app interface is in Uzbek. Main tab names: Bosh = Home, Suhbat = Chat with AI, O'yinlar = Games, Lug'atlarim = My library, Profil = Profile.
 ```

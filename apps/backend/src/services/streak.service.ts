@@ -151,8 +151,7 @@ export const streakAfterStudy = (
 };
 
 /**
- * Marks today as a study day outside the games (a finished JLPT test, a
- * watched video lesson, a course exam). Never throws: a streak hiccup must not
+ * Marks today as a study day outside the games (a finished JLPT test). Never throws: a streak hiccup must not
  * fail the lesson itself.
  */
 export const recordStudyDay = async (userId: string, timezoneOffsetMinutes = 0): Promise<void> => {

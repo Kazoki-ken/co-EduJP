@@ -35,7 +35,6 @@ chown -R vocabjp:vocabjp "$REL"
 # Shared state lives outside the release.
 ln -sfn "$SHARED/.env" "$REL/apps/backend/.env"
 ln -sfn "$SHARED/uploads" "$REL/apps/backend/uploads"
-ln -sfn "$SHARED/private-course-media" "$REL/apps/backend/private-course-media"
 [ -f "$SHARED/frontend.env" ] && ln -sfn "$SHARED/frontend.env" "$REL/apps/frontend/.env.production.local"
 
 cd "$REL"

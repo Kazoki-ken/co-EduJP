@@ -54,7 +54,7 @@ systemctl enable --now postgresql
 log "App user and directories"
 id vocabjp >/dev/null 2>&1 || useradd --system --create-home --home-dir /home/vocabjp --shell /usr/sbin/nologin vocabjp
 install -d -o vocabjp -g vocabjp -m 750 "$APP_DIR" "$APP_DIR/releases" "$SHARED"
-install -d -o vocabjp -g vocabjp -m 750 "$SHARED/uploads" "$SHARED/private-course-media" "$SHARED/next-cache"
+install -d -o vocabjp -g vocabjp -m 750 "$SHARED/uploads" "$SHARED/next-cache"
 install -d -o vocabjp -g vocabjp -m 755 "$APP_DIR/tts-models"
 install -d -m 750 -o root -g vocabjp /etc/vocabjp
 install -d -m 700 /var/backups/vocabjp

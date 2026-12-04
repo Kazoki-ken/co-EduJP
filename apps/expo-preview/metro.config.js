@@ -25,12 +25,7 @@ config.resolver.blockList = [
 const featuresSource = fs.readFileSync(path.join(__dirname, 'src/lib/features.ts'), 'utf8');
 const featureOn = name => new RegExp(`\\b${name}:\\s*true\\b`).test(featuresSource);
 const FEATURE_FILES = {
-  videoLessons: [
-    'src/app/video-course.tsx', 'src/app/video-lesson', 'src/app/lesson-section', 'src/app/course-reminders.tsx',
-    'src/app/(tabs)/lessons.tsx', 'src/components/course-asset.tsx', 'src/components/course-exam.tsx',
-    'src/components/course-landscape.tsx', 'src/components/course-lesson-guard.tsx', 'src/components/course-map-art.tsx',
-    'src/components/course-section-detail.tsx', 'src/components/course-video-player.tsx', 'src/components/course-video-player.web.tsx',
-  ],
+  studyMap: ['src/app/(tabs)/lessons.tsx', 'src/components/study-map-art.tsx', 'src/lib/study-map.ts'],
   premium: [
     'src/app/premium.tsx', 'src/components/premium-plan-sheet.tsx', 'src/components/apple-premium-store.tsx',
     'src/components/play-premium-sheet.tsx', 'src/components/play-premium-sheet.ios.tsx', 'src/components/play-premium-sheet.android.tsx',

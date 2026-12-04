@@ -130,7 +130,7 @@ export function AppLayoutShell({ children }: { children: React.ReactNode }) {
     return <GuestLayout loading>{children}</GuestLayout>;
   }
 
-  if (isLoading && pathname !== '/course-reader' && pathname !== '/admin' && !pathname.startsWith('/admin/')) {
+  if (isLoading && pathname !== '/admin' && !pathname.startsWith('/admin/')) {
     return <LoadingScreen />;
   }
 
@@ -139,8 +139,8 @@ export function AppLayoutShell({ children }: { children: React.ReactNode }) {
   // page is trying to finish.
   const isAuthRoute = pathname.startsWith('/auth');
   const isOnboardingRoute = pathname.startsWith('/onboarding/');
-  // Staff workspaces provide their own navigation and authentication screens.
-  if (pathname === '/admin' || pathname.startsWith('/admin/') || pathname.startsWith('/course-workspace/') || pathname === '/course-reader') {
+  // The admin workspace provides its own navigation and sign-in screen.
+  if (pathname === '/admin' || pathname.startsWith('/admin/')) {
     return <main className="flex-1 min-h-screen">{children}</main>;
   }
 

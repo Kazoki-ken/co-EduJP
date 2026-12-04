@@ -38,8 +38,6 @@ export function blocksAnswerPayload(word: SessionWord, wordIndex: number, choice
 export interface ArcadeSummary { score: number; detail: string; maxCombo?: number }
 
 export interface GameResult {
-  coursePassed?: boolean;
-  courseLessonId?: string;
   answerStats?: { total: number; correct: number; wrong: number; accuracy: number };
   sessionId: string;
   gameType: GameType;

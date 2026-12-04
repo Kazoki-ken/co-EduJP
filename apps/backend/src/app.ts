@@ -28,9 +28,6 @@ import profileRoutes from './routes/profile.routes';
 import profileGifAdminRoutes from './routes/profile-gif-admin.routes';
 import premiumRoutes from './routes/premium.routes';
 import jlptRoutes from './routes/jlpt.routes';
-import courseRoutes from './course/routes';
-import courseWebhooks from './course/webhooks';
-import coursePreviewRoutes from './course/preview-routes';
 import jlptAdminRoutes, { MEDIA_ROOT } from './routes/jlptAdmin.routes';
 import { getLeaderboardHandler } from './controllers/game.controller';
 
@@ -129,14 +126,11 @@ app.use(
 );
 app.use(compression());
 app.use(cookieParser());
-// Signature verification must see exact bytes, before the general JSON parser.
-app.use('/api/course-webhooks', courseWebhooks);
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true, limit: '10mb' }));
-app.use('/api/course-preview', coursePreviewRoutes);
 
 if (process.env.NODE_ENV !== 'test') {
-  app.use(morgan('dev', { skip: req => req.path.startsWith('/api/courses/files/') }));
+  app.use(morgan('dev'));
 }
 
 // ─── Global Rate Limiter ─────────────────────────────────────────────────────
@@ -146,9 +140,8 @@ const limiter = rateLimit({
   standardHeaders: true,
   legacyHeaders: false,
   message: { error: 'So‘rovlar juda ko‘p. Birozdan keyin urinib ko‘ring.' },
-  // Interactive heartbeats have their own limits; shared school/carrier IPs
-  // must not exhaust the old page-navigation quota for every student.
-  skip: req => req.path.startsWith('/api/courses/') || req.path === '/api/auth/session',
+  // The session heartbeat has its own limit below.
+  skip: req => req.path === '/api/auth/session',
 });
 app.use(limiter);
 app.use('/api/auth/session', rateLimit({ windowMs: 60_000, limit: 5000, standardHeaders: 'draft-7', legacyHeaders: false, message: { error: 'So‘rovlar juda ko‘p. Birozdan keyin urinib ko‘ring.' } }));
@@ -178,7 +171,6 @@ app.use('/api/profile', profileRoutes);
 app.use('/api/admin', profileGifAdminRoutes);
 app.use('/api/premium', premiumRoutes);
 app.use('/api/jlpt', jlptRoutes);
-app.use('/api/courses', courseRoutes);
 app.use('/api/admin/jlpt', jlptAdminRoutes);
 
 // Uploaded JLPT images and audio. Served from this process so the existing

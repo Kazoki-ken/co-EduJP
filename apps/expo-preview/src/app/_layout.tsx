@@ -1,12 +1,11 @@
-import { Stack, ThemeProvider as NavigationThemeProvider, DarkTheme, DefaultTheme, router } from 'expo-router';
+import { Stack, ThemeProvider as NavigationThemeProvider, DarkTheme, DefaultTheme } from 'expo-router';
 import { useEffect, useMemo } from 'react';
-import { ActivityIndicator, Platform, Pressable, Text, View } from 'react-native';
+import { ActivityIndicator, Pressable, Text, View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
 import { AuthProvider, useAuth } from '../lib/auth';
 import { ThemeProvider } from '../lib/theme-provider';
 import { useTheme } from '../lib/theme';
-import { CourseProgressProvider } from '../lib/course-progress-provider';
 import { FEATURES } from '../lib/features';
 import { installAppErrorReporter, reportAppError } from '../lib/error-reporter';
 import { UpdateGate } from '../components/update-gate';
@@ -32,23 +31,7 @@ export function ErrorBoundary({ error, retry }: { error: Error; retry: () => Pro
 function RootNavigator() {
   const { colors, mode } = useTheme();
   const { user, loading } = useAuth();
-  const userId = user?.id;
   const navigationTheme = useMemo(() => ({ ...(mode === 'dark' ? DarkTheme : DefaultTheme), colors: { ...(mode === 'dark' ? DarkTheme.colors : DefaultTheme.colors), background: colors.background, card: colors.surface, text: colors.text, border: colors.border, primary: colors.primary, notification: colors.primary } }), [mode, colors]);
-  useEffect(() => {
-    if (!userId || Platform.OS === 'web') return;
-    let mounted = true, remove = () => {};
-    import('expo-notifications').then(Notifications => {
-      if (!mounted) return;
-      Notifications.setNotificationHandler({ handleNotification: async () => ({ shouldShowBanner: true, shouldShowList: true, shouldPlaySound: false, shouldSetBadge: false }) });
-      const open = (response: { notification: { request: { content: { data?: Record<string, unknown> } } } }) => {
-        if (FEATURES.videoLessons && response.notification.request.content.data?.route === '/lessons') router.push('/(tabs)/lessons');
-      };
-      const previous = Notifications.getLastNotificationResponse(); if (previous) open(previous);
-      const listener = Notifications.addNotificationResponseReceivedListener(open);
-      remove = () => listener.remove();
-    }).catch(() => {});
-    return () => { mounted = false; remove(); };
-  }, [userId]);
   // Restore the account before evaluating protected routes on a reload/deep link.
   if (loading) return <><StatusBar style={mode === 'dark' ? 'light' : 'dark'} /><View style={{ flex: 1, backgroundColor: colors.background, alignItems: 'center', justifyContent: 'center' }}><ActivityIndicator color={colors.primary} /></View></>;
   return <NavigationThemeProvider value={navigationTheme}><StatusBar animated style={mode === 'dark' ? 'light' : 'dark'} /><Stack screenOptions={{ headerShown: false, animation: 'slide_from_right', contentStyle: { backgroundColor: colors.background } }}>
@@ -73,10 +56,6 @@ function RootNavigator() {
       <Stack.Screen name="jlpt-review/[id]" />
       <Stack.Screen name="leaderboard" />
       {FEATURES.premium ? <Stack.Screen name="premium" /> : null}
-      {FEATURES.videoLessons ? <Stack.Screen name="video-course" /> : null}
-      {FEATURES.videoLessons ? <Stack.Screen name="video-lesson/[id]" /> : null}
-      {FEATURES.videoLessons ? <Stack.Screen name="lesson-section/[id]/[section]" /> : null}
-      {FEATURES.videoLessons ? <Stack.Screen name="course-reminders" /> : null}
       <Stack.Screen name="profile" />
       <Stack.Screen name="profile-appearance" />
       <Stack.Screen name="saved-words" />
@@ -109,7 +88,7 @@ export default function RootLayout() {
     <SafeAreaProvider>
       <ThemeProvider>
       <AuthProvider>
-        <UpdateGate><CourseProgressProvider><PremiumSheetProvider><RootNavigator /></PremiumSheetProvider></CourseProgressProvider></UpdateGate>
+        <UpdateGate><PremiumSheetProvider><RootNavigator /></PremiumSheetProvider></UpdateGate>
       </AuthProvider>
       </ThemeProvider>
     </SafeAreaProvider>

@@ -69,8 +69,6 @@ export interface GenerateSessionOptions {
   userId: string;
   gameType: GameType;
   topicId?: string;
-  /** Internal course scope. Controllers never accept this from the client. */
-  allowedWordIds?: string[];
   bookId?: string;
   limit?: number;
   /** If true, only include words due for review right now */
@@ -186,10 +184,6 @@ export const generateSession = async (opts: GenerateSessionOptions) => {
 
   // Old personal topics/books may have been created before progress rows were
   // written automatically. Backfill those rows lazily and idempotently.
-  if (opts.allowedWordIds) {
-    const allowed = new Set(opts.allowedWordIds);
-    eligibleWordIds = eligibleWordIds.filter(id => allowed.has(id));
-  }
   await ensureLearningProgress(opts.userId, eligibleWordIds);
 
   if (!opts.dueOnly && eligibleWordIds.length < MIN_WORDS) {

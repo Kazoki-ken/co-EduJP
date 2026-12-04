@@ -15,7 +15,6 @@ import { ShooterGame } from '../../components/games/shooter-game';
 import { Card, CenterState, Notice, PrimaryButton } from '../../components/ui';
 import { api, ApiError, jsonBody } from '../../lib/api';
 import { useAuth } from '../../lib/auth';
-import { useCourseProgress } from '../../lib/course-progress-provider';
 import type { BlocksRecord } from '../../lib/blocks-record';
 import { blocksRecordStore } from '../../lib/blocks-record-storage';
 import { useGameSounds } from '../../lib/game-sounds';
@@ -30,13 +29,12 @@ const directStartLimits: Partial<Record<GameType, number>> = { FLASHCARD: 30, TE
 
 export default function GameScreen() {
   const { colors, styles } = useTheme(createStyles);
-  const { type: routeType, dueOnly: routeDueOnly, topicId, bookId, courseLessonId } = useLocalSearchParams<{ type: string; dueOnly?: string; topicId?: string; bookId?: string; courseLessonId?: string }>();
-  const { refresh: refreshCourse } = useCourseProgress();
+  const { type: routeType, dueOnly: routeDueOnly, topicId, bookId } = useLocalSearchParams<{ type: string; dueOnly?: string; topicId?: string; bookId?: string }>();
   const type = validTypes.find((entry) => entry === routeType);
   const usesGestures = type === 'BLOCKS' || type === 'FLASHCARD';
   const directStartLimit = type ? directStartLimits[type] : undefined;
-  const startsImmediately = directStartLimit !== undefined || (type === 'MIXED' && (routeDueOnly === 'true' || !!courseLessonId));
-  const autoStartKey = startsImmediately ? `${type}:${topicId ?? ''}:${bookId ?? ''}:${routeDueOnly ?? ''}:${courseLessonId ?? ''}` : null;
+  const startsImmediately = directStartLimit !== undefined || (type === 'MIXED' && routeDueOnly === 'true');
+  const autoStartKey = startsImmediately ? `${type}:${topicId ?? ''}:${bookId ?? ''}:${routeDueOnly ?? ''}` : null;
   const { refreshUser, user } = useAuth();
   // A game hidden in this build (lib/games isGameHidden) never starts, even from a deep link.
   const hidden = !!type && isGameHidden(type);
@@ -111,8 +109,7 @@ export default function GameScreen() {
       if (dueOnly) query.set('dueOnly', 'true');
       if (topicId) query.set('topicId', topicId);
       if (bookId) query.set('bookId', bookId);
-      if (courseLessonId && type !== 'MIXED') throw new Error('Kurs uchun Aralashma mashqi kerak.');
-      const next = courseLessonId ? await api<GameSession>(`/courses/n5/lessons/${courseLessonId}/mixed/start`, jsonBody({})) : await api<GameSession>(`/games/session?${query.toString()}`);
+      const next = await api<GameSession>(`/games/session?${query.toString()}`);
       if (!next.words.length) throw new Error('Mashq uchun so‘z topilmadi. Avval so‘zlarni saqlang.');
       setSession(next);
       void refreshUser().catch(() => {});
@@ -125,7 +122,7 @@ export default function GameScreen() {
       else setError(cause instanceof Error ? cause.message : 'Mashq boshlanmadi.');
     }
     finally { startingRef.current = false; setBusy(false); }
-  }, [type, locked, directStartLimit, limit, dueOnly, topicId, bookId, courseLessonId, refreshUser, stopSounds, openPremium]);
+  }, [type, locked, directStartLimit, limit, dueOnly, topicId, bookId, refreshUser, stopSounds, openPremium]);
 
   useEffect(() => {
     if (!autoStartKey || autoStartedKey.current === autoStartKey) return;
@@ -145,10 +142,9 @@ export default function GameScreen() {
     setPendingAnswers(answers);
     setBusy(true); setError('');
     try {
-      const next = courseLessonId ? await api<GameResult>('/courses/mixed/finish', jsonBody({ sessionId: session.sessionId, answers: answers.map(({ wordId, answer, roundIndex }) => ({ wordId, answer, roundIndex })) })) : await api<GameResult>('/games/submit', jsonBody({ sessionId: session.sessionId, answers }));
+      const next = await api<GameResult>('/games/submit', jsonBody({ sessionId: session.sessionId, answers }));
       setResult(next); setSession(null); setPendingAnswers(null);
       void refreshUser().catch(() => {});
-      if (courseLessonId) void refreshCourse();
     } catch (cause) { setError(cause instanceof Error ? cause.message : 'Natija yuborilmadi.'); submittingRef.current = false; }
     finally { await recordSaving; setBusy(false); }
   }
@@ -166,7 +162,6 @@ export default function GameScreen() {
   // answers and swipe animations survive those status changes.
   const gameContent = quotaExceeded ? (FEATURES.premium ? <CenterState icon="diamond-outline" title="Premium kerak" detail="Bu o‘yin Premium bilan ochiladi." action="Premiumni ko‘rish" onAction={() => openPremium('games')} /> : <CenterState icon="time-outline" title="Bugungi limit tugadi" detail="Ertaga yana o‘ynashingiz mumkin." action="Orqaga" onAction={() => router.canGoBack() ? router.back() : router.replace('/(tabs)/games')} />) : <>
       {soundError ? <Notice message={soundError} /> : null}
-      {courseLessonId && result ? <Text style={{ color: result.coursePassed ? colors.success : colors.danger, textAlign: 'center', fontWeight: '800', marginVertical: 12 }}>{result.coursePassed ? 'Vokabulyar bo‘limi tugallandi · +25%' : 'O‘tish uchun kamida 60% kerak. Qayta mashq qiling.'}</Text> : null}
       {error ? <Notice message={error} /> : null}
       <NeedWordsModal message={needWords} onClose={() => setNeedWords(null)} />
       {type === 'BLOCKS' && recordError ? <View><Notice message={recordError} />{arcade ? <Pressable accessibilityRole="button" onPress={() => void persistRecord(arcade)}><Text style={styles.backToGames}>Rekordni qayta saqlash</Text></Pressable> : null}</View> : null}

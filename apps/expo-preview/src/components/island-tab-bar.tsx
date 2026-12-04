@@ -9,7 +9,7 @@ import { useTheme, type ThemeColors } from '../lib/theme';
 
 type TabBarProps = Parameters<NonNullable<ComponentProps<typeof Tabs>['tabBar']>>[0];
 type Props = TabBarProps & { reducedMotion: boolean };
-const visibleTabs = ['index', 'dictionary', 'lessons', 'games', 'library'].filter(name => name !== 'lessons' || FEATURES.videoLessons);
+const visibleTabs = ['index', 'dictionary', 'lessons', 'games', 'library'].filter(name => name !== 'lessons' || FEATURES.studyMap);
 
 export function useReducedMotion() {
   const [reducedMotion, setReducedMotion] = useState(false);
@@ -100,7 +100,7 @@ export default function IslandTabBar({ state, descriptors, navigation, reducedMo
           onLongPress={() => navigation.emit({ type: 'tabLongPress', target: route.key })}
           style={({ pressed }) => [styles.tab, pressed && styles.pressed]}>
           {lessons
-            ? <View style={[styles.play, { backgroundColor: focused ? colors.primaryDark : colors.primary }]}><Ionicons name="play" size={25} color="#FFFFFF" /></View>
+            ? <View style={[styles.play, { backgroundColor: focused ? colors.primaryDark : colors.primary }]}><Ionicons name="map" size={22} color="#FFFFFF" /></View>
             : <View style={styles.icon}>{options.tabBarIcon?.({ focused, color, size: 22 })}</View>}
           <Text numberOfLines={1} style={[styles.label, { color }]}>{label}</Text>
         </Pressable>;

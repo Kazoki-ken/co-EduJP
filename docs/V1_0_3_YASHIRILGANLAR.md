@@ -60,7 +60,7 @@ faqat bayroq bilan yopiladi, shuning uchun qaytarish uchun bayroqni `true` qilis
 
 | # | Nima yashirildi | Fayllar | Qaytarish |
 | --- | --- | --- | --- |
-| 1 | **Darslar (N5 video kurs)** — 2026-11-06 | `(tabs)/_layout.tsx` (tab `href: null`), `island-tab-bar.tsx` (▶ tugma), `(tabs)/index.tsx` ("Darslar" kartasi), `(tabs)/lessons.tsx` va `(tabs)/actions.tsx` (bosh sahifaga yo'naltiradi), `_layout.tsx` (`video-course`, `video-lesson/[id]`, `lesson-section/[id]/[section]`, `course-reminders` — `Stack.Protected`; dars bildirishnomasi ochilmaydi), `profile.tsx` ("Dars eslatmalari" qatori), `course-progress-provider.tsx` (kurs API'si chaqirilmaydi) | `FEATURES.videoLessons = true` |
+| 1 | **Xarita (markaziy tab)** — 2026-12-04 | N5 video kurs o'quv markaz bilan shartnoma bekor qilingani uchun butunlay o'chirildi (ilova, web, backend, baza). Faqat xarita qoldi: `(tabs)/lessons.tsx`, `components/study-map-art.tsx`, `lib/study-map.ts`; unga AI topshiriqlar qo'shiladi. Yashirin: `(tabs)/_layout.tsx`, `island-tab-bar.tsx` (markaziy tugma), `(tabs)/index.tsx` ("Xarita" kartasi), `(tabs)/actions.tsx` | `FEATURES.studyMap = true` (AI topshiriqlar tayyor bo'lgach) |
 
 | 2 | **Premium va to'lov** — 2026-11-06 | Ilova: `_layout.tsx` (`premium` sahifasi `Stack.Protected`), `profile.tsx` (Premium qatori va "Bepul hisob/Premium" belgisi), `premium-sheet.tsx` (paywall o'rniga faqat limit xabari va "Tushunarli" tugmasi), `(tabs)/games.tsx` ("Cheksiz →" havolasi), `game/[type].tsx` ("Premium kerak" o'rniga "Bugungi limit tugadi"), `dictionary.tsx`, `leaderboard.tsx`, `community-user/[username].tsx` (boshqalar yonidagi Premium belgisi). Qulflar endi serverdagi `featuresOpen` bo'yicha: `lib/premium.ts` → `premiumFeaturesOpen()`, `my-topic`, `topic-editor`, `profile-appearance` | `FEATURES.premium = true` |
 
@@ -120,7 +120,7 @@ Kompyuterdagi fayllar o'z joyida qoladi.
 
 - **`apps/expo-preview/metro.config.js`** — `FEATURE_FILES` ro'yxati. Metro `features.ts`ni o'qiydi va qaysi flag `false` bo'lsa,
   o'sha bo'limning fayllarini `resolver.blockList`ga qo'shadi:
-  - `videoLessons`: `video-course`, `video-lesson/`, `lesson-section/`, `course-reminders`, `(tabs)/lessons.tsx`, `components/course-*.tsx`
+  - `studyMap`: `(tabs)/lessons.tsx`, `components/study-map-art.tsx`, `lib/study-map.ts`
   - `premium`: `premium.tsx`, `premium-plan-sheet`, `apple-premium-store`, `play-premium-sheet*`, `lib/apple-purchase-queue.ts`
   - `comingSoon`: `coming-soon.tsx`
 - **`_layout.tsx`** va **`(tabs)/_layout.tsx`** — o'chirilgan ekranlar `Stack.Protected` o'rniga `{FEATURES.x ? <Stack.Screen/> : null}`

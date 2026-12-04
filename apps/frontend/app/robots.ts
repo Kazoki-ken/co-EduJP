@@ -21,8 +21,6 @@ export default function robots(): MetadataRoute.Robots {
           '/library',
           '/games',
           '/chat',
-          '/course-workspace',
-          '/course-reader',
           '/jlpt/run',
           '/jlpt/full',
           '/jlpt/test',

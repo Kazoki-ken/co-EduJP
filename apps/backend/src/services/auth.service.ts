@@ -144,8 +144,8 @@ export const revokeAllUserTokens = async (userId: string): Promise<void> => {
 // ─── Auth Service Methods ─────────────────────────────────────────────────────
 
 /**
- * Username + password sign-in. Only staff use it now (the admin and course
- * workspaces, the app's "Login bilan kirish"); learners sign in with a phone
+ * Username + password sign-in. Only staff use it now (the admin
+ * window, the app's "Login bilan kirish"); learners sign in with a phone
  * (Telegram), Google or Apple and have no password.
  */
 export const loginUser = async (dto: LoginDto, timezoneOffset: number = 0) => {

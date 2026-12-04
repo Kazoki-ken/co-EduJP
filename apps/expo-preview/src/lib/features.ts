@@ -7,8 +7,11 @@
  * section back. docs/V1_0_3_YASHIRILGANLAR.md lists what each flag covers.
  */
 export const FEATURES = {
-  /** "Darslar": the N5 video course map (▶ tab), lessons, tariff page and lesson reminders. */
-  videoLessons: false,
+  /**
+   * "Xarita": the stage map behind the centre tab. It will hold AI tasks; until
+   * they exist the map would be an empty placeholder, which Apple rejects.
+   */
+  studyMap: false,
   /**
    * Premium: the /premium screen, store purchases, upgrade prompts and badges.
    * The features it used to unlock are free while the server's "Tekin davr"
