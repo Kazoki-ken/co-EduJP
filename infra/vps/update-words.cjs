@@ -16,9 +16,11 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { CONTENT_FIELDS } = require('./lesson-import-plan.cjs');
 
-const remoteRoot = '/var/www/vocabjp/apps/backend';
-const remote = fs.existsSync(`${remoteRoot}/.env`);
-const dependency = (name) => require(remote ? `${remoteRoot}/node_modules/${name}` : name);
+// The live backend: release layout (current/) first, the old single-checkout layout second.
+const remoteRoot = ['/var/www/vocabjp/current/apps/backend', '/var/www/vocabjp/apps/backend'].find((dir) => fs.existsSync(`${dir}/.env`));
+const remote = Boolean(remoteRoot);
+// Dependencies are hoisted to the workspace root, so resolve them from the backend upwards.
+const dependency = (name) => require(remote ? require.resolve(name, { paths: [remoteRoot] }) : name);
 dependency('dotenv').config({ path: remote ? `${remoteRoot}/.env` : path.resolve('apps/backend/.env') });
 const { PrismaClient, Prisma } = dependency('@prisma/client');
 const prisma = new PrismaClient();

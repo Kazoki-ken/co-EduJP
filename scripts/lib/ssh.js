@@ -1,79 +1,28 @@
 /**
- * Shared SSH connector for the deployment scripts.
+ * Shared SSH connector for the server data scripts (lesson import, word
+ * updates, images). Same connection as scripts/deploy-vps.cjs:
  *
- * Credentials are read from environment variables ONLY — never hardcode them.
- * Create a `.env.deploy` file in the repo root (it is gitignored):
+ *   VPS_HOST      default 77.216.193.48 (edujp.uz)
+ *   VPS_USER      default root
+ *   VPS_SSH_KEY   default ~/.ssh/edujp_vps
+ *   VPS_APP_DIR   default /var/www/vocabjp/current (the live release)
  *
- *   DEPLOY_HOST=1.2.3.4
- *   DEPLOY_USER=deploy
- *   DEPLOY_PORT=22
- *   DEPLOY_SSH_KEY=C:\Users\me\.ssh\id_ed25519     # preferred
- *   # DEPLOY_PASSWORD=...                          # fallback, less secure
- *   DEPLOY_APP_DIR=/var/www/vocabjp
+ * The old .env.deploy (DEPLOY_*, password login) belongs to the previous
+ * server and is deliberately not read.
  */
-const fs = require('fs');
+const os = require('os');
 const path = require('path');
 const { NodeSSH } = require('node-ssh');
 
-// Load .env.deploy from the repo root if present (minimal parser — no extra deps).
-const envFile = path.resolve(__dirname, '../../.env.deploy');
-if (fs.existsSync(envFile)) {
-  for (const rawLine of fs.readFileSync(envFile, 'utf8').split(/\r?\n/)) {
-    const line = rawLine.trim();
-    if (!line || line.startsWith('#')) continue;
+const HOST = process.env.VPS_HOST || '77.216.193.48';
+const USER = process.env.VPS_USER || 'root';
+const KEY = process.env.VPS_SSH_KEY || path.join(os.homedir(), '.ssh', 'edujp_vps');
+const APP_DIR = process.env.VPS_APP_DIR || '/var/www/vocabjp/current';
 
-    const eq = line.indexOf('=');
-    if (eq === -1) continue;
-
-    const key = line.slice(0, eq).trim();
-    let value = line.slice(eq + 1).trim();
-    if (
-      (value.startsWith('"') && value.endsWith('"')) ||
-      (value.startsWith("'") && value.endsWith("'"))
-    ) {
-      value = value.slice(1, -1);
-    }
-
-    // Real environment variables always win over the file.
-    if (!(key in process.env)) process.env[key] = value;
-  }
-}
-
-const requireEnv = (name) => {
-  const value = process.env[name];
-  if (!value) {
-    throw new Error(
-      `Missing required environment variable ${name}. ` +
-        'Set it in .env.deploy (see .env.deploy.example) or export it in your shell.',
-    );
-  }
-  return value;
-};
-
-const APP_DIR = process.env.DEPLOY_APP_DIR || '/var/www/vocabjp';
-
-/** Opens an SSH connection using key auth when available, password otherwise. */
+/** Opens an SSH connection with the deploy key. */
 async function connect() {
   const ssh = new NodeSSH();
-
-  const config = {
-    host: requireEnv('DEPLOY_HOST'),
-    username: requireEnv('DEPLOY_USER'),
-    port: parseInt(process.env.DEPLOY_PORT || '22', 10),
-    readyTimeout: 20000,
-  };
-
-  const keyPath = process.env.DEPLOY_SSH_KEY;
-  if (keyPath) {
-    config.privateKeyPath = keyPath;
-    if (process.env.DEPLOY_SSH_PASSPHRASE) {
-      config.passphrase = process.env.DEPLOY_SSH_PASSPHRASE;
-    }
-  } else {
-    config.password = requireEnv('DEPLOY_PASSWORD');
-  }
-
-  await ssh.connect(config);
+  await ssh.connect({ host: HOST, username: USER, privateKeyPath: KEY, readyTimeout: 20000 });
   return ssh;
 }
 
@@ -94,4 +43,4 @@ async function run(ssh, command, options = {}) {
   return result;
 }
 
-module.exports = { connect, run, APP_DIR };
+module.exports = { connect, run, APP_DIR, HOST };

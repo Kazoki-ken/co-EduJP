@@ -41,7 +41,7 @@ const repo = path.resolve(__dirname, '../..');
     const dump = `/var/backups/vocabjp/before-word-update-${stamp}.sql.gz`;
     await run(
       ssh,
-      `set -o pipefail; DB=$(grep -E '^DATABASE_URL=' .env | cut -d= -f2- | tr -d '"'); ` +
+      `set -o pipefail; DB=$(grep -E '^DATABASE_URL=' .env | cut -d= -f2- | tr -d '"' | cut -d'?' -f1); ` +
         `pg_dump "$DB" --data-only -t words | gzip > ${dump} && ls -la ${dump}`,
       { cwd: backend },
     );

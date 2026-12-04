@@ -2,7 +2,7 @@
  * Adds textbook lessons to an existing official book, as new topics.
  *
  *   node import-lessons.cjs plan     <bundle.json>                 # read-only
- *   node import-lessons.cjs apply    <bundle.json> <undo.json>     # one transaction
+ *   node import-lessons.cjs apply    <bundle.json> <undo.json> [ids.json]  # one transaction
  *   node import-lessons.cjs rollback <undo.json>                   # reverse an apply
  *
  * The bundle is built locally by scripts/lessons/build-bundle.cjs. Matching
@@ -20,9 +20,11 @@ const path = require('node:path');
 const crypto = require('node:crypto');
 const { planImport, summarise, CONTENT_FIELDS } = require('./lesson-import-plan.cjs');
 
-const remoteRoot = '/var/www/vocabjp/apps/backend';
-const remote = fs.existsSync(`${remoteRoot}/.env`);
-const dependency = (name) => require(remote ? `${remoteRoot}/node_modules/${name}` : name);
+// The live backend: release layout (current/) first, the old single-checkout layout second.
+const remoteRoot = ['/var/www/vocabjp/current/apps/backend', '/var/www/vocabjp/apps/backend'].find((dir) => fs.existsSync(`${dir}/.env`));
+const remote = Boolean(remoteRoot);
+// Dependencies are hoisted to the workspace root, so resolve them from the backend upwards.
+const dependency = (name) => require(remote ? require.resolve(name, { paths: [remoteRoot] }) : name);
 dependency('dotenv').config({ path: remote ? `${remoteRoot}/.env` : path.resolve('apps/backend/.env') });
 const { PrismaClient, Prisma } = dependency('@prisma/client');
 const prisma = new PrismaClient();
@@ -90,14 +92,52 @@ function printPlan(plan) {
   }
 }
 
-async function apply(bundle, undoPath) {
+/**
+ * Ids for a re-import (rebuilding a server from the lesson files): either the
+ * undo file of the original import, whose ids are used in the same order
+ * (only when the plan matches it exactly), or { createdByWord: { 見ます: id } }.
+ * Keeping the original ids keeps image files and later patches attached.
+ */
+function reusedIds(plan, reuse) {
+  const createKeys = [];
+  const createWords = new Map();
+  for (const { actions } of plan) {
+    for (const a of actions) {
+      if (a.action !== 'CREATE' || createWords.has(a.key)) continue;
+      createKeys.push(a.key);
+      createWords.set(a.key, a.japaneseWord);
+    }
+  }
+  const replaceIds = plan.flatMap((p) => p.actions.filter((a) => a.action === 'REPLACE_DICTIONARY').flatMap((a) => [a.wordId, ...a.alsoReplace]));
+  if (!reuse) {
+    return { topicIds: new Map(plan.map((p) => [p.topicName, newId()])), createdIds: new Map(createKeys.map((k) => [k, newId()])) };
+  }
+  if (reuse.createdWordIds) {
+    const sameReplace = JSON.stringify([...new Set(replaceIds)].sort()) === JSON.stringify([...new Set(reuse.replaced.map((w) => w.id))].sort());
+    if (reuse.topicIds.length !== plan.length || reuse.createdWordIds.length !== createKeys.length || !sameReplace) {
+      throw new Error(`Plan differs from the original import (topics ${plan.length}/${reuse.topicIds.length}, created ${createKeys.length}/${reuse.createdWordIds.length}, same replaced words: ${sameReplace}). Nothing changed.`);
+    }
+    return {
+      topicIds: new Map(plan.map((p, i) => [p.topicName, reuse.topicIds[i]])),
+      createdIds: new Map(createKeys.map((k, i) => [k, reuse.createdWordIds[i]])),
+    };
+  }
+  const used = new Set();
+  const createdIds = new Map(createKeys.map((k) => {
+    const id = reuse.createdByWord?.[createWords.get(k)];
+    if (id && !used.has(id)) { used.add(id); return [k, id]; }
+    return [k, newId()];
+  }));
+  console.log(`Reused ${used.size} of ${createKeys.length} created word ids.`);
+  return { topicIds: new Map(plan.map((p) => [p.topicName, newId()])), createdIds };
+}
+
+async function apply(bundle, undoPath, idsPath) {
   const { book, plan } = await loadState(prisma, bundle);
   printPlan(plan);
 
   // Fix every id up front so the undo file is complete before the first write.
-  const topicIds = new Map(plan.map((p) => [p.topicName, newId()]));
-  const createdIds = new Map();
-  for (const { actions } of plan) for (const a of actions) if (a.action === 'CREATE') createdIds.set(a.key, newId());
+  const { topicIds, createdIds } = reusedIds(plan, idsPath ? readJson(idsPath) : null);
 
   const replaceIds = plan.flatMap((p) => p.actions.filter((a) => a.action === 'REPLACE_DICTIONARY').flatMap((a) => [a.wordId, ...a.alsoReplace]));
   const before = await prisma.word.findMany({ where: { id: { in: replaceIds } } });
@@ -161,14 +201,14 @@ async function rollback(undoPath) {
 }
 
 async function main() {
-  const [mode, file, second] = process.argv.slice(2);
+  const [mode, file, second, idsFile] = process.argv.slice(2);
   if (mode === 'rollback') return rollback(file);
   const bundle = readJson(file);
   if (bundle.version !== 1) throw new Error('Unsupported bundle format.');
   if (mode === 'plan') return printPlan((await loadState(prisma, bundle)).plan);
   if (mode === 'apply') {
     if (!second) throw new Error('apply needs an undo file path.');
-    return apply(bundle, second);
+    return apply(bundle, second, idsFile);
   }
   throw new Error('Use plan, apply or rollback.');
 }

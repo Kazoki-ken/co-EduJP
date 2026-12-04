@@ -40,6 +40,16 @@ Never run a second copy of a bot locally with the same token (409 Conflict).
 ## Data
 
 The database was restored on 2026-12-04 from the 2026-07-06 dump (10 users,
-10,120 words); the previous AWS server (13.140.169.200) was unreachable, so newer
-data and uploads are not here. The default admin password from that dump was
+10,120 words); the previous server (13.140.169.200) was unreachable, so newer
+users and uploads are not here. The default admin password from that dump was
 rotated (`infra/vps/rotate-default-admin.cjs`).
+
+The books were then rebuilt from the lesson files in the repo, replaying the
+October imports in order with their original ids (`remote-import.cjs apply
+<bundle> <old undo file>`): Minna no Nihongo I (25 lessons, 1056 words) and II
+(8 lessons, 413 words), 710 word pictures, then the 2026-10-18 duplicate merge
+and the 2026-10-19 wrong-word fixes → 6,365 words. Pictures whose files were
+only on the old server (lessons 1–3, 11–14, 20–25: 333) are not set yet.
+
+Server data scripts (`scripts/lessons/remote-*.cjs`, `deploy-word-images.cjs`)
+connect through `scripts/lib/ssh.js` with the same VPS_* settings as `pnpm release`.

@@ -16,7 +16,9 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { connect, run, APP_DIR } = require('../lib/ssh');
 
-const [mode, file] = process.argv.slice(2);
+// Optional third argument for `apply`: ids.json to reuse the original ids
+// when rebuilding a server from the lesson files (see import-lessons.cjs).
+const [mode, file, idsFile] = process.argv.slice(2);
 if (!['plan', 'apply', 'rollback'].includes(mode) || !file) {
   console.error('Usage: node scripts/lessons/remote-import.cjs plan|apply|rollback <file>');
   process.exit(1);
@@ -50,14 +52,19 @@ const repo = path.resolve(__dirname, '../..');
     const dump = `/var/backups/vocabjp/before-lessons-${stamp}.sql.gz`;
     await run(
       ssh,
-      `set -o pipefail; DB=$(grep -E '^DATABASE_URL=' .env | cut -d= -f2- | tr -d '"'); ` +
+      `set -o pipefail; DB=$(grep -E '^DATABASE_URL=' .env | cut -d= -f2- | tr -d '"' | cut -d'?' -f1); ` +
         `pg_dump "$DB" --data-only -t words -t topics -t word_topics | gzip > ${dump} && ls -la ${dump}`,
       { cwd: backend },
     );
     console.log(`Table backup: ${dump}`);
 
     const undo = `${work}/undo-${path.basename(file)}`;
-    await run(ssh, `node ${work}/import-lessons.cjs apply ${remoteFile} ${undo}`, { cwd: backend });
+    let ids = '';
+    if (idsFile) {
+      ids = `${work}/ids-${path.basename(idsFile)}`;
+      await ssh.putFile(path.resolve(idsFile), ids);
+    }
+    await run(ssh, `node ${work}/import-lessons.cjs apply ${remoteFile} ${undo} ${ids}`, { cwd: backend });
     const local = path.resolve(repo, '.tmp/lessons', path.basename(undo).replace(/\.json$/, `-${stamp}.json`));
     await ssh.getFile(local, undo);
     console.log(`Undo file saved locally: ${path.relative(process.cwd(), local)}`);

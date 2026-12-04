@@ -40,7 +40,7 @@ const TABLES = ['words', 'word_topics', 'saved_words', 'user_word_progress', 'us
     const dump = `/var/backups/vocabjp/before-word-delete-${stamp}.sql.gz`;
     await run(
       ssh,
-      `set -o pipefail; DB=$(grep -E '^DATABASE_URL=' .env | cut -d= -f2- | tr -d '"'); ` +
+      `set -o pipefail; DB=$(grep -E '^DATABASE_URL=' .env | cut -d= -f2- | tr -d '"' | cut -d'?' -f1); ` +
         `pg_dump "$DB" --data-only ${TABLES.map((t) => `-t ${t}`).join(' ')} | gzip > ${dump} && ls -la ${dump}`,
       { cwd: backend },
     );

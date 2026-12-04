@@ -11,7 +11,8 @@
 const path = require('node:path');
 const { connect, run, APP_DIR } = require('../lib/ssh');
 
-const [title, description = ''] = process.argv.slice(2);
+// Optional third argument: the book's original id (rebuilding a server).
+const [title, description = '', id = ''] = process.argv.slice(2);
 if (!title) {
   console.error('Usage: node scripts/lessons/remote-create-book.cjs "<title>" "<description>"');
   process.exit(1);
@@ -27,7 +28,7 @@ const sh = (s) => `'${String(s).replace(/'/g, `'\\''`)}'`;
     const work = `/tmp/create-book-${stamp}`;
     await run(ssh, `mkdir -p ${work} && chmod 700 ${work}`);
     await ssh.putFile(path.resolve(__dirname, '../../infra/vps/create-book.cjs'), `${work}/create-book.cjs`);
-    await run(ssh, `node ${work}/create-book.cjs ${sh(title)} ${sh(description)}`, { cwd: `${APP_DIR}/apps/backend` });
+    await run(ssh, `node ${work}/create-book.cjs ${sh(title)} ${sh(description)}${id ? ` ${sh(id)}` : ''}`, { cwd: `${APP_DIR}/apps/backend` });
   } finally {
     ssh.dispose();
   }
