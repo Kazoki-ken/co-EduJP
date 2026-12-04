@@ -1,0 +1,50 @@
+# Every push to main: type-check backend + web, then deploy them to the VPS.
+# Needs one repository secret: VPS_SSH_KEY (private key whose public half is in
+# the server's /root/.ssh/authorized_keys). Optional: VPS_HOST.
+name: deploy
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'apps/backend/**'
+      - 'apps/frontend/**'
+      - 'packages/shared/**'
+      - 'infra/vps/**'
+      - 'pnpm-lock.yaml'
+      - '.github/workflows/deploy.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: corepack enable && corepack prepare pnpm@10.33.4 --activate
+      - run: pnpm install --frozen-lockfile --filter backend... --filter frontend... --filter vocabjp || pnpm install --no-frozen-lockfile --filter backend... --filter frontend... --filter vocabjp
+      - run: cd apps/backend && npx prisma generate && npx tsc --noEmit -p tsconfig.json
+      - run: cd apps/frontend && npx tsc --noEmit
+
+  deploy:
+    needs: check
+    runs-on: ubuntu-latest
+    if: ${{ github.ref == 'refs/heads/main' }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: SSH key
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "${{ secrets.VPS_SSH_KEY }}" > ~/.ssh/edujp_vps
+          chmod 600 ~/.ssh/edujp_vps
+      - name: Release
+        env:
+          DEPLOY_HOST: ${{ secrets.VPS_HOST || '77.216.193.48' }}
+          DEPLOY_SSH_KEY: /home/runner/.ssh/edujp_vps
+        run: node scripts/deploy-vps.cjs --release

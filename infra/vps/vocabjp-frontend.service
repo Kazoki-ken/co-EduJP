@@ -1,5 +1,5 @@
 [Unit]
-Description=VocabJP web frontend
+Description=KitsuGO web
 After=network-online.target vocabjp-backend.service
 Wants=network-online.target
 
@@ -7,18 +7,19 @@ Wants=network-online.target
 Type=simple
 User=vocabjp
 Group=vocabjp
-WorkingDirectory=/var/www/vocabjp/apps/frontend
+WorkingDirectory=/var/www/vocabjp/current/apps/frontend
 Environment=NODE_ENV=production
 Environment=NEXT_TELEMETRY_DISABLED=1
-ExecStart=/usr/bin/node /var/www/vocabjp/apps/frontend/node_modules/next/dist/bin/next start -H 127.0.0.1 -p 3000
-Restart=on-failure
+ExecStart=/usr/bin/node /var/www/vocabjp/current/node_modules/next/dist/bin/next start -H 127.0.0.1 -p 3000
+Restart=always
 RestartSec=5
 UMask=0027
 NoNewPrivileges=true
 PrivateTmp=true
 ProtectHome=true
 ProtectSystem=strict
-ReadWritePaths=/var/www/vocabjp/apps/frontend/.next/cache
+# Next writes its image/fetch cache inside the running release.
+ReadWritePaths=/var/www/vocabjp/releases
 LimitNOFILE=65535
 
 [Install]

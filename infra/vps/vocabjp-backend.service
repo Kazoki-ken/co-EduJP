@@ -1,5 +1,5 @@
 [Unit]
-Description=VocabJP API
+Description=KitsuGO API
 After=network-online.target postgresql.service
 Wants=network-online.target
 
@@ -7,20 +7,19 @@ Wants=network-online.target
 Type=simple
 User=vocabjp
 Group=vocabjp
-WorkingDirectory=/var/www/vocabjp/apps/backend
-EnvironmentFile=/var/www/vocabjp/apps/backend/.env
-ExecStart=/usr/bin/node /var/www/vocabjp/apps/backend/dist/index.js
-Restart=on-failure
+# `current` is switched by release.sh; shared/ survives every release.
+WorkingDirectory=/var/www/vocabjp/current/apps/backend
+EnvironmentFile=/var/www/vocabjp/shared/.env
+Environment=NODE_ENV=production
+ExecStart=/usr/bin/node /var/www/vocabjp/current/apps/backend/dist/index.js
+Restart=always
 RestartSec=5
 UMask=0027
 NoNewPrivileges=true
 PrivateTmp=true
 ProtectHome=true
 ProtectSystem=strict
-# ProtectSystem=strict makes the disk read-only for the API except these.
-# The course media folder must match COURSE_PRIVATE_MEDIA_ROOT in .env
-# (live server: a drop-in adds it, see /etc/systemd/system/vocabjp-backend.service.d/).
-ReadWritePaths=/var/www/vocabjp/apps/backend/uploads /var/www/vocabjp/private-course-media
+ReadWritePaths=/var/www/vocabjp/shared
 LimitNOFILE=65535
 
 [Install]

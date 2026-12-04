@@ -1,10 +1,11 @@
 const crypto = require('node:crypto');
 const fs = require('node:fs');
 
-const appRoot = '/var/www/vocabjp/apps/backend';
-require(`${appRoot}/node_modules/dotenv`).config({ path: `${appRoot}/.env` });
-const { PrismaClient } = require(`${appRoot}/node_modules/@prisma/client`);
-const bcrypt = require(`${appRoot}/node_modules/bcryptjs`);
+const appRoot = '/var/www/vocabjp/current/apps/backend';
+const modules = '/var/www/vocabjp/current/node_modules';
+require(`${modules}/dotenv`).config({ path: '/var/www/vocabjp/shared/.env' });
+const { PrismaClient } = require(`${modules}/@prisma/client`);
+const bcrypt = require(`${modules}/bcryptjs`);
 
 const credentialPath = '/root/vocabjp-admin-initial-password';
 const prisma = new PrismaClient();

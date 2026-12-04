@@ -1,64 +1,45 @@
-# VocabJP VPS deployment
+# KitsuGO VPS (edujp.uz)
 
-Production runs at `https://edujp.uz` on Ubuntu 24.04. The application lives in
-`/var/www/vocabjp` and runs as the login-disabled `vocabjp` system user.
-`https://13.140.169.200` also serves the app while DNS caches still hold the
-previous address.
+Server: Contabo Cloud VPS 4, Ubuntu 24.04, `77.216.193.48` (since 2026-12-04).
+DNS: ahost.uz → `@` and `www` A records point to this IP.
 
-| Component | Service / path |
+## Daily use (from the repo root)
+
+| Command | What it does |
 | --- | --- |
-| API | `vocabjp-backend.service`, loopback port 4000 |
-| Web | `vocabjp-frontend.service`, loopback port 3000 |
-| PostgreSQL | Version 16, loopback only |
-| Reverse proxy | `/etc/nginx/sites-available/vocabjp` |
-| TLS | Certbot snap, `edujp` and `vocabjp-ip` certificates |
-| Backups | `vocabjp-backup.timer`, `/var/backups/vocabjp` |
+| `pnpm release` | Ships the **last commit**: builds a new release on the server, runs Prisma migrations, switches, health-checks, rolls back on failure |
+| `pnpm release:status` | Services, health, active release, disk, backup timer |
+| `pnpm release:setup` | Re-provision (packages, Postgres, systemd units, nginx, backup timer). Safe to re-run |
 
-The server was provisioned from a snapshot of the working tree, including
-uncommitted files. It does **not** contain a Git checkout. The legacy
-`pnpm deploy` command uses `git pull` and is not suitable for this server until
-its deployment workflow is updated.
+Pushing to `main` does the same as `pnpm release` through `.github/workflows/deploy.yml`
+once the repository secret `VPS_SSH_KEY` is set.
 
-## Service checks
+SSH: `ssh -i ~/.ssh/edujp_vps root@77.216.193.48`.
 
-```sh
-systemctl status vocabjp-backend vocabjp-frontend nginx postgresql fail2ban
-curl -fsS https://edujp.uz/api/health
-/snap/bin/certbot renew --dry-run
-systemctl list-timers vocabjp-backup.timer snap.certbot.renew.timer
-```
+## Layout
 
-Expo web opened from a phone uses the computer's LAN origin, which must be
-listed explicitly in the backend `FRONTEND_URL`. On 29 September 2026,
-`http://192.168.1.104:8081` was added. If the computer's IP changes, preview
-the new setting with `node scripts/allow-expo-lan-origin.cjs http://NEW_IP:8081`,
-then append `--apply` to save it. The script preserves existing origins, backs
-up the environment file, restarts the API and rolls back if its health check
-fails. Native Expo Go requests do not send a browser Origin header.
+| Path | Purpose |
+| --- | --- |
+| `/var/www/vocabjp/releases/<stamp>-<sha>/` | One build per release (last 5 kept) |
+| `/var/www/vocabjp/current` | Symlink to the live release |
+| `/var/www/vocabjp/shared/.env` | Backend environment (root:vocabjp 640) |
+| `/var/www/vocabjp/shared/uploads` | Uploaded images/audio, kept across releases |
+| `/etc/vocabjp/*.p8` | Apple Sign In / IAP keys |
+| `/var/www/vocabjp/tts-models` | Supertonic model (TTS_MODEL_DIR) |
+| `/var/backups/vocabjp` | Daily DB + files backup (03:30, 14 days) |
 
-The database and uploaded files are backed up daily at 03:30 Asia/Tashkent,
-with 14 days of local retention. The original July 2026 SQL dump is retained
-as `/var/backups/vocabjp/bootstrap-2026-07-06.sql`. Backups on the same VPS
-do not protect against losing the whole VPS; copy them to separate storage
-when a destination is available.
+Services: `vocabjp-backend` (127.0.0.1:4000), `vocabjp-frontend` (127.0.0.1:3000),
+nginx (certbot-managed TLS, auto-renew), PostgreSQL 16, ufw (22/80/443), fail2ban.
 
-The restored SQL dump contains 10 users and 10,120 words. The previous server
-was unreachable during migration, so any data created after that dump is not
-included. The registration and payment Telegram bots are running with their
-current credentials. Payment checkout also requires card details and prices in
-the admin configuration; these values were absent from the restored database.
+## Telegram bots
 
-On 28 September 2026, `Minna no Nihongo I` was imported separately from the
-current local database with 3 topics and 138 word links. Existing server word
-records were preserved. `migrate-book.cjs` supports exporting one book and
-importing it transactionally after taking a server backup.
+The auth bot (`TELEGRAM_BOT_TOKEN`) runs on the server. The payment bot is off:
+add `PAYMENT_BOT_TOKEN=...` to `shared/.env` and `systemctl restart vocabjp-backend`.
+Never run a second copy of a bot locally with the same token (409 Conflict).
 
-The dump's admin password matched the seed default and was rotated after
-restore. The owner later set the admin username to `kazokiADMIN` and supplied
-a new password. The old root-only temporary password file was removed. If the
-original bootstrap dump is ever restored again, rotate the admin password
-immediately.
+## Data
 
-Password-based root SSH access remains enabled at the owner's request. UFW
-allows only 22, 80 and 443, and Fail2ban protects SSH against repeated login
-failures.
+The database was restored on 2026-12-04 from the 2026-07-06 dump (10 users,
+10,120 words); the previous AWS server (13.140.169.200) was unreachable, so newer
+data and uploads are not here. The default admin password from that dump was
+rotated (`infra/vps/rotate-default-admin.cjs`).

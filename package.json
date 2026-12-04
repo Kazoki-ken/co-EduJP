@@ -13,8 +13,9 @@
     "db:studio": "pnpm --filter backend db:studio",
     "dev:mobile": "pnpm --filter expo-preview start --lan",
     "dev:mobile:tunnel": "pnpm --filter expo-preview start --tunnel",
-    "deploy": "node scripts/deploy.js",
-    "remote": "node scripts/remote.js"
+    "release": "node scripts/deploy-vps.cjs --release",
+    "release:setup": "node scripts/deploy-vps.cjs --setup",
+    "release:status": "node scripts/deploy-vps.cjs --status"
   },
   "engines": {
     "node": ">=18.0.0",
