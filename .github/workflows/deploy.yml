@@ -45,6 +45,6 @@ jobs:
           chmod 600 ~/.ssh/edujp_vps
       - name: Release
         env:
-          DEPLOY_HOST: ${{ secrets.VPS_HOST || '77.216.193.48' }}
-          DEPLOY_SSH_KEY: /home/runner/.ssh/edujp_vps
+          VPS_HOST: ${{ secrets.VPS_HOST || '77.216.193.48' }}
+          VPS_SSH_KEY: /home/runner/.ssh/edujp_vps
         run: node scripts/deploy-vps.cjs --release

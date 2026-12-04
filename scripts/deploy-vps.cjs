@@ -6,8 +6,9 @@
  *   pnpm release:setup     first time / re-provision: packages, Postgres, systemd units, nginx, backups
  *   pnpm release:status    services, health and disk on the server
  *
- * Connection: DEPLOY_HOST (default 77.216.193.48), DEPLOY_USER (root) and
- * DEPLOY_SSH_KEY (~/.ssh/edujp_vps) — from the environment or .env.deploy.
+ * Connection: VPS_HOST (default 77.216.193.48), VPS_USER (root) and
+ * VPS_SSH_KEY (~/.ssh/edujp_vps), environment only. The old .env.deploy
+ * (DEPLOY_*) belongs to the previous server and is deliberately NOT read.
  * The same script runs in GitHub Actions (.github/workflows/deploy.yml).
  */
 const fs = require('node:fs');
@@ -16,16 +17,9 @@ const path = require('node:path');
 const { execFileSync, spawnSync } = require('node:child_process');
 
 const root = path.resolve(__dirname, '..');
-const envFile = path.join(root, '.env.deploy');
-if (fs.existsSync(envFile)) {
-  for (const line of fs.readFileSync(envFile, 'utf8').split(/\r?\n/)) {
-    const m = line.match(/^\s*([A-Z0-9_]+)\s*=\s*"?([^"]*)"?\s*$/);
-    if (m && !(m[1] in process.env)) process.env[m[1]] = m[2];
-  }
-}
-const HOST = process.env.DEPLOY_HOST || '77.216.193.48';
-const USER = process.env.DEPLOY_USER || 'root';
-const KEY = process.env.DEPLOY_SSH_KEY || path.join(os.homedir(), '.ssh', 'edujp_vps');
+const HOST = process.env.VPS_HOST || '77.216.193.48';
+const USER = process.env.VPS_USER || 'root';
+const KEY = process.env.VPS_SSH_KEY || path.join(os.homedir(), '.ssh', 'edujp_vps');
 const target = `${USER}@${HOST}`;
 const sshOpts = ['-i', KEY, '-o', 'StrictHostKeyChecking=accept-new', '-o', 'ServerAliveInterval=30', '-o', 'BatchMode=yes'];
 
