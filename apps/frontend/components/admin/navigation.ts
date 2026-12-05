@@ -11,6 +11,7 @@ import {
   CreditCard,
   Flag,
   AlertTriangle,
+  Clapperboard,
 } from 'lucide-react';
 
 export const ADMIN_NAV = [
@@ -77,6 +78,14 @@ export const ADMIN_NAV = [
     group: 'O‘QUV MATERIALLARI',
     description: 'Imtihon savollari va testlarni boshqarish',
     keywords: 'exam savol',
+  },
+  {
+    href: '/admin/shorts',
+    label: 'Video shorts',
+    icon: Clapperboard,
+    group: 'O‘QUV MATERIALLARI',
+    description: 'YouTube va o‘z videolarimiz, subtitr va so‘zlar',
+    keywords: 'video shorts youtube subtitr srt',
   },
   {
     href: '/admin/upload',

@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EduJP — Shorts sinov sahifasi</title>
+<style>
+  :root { --bg:#161514; --surface:#1F1D1C; --soft:#2A2725; --border:#3A3532; --primary:#9AAE47; --accent:#C3D383; --on:#202817; --text:#FAF9F6; --muted:#B3ABA2; --warn:#F0BC63; }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 500 15px/1.45 system-ui, "Segoe UI", sans-serif; }
+  .jp { font-family: "Noto Sans JP", "Yu Gothic", "Meiryo", sans-serif; }
+  main { max-width: 430px; margin: 0 auto; padding: 12px 12px 40px; display: flex; flex-direction: column; gap: 12px; }
+  h1 { margin: 4px 0 0; font-size: 20px; }
+  .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .seg { display: flex; gap: 4px; padding: 4px; border-radius: 22px; background: var(--soft); }
+  button { font: 700 14px system-ui, sans-serif; color: var(--text); background: var(--soft); border: 0; border-radius: 20px; min-height: 40px; padding: 0 14px; cursor: pointer; }
+  button.on, .seg button.on { background: var(--primary); color: var(--on); }
+  button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  input, textarea { width: 100%; font: 600 14px system-ui, sans-serif; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; }
+  label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 800; color: var(--muted); }
+  .stage { position: relative; background: #000; border-radius: 14px; overflow: hidden; }
+  .stage.vertical { height: 560px; }
+  .stage.wide { aspect-ratio: 16 / 9; }
+  #ytHost, .stage iframe, .stage video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .stage video { object-fit: contain; }
+  /* Overlay is used only for our own (HLS) player; never on the YouTube iframe. */
+  .overlay { position: absolute; left: 12px; right: 12px; bottom: 18px; text-align: center; pointer-events: none; text-shadow: 0 1px 4px rgba(0,0,0,.8); }
+  .overlay .jp { font-size: 22px; font-weight: 700; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 12px 14px; }
+  .current .jp { font-size: 22px; font-weight: 700; }
+  .roma { color: var(--accent); font-weight: 700; }
+  .uz { color: #D7D2CB; }
+  .lines { display: flex; flex-direction: column; }
+  .line { display: grid; grid-template-columns: 44px 1fr; gap: 8px; text-align: left; background: transparent; border-radius: 12px; padding: 8px 10px; min-height: 44px; }
+  .line.active { background: #2D3217; }
+  .line .t { color: var(--muted); font-size: 12px; font-weight: 800; padding-top: 3px; }
+  .line .jp { font-size: 16px; font-weight: 700; color: var(--muted); }
+  .line.active .jp { color: var(--text); }
+  .note { font-size: 13px; color: var(--muted); }
+  .status { font-size: 12px; font-weight: 800; color: var(--accent); }
+  .err { color: var(--warn); }
+  details summary { cursor: pointer; font-weight: 800; }
+  rt { font-size: 10px; color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Shorts sinov sahifasi</h1>
+  <div class="note">YouTube va o'z HLS videomiz (Cloudflare R2) bir xil subtitr tizimi bilan ishlashini tekshiradi.</div>
+
+  <div class="row">
+    <div class="seg" role="group" aria-label="Video manbasi">
+      <button id="srcYt" class="on" type="button">YouTube</button>
+      <button id="srcHls" type="button">HLS / R2</button>
+    </div>
+    <div class="seg" role="group" aria-label="Video shakli">
+      <button id="fmtV" class="on" type="button">Vertikal</button>
+      <button id="fmtW" type="button">16:9</button>
+    </div>
+  </div>
+
+  <div class="row" id="ytInputRow">
+    <label style="flex: 1">YouTube havolasi yoki ID
+      <input id="ytId" value="M7lc1UVf-VE" autocomplete="off"></label>
+    <button id="ytLoad" type="button" style="align-self: flex-end">Ochish</button>
+  </div>
+  <div class="row" id="hlsInputRow" hidden>
+    <label style="flex: 1">HLS manzili (.m3u8) — R2 dagi video
+      <input id="hlsUrl" value="https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8" autocomplete="off"></label>
+    <button id="hlsLoad" type="button" style="align-self: flex-end">Ochish</button>
+  </div>
+
+  <div id="stage" class="stage vertical">
+    <div id="ytHost"></div>
+    <video id="hlsVideo" playsinline controls hidden></video>
+    <div id="overlay" class="overlay" hidden aria-live="polite"></div>
+  </div>
+  <div id="status" class="status" role="status">Yuklanmoqda…</div>
+
+  <div class="row">
+    <button id="prev" type="button" aria-label="Oldingi gap">‹ Oldingi</button>
+    <button id="repeat" type="button">Takror</button>
+    <button id="next" type="button" aria-label="Keyingi gap">Keyingi ›</button>
+    <button id="speed" type="button">1x</button>
+    <button id="mark" type="button" title="Admin: joriy vaqtni keyingi gap boshlanishi sifatida yozadi">Vaqtni belgilash</button>
+  </div>
+
+  <!-- For YouTube the current line lives BELOW the player (no overlay allowed). -->
+  <div id="current" class="card current" aria-live="polite"></div>
+  <div id="lines" class="card lines" aria-label="Barcha gaplar"></div>
+
+  <details class="card">
+    <summary>Subtitrlarni tahrirlash (JSON)</summary>
+    <p class="note">Har bir gap: <code>start</code>, <code>end</code> (soniya), <code>jp</code> (furigana uchun <code>漢字[かな]</code>), <code>romaji</code>, <code>uz</code>.</p>
+    <textarea id="json" rows="12" class="jp" spellcheck="false"></textarea>
+    <div class="row" style="margin-top: 8px"><button id="apply" type="button">Qo'llash</button><span id="jsonErr" class="note err"></span></div>
+  </details>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.20/dist/hls.min.js"></script>
+<script>
+(() => {
+  'use strict';
+  // ---- Shared subtitle model -------------------------------------------------
+  let lines = [
+    { start: 0, end: 3.5, jp: 'いらっしゃいませ', romaji: 'Irasshaimase', uz: 'Xush kelibsiz' },
+    { start: 4, end: 7.5, jp: 'これ、温[あたた]めてください', romaji: 'Kore, atatamete kudasai', uz: 'Buni isitib bering, iltimos' },
+    { start: 8, end: 12, jp: 'はい、少々[しょうしょう]お待[ま]ちください', romaji: 'Hai, shōshō omachi kudasai', uz: "Xo'p, biroz kuting" },
+    { start: 12.5, end: 16, jp: 'お箸[はし]はいりますか', romaji: 'Ohashi wa irimasu ka', uz: 'Cho‘p kerakmi?' },
+    { start: 16.5, end: 20, jp: 'いいえ、大丈夫[だいじょうぶ]です', romaji: 'Iie, daijōbu desu', uz: "Yo'q, kerak emas" }
+  ];
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  // 漢字[かな] -> <ruby>
+  const ruby = (s) => esc(s).replace(/([㐀-鿿々]+)\[([^\]]+)\]/g, '<ruby>$1<rt>$2</rt></ruby>');
+  const clock = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
+  const indexAt = (t) => lines.findIndex((l) => t >= l.start && t < l.end);
+
+  // ---- Player adapter: same API for YouTube and HLS --------------------------
+  // { time(): number, seek(s), play(), pause(), rate(r), ready: bool }
+  let source = 'yt', player = null, active = -2, loopEnd = null, rateIdx = 0;
+  const rates = [1, 0.75, 0.5];
+
+  function makeYoutube(id) {
+    const host = $('ytHost');
+    host.innerHTML = '<div id="ytFrame"></div>';
+    const adapter = { ready: false, yt: null,
+      time: () => (adapter.ready ? adapter.yt.getCurrentTime() : 0),
+      seek: (s) => adapter.ready && adapter.yt.seekTo(s, true),
+      play: () => adapter.ready && adapter.yt.playVideo(),
+      pause: () => adapter.ready && adapter.yt.pauseVideo(),
+      rate: (r) => adapter.ready && adapter.yt.setPlaybackRate(r),
+      destroy: () => { try { adapter.yt && adapter.yt.destroy(); } catch (e) {} host.innerHTML = ''; } };
+    adapter.yt = new YT.Player('ytFrame', {
+      videoId: id,
+      playerVars: { playsinline: 1, rel: 0, origin: location.origin },
+      events: {
+        onReady: () => { adapter.ready = true; status('YouTube tayyor. Ijro tugmasini bosing.'); },
+        onError: (e) => status(`YouTube xatosi ${e.data}: ${ytError(e.data)}`, true)
+      }
+    });
+    return adapter;
+  }
+  function ytError(code) {
+    return ({ 2: "ID noto'g'ri", 5: 'HTML5 pleyer xatosi', 100: "Video topilmadi yoki o'chirilgan", 101: 'Egasi embed qilishni taqiqlagan', 150: 'Egasi embed qilishni taqiqlagan', 153: "Pleyer so'rovida manzil (Referer) yo'q" })[code] || "Noma'lum xato";
+  }
+
+  function makeHls(url) {
+    const video = $('hlsVideo');
+    let hls = null;
+    const adapter = { ready: false,
+      time: () => video.currentTime || 0,
+      seek: (s) => { video.currentTime = s; },
+      play: () => video.play().catch(() => {}),
+      pause: () => video.pause(),
+      rate: (r) => { video.playbackRate = r; },
+      destroy: () => { if (hls) hls.destroy(); video.pause(); video.removeAttribute('src'); video.load(); } };
+    video.onloadedmetadata = () => { adapter.ready = true; status(`HLS tayyor · ${clock(video.duration)} · ${video.videoWidth}×${video.videoHeight}`); };
+    video.onerror = () => status('Video yuklanmadi.', true);
+    if (video.canPlayType('application/vnd.apple.mpegurl')) { video.src = url; }
+    else if (window.Hls && Hls.isSupported()) {
+      hls = new Hls({ enableWorker: true });
+      hls.on(Hls.Events.ERROR, (_e, d) => { if (d.fatal) status(`HLS xatosi: ${d.details}`, true); });
+      hls.loadSource(url); hls.attachMedia(video);
+    } else status("Brauzer HLS'ni qo'llamaydi.", true);
+    return adapter;
+  }
+
+  function parseYoutubeId(value) {
+    const v = value.trim();
+    const m = v.match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([A-Za-z0-9_-]{11})/);
+    return m ? m[1] : (/^[A-Za-z0-9_-]{11}$/.test(v) ? v : null);
+  }
+
+  function load() {
+    if (player) player.destroy();
+    active = -2; loopEnd = null; rateIdx = 0; $('speed').textContent = '1x';
+    const isYt = source === 'yt';
+    $('ytHost').hidden = !isYt; $('hlsVideo').hidden = isYt; $('overlay').hidden = isYt;
+    $('ytInputRow').hidden = !isYt; $('hlsInputRow').hidden = isYt;
+    $('srcYt').classList.toggle('on', isYt); $('srcHls').classList.toggle('on', !isYt);
+    if (isYt) {
+      const id = parseYoutubeId($('ytId').value);
+      if (!id) { status("YouTube havolasi noto'g'ri.", true); player = null; return; }
+      status('YouTube yuklanmoqda…');
+      whenYt(() => { player = makeYoutube(id); });
+    } else {
+      status('HLS yuklanmoqda…');
+      player = makeHls($('hlsUrl').value.trim());
+    }
+    render(-1);
+  }
+
+  // ---- YouTube IFrame API loader --------------------------------------------
+  let ytQueue = [];
+  function whenYt(fn) {
+    if (window.YT && YT.Player) return fn();
+    ytQueue.push(fn);
+    if (!document.getElementById('ytApi')) {
+      window.onYouTubeIframeAPIReady = () => { ytQueue.forEach((f) => f()); ytQueue = []; };
+      const s = document.createElement('script'); s.id = 'ytApi'; s.src = 'https://www.youtube.com/iframe_api';
+      s.onerror = () => status('YouTube API yuklanmadi (internet?).', true);
+      document.head.appendChild(s);
+    }
+  }
+
+  // ---- Rendering -------------------------------------------------------------
+  function render(i) {
+    const l = lines[i];
+    const block = l ? `<div class="jp">${ruby(l.jp)}</div><div class="roma">${esc(l.romaji || '')}</div><div class="uz">${esc(l.uz || '')}</div>` : '<div class="note">Hozir gap yo\'q</div>';
+    $('current').innerHTML = block;
+    $('overlay').innerHTML = l ? `<div class="jp">${ruby(l.jp)}</div><div class="uz">${esc(l.uz || '')}</div>` : '';
+    $('lines').innerHTML = lines.map((x, k) => `<button type="button" class="line${k === i ? ' active' : ''}" data-k="${k}"><span class="t">${clock(x.start)}</span><span><span class="jp">${ruby(x.jp)}</span><br><span class="uz">${esc(x.uz || '')}</span></span></button>`).join('');
+  }
+  function status(text, bad) { const s = $('status'); s.textContent = text; s.classList.toggle('err', !!bad); }
+
+  // ---- Sync loop (YouTube has no time events: poll every 200 ms) -------------
+  setInterval(() => {
+    if (!player || !player.ready) return;
+    const t = player.time();
+    if (loopEnd !== null && t >= loopEnd) { player.pause(); loopEnd = null; }
+    const i = indexAt(t);
+    if (i !== active) { active = i; render(i); }
+  }, 200);
+
+  function goTo(k, andPlay = true) {
+    if (!player || !player.ready || !lines[k]) return;
+    player.seek(lines[k].start); loopEnd = lines[k].end; if (andPlay) player.play();
+  }
+  const lastOrCurrent = () => { const t = player && player.ready ? player.time() : 0; let k = indexAt(t); if (k < 0) k = lines.findIndex((l) => l.start > t) - 1; return Math.max(0, k); };
+
+  // ---- Wiring ----------------------------------------------------------------
+  $('lines').addEventListener('click', (e) => { const b = e.target.closest('[data-k]'); if (b) goTo(Number(b.dataset.k)); });
+  $('repeat').onclick = () => goTo(lastOrCurrent());
+  $('prev').onclick = () => goTo(Math.max(0, lastOrCurrent() - 1));
+  $('next').onclick = () => goTo(Math.min(lines.length - 1, lastOrCurrent() + 1));
+  $('speed').onclick = () => { rateIdx = (rateIdx + 1) % rates.length; player && player.rate(rates[rateIdx]); $('speed').textContent = rates[rateIdx] + 'x'; };
+  $('mark').onclick = () => {
+    if (!player || !player.ready) return;
+    const t = Math.round(player.time() * 10) / 10;
+    const k = lines.findIndex((l) => l.start > t);
+    status(`Belgilandi: ${t.toFixed(1)} s${k >= 0 ? ` → ${k + 1}-gap boshlanishi` : ''}`);
+    if (k >= 0) { lines[k].start = t; if (k > 0) lines[k - 1].end = Math.min(lines[k - 1].end, t); $('json').value = JSON.stringify(lines, null, 2); render(active); }
+  };
+  $('srcYt').onclick = () => { source = 'yt'; load(); };
+  $('srcHls').onclick = () => { source = 'hls'; load(); };
+  $('ytLoad').onclick = load; $('hlsLoad').onclick = load;
+  const setFmt = (v) => { $('stage').className = 'stage ' + (v ? 'vertical' : 'wide'); $('fmtV').classList.toggle('on', v); $('fmtW').classList.toggle('on', !v); };
+  $('fmtV').onclick = () => setFmt(true); $('fmtW').onclick = () => setFmt(false);
+  $('apply').onclick = () => {
+    try {
+      const next = JSON.parse($('json').value);
+      if (!Array.isArray(next) || next.some((l) => typeof l.start !== 'number' || typeof l.end !== 'number' || typeof l.jp !== 'string')) throw new Error('start, end va jp majburiy');
+      lines = next.sort((a, b) => a.start - b.start); $('jsonErr').textContent = ''; active = -2; render(-1);
+    } catch (err) { $('jsonErr').textContent = "JSON xato: " + err.message; }
+  };
+
+  $('json').value = JSON.stringify(lines, null, 2);
+  // Expose for automated checks in the browser console.
+  window.shortsLab = { get time() { return player && player.ready ? player.time() : null; }, get active() { return active; }, get ready() { return !!(player && player.ready); }, play: () => player && player.play(), goTo };
+  load();
+})();
+</script>
+</body>
+</html>

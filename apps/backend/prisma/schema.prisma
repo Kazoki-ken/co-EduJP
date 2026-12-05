@@ -148,6 +148,8 @@ model User {
   courseReminders  CourseReminderPreference[]
   courseNotifications CourseNotification[]
   contentReports   ContentReport[]    @relation("ContentReporter")
+  shortProgress    ShortProgress[]
+  shortsCreated    ShortVideo[]       @relation("ShortCreator")
 
   @@map("users")
 }
@@ -570,6 +572,7 @@ model Word {
   savedWords   SavedWord[]
   userProgress UserWordProgress[]
   wordNotes    UserWordNote[]
+  shortLineWords ShortLineWord[]
 
   @@index([authorId])
   @@map("words")
@@ -1265,4 +1268,120 @@ model CourseAudit {
   actor User? @relation(fields: [actorId], references: [id], onDelete: SetNull)
   @@index([courseId, createdAt])
   @@map("course_audits")
+}
+
+// ── Video Shorts (docs/SHORTS_REJA.md) ───────────────────────────────────────
+// The video itself never lives here: YouTube keeps its own, our own clips sit
+// in Cloudflare R2 (or Bunny later) as HLS. We store the id plus everything the
+// learner studies: timed lines, tappable words and a quiz question.
+
+model ShortVideo {
+  id           String    @id @default(cuid())
+  /// YOUTUBE | R2 | BUNNY
+  provider     String
+  /// YouTube video id, or the R2/Bunny folder that holds index.m3u8
+  externalId   String    @map("external_id")
+  /// VERTICAL (9:16 short) | WIDE (16:9 long video)
+  format       String
+  title        String
+  jlptLevel    String?   @map("jlpt_level")
+  topic        String?
+  /// YouTube only: play part of a longer video (IFrame start/end params)
+  startSec     Int?      @map("start_sec")
+  endSec       Int?      @map("end_sec")
+  durationSec  Int       @default(0) @map("duration_sec")
+  /// Shown under the player as the source credit
+  channelName  String?   @map("channel_name")
+  thumbnailUrl String?   @map("thumbnail_url")
+  /// DRAFT | PUBLISHED | BROKEN (YouTube video removed, private or not embeddable)
+  status       String    @default("DRAFT")
+  brokenReason String?   @map("broken_reason")
+  checkedAt    DateTime? @map("checked_at")
+  publishedAt  DateTime? @map("published_at")
+  createdById  String?   @map("created_by_id")
+  createdAt    DateTime  @default(now()) @map("created_at")
+  updatedAt    DateTime  @updatedAt @map("updated_at")
+
+  createdBy User?           @relation("ShortCreator", fields: [createdById], references: [id], onDelete: SetNull)
+  lines     ShortLine[]
+  question  ShortQuestion?
+  progress  ShortProgress[]
+
+  @@unique([provider, externalId, startSec])
+  @@index([status, format, publishedAt])
+  @@map("short_videos")
+}
+
+model ShortLine {
+  id        String  @id @default(cuid())
+  shortId   String  @map("short_id")
+  idx       Int
+  startMs   Int     @map("start_ms")
+  endMs     Int     @map("end_ms")
+  /// Japanese as shown, e.g. これ、温めてください
+  jp        String
+  /// Whole line in hiragana; the phone compares speech against it
+  kana      String
+  romaji    String?
+  uz        String
+  /// [{ "text": "温", "reading": "あたた" }, { "text": "めて" }] — ruby segments
+  furigana  Json?
+  /// Offered in "Gapirib ko'r"
+  shadowing Boolean @default(true)
+
+  short ShortVideo      @relation(fields: [shortId], references: [id], onDelete: Cascade)
+  words ShortLineWord[]
+
+  @@unique([shortId, idx])
+  @@map("short_lines")
+}
+
+model ShortLineWord {
+  id        String @id @default(cuid())
+  lineId    String @map("line_id")
+  wordId    String @map("word_id")
+  /// The form as it appears in the line (温めて for 温める)
+  surface   String
+  charStart Int    @map("char_start")
+  charEnd   Int    @map("char_end")
+
+  line ShortLine @relation(fields: [lineId], references: [id], onDelete: Cascade)
+  word Word      @relation(fields: [wordId], references: [id], onDelete: Cascade)
+
+  @@index([lineId])
+  @@index([wordId])
+  @@map("short_line_words")
+}
+
+model ShortQuestion {
+  id         String   @id @default(cuid())
+  shortId    String   @unique @map("short_id")
+  prompt     String
+  choices    String[]
+  correctIdx Int      @map("correct_idx")
+
+  short ShortVideo @relation(fields: [shortId], references: [id], onDelete: Cascade)
+
+  @@map("short_questions")
+}
+
+model ShortProgress {
+  userId         String   @map("user_id")
+  shortId        String   @map("short_id")
+  watchedMs      Int      @default(0) @map("watched_ms")
+  completed      Boolean  @default(false)
+  liked          Boolean  @default(false)
+  saved          Boolean  @default(false)
+  /// Best on-device speech match (0-100); scored on the phone, no AI call
+  bestSpeakScore Int?     @map("best_speak_score")
+  createdAt      DateTime @default(now()) @map("created_at")
+  updatedAt      DateTime @updatedAt @map("updated_at")
+
+  user  User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  short ShortVideo @relation(fields: [shortId], references: [id], onDelete: Cascade)
+
+  @@id([userId, shortId])
+  @@index([userId, updatedAt])
+  @@index([shortId])
+  @@map("short_progress")
 }

@@ -31,6 +31,7 @@ import courseRoutes from './course/routes';
 import courseWebhooks from './course/webhooks';
 import coursePreviewRoutes from './course/preview-routes';
 import jlptAdminRoutes, { MEDIA_ROOT } from './routes/jlptAdmin.routes';
+import { shortsAdminRoutes, shortsRoutes } from './shorts/routes';
 import { getLeaderboardHandler } from './controllers/game.controller';
 
 const app = express();
@@ -179,6 +180,8 @@ app.use('/api/premium', premiumRoutes);
 app.use('/api/jlpt', jlptRoutes);
 app.use('/api/courses', courseRoutes);
 app.use('/api/admin/jlpt', jlptAdminRoutes);
+app.use('/api/shorts', shortsRoutes);
+app.use('/api/admin/shorts', shortsAdminRoutes);
 
 // Uploaded JLPT images and audio. Served from this process so the existing
 // /api/ proxy rule covers them and nginx needs no new location.
