@@ -1,0 +1,13 @@
+# Cloudflare Worker that serves Video Shorts HLS files from R2.
+# Deploy:  pnpm dlx wrangler@4 deploy   (run inside this folder, after `wrangler login`)
+name = "edujp-video"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+workers_dev = true
+
+[[r2_buckets]]
+binding = "VIDEOS"
+bucket_name = "edujp-videos"
+
+[observability]
+enabled = true
