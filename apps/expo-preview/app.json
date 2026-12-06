@@ -56,7 +56,15 @@
         }
       ],
       "expo-image",
-      "expo-iap"
+      "expo-iap",
+      [
+        "expo-speech-recognition",
+        {
+          "microphonePermission": "Sensei AI bilan ovozli suhbatlashish va gapni aytib, talaffuzingizni tekshirish uchun mikrofonga ruxsat bering.",
+          "speechRecognitionPermission": "Aytgan gapingiz telefonning o‘zida matnga aylantirilib, talaffuzingiz baholanadi.",
+          "androidSpeechServicePackages": ["com.google.android.googlequicksearchbox", "com.google.android.as"]
+        }
+      ]
     ],
     "extra": {
       "router": {},

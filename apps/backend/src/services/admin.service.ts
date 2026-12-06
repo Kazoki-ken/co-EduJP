@@ -6,6 +6,7 @@ import { Role } from '@prisma/client';
 import { invalidateMaintenanceCache } from '../middleware/maintenance.middleware';
 import { invalidateFreeLaunchCache } from './free-launch.service';
 import { invalidateModerationCache } from '../lib/moderation';
+import { candidateApprove } from '../shorts/words';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -37,6 +38,8 @@ export interface BulkUploadResult {
   created: number;
   skipped: number;
   errors: Array<{ row: number; message: string }>;
+  /** Words waiting in «Yangi so‘zlar» that this upload brought into the dictionary (their videos now link to them). */
+  linkedCandidates?: number;
 }
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
@@ -223,10 +226,12 @@ export const bulkUploadWords = async (
     return result;
   }
 
-  // Fetch existing words to detect duplicates (by japaneseWord, case-sensitive)
+  // Fetch existing words to detect duplicates (by japaneseWord, case-sensitive).
+  // Only official words: a learner's private card with the same spelling must
+  // neither block the upload nor end up in a global topic.
   const candidateWords = validRows.map((r) => r.japanese_word);
   const existingWords = await prisma.word.findMany({
-    where: { japaneseWord: { in: candidateWords } },
+    where: { japaneseWord: { in: candidateWords }, isUserCreated: false },
     select: { id: true, japaneseWord: true },
   });
   const existingWordMap = new Map<string, string>(
@@ -344,7 +349,8 @@ export const bulkUploadWords = async (
     }
 
     try {
-      await prisma.word.create({
+      const created = await prisma.word.create({
+        select: { id: true },
         data: {
           japaneseWord: row.japanese_word,
           hiragana: row.hiragana ?? '',
@@ -371,6 +377,7 @@ export const bulkUploadWords = async (
         },
       });
       result.created++;
+      existingWordMap.set(row.japanese_word, created.id);
     } catch (err) {
       result.errors.push({
         row: i + 2,
@@ -379,8 +386,32 @@ export const bulkUploadWords = async (
     }
   }
 
+  result.linkedCandidates = await linkWaitingCandidates(validRows, existingWordMap, authorId);
   return result;
 };
+
+/**
+ * A word that was waiting in «Yangi so‘zlar» (from a video) and has now come
+ * in through the bulk upload: the candidate is settled against the dictionary
+ * card, so its videos link to it instead of waiting for a second approval.
+ */
+async function linkWaitingCandidates(rows: BulkWordRow[], wordIds: Map<string, string>, adminId: string): Promise<number> {
+  const waiting = await prisma.wordCandidate.findMany({
+    where: { status: 'PENDING', japaneseWord: { in: rows.map((r) => r.japanese_word) } },
+    select: { id: true, japaneseWord: true, hiragana: true },
+  });
+  let linked = 0;
+  for (const c of waiting) {
+    const row = rows.find((r) => r.japanese_word === c.japaneseWord && (!r.hiragana || r.hiragana === c.hiragana));
+    const wordId = row && wordIds.get(row.japanese_word);
+    if (!wordId) continue;
+    try {
+      await candidateApprove(adminId, c.id, wordId);
+      linked++;
+    } catch { /* settled by someone else meanwhile */ }
+  }
+  return linked;
+}
 
 // ─── 2. Bulk Upload — Book Words ──────────────────────────────────────────────
 

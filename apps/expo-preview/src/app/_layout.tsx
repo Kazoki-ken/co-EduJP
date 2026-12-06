@@ -78,6 +78,8 @@ function RootNavigator() {
       <Stack.Screen name="game/[type]" />
       <Stack.Screen name="onboarding" />
       <Stack.Screen name="first-lesson" />
+      {FEATURES.darslar ? <Stack.Screen name="shorts/index" options={{ animation: 'fade', contentStyle: { backgroundColor: '#161514' } }} /> : null}
+      {FEATURES.darslar ? <Stack.Screen name="shorts/[id]" options={{ contentStyle: { backgroundColor: '#161514' } }} /> : null}
     </Stack.Protected>
     <Stack.Protected guard={user?.role === 'ADMIN' && !user.googleProfilePending}><Stack.Screen name="admin-profile-gif" /></Stack.Protected>
   </Stack></NavigationThemeProvider>;

@@ -26,4 +26,15 @@ export const FEATURES = {
   adultAi: false,
   /** "Kosmik otishma": still in testing (admins only on the server), so not listed at all. */
   kosmik: false,
+  /**
+   * "Darslar": the centre tab with YouTube Shorts, videos and podcasts —
+   * subtitles, tappable words, questions (docs/SHORTS_REJA.md). Takes the
+   * centre slot from the stage map while studyMap is off.
+   */
+  darslar: true,
+  /**
+   * The locked "Video kurs" pill next to "Shorts" in Darslar. Apple may reject
+   * a visible locked placeholder (2.1): switch this off for an App Store build.
+   */
+  videoCourseTeaser: true,
 } as const;

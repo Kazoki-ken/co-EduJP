@@ -11,6 +11,9 @@ import {
   CreditCard,
   Flag,
   AlertTriangle,
+  Clapperboard,
+  PackageOpen,
+  BookPlus,
 } from 'lucide-react';
 
 export const ADMIN_NAV = [
@@ -85,6 +88,30 @@ export const ADMIN_NAV = [
     group: 'O‘QUV MATERIALLARI',
     description: 'CSV yoki Excel faylidan so‘zlarni yuklash',
     keywords: 'import csv excel bulk',
+  },
+  {
+    href: '/admin/shorts',
+    label: 'Videolar',
+    icon: Clapperboard,
+    group: 'DARSLAR',
+    description: 'Shorts, videolar va podkastlar, bannerlar',
+    keywords: 'video shorts youtube podkast banner darslar subtitr',
+  },
+  {
+    href: '/admin/shorts/import',
+    label: 'Claude paketi',
+    icon: PackageOpen,
+    group: 'DARSLAR',
+    description: 'Claude tayyorlagan video paketini yuklash',
+    keywords: 'claude paket import json transkript',
+  },
+  {
+    href: '/admin/shorts/words',
+    label: 'Yangi so‘zlar',
+    icon: BookPlus,
+    group: 'DARSLAR',
+    description: 'Videolardan kelgan so‘zlarni tasdiqlash',
+    keywords: 'nomzod tasdiqlash yangi soz candidate',
   },
   {
     href: '/admin/ai',

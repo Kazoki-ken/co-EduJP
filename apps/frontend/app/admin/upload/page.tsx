@@ -202,7 +202,8 @@ export default function AdminUploadPage() {
 
   const downloadTemplate = () => {
     const headers = 'japanese_word,hiragana,meaning,part_of_speech,jlpt_level,frequency,pitch_accent,te_form,ta_form,nai_form,masu_form,example_sentence,example_translation,synonyms,antonyms,nuance,kanji_info,additional_examples,compounds,topic_name\n';
-    const sampleRow = '食べる,たべる,yemoq,fe\'l,N5,Top 500,②,食べて,食べた,食べない,食べます,私は朝ご飯を食べます。,Men nonushta yeyman.,"召し上がる, 食らう",吐き出す,召し上がる - juda hurmatli shakl,"[{""kanji"":""食"",""meaning"":""yemoq"",""kunReading"":""ta"",""onReading"":""shoku"",""strokes"":9}]","[{""sentence"":""りんごを食べたい。"",""translation"":""Olma yeyishni xohlayman.""}]","[{""word"":""食堂"",""hiragana"":""しょくdou"",""meaning"":""oshxona""}]",Taomlar\n';
+    // The sample follows the dictionary's own conventions: readings in kana, every example with its reading in brackets.
+    const sampleRow = '食べる,たべる,yemoq,fe\'l,N5,Top 500,②,食べて,食べた,食べない,食べます,私は朝ご飯を食べます。(わたしはあさごはんをたべます。),Men nonushta yeyman.,"召し上がる, 食う",,"「召し上がる」 — hurmat shakli, 「食う」 — qo‘pol, erkaklar nutqi.","[{""kanji"":""食"",""meaning"":""ovqat, yemoq"",""kunReading"":""た"",""onReading"":""ショク"",""strokes"":9}]","[{""sentence"":""りんごを食べたい。(りんごをたべたい。)"",""translation"":""Olma yegim keladi.""}]","[{""word"":""食事"",""hiragana"":""しょくじ"",""meaning"":""ovqatlanish""}]",Taomlar\n';
     const csvContent = "data:text/csv;charset=utf-8,\uFEFF" + encodeURIComponent(headers + sampleRow);
     const link = document.createElement("a");
     link.setAttribute("href", csvContent);
@@ -236,7 +237,7 @@ Ustunlar ro'yxati va ularga qo'yiladigan talablar:
 14. synonyms - Sinonimlar (vergul bilan ajratilgan yaponcha so'zlar ro'yxati).
 15. antonyms - Antonimlar (yaponcha so'zlar ro'yxati).
 16. nuance - Sinonimlar orasidagi ma'no farqi yoki o'ziga xos qo'llanilishi haqida o'zbekcha qisqa izoh.
-17. kanji_info - JSON array formatida so'z iyerogliflarining batafsil tahlili (Kanjisiz so'zlar uchun: []). Format: [{"kanji":"食","meaning":"yemoq","kunReading":"ta","onReading":"shoku","strokes":9}]
+17. kanji_info - JSON array formatida so'z iyerogliflarining batafsil tahlili (Kanjisiz so'zlar uchun: []). Format: [{"kanji":"食","meaning":"yemoq","kunReading":"た","onReading":"ショク","strokes":9}] — o'qilishlar faqat kanada (kun — hiragana, on — katakana, yo'q bo'lsa "-")
 18. additional_examples - JSON array formatida yana 2 ta namunaviy gap va o'zbekcha tarjimasi. Qavs ichida gapning xiragana o'qilishini ham kiriting. Format: [{"sentence":"りんごを食べたい。(りんごをたべたい。)","translation":"Olma yeyishni xohlayman."}]
 19. compounds - JSON array formatida birikma so'zlar. Format: [{"word":"食堂","hiragana":"しょくどう","meaning":"oshxona"}]
 20. topic_name - Ushbu so'z tegishli bo'lgan mavzu nomi (masalan: "Mevalar", "Sayohat" va h.k.).
@@ -264,7 +265,7 @@ Ustunlar ro'yxati va ularga qo'yiladigan talablar:
 14. synonyms - Sinonimlar (vergul bilan ajratilgan yaponcha so'zlar ro'yxati).
 15. antonyms - Antonimlar (yaponcha so'zlar ro'yxati).
 16. nuance - Sinonimlar orasidagi ma'no farqi yoki o'ziga xos qo'llanilishi haqida o'zbekcha qisqa izoh.
-17. kanji_info - JSON array formatida so'z iyerogliflarining batafsil tahlili (Kanjisiz so'zlar uchun: []). Format: [{"kanji":"食","meaning":"yemoq","kunReading":"ta","onReading":"shoku","strokes":9}]
+17. kanji_info - JSON array formatida so'z iyerogliflarining batafsil tahlili (Kanjisiz so'zlar uchun: []). Format: [{"kanji":"食","meaning":"yemoq","kunReading":"た","onReading":"ショク","strokes":9}] — o'qilishlar faqat kanada (kun — hiragana, on — katakana, yo'q bo'lsa "-")
 18. additional_examples - JSON array formatida yana 2 ta namunaviy gap va o'zbekcha tarjimasi. Qavs ichida gapning xiragana o'qilishini ham kiriting. Format: [{"sentence":"りんごを食べたい。(りんごをたべたい。)","translation":"Olma yeyishni xohlayman."}]
 19. compounds - JSON array formatida birikma so'zlar. Format: [{"word":"食堂","hiragana":"しょくどう","meaning":"oshxona"}]
 

@@ -9,7 +9,9 @@ import { useTheme, type ThemeColors } from '../lib/theme';
 
 type TabBarProps = Parameters<NonNullable<ComponentProps<typeof Tabs>['tabBar']>>[0];
 type Props = TabBarProps & { reducedMotion: boolean };
-const visibleTabs = ['index', 'dictionary', 'lessons', 'games', 'library'].filter(name => name !== 'lessons' || FEATURES.studyMap);
+/** The raised centre button: Darslar when it is on, else the study map (if on). */
+const centreTab = FEATURES.darslar ? 'darslar' : FEATURES.studyMap ? 'lessons' : null;
+const visibleTabs = ['index', 'dictionary', centreTab, 'games', 'library'].filter((name): name is string => !!name);
 
 export function useReducedMotion() {
   const [reducedMotion, setReducedMotion] = useState(false);
@@ -35,7 +37,7 @@ export default function IslandTabBar({ state, descriptors, navigation, reducedMo
   const routes = state.routes.filter(route => visibleTabs.includes(route.name));
   const activeIndex = routes.findIndex(route => route.key === state.routes[state.index].key);
   const cellWidth = width / routes.length;
-  const showIndicator = activeIndex >= 0 && routes[activeIndex].name !== 'lessons';
+  const showIndicator = activeIndex >= 0 && routes[activeIndex].name !== centreTab;
 
   useEffect(() => {
     const animation = Animated.timing(visibility, {
@@ -88,8 +90,8 @@ export default function IslandTabBar({ state, descriptors, navigation, reducedMo
         const focused = state.routes[state.index].key === route.key;
         const color = focused ? colors.primaryDark : colors.muted;
         const label = typeof options.tabBarLabel === 'string' ? options.tabBarLabel : options.title ?? route.name;
-        const lessons = route.name === 'lessons';
-        return <Pressable key={route.key} testID={lessons ? 'lessons-tab' : `island-tab-${route.name}`}
+        const centre = route.name === centreTab;
+        return <Pressable key={route.key} testID={centre ? `${route.name}-tab` : `island-tab-${route.name}`}
           accessibilityRole="tab" accessibilityLabel={options.tabBarAccessibilityLabel ?? label}
           accessibilityState={{ selected: focused }}
           aria-selected={focused}
@@ -99,8 +101,8 @@ export default function IslandTabBar({ state, descriptors, navigation, reducedMo
           }}
           onLongPress={() => navigation.emit({ type: 'tabLongPress', target: route.key })}
           style={({ pressed }) => [styles.tab, pressed && styles.pressed]}>
-          {lessons
-            ? <View style={[styles.play, { backgroundColor: focused ? colors.primaryDark : colors.primary }]}><Ionicons name="map" size={22} color="#FFFFFF" /></View>
+          {centre
+            ? <View style={[styles.play, { backgroundColor: focused ? colors.primaryDark : colors.primary }]}><Ionicons name={route.name === 'darslar' ? 'play' : 'map'} size={22} color="#FFFFFF" /></View>
             : <View style={styles.icon}>{options.tabBarIcon?.({ focused, color, size: 22 })}</View>}
           <Text numberOfLines={1} style={[styles.label, { color }]}>{label}</Text>
         </Pressable>;

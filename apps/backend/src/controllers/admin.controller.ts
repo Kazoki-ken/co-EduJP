@@ -87,7 +87,7 @@ export const uploadGlobalWords = async (
 
   const result = await bulkUploadWords(buffer, req.user!.id, parsed.data.topicIds);
   res.status(207).json({
-    message: `Yuklash tugadi: ${result.created} ta qo‘shildi, ${result.skipped} ta o‘tkazib yuborildi, ${result.errors.length} ta xato.`,
+    message: `Yuklash tugadi: ${result.created} ta qo‘shildi, ${result.skipped} ta o‘tkazib yuborildi, ${result.errors.length} ta xato.${result.linkedCandidates ? ` «Yangi so‘zlar»dan ${result.linkedCandidates} tasi lug‘atga ulandi.` : ''}`,
     ...result,
   });
 };
@@ -120,7 +120,7 @@ export const uploadBookWords = async (
   const { bookId, topicName } = parsed.data;
   const result = await bulkUploadBookWords(buffer, req.user!.id, bookId, topicName);
   res.status(207).json({
-    message: `Yuklash tugadi: ${result.created} ta qo‘shildi, ${result.skipped} ta o‘tkazib yuborildi, ${result.errors.length} ta xato.`,
+    message: `Yuklash tugadi: ${result.created} ta qo‘shildi, ${result.skipped} ta o‘tkazib yuborildi, ${result.errors.length} ta xato.${result.linkedCandidates ? ` «Yangi so‘zlar»dan ${result.linkedCandidates} tasi lug‘atga ulandi.` : ''}`,
     ...result,
   });
 };

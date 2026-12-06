@@ -1,0 +1,63 @@
+{
+  "version": 2,
+  "video": {
+    "youtube": "https://youtube.com/shorts/AbCdEfGhIjK",
+    "title": "O‘zini tanishtirish",
+    "format": "short",
+    "difficulty": "oson",
+    "category": "kundalik",
+    "clip": null
+  },
+  "lines": [
+    {
+      "time": "0:00.4 - 0:01.6",
+      "jp": "こんにちは",
+      "romaji": "konnichiwa",
+      "uz": "Salom.",
+      "words": [
+        { "text": "こんにちは", "word": "こんにちは", "reading": "こんにちは", "meaning": "salom (kunduzi)" }
+      ]
+    },
+    {
+      "time": "0:01.9 - 0:04.8",
+      "jp": "私[わたし]の名前[なまえ]はサイドです",
+      "romaji": "watashi no namae wa Saido desu",
+      "uz": "Mening ismim Said.",
+      "grammar": "AのBはCです — A ning B si C",
+      "words": [
+        { "text": "私", "word": "私", "reading": "わたし", "meaning": "men", "time": "0:01.9 - 0:02.4" },
+        { "text": "の", "grammar": true, "time": "0:02.4 - 0:02.6" },
+        { "text": "名前", "word": "名前", "reading": "なまえ", "meaning": "ism, nom", "time": "0:02.6 - 0:03.2" },
+        { "text": "は", "grammar": true, "time": "0:03.2 - 0:03.5" },
+        { "text": "サイド", "note": "ism — Said", "time": "0:03.6 - 0:04.2" },
+        { "text": "です", "grammar": true, "time": "0:04.2 - 0:04.8" }
+      ]
+    },
+    {
+      "time": "0:05.2 - 0:07.6",
+      "jp": "ウズベキスタンから来[き]ました",
+      "romaji": "uzubekisutan kara kimashita",
+      "uz": "O‘zbekistondan keldim.",
+      "words": [
+        { "text": "ウズベキスタン", "note": "O‘zbekiston (davlat nomi)" },
+        { "text": "から", "grammar": true },
+        { "text": "来ました", "word": "来る", "reading": "くる", "meaning": "kelmoq", "form": "ました — muloyim o‘tgan zamon" }
+      ]
+    },
+    {
+      "time": "0:08.0 - 0:10.1",
+      "jp": "よろしくお願[ねが]いします",
+      "romaji": "yoroshiku onegaishimasu",
+      "uz": "Tanishganimdan xursandman.",
+      "words": [
+        { "text": "よろしくお願いします", "word": "よろしくお願いします", "reading": "よろしくおねがいします", "meaning": "tanishganimdan xursandman; iltimos, yaxshi munosabatda bo‘laylik" }
+      ]
+    }
+  ],
+  "questions": [
+    { "question": "«名前» nima degani?", "options": ["ism", "yosh", "uy"], "answer": "ism", "line": 2 },
+    { "question": "Gapni to‘ldiring: 私の名前＿サイドです", "options": ["は", "を", "に"], "answer": "は", "line": 2 },
+    { "question": "U qayerdan kelgan?", "options": ["O‘zbekistondan", "Yaponiyadan", "Koreyadan"], "answer": "O‘zbekistondan", "line": 3 },
+    { "question": "Qaysi gapni eshitdingiz?", "options": ["Tanishganimdan xursandman.", "Rahmat.", "Kechirasiz."], "answer": "Tanishganimdan xursandman.", "line": 4 }
+  ]
+}
