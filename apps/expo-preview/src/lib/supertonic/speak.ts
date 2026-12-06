@@ -96,3 +96,47 @@ export function speakSupertonic(speech: SupertonicSpeech, handlers: SpeakHandler
   })().catch(fail);
   return () => { if (cancelled) return; cancelled = true; cleanup(); };
 }
+
+// ─── Words ───────────────────────────────────────────────────────────────────
+
+/** The voice every word, kana and example in the app is read with (F1), a little slower for learners. */
+const WORD_VOICE = { voice: 0, speed: 0.9, steps: 8 } as const;
+const WORD_CACHE_LIMIT = 60;
+const wordFiles = new Map<string, File>();
+let wordQueue: Promise<unknown> = Promise.resolve();
+
+/** True when this phone can read words itself (a store or dev build; not the web or Expo Go). */
+export async function wordVoiceReady(): Promise<boolean> {
+  if (broken || Platform.OS === 'web') return false;
+  const model = await ensureModel();
+  if (model.status !== 'ready') return false;
+  const loading = loadEngine();
+  if (!loading) return false;
+  try { await loading; return true; } catch { disableSupertonic(); return false; }
+}
+
+/**
+ * Japanese text → a WAV file made on the phone. Repeated words come from a small
+ * cache; synthesis runs one at a time, since the ONNX sessions are shared.
+ * Throws when the model cannot run here: the caller then uses the server voice.
+ */
+export function wordSpeechFile(text: string): Promise<string> {
+  const cached = wordFiles.get(text);
+  if (cached?.exists) { wordFiles.delete(text); wordFiles.set(text, cached); return Promise.resolve(cached.uri); }
+  const job = wordQueue.then(async () => {
+    if (!await wordVoiceReady()) throw new Error('Ovoz modeli bu qurilmada ishlamaydi.');
+    const tts = await loadEngine()!;
+    const samples = await tts.synthesize(text, 'ja', WORD_VOICE);
+    const dir = new Directory(Paths.cache, 'supertonic-words'); dir.create({ idempotent: true, intermediates: true });
+    const file = new File(dir, `w-${Date.now()}-${wordFiles.size}.wav`);
+    file.write(wavBytes(samples, tts.sampleRate));
+    wordFiles.set(text, file);
+    while (wordFiles.size > WORD_CACHE_LIMIT) {
+      const [oldest, old] = wordFiles.entries().next().value as [string, File];
+      wordFiles.delete(oldest); try { old.delete(); } catch { /* cache */ }
+    }
+    return file.uri;
+  });
+  wordQueue = job.catch(() => {});
+  return job;
+}

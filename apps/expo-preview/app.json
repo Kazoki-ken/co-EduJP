@@ -4,7 +4,7 @@
     "slug": "vocabjp-preview",
     "owner": "edujp",
     "scheme": "vocabjp-preview",
-    "version": "1.0.3",
+    "version": "1.0.4",
     "orientation": "portrait",
     "icon": "./assets/kitsugo-app-icon.png",
     "userInterfaceStyle": "automatic",

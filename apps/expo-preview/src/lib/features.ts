@@ -26,4 +26,9 @@ export const FEATURES = {
   adultAi: false,
   /** "Kosmik otishma": still in testing (admins only on the server), so not listed at all. */
   kosmik: false,
+  /**
+   * Sensei AI: the /chat voice call, its AI terms page and the home and profile
+   * entries. Hidden from the app for now (1.0.4); the server's AI is unchanged.
+   */
+  ai: false,
 } as const;

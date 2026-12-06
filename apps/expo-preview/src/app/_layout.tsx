@@ -46,10 +46,10 @@ function RootNavigator() {
     <Stack.Protected guard={!!user && !user.googleProfilePending}>
       <Stack.Screen name="(tabs)" />
       <Stack.Screen name="search" options={{ animation: 'fade', animationDuration: 220 }} />
-      <Stack.Screen name="chat" />
       {/* Sections switched off in features.ts are also left out of the bundle by
           metro.config.js (Apple 2.5.19), so their screens are not declared at all. */}
-      <Stack.Screen name="ai-terms" />
+      {FEATURES.ai ? <Stack.Screen name="chat" /> : null}
+      {FEATURES.ai ? <Stack.Screen name="ai-terms" /> : null}
       <Stack.Screen name="delete-account" />
       <Stack.Screen name="jlpt" />
       <Stack.Screen name="jlpt-test/[id]" />

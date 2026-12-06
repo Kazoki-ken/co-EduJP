@@ -32,7 +32,7 @@ const quickLinks = [
   { title: 'Lug‘atlarim', detail: 'Saqlanganlar', tourKey: 'library' as const, image: require('../../../assets/home/library-v2.png'), href: '/library' as const },
   { title: 'Asboblar', detail: 'Taymer, kana', tourKey: null, image: require('../../../assets/home/tools-v2.png'), href: '/tools' as const },
   { title: 'Qaydlar', detail: 'Dars yozuvlari', tourKey: null, image: require('../../../assets/home/study-notes-v1.png'), href: '/study-notes' as const },
-].filter(link => link.href !== '/lessons' || FEATURES.studyMap);
+].filter(link => (link.href !== '/lessons' || FEATURES.studyMap) && (link.href !== '/chat' || FEATURES.ai));
 /** Four cards per row; a shorter last row keeps the same card width. */
 const LINK_COLUMNS = 4, LINK_GAP = 9;
 

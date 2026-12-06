@@ -31,6 +31,10 @@ const FEATURE_FILES = {
     'src/components/play-premium-sheet.tsx', 'src/components/play-premium-sheet.ios.tsx', 'src/components/play-premium-sheet.android.tsx',
     'src/lib/apple-purchase-queue.ts',
   ],
+  ai: [
+    'src/app/chat.tsx', 'src/app/ai-terms.tsx', 'src/components/talk-button.tsx',
+    'src/lib/use-sensei-call.ts', 'src/lib/device-speech.ts', 'src/lib/ai.ts', 'src/lib/ai-privacy.ts',
+  ],
 };
 const strippedFeatures = Object.keys(FEATURE_FILES).filter(name => !featureOn(name));
 for (const name of strippedFeatures) for (const file of FEATURE_FILES[name]) {

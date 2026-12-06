@@ -66,6 +66,16 @@ faqat bayroq bilan yopiladi, shuning uchun qaytarish uchun bayroqni `true` qilis
 
 | 3 | **"Tez orada" va "Beta" joylari** — 2026-11-06 | Quyidagi bo'limga qarang | Har bir qatorda yozilgan |
 
+| 4 | **Sensei AI** — 2026-12-06 (1.0.4) | Bosh sahifadagi **Sensei AI** kartasi, Profildagi **AI suhbat** qatori, `chat` va `ai-terms` sahifalari. Build'dan chiqarilgan fayllar (`metro.config.js` → `ai`): `chat.tsx`, `ai-terms.tsx`, `talk-button.tsx`, `lib/use-sensei-call.ts`, `lib/device-speech.ts`, `lib/ai.ts`, `lib/ai-privacy.ts`. AI suhbatdosh (Suhbat tabi) 2026-12-04 da koddan butunlay olib tashlangan, ikkinchi tab yana **Lug'at**. Server AI o'zgarmadi | `FEATURES.ai = true` |
+
+### Ovoz va rasm yuklash (2026-12-04, beta)
+
+- **So'z ovozi** endi telefonning o'zida, Supertonic 3 bilan yaratiladi (ovoz F1, tezlik 0.9): so'z kartasi, so'z sahifasi, birinchi dars, kana jadvali.
+  `lib/pronunciation.ts` → `lib/supertonic/speak.ts` (`wordSpeechFile`, oxirgi 60 ta so'z keshda). Model ishlamaydigan joyda (Expo Go, web) server ovozi ishlatiladi.
+- **Rasm yuklash** (profil rasmi, banner, kartochka rasmi): rasm yuborishdan oldin telefonda kichraytiriladi (`lib/image-upload.ts`,
+  `expo-image-manipulator`): avatar 1024 px, banner 2048 px, kartochka 1280 px; JPEG (shaffof bo'lsa PNG). HEIC va 48 MP rasmlar ham ishlaydi.
+  Yuklash uchun vaqt 20 s → 60 s, internet uzilsa bir marta qayta uriniladi.
+
 ### 3-yozuv: "Tez orada" va "Beta" (Apple 2.1, 2.2, 2.3)
 
 Apple qoidalari (2026-11-06 da qayta tekshirildi):

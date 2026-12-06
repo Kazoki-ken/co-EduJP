@@ -20,7 +20,7 @@ import { radius, useTheme, type ThemeColors, themeColor } from '../lib/theme';
 const sections = [
   { title: 'Profil dizayni', icon: 'color-palette-outline' as const, href: '/profile-appearance' as const },
   { title: 'Saqlangan so‘zlar', icon: 'bookmark-outline' as const, href: '/saved-words' as const },
-  { title: 'AI suhbat', icon: 'chatbubbles-outline' as const, href: '/chat' as const },
+  ...(FEATURES.ai ? [{ title: 'AI suhbat', icon: 'chatbubbles-outline' as const, href: '/chat' as const }] : []),
   { title: 'Uskunalar', icon: 'construct-outline' as const, href: '/tools' as const },
   { title: 'Haftalik reyting', icon: 'trophy-outline' as const, href: '/leaderboard' as const },
   ...(FEATURES.premium ? [{ title: 'Premium', icon: 'premium' as const, href: '/premium' as const }] : []),
