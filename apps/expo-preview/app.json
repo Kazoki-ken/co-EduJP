@@ -56,7 +56,8 @@
         }
       ],
       "expo-image",
-      "expo-iap"
+      "expo-iap",
+      "./plugins/with-onnxruntime-c"
     ],
     "extra": {
       "router": {},
