@@ -2,13 +2,14 @@
 
 /**
  * Darslar → Videolar: every YouTube video in the Darslar tab, with the
- * banners shown above them. YouTube videos are checked nightly; ones YouTube
- * stopped allowing are hidden automatically and show up here as "Buzilgan".
+ * recommendation card (banners) shown at the top of the app's Video screen —
+ * ★ on a video puts it on that card. YouTube videos are checked nightly; ones
+ * YouTube stopped allowing are hidden automatically and show up as "Buzilgan".
  */
 
 import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
-import { BookPlus, Eye, EyeOff, Loader2, PackageOpen, Pencil, Plus, Trash2, X } from 'lucide-react';
+import { BookPlus, Eye, EyeOff, Loader2, PackageOpen, Pencil, Plus, Star, Trash2, X } from 'lucide-react';
 import api, { errorMessage } from '@/lib/api';
 import { cn } from '@/lib/utils';
 import { CATEGORY_LABEL, DIFFICULTY_LABEL, type Difficulty } from '@/lib/shortsAdmin';
@@ -22,7 +23,8 @@ interface AdminShort {
 interface Stats { published: number; draft: number; broken: number; pendingWords: number }
 interface Banner {
   id: string; eyebrow: string | null; title: string; detail: string | null; imageUrl: string | null; shortId: string | null;
-  sortOrder: number; active: boolean; startsAt: string | null; endsAt: string | null; short: { id: string; title: string; status: Status } | null;
+  sortOrder: number; active: boolean; startsAt: string | null; endsAt: string | null;
+  short: { id: string; title: string; status: Status; thumbnailUrl: string } | null;
 }
 type BannerForm = { id?: string; eyebrow: string; title: string; detail: string; imageUrl: string; shortId: string; sortOrder: number; active: boolean; startsAt: string; endsAt: string };
 
@@ -47,6 +49,7 @@ export default function AdminVideosPage() {
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState<string | null>(null);
   const [err, setErr] = useState<string | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -97,6 +100,31 @@ export default function AdminVideosPage() {
       setBusy(null);
     }
   };
+  /**
+   * ★ «Tavsiyaga qo‘yish»: the video goes on the first active card at the top
+   * of the app's Video screen (one is made if there is none).
+   */
+  const feature = async (item: AdminShort) => {
+    if (item.status !== 'PUBLISHED' && !confirm(`«${item.title}» hali nashr qilinmagan: nashr qilinmaguncha kartada ko‘rinmaydi. Baribir qo‘yaymi?`)) return;
+    const target = banners.find((b) => b.active);
+    const body = {
+      eyebrow: target?.eyebrow ?? 'SIZ UCHUN TAVSIYA', title: item.title.slice(0, 80), detail: null, imageUrl: null, shortId: item.id,
+      sortOrder: target?.sortOrder ?? 0, active: true, startsAt: target?.startsAt ?? null, endsAt: target?.endsAt ?? null,
+    };
+    setBusy(item.id);
+    try {
+      if (target) await api.put(`/admin/shorts/banners/${target.id}`, body); else await api.post('/admin/shorts/banners', body);
+      await load();
+      setNotice(`«${item.title}» endi ilovadagi Video sahifasining tepasidagi kartada.`);
+    } catch (e) {
+      setErr(errorMessage(e, 'Tavsiyaga qo‘yib bo‘lmadi.'));
+    } finally {
+      setBusy(null);
+    }
+  };
+  const featuredIds = new Set(banners.filter((b) => b.active && b.shortId).map((b) => b.shortId));
+  const bannerImage = (b: { imageUrl: string | null; short: Banner['short'] }) => b.imageUrl || b.short?.thumbnailUrl || null;
+
   const removeBanner = async (b: Banner) => {
     if (!confirm(`«${b.title}» banneri o‘chiriladi.`)) return;
     try { await api.delete(`/admin/shorts/banners/${b.id}`); await load(); } catch (e) { setErr(errorMessage(e, 'Bannerni o‘chirib bo‘lmadi.')); }
@@ -134,16 +162,25 @@ export default function AdminVideosPage() {
       {/* Banners */}
       <div className="card-glass mb-5 p-4">
         <div className="mb-3 flex items-center justify-between">
-          <h2 className="text-sm font-extrabold uppercase tracking-wide text-text-secondary">Bannerlar · {banners.length}</h2>
-          <button type="button" onClick={() => setForm({ eyebrow: 'YANGI SERIYA', title: '', detail: '', imageUrl: '', shortId: '', sortOrder: banners.length, active: true, startsAt: '', endsAt: '' })}
-            className="btn-ghost flex items-center gap-1 px-3 py-1.5 text-xs"><Plus className="h-3.5 w-3.5" /> Banner</button>
+          <div>
+            <h2 className="text-sm font-extrabold uppercase tracking-wide text-text-secondary">Tavsiya kartasi · {banners.length}</h2>
+            <p className="mt-0.5 text-xs text-text-muted">Ilovadagi Video sahifasining tepasidagi katta karta. Videoni almashtirish: pastdagi ro‘yxatda <Star className="inline h-3 w-3" /> ni bosing. Karta bo‘lmasa, ilova o‘zi birinchi videoni ko‘rsatadi.</p>
+          </div>
+          <button type="button" onClick={() => setForm({ eyebrow: 'SIZ UCHUN TAVSIYA', title: '', detail: '', imageUrl: '', shortId: '', sortOrder: banners.length, active: true, startsAt: '', endsAt: '' })}
+            className="btn-ghost flex shrink-0 items-center gap-1 px-3 py-1.5 text-xs"><Plus className="h-3.5 w-3.5" /> Karta</button>
         </div>
-        {banners.length === 0 && !form && <p className="text-sm text-text-muted">Banner yo‘q — ilovada Darslar tepasidagi joy bo‘sh turadi.</p>}
+        {banners.length === 0 && !form && <p className="text-sm text-text-muted">Karta yo‘q — ilova birinchi tavsiya qilingan videoni o‘zi ko‘rsatyapti.</p>}
         <div className="flex gap-3 overflow-x-auto pb-1">
           {banners.map((b) => (
             <div key={b.id} className={cn('w-64 shrink-0 rounded-2xl border p-3', b.active ? 'border-border' : 'border-dashed border-border opacity-60')}>
-              {b.eyebrow && <p className="text-[10px] font-black tracking-wider text-primary">{b.eyebrow}</p>}
-              <p className="font-extrabold text-text-primary">{b.title}</p>
+              {/* Like the card in the app: picture edge to edge, title over a light green shade. */}
+              <div className="relative mb-2 aspect-[4/3] overflow-hidden rounded-xl bg-[#2D3217]">
+                {/* eslint-disable-next-line @next/next/no-img-element -- remote YouTube thumbnails */}
+                {bannerImage(b) && <img src={bannerImage(b)!} alt="" className="h-full w-full object-cover" />}
+                <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#26340C]/80" />
+                {b.eyebrow && <span className="absolute left-0 top-0 rounded-br-lg bg-[#4F6B1E] px-2 py-0.5 text-[9px] font-black tracking-wider text-white">{b.eyebrow}</span>}
+                <p className="absolute inset-x-2 bottom-2 line-clamp-2 text-xs font-extrabold text-white drop-shadow">{b.title}</p>
+              </div>
               {b.detail && <p className="text-xs text-text-muted">{b.detail}</p>}
               <p className="mt-2 text-[11px] text-text-muted">{b.short ? `→ ${b.short.title}${b.short.status !== 'PUBLISHED' ? ' (nashr qilinmagan — ko‘rinmaydi)' : ''}` : 'Videoga bog‘lanmagan'}</p>
               <div className="mt-2 flex gap-2">
@@ -160,12 +197,17 @@ export default function AdminVideosPage() {
             <label className="text-xs font-bold text-text-secondary">Sarlavha<input className="input-field mt-1 text-sm" value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} placeholder="Konbinida yapon tili" /></label>
             <label className="text-xs font-bold text-text-secondary">Izoh<input className="input-field mt-1 text-sm" value={form.detail} onChange={(e) => setForm({ ...form, detail: e.target.value })} placeholder="5 ta qisqa video · Oson" /></label>
             <label className="text-xs font-bold text-text-secondary">Ochadigan video
-              <select className="input-field mt-1 text-sm" value={form.shortId} onChange={(e) => setForm({ ...form, shortId: e.target.value })}>
+              <select className="input-field mt-1 text-sm" value={form.shortId} onChange={(e) => {
+                // The title follows the video unless the admin wrote their own.
+                const previous = items.find((v) => v.id === form.shortId)?.title ?? '';
+                const next = items.find((v) => v.id === e.target.value)?.title ?? '';
+                setForm({ ...form, shortId: e.target.value, title: !form.title.trim() || form.title === previous.slice(0, 80) ? next.slice(0, 80) : form.title });
+              }}>
                 <option value="">— yo‘q —</option>
                 {items.map((v) => <option key={v.id} value={v.id}>{v.title}{v.status !== 'PUBLISHED' ? ' (qoralama)' : ''}</option>)}
               </select>
             </label>
-            <label className="text-xs font-bold text-text-secondary">Rasm (ixtiyoriy, https)<input className="input-field mt-1 text-sm" value={form.imageUrl} onChange={(e) => setForm({ ...form, imageUrl: e.target.value })} placeholder="https://…" /></label>
+            <label className="text-xs font-bold text-text-secondary">Rasm (ixtiyoriy, https — bo‘sh bo‘lsa videoning rasmi)<input className="input-field mt-1 text-sm" value={form.imageUrl} onChange={(e) => setForm({ ...form, imageUrl: e.target.value })} placeholder="https://…" /></label>
             <div className="grid grid-cols-3 gap-2">
               <label className="text-xs font-bold text-text-secondary">Tartib<input type="number" min={0} className="input-field mt-1 text-sm" value={form.sortOrder} onChange={(e) => setForm({ ...form, sortOrder: Number(e.target.value) || 0 })} /></label>
               <label className="text-xs font-bold text-text-secondary">Boshlanish<input type="date" className="input-field mt-1 text-sm" value={form.startsAt} onChange={(e) => setForm({ ...form, startsAt: e.target.value })} /></label>
@@ -193,6 +235,7 @@ export default function AdminVideosPage() {
       </div>
 
       {err && <div className="mb-4 rounded-xl border border-danger/30 bg-danger/10 px-4 py-3 text-sm text-danger">{err}</div>}
+      {notice && <div className="mb-4 flex items-center gap-2 rounded-xl border border-success/30 bg-success/10 px-4 py-3 text-sm text-success"><Star className="h-4 w-4" /> <span className="flex-1">{notice}</span><button type="button" aria-label="Yopish" onClick={() => setNotice(null)}><X className="h-4 w-4" /></button></div>}
 
       {loading ? (
         <div className="flex justify-center py-10"><Loader2 className="h-6 w-6 animate-spin text-primary" /></div>
@@ -217,6 +260,7 @@ export default function AdminVideosPage() {
                       </div>
                       <div className="min-w-0">
                         <Link href={`/admin/shorts/${item.id}`} className="font-bold text-text-primary hover:text-primary">{item.title}</Link>
+                        {featuredIds.has(item.id) && <span className="ml-2 inline-flex items-center gap-0.5 rounded-md bg-[#FBEBCB] px-1.5 py-0.5 align-middle text-[10px] font-black text-[#9A6A12]"><Star className="h-3 w-3" /> TAVSIYADA</span>}
                         <p className="text-xs text-text-muted">{item.format === 'VERTICAL' ? 'Short' : 'Video'} · {minutes(item.durationSec)}{item.topic ? ` · ${CATEGORY_LABEL[item.topic] ?? item.topic}` : ''}</p>
                         {item.status === 'BROKEN' && item.brokenReason && <p className="text-xs text-danger">{item.brokenReason.replace(/^AUTO:/, 'Avtomatik tekshiruv: ')}</p>}
                       </div>
@@ -229,6 +273,10 @@ export default function AdminVideosPage() {
                   <td className="p-3"><span className={cn('rounded-md px-2 py-0.5 text-xs font-bold', STATUS_STYLE[item.status])}>{STATUS_LABEL[item.status]}</span></td>
                   <td className="p-3">
                     <div className="flex items-center justify-end gap-1">
+                      <button disabled={busy === item.id || featuredIds.has(item.id)} onClick={() => void feature(item)} aria-label="Tavsiya kartasiga qo‘yish" title={featuredIds.has(item.id) ? 'Allaqachon tavsiya kartasida' : 'Ilovadagi tavsiya kartasiga qo‘yish'}
+                        className={cn('rounded-lg p-2', featuredIds.has(item.id) ? 'text-[#C98A12]' : 'text-text-muted hover:bg-[#FBEBCB] hover:text-[#9A6A12]')}>
+                        <Star className={cn('h-4 w-4', featuredIds.has(item.id) && 'fill-current')} />
+                      </button>
                       <Link href={`/admin/shorts/${item.id}`} aria-label="Tahrirlash" className="rounded-lg p-2 text-text-muted hover:bg-primary/10 hover:text-primary"><Pencil className="h-4 w-4" /></Link>
                       {item.status === 'PUBLISHED' ? (
                         <button disabled={busy === item.id} onClick={() => void act(item, 'unpublish')} aria-label="Yashirish" className="rounded-lg p-2 text-text-muted hover:bg-border/60"><EyeOff className="h-4 w-4" /></button>

@@ -23,6 +23,7 @@ import {
   GraduationCap,
   Plus,
   Coins,
+  Clapperboard,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useSiteName, useMaintenance } from '@/lib/siteConfig';
@@ -198,6 +199,7 @@ export function AppLayoutShell({ children }: { children: React.ReactNode }) {
   const navItems = [
     { href: '/', label: 'Bosh sahifa', icon: LayoutDashboard },
     { href: '/dictionary', label: "Lug‘at", icon: BookOpen },
+    { href: '/video', label: 'Video', icon: Clapperboard },
     { href: '/jlpt', label: 'JLPT tayyorgarlik', icon: GraduationCap },
     { href: '/library', label: "Shaxsiy lug‘atim", icon: Library },
     { href: '/games', label: "Mashqlar va o‘yinlar", icon: Gamepad2 },

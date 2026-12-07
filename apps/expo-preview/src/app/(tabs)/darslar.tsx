@@ -6,7 +6,7 @@ import { StatusBar } from 'expo-status-bar';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Alert, FlatList, Pressable, RefreshControl, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { D } from '../../components/shorts/palette';
+import { DARK, useVideoTheme, type VideoPalette } from '../../components/shorts/palette';
 import { compactCount } from '../../components/shorts/short-view';
 import { FEATURES } from '../../lib/features';
 import { CATEGORIES, shortsApi, type Banner, type Category, type FeedItem } from '../../lib/shorts-api';
@@ -46,22 +46,43 @@ function heroFromVideo(item: FeedItem): Hero {
   };
 }
 
-/** Level pill in the soft style of the cards: tinted background, coloured text. */
-function LevelPill({ difficulty, solid = false }: { difficulty: Difficulty; solid?: boolean }) {
-  const level = DIFFICULTY[difficulty] ?? DIFFICULTY.EASY;
-  return <Text style={[styles.pill, solid ? { backgroundColor: level.color, color: D.onPrimary } : { backgroundColor: `${level.color}2E`, color: level.color }]}>{level.label}</Text>;
+/**
+ * YouTube's usual thumbnail (hqdefault) is 4:3 with black bands above and
+ * below a 16:9 video; the hero wants the picture edge to edge, so it asks for
+ * the 16:9 one (hq720) and falls back to the original if that is missing.
+ */
+function wideThumb(url: string): string {
+  return url.replace(/^(https:\/\/i\.ytimg\.com\/vi\/[\w-]+)\/(?:hq|mq|sd)default\.jpg$/, '$1/hq720.jpg');
 }
 
+function HeroImage({ uri }: { uri: string }) {
+  const [failed, setFailed] = useState(false);
+  const wide = wideThumb(uri);
+  return <Image source={{ uri: failed ? uri : wide }} onError={() => { if (wide !== uri) setFailed(true); }}
+    contentFit="cover" contentPosition="center" style={StyleSheet.absoluteFill} accessibilityIgnoresInvertColors />;
+}
+
+/** Level pill in the soft style of the cards: tinted background, coloured text. */
+function LevelPill({ difficulty, solid = false, small = false }: { difficulty: Difficulty; solid?: boolean; small?: boolean }) {
+  const { D, styles } = useVideoTheme(createStyles);
+  const level = DIFFICULTY[difficulty] ?? DIFFICULTY.EASY;
+  const tint = D.level[difficulty] ?? level.color;
+  return <Text style={[styles.pill, small && styles.pillSmall, solid ? { backgroundColor: level.color, color: D.onPrimary } : { backgroundColor: `${tint}26`, color: tint }]}>{level.label}</Text>;
+}
+
+/** `light`: on the hero picture, where the text is always white. */
 function Views({ count, light = false }: { count: number; light?: boolean }) {
+  const { D, styles } = useVideoTheme(createStyles);
   if (!count) return null;
   return <View style={styles.views} accessibilityLabel={`${count} marta ko‘rilgan`}>
-    <Ionicons name="eye-outline" size={16} color={light ? D.text : D.muted} />
-    <Text style={[styles.viewsText, light && { color: D.text }]}>{compactCount(count)}</Text>
+    <Ionicons name="eye-outline" size={light ? 14 : 16} color={light ? DARK.text : D.muted} />
+    <Text style={[styles.viewsText, light && styles.heroMetaText]}>{compactCount(count)}</Text>
   </View>;
 }
 
 /** Design «Video»: sections on top, a recommended video, a shelf of shorts, then long videos. */
 export default function VideoHomeScreen() {
+  const { D, styles, dark } = useVideoTheme(createStyles);
   const { width } = useWindowDimensions();
   const [section, setSection] = useState<Section>('all');
   const [banners, setBanners] = useState<Banner[]>([]);
@@ -133,7 +154,7 @@ export default function VideoHomeScreen() {
   const nothing = !shorts.length && !videos.length;
 
   return <SafeAreaView edges={['top']} style={styles.root}>
-    <StatusBar style="light" />
+    <StatusBar style={dark ? 'light' : 'dark'} />
     <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}
       refreshControl={<RefreshControl refreshing={refreshing} onRefresh={() => void load(true)} tintColor={D.primary} colors={[D.primary]} />}>
       <View style={styles.header}>
@@ -164,21 +185,21 @@ export default function VideoHomeScreen() {
           snapToInterval={contentWidth + 12} decelerationRate="fast" contentContainerStyle={{ gap: 12 }} style={{ marginRight: -16 }}
           onMomentumScrollEnd={event => setHeroIndex(Math.round(event.nativeEvent.contentOffset.x / (contentWidth + 12)))}
           renderItem={({ item }) => <View style={[styles.hero, { width: contentWidth, height: heroHeight }]}>
-            {item.image ? <Image source={{ uri: item.image }} contentFit="cover" style={StyleSheet.absoluteFill} accessibilityIgnoresInvertColors /> : null}
-            {/* Green wash, stronger at the bottom where the text sits. */}
-            <LinearGradient pointerEvents="none" colors={['rgba(63,82,22,0.35)', 'rgba(63,82,22,0.55)', 'rgba(45,60,14,0.94)']} locations={[0, 0.45, 1]} style={StyleSheet.absoluteFill} />
+            {item.image ? <HeroImage uri={item.image} /> : null}
+            {/* The picture stays clear on top; a green shade rises from the bottom up to the title. */}
+            <LinearGradient pointerEvents="none" colors={['rgba(45,60,14,0)', 'rgba(45,60,14,0.5)', 'rgba(38,52,12,0.88)']} locations={[0.3, 0.55, 1]} style={StyleSheet.absoluteFill} />
             <Pressable accessibilityRole="button" accessibilityLabel={`${item.title}. Videoni ochish`} onPress={() => void openHero(item)} style={StyleSheet.absoluteFill} />
             <Text style={styles.heroTag}>{item.eyebrow.toUpperCase()}</Text>
             <View style={styles.heroBody} pointerEvents="box-none">
               <Text style={styles.heroTitle} numberOfLines={2}>{item.title}</Text>
               <View style={styles.heroMeta}>
-                {item.difficulty ? <LevelPill difficulty={item.difficulty} solid /> : null}
-                {item.durationSec > 0 ? <View style={styles.views}><Ionicons name="time-outline" size={17} color={D.text} /><Text style={[styles.viewsText, { color: D.text }]}>{clock(item.durationSec)}</Text></View> : null}
+                {item.difficulty ? <LevelPill difficulty={item.difficulty} solid small /> : null}
+                {item.durationSec > 0 ? <View style={styles.views}><Ionicons name="time-outline" size={14} color={DARK.text} /><Text style={[styles.viewsText, styles.heroMetaText]}>{clock(item.durationSec)}</Text></View> : null}
                 <Views count={item.viewCount ?? 0} light />
               </View>
               <Pressable accessibilityRole="button" accessibilityHint="Videoni ochib, gaplarni ovoz chiqarib aytasiz" onPress={() => void openHero(item, !!item.shortId)}
                 style={({ pressed }) => [styles.heroCta, pressed && { opacity: 0.9 }]}>
-                {heroBusy ? <ActivityIndicator color={D.background} /> : <Ionicons name={item.shortId ? 'mic-outline' : 'play'} size={22} color={D.background} />}
+                {heroBusy ? <ActivityIndicator color={DARK.background} /> : <Ionicons name={item.shortId ? 'mic-outline' : 'play'} size={18} color={DARK.background} />}
                 <Text style={styles.heroCtaText}>{item.shortId ? 'Gapirib ko‘rish' : 'Ko‘rish'}</Text>
               </Pressable>
             </View>
@@ -241,7 +262,8 @@ export default function VideoHomeScreen() {
   </SafeAreaView>;
 }
 
-const styles = StyleSheet.create({
+// The hero sits on a picture: its text keeps the night colours (DARK) in both modes.
+const createStyles = (D: VideoPalette) => StyleSheet.create({
   root: { flex: 1, backgroundColor: D.background },
   content: { paddingHorizontal: 16, paddingTop: 20, paddingBottom: 120, gap: 22, width: '100%', maxWidth: 760, alignSelf: 'center' },
   header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12 },
@@ -257,16 +279,18 @@ const styles = StyleSheet.create({
   chipText: { fontSize: 15, fontWeight: '700', color: D.text },
   chipTextOn: { color: D.background, fontWeight: '800' },
   hero: { borderRadius: 24, overflow: 'hidden', backgroundColor: '#2D3217' },
-  heroTag: { position: 'absolute', left: 0, top: 0, paddingHorizontal: 14, paddingVertical: 8, borderBottomRightRadius: 16, overflow: 'hidden', backgroundColor: '#4F6B1E', color: D.text, fontSize: 13, fontWeight: '800', letterSpacing: 0.6 },
-  heroBody: { position: 'absolute', left: 18, right: 18, bottom: 18, gap: 12 },
-  heroTitle: { fontSize: 26, lineHeight: 32, fontWeight: '800', color: D.text, textShadowColor: 'rgba(0,0,0,0.35)', textShadowRadius: 6 },
-  heroMeta: { flexDirection: 'row', alignItems: 'center', gap: 14 },
-  heroCta: { height: 56, borderRadius: 28, backgroundColor: D.text, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 10 },
-  heroCtaText: { fontSize: 18, fontWeight: '800', color: D.background },
+  heroTag: { position: 'absolute', left: 0, top: 0, paddingHorizontal: 12, paddingVertical: 6, borderBottomRightRadius: 14, overflow: 'hidden', backgroundColor: '#4F6B1E', color: DARK.text, fontSize: 11, fontWeight: '800', letterSpacing: 0.6 },
+  heroBody: { position: 'absolute', left: 16, right: 16, bottom: 16, gap: 10 },
+  heroTitle: { fontSize: 19, lineHeight: 24, fontWeight: '800', color: DARK.text, textShadowColor: 'rgba(0,0,0,0.55)', textShadowRadius: 6, textShadowOffset: { width: 0, height: 1 } },
+  heroMeta: { flexDirection: 'row', alignItems: 'center', gap: 12 },
+  heroMetaText: { color: DARK.text, fontSize: 12, textShadowColor: 'rgba(0,0,0,0.5)', textShadowRadius: 4 },
+  heroCta: { height: 46, borderRadius: 23, backgroundColor: DARK.text, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8 },
+  heroCtaText: { fontSize: 15, fontWeight: '800', color: DARK.background },
   dots: { position: 'absolute', top: 14, right: 16, flexDirection: 'row', gap: 5 },
   dot: { width: 6, height: 6, borderRadius: 3, backgroundColor: 'rgba(250,249,246,0.45)' },
-  dotOn: { width: 16, backgroundColor: D.text },
+  dotOn: { width: 16, backgroundColor: DARK.text },
   pill: { paddingHorizontal: 12, paddingVertical: 4, borderRadius: 14, overflow: 'hidden', fontSize: 14, fontWeight: '800' },
+  pillSmall: { paddingHorizontal: 10, paddingVertical: 3, borderRadius: 12, fontSize: 12 },
   views: { flexDirection: 'row', alignItems: 'center', gap: 5 },
   viewsText: { fontSize: 14, fontWeight: '700', color: D.muted },
   sectionHead: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
@@ -276,7 +300,7 @@ const styles = StyleSheet.create({
   tile: { width: 150, gap: 8 },
   tileBox: { height: 250, borderRadius: 18, overflow: 'hidden', backgroundColor: D.surfaceSoft },
   tileTitle: { fontSize: 15, lineHeight: 20, fontWeight: '700', color: D.text },
-  time: { position: 'absolute', right: 8, bottom: 8, paddingHorizontal: 8, paddingVertical: 3, borderRadius: 8, overflow: 'hidden', backgroundColor: 'rgba(22,21,20,0.78)', color: D.text, fontSize: 12, fontWeight: '700' },
+  time: { position: 'absolute', right: 8, bottom: 8, paddingHorizontal: 8, paddingVertical: 3, borderRadius: 8, overflow: 'hidden', backgroundColor: 'rgba(22,21,20,0.78)', color: DARK.text, fontSize: 12, fontWeight: '700' },
   done: { position: 'absolute', top: 8, right: 8, width: 22, height: 22, borderRadius: 11, backgroundColor: D.accent, alignItems: 'center', justifyContent: 'center' },
   cardMeta: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   videoBox: { aspectRatio: 16 / 9, borderRadius: 20, overflow: 'hidden', backgroundColor: D.surfaceSoft },

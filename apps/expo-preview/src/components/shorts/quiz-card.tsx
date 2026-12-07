@@ -5,7 +5,7 @@ import { Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-n
 import { usePronunciation } from '../../lib/pronunciation';
 import type { ShortQuestion } from '../../lib/shorts-api';
 import { clock, type ShortLine } from '../../lib/shorts-model';
-import { D } from './palette';
+import { useVideoTheme, type VideoPalette } from './palette';
 
 export type QuizItem = { key: string; question: ShortQuestion; line: ShortLine | null; title: string };
 
@@ -17,6 +17,7 @@ export type QuizItem = { key: string; question: ShortQuestion; line: ShortLine |
 export function QuizCard({ items, eyebrow, topInset = 0, bottomInset = 0, active = true, onDone }: {
   items: QuizItem[]; eyebrow: string; topInset?: number; bottomInset?: number; active?: boolean; onDone: () => void;
 }) {
+  const { D, styles } = useVideoTheme(createStyles);
   const pronunciation = usePronunciation();
   const [index, setIndex] = useState(0);
   const [picked, setPicked] = useState<number | null>(null);
@@ -70,13 +71,13 @@ export function QuizCard({ items, eyebrow, topInset = 0, bottomInset = 0, active
         return <Pressable key={i} accessibilityRole="button" accessibilityState={{ selected: picked === i, disabled: answered }} disabled={answered} onPress={() => pick(i)}
           style={({ pressed }) => [styles.option, right && styles.optionRight, wrong && styles.optionWrong, pressed && { opacity: 0.85 }]}>
           <Text style={styles.optionText}>{choice}</Text>
-          {right ? <Text style={[styles.badge, { color: D.accent }]}>To‘g‘ri</Text> : wrong ? <Text style={[styles.badge, { color: '#F0BC63' }]}>Sizning javob</Text> : null}
+          {right ? <Text style={[styles.badge, { color: D.accent }]}>To‘g‘ri</Text> : wrong ? <Text style={[styles.badge, { color: D.warn }]}>Sizning javob</Text> : null}
         </Pressable>;
       })}
     </View>
 
     {answered ? <View style={styles.feedback} accessibilityLiveRegion="polite">
-      <Ionicons name={correct ? 'checkmark-circle' : 'information-circle'} size={22} color={correct ? D.accent : '#F0BC63'} />
+      <Ionicons name={correct ? 'checkmark-circle' : 'information-circle'} size={22} color={correct ? D.accent : D.warn} />
       <View style={{ flex: 1, gap: 4 }}>
         <Text style={styles.feedbackTitle}>{correct ? 'To‘g‘ri!' : `To‘g‘ri javob: ${question.choices[question.correctIdx]}`}</Text>
         {line ? <Text style={styles.feedbackText}>{line.jp} — {line.uz}</Text> : null}
@@ -89,7 +90,7 @@ export function QuizCard({ items, eyebrow, topInset = 0, bottomInset = 0, active
   </ScrollView>;
 }
 
-const styles = StyleSheet.create({
+const createStyles = (D: VideoPalette) => StyleSheet.create({
   root: { flex: 1, backgroundColor: D.background },
   body: { paddingHorizontal: 20, gap: 20 },
   head: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
@@ -105,8 +106,8 @@ const styles = StyleSheet.create({
   audioJp: { color: D.text, fontSize: 22, fontWeight: '700' },
   audioMeta: { color: D.secondary, fontSize: 13, fontWeight: '700' },
   option: { minHeight: 56, borderRadius: 18, borderWidth: 2, borderColor: D.border, backgroundColor: D.surface, paddingHorizontal: 16, paddingVertical: 12, flexDirection: 'row', alignItems: 'center', gap: 10 },
-  optionRight: { borderColor: D.primary, backgroundColor: '#2D3217' },
-  optionWrong: { borderColor: '#F0BC63', backgroundColor: '#342A18' },
+  optionRight: { borderColor: D.primary, backgroundColor: D.positiveSoft },
+  optionWrong: { borderColor: D.warn, backgroundColor: D.warnSoft },
   optionText: { flex: 1, color: D.text, fontSize: 16, fontWeight: '700' },
   badge: { fontSize: 12, fontWeight: '800' },
   feedback: { flexDirection: 'row', gap: 10, padding: 14, borderRadius: 16, backgroundColor: D.surfaceSoft },

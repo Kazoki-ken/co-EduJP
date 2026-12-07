@@ -6,7 +6,7 @@ import { ActivityIndicator, Linking, Platform, Pressable, ScrollView, StyleSheet
 import { shortsApi, type SpeakResult } from '../../lib/shorts-api';
 import type { ShortLine } from '../../lib/shorts-model';
 import { ForwardIcon, MicIcon, PersonIcon, SpeakerIcon } from './icons';
-import { D } from './palette';
+import { useVideoTheme, type VideoPalette } from './palette';
 import { SubtitleText } from './subtitle-text';
 
 type Phase = 'idle' | 'recording' | 'checking' | 'result' | 'error';
@@ -31,10 +31,10 @@ async function onDeviceJapanese(): Promise<boolean> {
   } catch { return false; }
 }
 
-function verdict(score: number) {
+function verdict(score: number, D: VideoPalette) {
   if (score >= 85) return { label: 'Juda yaxshi!', color: D.primary };
-  if (score >= 60) return { label: 'Yaxshi, yana bir bor', color: '#F0BC63' };
-  return { label: 'Qayta urinib ko‘ring', color: '#F2A08E' };
+  if (score >= 60) return { label: 'Yaxshi, yana bir bor', color: D.warn };
+  return { label: 'Qayta urinib ko‘ring', color: D.level.HARD };
 }
 
 /** The lines to practise: those marked for shadowing, or every line when none is marked. */
@@ -64,6 +64,7 @@ export function SpeakPanel({ shortId, lines, lineIndex, onListen, onQuiet, onClo
   /** Play each new line once by itself (the sheet); off where the video should stay stopped. */
   autoListen?: boolean;
 }) {
+  const { D, styles } = useVideoTheme(createStyles);
   const practice = practiceLines(lines);
   const [current, setCurrent] = useState(lineIndex);
   const [phase, setPhase] = useState<Phase>('idle');
@@ -181,7 +182,7 @@ export function SpeakPanel({ shortId, lines, lineIndex, onListen, onQuiet, onClo
   }
 
   const score = result?.score ?? 0;
-  const tone = verdict(score);
+  const tone = verdict(score, D);
   const recording = phase === 'recording';
   const kana = line ? [...line.kana] : [];
 
@@ -204,11 +205,11 @@ export function SpeakPanel({ shortId, lines, lineIndex, onListen, onQuiet, onClo
       {line ? <View style={styles.card}>
         {phase === 'result' && result ? <Text style={styles.kanaLine} accessibilityLabel={line.kana}>
           {kana.map((ch, i) => <Text key={i} style={result.marks[i] === false ? styles.bad : styles.good}>{ch}</Text>)}
-        </Text> : <SubtitleText line={line} positionMs={null} size={28} shadow={false} variant="plain" />}
+        </Text> : <SubtitleText line={line} positionMs={null} size={28} shadow={false} variant="plain" palette={D} />}
         {line.romaji ? <Text style={styles.romaji}>{line.romaji}</Text> : null}
         {phase === 'result' ? <View style={styles.legend}>
           <View style={styles.legendItem}><View style={[styles.dot, { backgroundColor: D.accent }]} /><Text style={styles.legendText}>To‘g‘ri</Text></View>
-          <View style={styles.legendItem}><View style={[styles.dot, { backgroundColor: '#F0BC63' }]} /><Text style={styles.legendText}>Yana mashq qiling</Text></View>
+          <View style={styles.legendItem}><View style={[styles.dot, { backgroundColor: D.warn }]} /><Text style={styles.legendText}>Yana mashq qiling</Text></View>
         </View> : <Text style={styles.uz}>{line.uz}</Text>}
       </View> : null}
 
@@ -225,9 +226,9 @@ export function SpeakPanel({ shortId, lines, lineIndex, onListen, onQuiet, onClo
       <Text style={styles.timer}>{seconds} s</Text>
     </View> : null}
     <View style={[styles.controls, { paddingBottom: 28 + bottomInset }]}>
-      <Pressable accessibilityRole="button" accessibilityLabel="Asl ovozni eshitish" onPress={() => line && onListen(line)} style={styles.small}><SpeakerIcon /></Pressable>
+      <Pressable accessibilityRole="button" accessibilityLabel="Asl ovozni eshitish" onPress={() => line && onListen(line)} style={styles.small}><SpeakerIcon color={D.text} /></Pressable>
       <Pressable accessibilityRole="button" accessibilityLabel="Mening yozuvimni eshitish" accessibilityState={{ disabled: !mine }} disabled={!mine} onPress={playMine} style={[styles.small, !mine && { opacity: 0.4 }]}>
-        <PersonIcon />
+        <PersonIcon color={D.text} />
       </Pressable>
       <Pressable accessibilityRole="button" accessibilityLabel={recording ? 'Yozishni tugatish' : phase === 'result' ? 'Qayta yozish' : 'Yozishni boshlash'}
         accessibilityState={{ busy: phase === 'checking' }} disabled={phase === 'checking'} onPress={() => (recording ? stop() : void start())}
@@ -242,7 +243,7 @@ export function SpeakPanel({ shortId, lines, lineIndex, onListen, onQuiet, onClo
   </View>;
 }
 
-const styles = StyleSheet.create({
+const createStyles = (D: VideoPalette) => StyleSheet.create({
   panel: { flex: 1 },
   body: { padding: 20, gap: 18 },
   scoreRow: { flexDirection: 'row', alignItems: 'center', gap: 16 },
@@ -253,7 +254,7 @@ const styles = StyleSheet.create({
   card: { padding: 16, borderRadius: 20, backgroundColor: D.surface, borderWidth: 1, borderColor: D.border, gap: 10 },
   kanaLine: { fontSize: 28, lineHeight: 44, fontWeight: '700' },
   good: { color: D.accent },
-  bad: { color: '#F0BC63', textDecorationLine: 'underline', textDecorationColor: '#F0BC63' },
+  bad: { color: D.warn, textDecorationLine: 'underline', textDecorationColor: D.warn },
   romaji: { fontSize: 15, fontWeight: '700', color: D.soft },
   uz: { fontSize: 14, fontWeight: '600', color: D.secondary },
   legend: { flexDirection: 'row', gap: 14 },
@@ -264,7 +265,7 @@ const styles = StyleSheet.create({
   sensei: { width: 36, height: 36, borderRadius: 18, backgroundColor: D.text, alignItems: 'center', justifyContent: 'center' },
   senseiText: { fontSize: 13, fontWeight: '800', color: D.background },
   tipText: { flex: 1, fontSize: 14, lineHeight: 20, fontWeight: '600', color: D.text },
-  error: { fontSize: 14, fontWeight: '700', color: '#F2A08E' },
+  error: { fontSize: 14, fontWeight: '700', color: D.level.HARD },
   controls: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 20, paddingTop: 8 },
   small: { width: 56, height: 56, borderRadius: 28, backgroundColor: D.surfaceSoft, alignItems: 'center', justifyContent: 'center' },
   mic: { width: 80, height: 80, borderRadius: 40, backgroundColor: D.primary, alignItems: 'center', justifyContent: 'center' },

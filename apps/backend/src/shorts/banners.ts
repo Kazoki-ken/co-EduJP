@@ -39,7 +39,9 @@ export async function liveBanners(now = new Date()) {
 }
 
 export async function adminBanners() {
-  return { items: await prisma.shortBanner.findMany({ orderBy: [{ sortOrder: 'asc' }, { createdAt: 'desc' }], include: { short: { select: { id: true, title: true, status: true } } } }) };
+  const rows = await prisma.shortBanner.findMany({ orderBy: [{ sortOrder: 'asc' }, { createdAt: 'desc' }], include: { short: { select: { id: true, title: true, status: true, thumbnailUrl: true, externalId: true } } } });
+  // The picture the app shows: the banner's own, else the video's thumbnail.
+  return { items: rows.map(({ short, ...b }) => ({ ...b, short: short ? { id: short.id, title: short.title, status: short.status, thumbnailUrl: short.thumbnailUrl ?? `https://i.ytimg.com/vi/${short.externalId}/hqdefault.jpg` } : null })) };
 }
 
 async function checkTarget(shortId?: string | null) {

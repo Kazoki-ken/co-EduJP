@@ -3,7 +3,7 @@
 import { useEffect } from 'react';
 import Link from 'next/link';
 import { AnimatePresence, motion, useDragControls, useReducedMotion } from 'framer-motion';
-import { ChevronRight, FolderPlus, Gamepad2 } from 'lucide-react';
+import { ChevronRight, Clapperboard, FolderPlus, Gamepad2 } from 'lucide-react';
 
 interface MobileActionSheetProps {
   open: boolean;
@@ -102,6 +102,21 @@ export function MobileActionSheet({ open, onClose }: MobileActionSheetProps) {
                 <span className="min-w-0">
                   <strong className="block text-sm font-extrabold">Card game</strong>
                   <small className="mt-1 block text-[11px] text-text-muted">Kartalar bilan mashq qiling</small>
+                </span>
+                <ChevronRight size={18} className="text-text-muted" />
+              </Link>
+
+              <Link
+                href="/video"
+                onClick={onClose}
+                className="grid min-h-16 grid-cols-[44px_minmax(0,1fr)_auto] items-center gap-3 rounded-2xl border border-border bg-surface px-4 py-3 text-text-primary active:scale-[0.99] transition-transform"
+              >
+                <span className="grid h-11 w-11 place-items-center rounded-[14px] bg-primary/10 text-primary">
+                  <Clapperboard size={21} />
+                </span>
+                <span className="min-w-0">
+                  <strong className="block text-sm font-extrabold">Video</strong>
+                  <small className="mt-1 block text-[11px] text-text-muted">Yaponcha video: so‘zni bosing, gapni ayting</small>
                 </span>
                 <ChevronRight size={18} className="text-text-muted" />
               </Link>

@@ -50,3 +50,8 @@ export function SpeakerIcon({ size = 24, color = D.text, width = 2.2 }: IconProp
 export function PersonIcon({ size = 24, color = D.text, width = 2.2 }: IconProps) {
   return <Svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth={width} strokeLinecap="round" strokeLinejoin="round"><Circle cx={12} cy={8} r={4} /><Path d="M4 20a8 8 0 0 1 16 0" /></Svg>;
 }
+
+/** «Subtitr paneli»: the screen split, a panel on the right (design «Uzun 4»). */
+export function PanelIcon({ size = 20, color = D.text, width = 2.2 }: IconProps) {
+  return <Svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth={width} strokeLinecap="round" strokeLinejoin="round"><Rect x={3} y={5} width={18} height={14} rx={2.5} /><Path d="M14 5v14M16.5 9h2M16.5 12h2M16.5 15h2" /></Svg>;
+}

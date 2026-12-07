@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Animated, Easing, Modal, PanResponder, Pressable, StyleSheet, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { D } from './palette';
+import { useVideoTheme, type VideoPalette } from './palette';
 
 /**
  * The bottom sheet of the Darslar boards («3 · So'zni bosish»): the paused
@@ -17,6 +17,7 @@ export function DragSheet({ visible, onClose, reduceMotion, label, backdrop, hea
   header?: ReactNode;
   children: ReactNode;
 }) {
+  const { styles } = useVideoTheme(createStyles);
   const insets = useSafeAreaInsets();
   const { height } = useWindowDimensions();
   const [mounted, setMounted] = useState(visible);
@@ -76,7 +77,7 @@ export function DragSheet({ visible, onClose, reduceMotion, label, backdrop, hea
   </Modal>;
 }
 
-const styles = StyleSheet.create({
+const createStyles = (D: VideoPalette) => StyleSheet.create({
   backdrop: { ...StyleSheet.absoluteFill, backgroundColor: 'rgba(22,21,20,0.62)' },
   sheet: { position: 'absolute', left: 0, right: 0, bottom: 0, width: '100%', maxWidth: 560, alignSelf: 'center', backgroundColor: D.surface, borderTopLeftRadius: 28, borderTopRightRadius: 28, borderTopWidth: 1, borderColor: D.border, paddingHorizontal: 20 },
   grab: { paddingTop: 12, paddingBottom: 16, userSelect: 'none' },

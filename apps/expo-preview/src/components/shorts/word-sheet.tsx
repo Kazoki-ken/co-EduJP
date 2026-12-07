@@ -9,7 +9,7 @@ import { shortsApi, type WordState } from '../../lib/shorts-api';
 import { kanaToRomaji, type ShortLine, type ShortWordRef } from '../../lib/shorts-model';
 import { usePremiumSheet } from '../premium-sheet';
 import { DragSheet } from './drag-sheet';
-import { D } from './palette';
+import { DARK, useVideoTheme, type VideoPalette } from './palette';
 import { SubtitleText } from './subtitle-text';
 
 /** The tapped piece: a dictionary word (`word`), or a piece explained only by `note` (は, a name). */
@@ -17,8 +17,10 @@ export type OpenWord = { word: ShortWordRef | null; note: string | null; surface
 
 /** Over the dimmed video while a sheet is open: the pause mark and the line, the word lit (design «3»). */
 export function PausedLine({ line, wordIndex }: { line: ShortLine | null; wordIndex?: number | null }) {
+  // Over the dimmed video: always the night colours.
+  const { styles } = useVideoTheme(createStyles);
   return <View style={styles.paused}>
-    <View style={styles.pauseIcon}><Ionicons name="pause" size={26} color={D.text} /></View>
+    <View style={styles.pauseIcon}><Ionicons name="pause" size={26} color={DARK.text} /></View>
     {line ? <SubtitleText line={line} positionMs={null} selected={wordIndex ?? null} size={24} furigana={false} align="center" /> : null}
   </View>;
 }
@@ -32,6 +34,7 @@ export function WordSheet({ shortId, open, state, onSaved, onClose, onSpeak, red
   shortId: string; open: OpenWord | null; state: WordState | undefined;
   onSaved: (wordId: string) => void; onClose: () => void; onSpeak?: (lineIndex: number) => void; reduceMotion: boolean;
 }) {
+  const { D, styles } = useVideoTheme(createStyles);
   // Kept while the sheet slides away, so it does not empty first.
   const last = useRef<OpenWord | null>(open);
   if (open) last.current = open;
@@ -121,6 +124,7 @@ const PARTICLE_ROMAJI: Record<string, string> = { 'は': 'wa', 'へ': 'e', 'を'
 function NoteSheet({ shown, visible, onClose, onSpeak, reduceMotion }: {
   shown: OpenWord; visible: boolean; onClose: () => void; onSpeak?: (lineIndex: number) => void; reduceMotion: boolean;
 }) {
+  const { styles } = useVideoTheme(createStyles);
   const kana = /^[぀-ヿー]+$/.test(shown.surface);
   // A particle is read differently from its letter: は wa, へ e, を o.
   const romaji = PARTICLE_ROMAJI[shown.surface] ?? (kana ? kanaToRomaji(shown.surface) : null);
@@ -146,7 +150,94 @@ function NoteSheet({ shown, visible, onClose, onSpeak, reduceMotion }: {
   </DragSheet>;
 }
 
-const styles = StyleSheet.create({
+/**
+ * The word card inside the sideways full-screen player (design «Uzun 2/4»):
+ * a compact card in the bottom-left corner over the video, so the learner
+ * stays in full screen. Always the night colours, like the player.
+ */
+export function CompactWordCard({ shortId, open, state, onSaved, onClose, onSpeak }: {
+  shortId: string; open: OpenWord; state: WordState | undefined;
+  onSaved: (wordId: string) => void; onClose: () => void; onSpeak?: (lineIndex: number) => void;
+}) {
+  const pronunciation = usePronunciation();
+  const { handlePremiumError } = usePremiumSheet();
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+  const word = open.word;
+  const saved = state?.state === 'SAVED';
+  const reading = word ? word.hiragana ?? word.japaneseWord : '';
+  const kana = /^[぀-ヿー]+$/.test(open.surface);
+  const romaji = word ? kanaToRomaji(reading) : PARTICLE_ROMAJI[open.surface] ?? (kana ? kanaToRomaji(open.surface) : null);
+
+  async function save() {
+    if (!word || busy || saved) return;
+    setBusy(true); setError('');
+    try {
+      await shortsApi.saveWord(shortId, word.id);
+      onSaved(word.id);
+      if (Platform.OS !== 'web') void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
+    } catch (cause) {
+      if (!handlePremiumError(cause, 'library')) setError(cause instanceof Error ? cause.message : 'Saqlab bo‘lmadi.');
+    } finally { setBusy(false); }
+  }
+
+  const D = DARK;
+  const s = compact;
+  return <View accessibilityViewIsModal role="dialog" aria-label={`So‘z: ${word?.japaneseWord ?? open.surface}`} style={s.card}>
+    <ScrollView bounces={false} contentContainerStyle={{ gap: 10 }}>
+      <View style={s.head}>
+        <View style={{ flex: 1, minWidth: 0 }}>
+          {romaji ? <Text style={s.reading} numberOfLines={1}>{word ? `${reading} · ` : ''}{romaji}</Text> : null}
+          <Text style={s.word} numberOfLines={1}>{word?.japaneseWord ?? open.surface}</Text>
+          {word ? <Text style={s.meaning} numberOfLines={2}>{word.meaning}</Text> : null}
+        </View>
+        {word ? <Pressable accessibilityRole="button" accessibilityLabel="Talaffuzni eshitish" onPress={() => pronunciation.speakWord(word)} hitSlop={4} style={s.round}>
+          <Ionicons name="volume-high-outline" size={20} color={D.accent} />
+        </Pressable> : null}
+        <Pressable accessibilityRole="button" accessibilityLabel="Videoga qaytish" onPress={onClose} hitSlop={6} style={s.round}>
+          <Ionicons name="close" size={20} color={D.text} />
+        </Pressable>
+      </View>
+      {word && (word.jlptLevel || word.partOfSpeech || open.formNote || open.surface !== word.japaneseWord) ? <View style={styles.tagsRow}>
+        {word.jlptLevel ? <Text style={[s.tag, { backgroundColor: D.primary, color: D.onPrimary }]}>{word.jlptLevel}</Text> : null}
+        {word.partOfSpeech ? <Text style={s.tag}>{word.partOfSpeech}</Text> : null}
+        {open.formNote ? <Text style={s.tag}>Videoda: {open.formNote}</Text> : open.surface !== word.japaneseWord ? <Text style={s.tag}>Videoda: {open.surface}</Text> : null}
+      </View> : !word && open.formNote ? <View style={styles.tagsRow}><Text style={s.tag}>Videoda: {open.formNote}</Text></View> : null}
+      {!word && open.note ? <Text style={s.note}>{open.note}</Text> : null}
+      {error || pronunciation.error ? <Text style={s.error}>{error || pronunciation.error}</Text> : null}
+      <View style={styles.tagsRow}>
+        {word ? <Pressable accessibilityRole="button" accessibilityState={{ disabled: busy || saved || !state, checked: saved }} disabled={busy || saved || !state} onPress={() => void save()}
+          style={({ pressed }) => [s.primary, saved && s.primaryDone, pressed && { opacity: 0.85 }]}>
+          <Ionicons name={saved ? 'checkmark-circle' : 'add'} size={18} color={saved ? D.accent : D.onPrimary} />
+          <Text style={[s.primaryText, saved && { color: D.accent }]}>{saved ? 'Lug‘atlarimda bor' : 'Lug‘atlarimga qo‘shish'}</Text>
+        </Pressable> : null}
+        {onSpeak && open.line.shadowing ? <Pressable accessibilityRole="button" onPress={() => onSpeak(open.lineIndex)} style={({ pressed }) => [s.ghost, pressed && { opacity: 0.8 }]}>
+          <Text style={s.ghostText}>Gapni aytish</Text>
+        </Pressable> : null}
+      </View>
+    </ScrollView>
+  </View>;
+}
+
+const compact = StyleSheet.create({
+  card: { padding: 14, borderRadius: 20, backgroundColor: DARK.surface, borderWidth: 1, borderColor: DARK.border, shadowColor: '#000', shadowOpacity: 0.4, shadowRadius: 16, shadowOffset: { width: 0, height: 6 }, elevation: 10 },
+  head: { flexDirection: 'row', alignItems: 'flex-start', gap: 8 },
+  reading: { fontSize: 12, fontWeight: '700', color: DARK.secondary },
+  word: { fontSize: 26, lineHeight: 32, fontWeight: '700', color: DARK.text },
+  meaning: { fontSize: 15, fontWeight: '800', color: DARK.text },
+  round: { width: 38, height: 38, borderRadius: 19, backgroundColor: DARK.surfaceSoft, alignItems: 'center', justifyContent: 'center' },
+  tag: { fontSize: 11, fontWeight: '800', color: DARK.text, backgroundColor: DARK.surfaceSoft, paddingHorizontal: 8, paddingVertical: 3, borderRadius: 10, overflow: 'hidden' },
+  note: { fontSize: 14, lineHeight: 20, fontWeight: '700', color: DARK.soft },
+  error: { color: DARK.danger, fontSize: 12 },
+  primary: { flexGrow: 1, height: 40, paddingHorizontal: 14, borderRadius: 20, backgroundColor: DARK.primary, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6 },
+  primaryDone: { backgroundColor: DARK.surfaceSoft },
+  primaryText: { fontSize: 14, fontWeight: '800', color: DARK.onPrimary },
+  ghost: { flexGrow: 1, height: 40, paddingHorizontal: 14, borderRadius: 20, backgroundColor: DARK.surfaceSoft, alignItems: 'center', justifyContent: 'center' },
+  ghostText: { fontSize: 14, fontWeight: '800', color: DARK.text },
+});
+const styles = StyleSheet.create({ tagsRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 } });
+
+const createStyles = (D: VideoPalette) => StyleSheet.create({
   paused: { alignItems: 'center', gap: 14, paddingHorizontal: 20 },
   pauseIcon: { width: 64, height: 64, borderRadius: 32, backgroundColor: 'rgba(250,249,246,0.16)', alignItems: 'center', justifyContent: 'center' },
   head: { flexDirection: 'row', alignItems: 'flex-start', gap: 12 },
@@ -156,7 +247,7 @@ const styles = StyleSheet.create({
   round: { width: 52, height: 52, borderRadius: 26, backgroundColor: D.surfaceSoft, alignItems: 'center', justifyContent: 'center' },
   tags: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   tag: { fontSize: 12, fontWeight: '800', color: D.text, backgroundColor: D.surfaceSoft, paddingHorizontal: 10, paddingVertical: 4, borderRadius: 12, overflow: 'hidden' },
-  tagLevel: { backgroundColor: D.accent, color: D.onPrimary },
+  tagLevel: { backgroundColor: D.primary, color: D.onPrimary },
   grammar: { padding: 14, borderRadius: 16, backgroundColor: D.surfaceSoft, gap: 6 },
   grammarEyebrow: { fontSize: 12, fontWeight: '800', color: D.accent, letterSpacing: 0.7 },
   grammarText: { fontSize: 15, lineHeight: 21, fontWeight: '700', color: D.text },

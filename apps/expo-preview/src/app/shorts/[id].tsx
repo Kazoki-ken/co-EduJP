@@ -8,7 +8,7 @@ import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context'
 import { useReducedMotion } from '../../components/island-tab-bar';
 import { BackIcon, CloseIcon, FullscreenIcon, MicIcon, RepeatIcon } from '../../components/shorts/icons';
 import { clipWindow, LandscapePlayer, SeekBar } from '../../components/shorts/landscape-player';
-import { D } from '../../components/shorts/palette';
+import { DARK, useVideoTheme, type VideoPalette } from '../../components/shorts/palette';
 import type { PlayerHandle } from '../../components/shorts/player-types';
 import { QuizCard } from '../../components/shorts/quiz-card';
 import { openWordAt, speakStart, useWordStates } from '../../components/shorts/short-view';
@@ -47,6 +47,7 @@ function resumeAt(short: ShortDetail): number {
  * the video stops and the part below turns into the speaking panel.
  */
 export default function VideoScreen() {
+  const { D, styles, dark } = useVideoTheme(createStyles);
   const { id, speak } = useLocalSearchParams<{ id: string; speak?: string }>();
   const reduceMotion = useReducedMotion();
   const insets = useSafeAreaInsets();
@@ -166,10 +167,10 @@ export default function VideoScreen() {
   const paused = !!open || !!sheet;
 
   return <SafeAreaView edges={['top']} style={styles.root}>
-    <StatusBar style="light" />
+    <StatusBar style={dark ? 'light' : 'dark'} />
     <View style={styles.header}>
       <Pressable accessibilityRole="button" accessibilityLabel="Orqaga" onPress={() => (router.canGoBack() ? router.back() : router.replace('/darslar'))} hitSlop={6} style={styles.back}>
-        <BackIcon />
+        <BackIcon color={D.text} />
       </Pressable>
       <Text style={styles.headerTitle} numberOfLines={1}>{short?.title ?? 'Video'}</Text>
     </View>
@@ -205,7 +206,7 @@ export default function VideoScreen() {
         onClose={stopSpeaking} onLineChange={setPracticeShown} bottomInset={insets.bottom} autoListen={false}
         header={() => <View style={styles.speakHead}>
           <Text style={styles.speakCount}>Gap {Math.max(0, practice.findIndex(p => p.index === practiceShown)) + 1} / {practice.length}</Text>
-          <Pressable accessibilityRole="button" accessibilityLabel="Gapirishni yopish" onPress={stopSpeaking} hitSlop={6} style={styles.speakClose}><CloseIcon /></Pressable>
+          <Pressable accessibilityRole="button" accessibilityLabel="Gapirishni yopish" onPress={stopSpeaking} hitSlop={6} style={styles.speakClose}><CloseIcon color={D.text} /></Pressable>
         </View>} />
       : <>
         <View style={styles.metaRow}>
@@ -236,7 +237,7 @@ export default function VideoScreen() {
                   {romaji && line.romaji ? <>
                     <Text style={[styles.rowRomaji, on && { color: D.accent }]}>{line.romaji}</Text>
                     {/* Romaji and the translation are kept apart by a thin rule. */}
-                    <View style={[styles.rule, on && { backgroundColor: 'rgba(195,211,131,0.28)' }]} />
+                    <View style={[styles.rule, on && { backgroundColor: D.ruleOn }]} />
                   </> : null}
                   <Text style={[styles.rowUz, on && { color: D.soft }]}>{line.uz}</Text>
                 </View>
@@ -266,29 +267,31 @@ export default function VideoScreen() {
             <MicIcon /><Text style={styles.ctaText}>Shu gapni ayting</Text>
           </Pressable>
           <Pressable accessibilityRole="button" accessibilityLabel="Gapni takrorlash" onPress={() => seekLine(Math.max(0, lineIndex))} style={styles.repeat}>
-            <RepeatIcon />
+            <RepeatIcon color={D.text} />
           </Pressable>
         </View>
       </>}
 
       <WordSheet shortId={short.id} open={open} state={open?.word ? states[open.word.id] : undefined} onSaved={wordId => markSaved([wordId])}
         onClose={() => { setOpen(null); if (speaking === null) setPlaying(true); }} onSpeak={i => startSpeaking(i, true)} reduceMotion={reduceMotion} />
-      {sheet === 'full' ? <LandscapePlayer visible title={short.title} playback={short.playback} durationSec={short.durationSec} lines={lines} startMs={position} rate={rate}
+      {sheet === 'full' ? <LandscapePlayer visible shortId={short.id} title={short.title} playback={short.playback} durationSec={short.durationSec} lines={lines} startMs={position} rate={rate}
+        states={states} onSaved={markSaved}
         onClose={(ms, r) => { setSheet(null); setRate(r as (typeof RATES)[number]); setPosition(ms); player.current?.seekTo(ms); player.current?.setRate(r); setPlaying(true); }}
-        onWord={(l, w, ms) => { setSheet(null); setPosition(ms); player.current?.seekTo(ms); openWord(l, w); }} /> : null}
+        onSpeak={(l, ms, r) => { setSheet(null); setRate(r as (typeof RATES)[number]); setPosition(ms); player.current?.seekTo(ms); startSpeaking(l, true); }} /> : null}
       <Modal visible={sheet === 'quiz'} animationType={reduceMotion ? 'none' : 'slide'} onRequestClose={() => setSheet(null)}>
         {short.questions.length ? <QuizCard eyebrow="VIDEO BO‘YICHA TEST" topInset={insets.top + 8} bottomInset={insets.bottom} onDone={() => setSheet(null)}
           items={short.questions.map((question, i) => ({ key: String(i), question, title: short.title, line: question.lineIdx != null ? lines[question.lineIdx] ?? null : null }))} /> : null}
         <Pressable accessibilityRole="button" accessibilityLabel="Yopish" onPress={() => setSheet(null)} style={[styles.quizClose, { top: insets.top + 12 }]}>
-          <CloseIcon />
+          <CloseIcon color={D.text} />
         </Pressable>
       </Modal>
     </>}
   </SafeAreaView>;
 }
 
-// Sizes and colours follow the «LongApp» board one to one.
-const styles = StyleSheet.create({
+// Sizes and colours follow the «LongApp» board one to one (night); by day the
+// same layout takes the day palette. The player and what sits on it stay DARK.
+const createStyles = (D: VideoPalette) => StyleSheet.create({
   root: { flex: 1, backgroundColor: D.background },
   header: { height: 60, flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 12 },
   back: { width: 44, height: 44, borderRadius: 22, backgroundColor: D.surfaceSoft, alignItems: 'center', justifyContent: 'center' },
@@ -301,7 +304,7 @@ const styles = StyleSheet.create({
   shade: { position: 'absolute', left: 0, right: 0, bottom: 0, height: 110 },
   overlayLine: { position: 'absolute', left: 12, right: 12, bottom: 30, alignItems: 'center' },
   controls: { position: 'absolute', left: 12, right: 12, bottom: 4, flexDirection: 'row', alignItems: 'center', gap: 8 },
-  time: { color: D.text, fontSize: 11, fontWeight: '800' },
+  time: { color: DARK.text, fontSize: 11, fontWeight: '800' },
   fullscreen: { width: 28, height: 28, alignItems: 'center', justifyContent: 'center' },
   videoError: { margin: 12, padding: 12, borderRadius: 14, backgroundColor: D.surface },
   videoErrorText: { color: D.text, fontSize: 14, fontWeight: '700' },
@@ -319,7 +322,7 @@ const styles = StyleSheet.create({
   lines: { paddingBottom: 16, width: '100%', maxWidth: 760, alignSelf: 'center' },
   padded: { padding: 16, paddingBottom: 24, width: '100%', maxWidth: 760, alignSelf: 'center' },
   row: { flexDirection: 'row', gap: 12, paddingVertical: 12, paddingHorizontal: 16 },
-  rowOn: { backgroundColor: '#2D3217' },
+  rowOn: { backgroundColor: D.positiveSoft },
   rowTime: { width: 40, color: D.muted, fontSize: 13, fontWeight: '800' },
   rowJp: { color: D.secondary, fontSize: 17, lineHeight: 24, fontWeight: '700' },
   rowRomaji: { color: D.muted, fontSize: 13, fontWeight: '700' },

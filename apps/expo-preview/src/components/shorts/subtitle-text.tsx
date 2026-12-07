@@ -1,7 +1,7 @@
 import { memo, useMemo } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { isTappable, karaokeState, lineTimeline, type ShortLine } from '../../lib/shorts-model';
-import { D } from './palette';
+import { D, type VideoPalette } from './palette';
 
 type Props = {
   line: ShortLine;
@@ -20,6 +20,8 @@ type Props = {
    * plain (long video, design «LongApp»): only the word being said is filled.
    */
   variant?: 'karaoke' | 'plain';
+  /** Text colours: the night palette over a video (default), the screen's palette on a card. */
+  palette?: VideoPalette;
 };
 
 /**
@@ -28,7 +30,7 @@ type Props = {
  * Dictionary words and explained pieces (は, a name) are tap targets;
  * furigana sits above kanji only.
  */
-function SubtitleTextBase({ line, positionMs, size = 26, furigana = true, selected = null, onWord, align = 'left', shadow = true, variant = 'karaoke' }: Props) {
+function SubtitleTextBase({ line, positionMs, size = 26, furigana = true, selected = null, onWord, align = 'left', shadow = true, variant = 'karaoke', palette: P = D }: Props) {
   const segments = useMemo(() => lineTimeline(line), [line]);
   const hasRuby = furigana && segments.some(s => s.tokens.some(t => t.reading));
   const plain = variant === 'plain';
@@ -40,9 +42,9 @@ function SubtitleTextBase({ line, positionMs, size = 26, furigana = true, select
       const tappable = index !== null && isTappable(line.words[index]) && !!onWord;
       const state = selected !== null ? (index === selected ? 'current' : 'idle') : positionMs === null ? 'idle' : karaokeState(segment, positionMs);
       const filled = state === 'current' && !segment.punct;
-      const textColor = filled ? D.onPrimary : D.text;
+      const textColor = filled ? P.onPrimary : P.text;
       const body = segment.tokens.map((token, t) => <View key={t} style={styles.token}>
-        {hasRuby ? <Text style={[styles.ruby, { fontSize: rubySize, lineHeight: rubySize + 3, color: filled ? D.onPrimary : plain ? D.secondary : D.soft }]}>{token.reading ?? ' '}</Text> : null}
+        {hasRuby ? <Text style={[styles.ruby, { fontSize: rubySize, lineHeight: rubySize + 3, color: filled ? P.onPrimary : plain ? P.secondary : P.soft }]}>{token.reading ?? ' '}</Text> : null}
         <Text style={[styles.jp, { fontSize: size, lineHeight: Math.round(size * 1.4), color: textColor }, shadow && !filled && styles.shadow]}>{token.text}</Text>
       </View>);
       const chip = segment.punct ? null : plain ? [filled && styles.current, filled && styles.plainOn] : [

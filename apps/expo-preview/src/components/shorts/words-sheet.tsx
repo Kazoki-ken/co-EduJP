@@ -6,7 +6,7 @@ import { shortsApi, type WordState } from '../../lib/shorts-api';
 import { videoWords, type ShortLine } from '../../lib/shorts-model';
 import { usePremiumSheet } from '../premium-sheet';
 import { DragSheet } from './drag-sheet';
-import { D } from './palette';
+import { useVideoTheme, type VideoPalette } from './palette';
 import { PausedLine } from './word-sheet';
 
 type ListProps = {
@@ -16,6 +16,7 @@ type ListProps = {
 
 /** Every word of the video once, each with its state, and "Hammasini qo'shish" (add-only). */
 export function WordsList({ shortId, lines, states, onSaved, onOpen, scroll = true }: ListProps & { scroll?: boolean }) {
+  const { D, styles } = useVideoTheme(createStyles);
   const { handlePremiumError } = usePremiumSheet();
   const words = useMemo(() => videoWords(lines), [lines]);
   const missing = words.filter(w => states[w.word.id]?.state === 'NEW');
@@ -68,6 +69,7 @@ export function WordsList({ shortId, lines, states, onSaved, onOpen, scroll = tr
  * (as on the word card board), and the list comes up in the same sheet.
  */
 export function WordsSheet({ visible, onClose, reduceMotion, line, ...list }: ListProps & { visible: boolean; onClose: () => void; reduceMotion: boolean; line: ShortLine | null }) {
+  const { D, styles } = useVideoTheme(createStyles);
   const count = useMemo(() => videoWords(list.lines).length, [list.lines]);
   return <DragSheet visible={visible} onClose={onClose} reduceMotion={reduceMotion} label={`Videodagi so‘zlar, ${count} ta`}
     backdrop={<PausedLine line={line} />}
@@ -79,7 +81,7 @@ export function WordsSheet({ visible, onClose, reduceMotion, line, ...list }: Li
   </DragSheet>;
 }
 
-const styles = StyleSheet.create({
+const createStyles = (D: VideoPalette) => StyleSheet.create({
   header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 14 },
   title: { fontSize: 20, fontWeight: '800', color: D.text },
   close: { width: 40, height: 40, borderRadius: 20, backgroundColor: D.surfaceSoft, alignItems: 'center', justifyContent: 'center' },
@@ -87,7 +89,7 @@ const styles = StyleSheet.create({
   jp: { fontSize: 18, fontWeight: '700', color: D.text },
   reading: { fontSize: 13, fontWeight: '700', color: D.secondary },
   meaning: { fontSize: 14, color: D.soft, marginTop: 2 },
-  badge: { fontSize: 11, fontWeight: '800', color: D.onPrimary, backgroundColor: D.accent, paddingHorizontal: 8, paddingVertical: 3, borderRadius: 10, overflow: 'hidden' },
+  badge: { fontSize: 11, fontWeight: '800', color: D.onPrimary, backgroundColor: D.primary, paddingHorizontal: 8, paddingVertical: 3, borderRadius: 10, overflow: 'hidden' },
   message: { fontSize: 13, fontWeight: '700', color: D.accent, textAlign: 'center', marginBottom: 8 },
   primary: { height: 52, borderRadius: 26, backgroundColor: D.primary, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8 },
   primaryDone: { backgroundColor: D.surfaceSoft },
