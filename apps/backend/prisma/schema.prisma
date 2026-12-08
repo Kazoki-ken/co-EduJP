@@ -146,6 +146,8 @@ model User {
   shortProgress     ShortProgress[]
   shortsCreated     ShortVideo[]       @relation("ShortCreator")
   shortWordSaves    ShortWordSave[]
+  kanjiProgress     UserKanjiProgress[]
+  savedKanji        SavedKanji[]
 
   @@map("users")
 }
@@ -736,6 +738,11 @@ model GameSession {
   gameType   GameType @map("game_type")
   completed  Boolean  @default(false)
   reviewOnly Boolean  @default(false) @map("review_only")
+  /// "words" or "kanji": a kanji session keeps kanji characters in wordIds
+  /// and grades them against the kanji catalog (src/kanji/games.ts).
+  source     String   @default("words")
+  /// Kanji TEST only: "reading" or "meaning".
+  kanjiMode  String?  @map("kanji_mode")
   resultJson Json?    @map("result_json")
   expiresAt  DateTime @map("expires_at")
   createdAt  DateTime @default(now()) @map("created_at")
@@ -1246,4 +1253,86 @@ model ShortBanner {
 
   @@index([active, sortOrder])
   @@map("short_banners")
+}
+
+// ─── Kanji ────────────────────────────────────────────────────────────────────
+// Imported from the kanji prototype (prisma/kanji-import.ts): readings from
+// KANJIDIC (CC BY-SA 4.0), stroke order from KanjiVG (CC BY-SA 3.0) — both
+// must be credited wherever kanji are shown.
+
+/// A themed group of kanji inside one JLPT level ("Kundalik harakatlar").
+model KanjiCategory {
+  id    String @id // "<level>-<slug>", e.g. "n5-harakatlar"
+  level String // N5 … N1
+  slug  String
+  name  String
+  icon  String // a kanji that stands for the group
+  order Int
+
+  kanji Kanji[]
+
+  @@unique([level, slug])
+  @@index([level, order])
+  @@map("kanji_categories")
+}
+
+model Kanji {
+  char        String  @id
+  level       String // N5 … N1
+  categoryId  String  @map("category_id")
+  order       Int // position inside its category
+  meaning     String // Uzbek
+  onyomi      String
+  kunyomi     String
+  romaji      String
+  strokeCount Int     @map("stroke_count")
+  note        String? // where the shape comes from
+  /// [{ char, meaning, target }] — target is the kanji a part links to, or null.
+  parts       Json    @default("[]")
+  /// [{ word, kana, romaji, meaning }]
+  examples    Json    @default("[]")
+  /// { paths: string[], nums: {x,y,n}[], comps: [char, original, strokeIndexes][] } from KanjiVG
+  strokes     Json
+
+  category KanjiCategory       @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  progress UserKanjiProgress[]
+  saves    SavedKanji[]
+
+  @@index([level, categoryId, order])
+  @@map("kanji")
+}
+
+/// The same SRS as UserWordProgress (level 1–5, nextReviewDate), plus the two
+/// writing exercises: a kanji is learned once both are done, and only then
+/// joins the review queue.
+model UserKanjiProgress {
+  userId         String    @map("user_id")
+  kanjiChar      String    @map("kanji_char")
+  xp             Int       @default(0)
+  level          Int       @default(1)
+  nextReviewDate DateTime? @map("next_review_date") // null until learned
+  lastReviewedAt DateTime? @map("last_reviewed_at")
+  guidedDone     Boolean   @default(false) @map("guided_done")
+  recallDone     Boolean   @default(false) @map("recall_done")
+  learnedAt      DateTime? @map("learned_at")
+
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  kanji Kanji @relation(fields: [kanjiChar], references: [char], onDelete: Cascade)
+
+  @@id([userId, kanjiChar])
+  @@index([userId, nextReviewDate])
+  @@map("user_kanji_progress")
+}
+
+model SavedKanji {
+  userId    String   @map("user_id")
+  kanjiChar String   @map("kanji_char")
+  savedAt   DateTime @default(now()) @map("saved_at")
+
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  kanji Kanji @relation(fields: [kanjiChar], references: [char], onDelete: Cascade)
+
+  @@id([userId, kanjiChar])
+  @@index([userId, savedAt])
+  @@map("saved_kanji")
 }

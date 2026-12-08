@@ -1,8 +1,9 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { LinearGradient } from 'expo-linear-gradient';
+import { router } from 'expo-router';
 import * as Haptics from 'expo-haptics';
 import { useRef, type ReactNode } from 'react';
-import { ActivityIndicator, Animated, Pressable, ScrollView, StyleSheet, Text, TextInput, View, type TextInputProps, type ViewStyle } from 'react-native';
+import { ActivityIndicator, Animated, Pressable, ScrollView, StyleSheet, Text, TextInput, View, type StyleProp, type TextInputProps, type ViewStyle } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { radius, useTheme, type ThemeColors, themeColor } from '../lib/theme';
 import { PremiumIcon } from './premium-icon';
@@ -20,6 +21,34 @@ export function Screen({ children, scroll = true, style, decorative = false }: {
       ) : <View style={[styles.flex, style]}>{children}</View>}
     </SafeAreaView>
   );
+}
+
+/**
+ * The app's one round icon button: back and close on every screen and sheet,
+ * and the small actions beside them (bookmark, menu). 44 pt circle with the
+ * theme border, so every way out of a screen looks and sits the same.
+ */
+export function RoundIconButton({ icon, label, onPress, disabled = false, active = false, color, style, testID }: {
+  icon: keyof typeof Ionicons.glyphMap; label: string; onPress: () => void;
+  disabled?: boolean; active?: boolean; color?: string; style?: StyleProp<ViewStyle>; testID?: string;
+}) {
+  const { colors, styles } = useTheme(createStyles);
+  return <Pressable accessibilityRole="button" accessibilityLabel={label} accessibilityState={{ disabled, selected: active }} testID={testID} hitSlop={4} disabled={disabled}
+    onPress={onPress} style={({ pressed }) => [styles.round, active && styles.roundActive, style, (pressed || disabled) && styles.roundPressed]}>
+    <Ionicons name={icon} size={21} color={color ?? (active ? colors.primaryDark : colors.text)} />
+  </Pressable>;
+}
+
+const leaveScreen = () => (router.canGoBack() ? router.back() : router.replace('/'));
+
+/** Round back button (arrow). Without onPress it goes back, or home when there is nothing to go back to. */
+export function BackButton({ label = 'Orqaga', onPress = leaveScreen, disabled, style }: { label?: string; onPress?: () => void; disabled?: boolean; style?: StyleProp<ViewStyle> }) {
+  return <RoundIconButton icon="arrow-back" label={label} onPress={onPress} disabled={disabled} style={style} />;
+}
+
+/** Round close button (×) for full-screen flows, sheets and dialogs. Without onPress it leaves the screen. */
+export function CloseButton({ label = 'Yopish', onPress = leaveScreen, disabled, style, color }: { label?: string; onPress?: () => void; disabled?: boolean; style?: StyleProp<ViewStyle>; color?: string }) {
+  return <RoundIconButton icon="close" label={label} onPress={onPress} disabled={disabled} style={style} color={color} />;
 }
 
 export function Card({ children, style }: { children: ReactNode; style?: ViewStyle }) {
@@ -107,6 +136,9 @@ const createStyles = (colors: ThemeColors) => StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.background },
   flex: { flex: 1 },
   content: { paddingHorizontal: 20, paddingTop: 18, paddingBottom: 32, gap: 20 },
+  round: { width: 44, height: 44, borderRadius: 22, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface, alignItems: 'center', justifyContent: 'center' },
+  roundActive: { borderColor: colors.primary, backgroundColor: themeColor(colors, '#3C2421') },
+  roundPressed: { opacity: 0.6 },
   card: { backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, borderRadius: radius.card, padding: 18 },
   titleBlock: { gap: 5 },
   title: { fontSize: 28, color: colors.text, fontWeight: '800', letterSpacing: -0.5 },

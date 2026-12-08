@@ -1,20 +1,22 @@
 'use client';
 
-import { Suspense, useCallback, useState } from 'react';
-import { useRouter, useSearchParams } from 'next/navigation';
+import { Suspense, useCallback, useRef, useState } from 'react';
 import Link from 'next/link';
-import { ChevronLeft, Rocket } from 'lucide-react';
+import { Rocket } from 'lucide-react';
 import { GameSetup } from '@/components/games/GameSetup';
 import { ShooterCanvas, type ArcadeStats } from '@/components/games/ShooterCanvas';
-import { ShooterResults } from '@/components/games/ShooterResults';
-import { useGameSession } from '@/hooks/useGameSession';
+import { GameTopBar, type GameProgress } from '@/components/games/GameTopBar';
+import { ArcadeResultCard, GameResultView, resultItems, resultSubtitle } from '@/components/games/GameResultView';
+import { GameLoading } from '@/components/games/GameFrame';
+import { useGameSession, type GameSessionOptions } from '@/hooks/useGameSession';
 import { useGameSubmit } from '@/hooks/useGameSubmit';
 import { useAuth } from '@/context/AuthContext';
-import { useGameReturn } from '@/lib/gameReturn';
+import { useGameSource } from '@/lib/gameSource';
 import { isGameLocked } from '@/lib/gameAccess';
 import type { GameAnswer, GameType } from '@/lib/types';
 
-type Step = 'setup' | 'play' | 'results';
+type Step = 'setup' | 'starting' | 'play' | 'results';
+type StartOptions = GameSessionOptions & { label?: string };
 
 export default function ShooterPage() {
   return <Suspense fallback={null}><ShooterContent /></Suspense>;
@@ -22,23 +24,29 @@ export default function ShooterPage() {
 
 function ShooterContent() {
   const GAME_TYPE: GameType = 'SHOOTER';
-  const router = useRouter();
-  const searchParams = useSearchParams();
-  const topicId = searchParams.get('topicId') || undefined;
-  const back = useGameReturn();
+  const src = useGameSource(GAME_TYPE);
   const { user, isLoading: authLoading } = useAuth();
   const { session, isLoading: sessionLoading, error: sessionError, quotaExceeded, fetchSession, reset: resetSession } = useGameSession();
-  // No submitLoading gate here: the results screen renders from local arcade
-  // stats immediately and the server's profile XP line appears when it lands.
-  const { result, error: submitError, submit, reset: resetSubmit } = useGameSubmit();
+  // No submit gate here: the end screen renders from local arcade stats
+  // immediately and the server's XP and word list appear when it lands.
+  const { result, isLoading: submitLoading, error: submitError, submit, reset: resetSubmit } = useGameSubmit();
   const [step, setStep] = useState<Step>('setup');
   const [arcade, setArcade] = useState<ArcadeStats | null>(null);
+  const [progress, setProgress] = useState<GameProgress | null>(null);
+  const [setLabel, setSetLabel] = useState(src.setLabel);
+  const [round, setRound] = useState(0);
+  const lastOptions = useRef<StartOptions | null>(null);
 
-  const handleStart = useCallback(async (opts: Parameters<typeof fetchSession>[0]) => {
+  const handleStart = useCallback(async (opts: StartOptions) => {
     // One wave holds 8–12 planets; the run itself is endless and just
     // reshuffles this pool into a fresh wave each time.
+    lastOptions.current = opts;
+    if (opts.label) setSetLabel(opts.label);
+    setProgress(null);
+    setStep('starting');
     const s = await fetchSession({ ...opts, limit: Math.min(opts.limit ?? 10, 12) });
-    if (s) setStep('play');
+    if (s) setRound((r) => r + 1);
+    setStep(s ? 'play' : 'setup');
   }, [fetchSession]);
 
   const handleComplete = useCallback(async (answers: GameAnswer[], stats: ArcadeStats) => {
@@ -52,16 +60,12 @@ function ShooterContent() {
   const handlePlayAgain = useCallback(() => {
     resetSession(); resetSubmit();
     setArcade(null);
-    setStep('setup');
-  }, [resetSession, resetSubmit]);
+    if (lastOptions.current) void handleStart(lastOptions.current);
+    else setStep('setup');
+  }, [handleStart, resetSession, resetSubmit]);
 
   if (authLoading) {
-    return (
-      <div className="page-container py-24 flex items-center justify-center gap-3">
-        <div className="w-6 h-6 border-2 border-primary border-t-transparent rounded-full animate-spin" />
-        <span className="text-text-muted">Yuklanmoqda…</span>
-      </div>
-    );
+    return <GameLoading text="Yuklanmoqda…" />;
   }
 
   // The server refuses this game to everyone but admins while it is built.
@@ -80,36 +84,51 @@ function ShooterContent() {
     );
   }
 
+  const asked = arcade ? arcade.correct + arcade.wrong : 0;
 
   return (
-    // Full-width for the canvas
     <div
-      data-game-active={step === 'play' ? 'true' : undefined}
-      className={step === 'play' ? 'px-4 py-6' : 'page-container py-10'}
+      data-game-active={step === 'setup' ? undefined : 'true'}
+      className={step === 'play' ? 'mx-auto w-full max-w-4xl px-4 py-6' : 'mx-auto w-full max-w-2xl px-0 pb-8 pt-4 sm:px-6 sm:py-8'}
     >
-      <Link href={back.href} className="inline-flex items-center gap-1.5 text-sm text-text-muted
-                                     hover:text-primary transition-colors mb-6">
-        <ChevronLeft size={14} /> {back.label}
-      </Link>
+      <GameTopBar
+        closeHref={src.closeHref}
+        progress={step === 'results' ? 1 : progress && progress.total ? progress.done / progress.total : 0}
+        chip={{ kind: 'star', value: arcade?.correct ?? progress?.correct ?? 0, label: 'Topilgan sayyoralar' }}
+      />
 
-      {submitError && (
-        <div className="mb-4 p-3 rounded-xl bg-danger/10 border border-danger/30 text-danger text-sm">
-          {submitError}
-        </div>
-      )}
-
-      {step === 'setup' ? (
-        <GameSetup gameType={GAME_TYPE} isLoading={sessionLoading} error={sessionError} quotaExceeded={quotaExceeded} defaultTopicId={topicId} onStart={handleStart} />
+      {step === 'starting' ? (
+        <GameLoading text="O‘yin tayyorlanmoqda…" />
+      ) : step === 'setup' ? (
+        <GameSetup gameType={GAME_TYPE} isLoading={sessionLoading} error={sessionError} quotaExceeded={quotaExceeded} defaultTopicId={src.topicId} onStart={handleStart} />
       ) : step === 'play' && session ? (
-        <ShooterCanvas session={session} onComplete={handleComplete} />
+        <ShooterCanvas key={round} session={session} onComplete={handleComplete} onProgress={setProgress} />
       ) : step === 'results' && arcade ? (
-        // Rendered as soon as the run ends; `result` fills in the profile
-        // Profile XP appears a moment later when the submit resolves.
-        <ShooterResults
-          stats={arcade}
-          result={result}
-          onPlayAgain={handlePlayAgain}
-          onGoHome={() => router.push(back.href)}
+        <GameResultView
+          gameType={GAME_TYPE}
+          correct={arcade.correct}
+          total={asked}
+          subtitle={resultSubtitle(setLabel, null, result?.xpEarned)}
+          items={resultItems(session, result)}
+          itemsPending={submitLoading}
+          error={submitError}
+          arcade={(
+            <ArcadeResultCard
+              label="To‘plangan XP"
+              value={arcade.scoreXp}
+              record={arcade.isNewHighScore ? { previous: arcade.prevHighScore, unit: 'XP' } : null}
+              stats={[
+                { label: 'Eng yuqori XP', value: Math.max(arcade.prevHighScore, arcade.scoreXp), isNew: arcade.isNewHighScore },
+                { label: 'Eng yuqori daraja', value: Math.max(arcade.prevHighestLevel, arcade.level), isNew: arcade.isNewHighestLevel },
+                { label: 'Eng uzun seriya', value: arcade.bestStreak },
+                { label: 'To‘lqin', value: arcade.waves },
+              ]}
+            />
+          )}
+          note="Bu rejim so‘zlarning takrorlash jadvaliga ta’sir qilmaydi."
+          badges={result?.badgesEarned}
+          onAgain={handlePlayAgain}
+          closeHref={src.closeHref}
         />
       ) : null}
     </div>

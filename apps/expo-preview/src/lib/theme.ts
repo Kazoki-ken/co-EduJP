@@ -181,3 +181,10 @@ export function themeColor(colors: ThemeColors, nightColor: string): string {
 }
 
 export const radius = { small: 12, card: 20, large: 28 } as const;
+
+/** Right/wrong colours shared by every game (answer tiles, result rows) and the kanji screens. */
+export function feedbackColors(colors: ThemeColors) {
+  return colors === lightColors
+    ? { okBg: '#E6F3EA', okBorder: '#8DC4A1', ok: '#247348', errBg: '#FCEAE6', errBorder: '#EDC9C0', err: '#D92350', errText: '#BC382D' }
+    : { okBg: '#21372A', okBorder: '#2F5A3E', ok: '#66BB8A', errBg: '#3B2421', errBorder: '#764039', err: '#FF6B8D', errText: '#FF8FA8' };
+}

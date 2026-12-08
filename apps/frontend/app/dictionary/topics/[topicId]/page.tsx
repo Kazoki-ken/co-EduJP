@@ -66,7 +66,7 @@ export default function PublicTopicPage() {
         {topic.author && topic.author.id !== viewer?.id && <ReportMenu targetType="TOPIC" targetId={topicId} />}
       </div>
 
-      <TopicStudyCards words={topic.words} topicId={topicId} />
+      <TopicStudyCards topicName={topic.name} words={topic.words} topicId={topicId} />
 
       <section className="mt-7">
         <h1 className="break-words text-[27px] font-extrabold leading-tight tracking-tight text-text-primary sm:text-4xl">{topic.name}</h1>
@@ -87,7 +87,7 @@ export default function PublicTopicPage() {
         )}
       </section>
 
-      <TopicGameLinks topicId={topicId} wordCount={topic.words.length} />
+      <TopicGameLinks topicId={topicId} topicName={topic.name} wordCount={topic.words.length} />
     </div>
   );
 }

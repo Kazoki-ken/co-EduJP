@@ -225,7 +225,7 @@ const compact = StyleSheet.create({
   reading: { fontSize: 12, fontWeight: '700', color: DARK.secondary },
   word: { fontSize: 26, lineHeight: 32, fontWeight: '700', color: DARK.text },
   meaning: { fontSize: 15, fontWeight: '800', color: DARK.text },
-  round: { width: 38, height: 38, borderRadius: 19, backgroundColor: DARK.surfaceSoft, alignItems: 'center', justifyContent: 'center' },
+  round: { width: 44, height: 44, borderRadius: 22, backgroundColor: DARK.surfaceSoft, alignItems: 'center', justifyContent: 'center' },
   tag: { fontSize: 11, fontWeight: '800', color: DARK.text, backgroundColor: DARK.surfaceSoft, paddingHorizontal: 8, paddingVertical: 3, borderRadius: 10, overflow: 'hidden' },
   note: { fontSize: 14, lineHeight: 20, fontWeight: '700', color: DARK.soft },
   error: { color: DARK.danger, fontSize: 12 },

@@ -7,22 +7,26 @@ import { cn } from '@/lib/utils';
 import { useSafeTimeout } from '@/hooks/useSafeTimeout';
 import { isAnswerCorrect } from '@/lib/answerCheck';
 import { speakWord as speak } from '@/lib/speak';
-import type { GameSession, GameAnswer, SessionWord } from '@/lib/types';
+import type { GameSession, GameAnswer } from '@/lib/types';
+import type { GameProgress } from './GameTopBar';
 
 type WriteState = 'idle' | 'correct' | 'wrong';
 
 interface WriteGameProps {
   session:    GameSession;
   onComplete: (answers: GameAnswer[]) => void;
+  /** Feeds the page's top bar (progress line and ★). */
+  onProgress?: (progress: GameProgress) => void;
 }
 
-export function WriteGame({ session, onComplete }: WriteGameProps) {
+export function WriteGame({ session, onComplete, onProgress }: WriteGameProps) {
   const delay = useSafeTimeout();
   const words      = session.words;
   const [index,    setIndex]    = useState(0);
   const [input,    setInput]    = useState('');
   const [state,    setState]    = useState<WriteState>('idle');
   const [answers,  setAnswers]  = useState<GameAnswer[]>([]);
+  const [correctCount, setCorrectCount] = useState(0);
   const startedAt  = useRef<number>(Date.now());
   const inputRef   = useRef<HTMLInputElement>(null);
 
@@ -49,6 +53,7 @@ export function WriteGame({ session, onComplete }: WriteGameProps) {
     const isCorrect = isAnswerCorrect(currentWord, input, 'toJapanese');
 
     setState(isCorrect ? 'correct' : 'wrong');
+    if (isCorrect) setCorrectCount((n) => n + 1);
     const newAnswer: GameAnswer = { wordId: currentWord.id, answer: input.trim(), timeMs };
     const updatedAnswers = [...answers, newAnswer];
     setAnswers(updatedAnswers);
@@ -66,18 +71,12 @@ export function WriteGame({ session, onComplete }: WriteGameProps) {
     if (e.key === 'Enter') handleSubmit();
   };
 
-  const progress = (index / words.length) * 100;
+  useEffect(() => {
+    onProgress?.({ done: answers.length, total: words.length, correct: correctCount });
+  }, [answers.length, correctCount, words.length, onProgress]);
 
   return (
     <div className="max-w-xl mx-auto">
-      {/* Progress */}
-      <div className="flex items-center gap-3 mb-6">
-        <div className="flex-1 h-2 bg-surface-2 rounded-full overflow-hidden">
-          <motion.div className="h-full bg-primary rounded-full" animate={{ width: `${progress}%` }} transition={{ duration: 0.4 }} />
-        </div>
-        <span className="text-xs text-text-muted">{index + 1}/{words.length}</span>
-      </div>
-
       <AnimatePresence mode="wait">
         <motion.div
           key={index}
@@ -149,7 +148,7 @@ export function WriteGame({ session, onComplete }: WriteGameProps) {
                 }
                 <div className="flex-1 min-w-0">
                   <p className="font-semibold">
-                    {state === 'correct' ? "To'g'ri!" : "Noto'g'ri"}
+                    {state === 'correct' ? "To‘g‘ri!" : "Noto‘g‘ri"}
                   </p>
 
                   {/* Always reveal the Japanese afterwards — right or wrong,

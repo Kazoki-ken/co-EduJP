@@ -25,6 +25,9 @@ import { useDashboard } from '@/hooks/useDashboard';
 import { LandingPage } from '@/components/landing/LandingPage';
 import { cn } from '@/lib/utils';
 import { LeagueIcon } from '@/components/ui/LeagueIcon';
+import { useEffect, useState } from 'react';
+import { kanjiApi, kanjiHref, type KanjiBrief, type KanjiSummary } from '@/lib/kanjiApi';
+import { KanjiLinkedText, KanjiTile } from '@/components/kanji/KanjiBits';
 
 const LEAGUE_NAMES: Record<string, string> = {
   BRONZE: 'Bronza',
@@ -39,6 +42,13 @@ const LEAGUE_NAMES: Record<string, string> = {
 function AuthenticatedDashboard() {
   const { user } = useAuth();
   const { data, isLoading: dataLoading } = useDashboard(!!user);
+  const [kanji, setKanji] = useState<KanjiSummary | null>(null);
+  const [kanjiError, setKanjiError] = useState(false);
+
+  useEffect(() => {
+    if (!user) return;
+    kanjiApi.summary().then(setKanji).catch(() => setKanjiError(true));
+  }, [user]);
 
   if (!user) return null;
 
@@ -54,19 +64,19 @@ function AuthenticatedDashboard() {
   const goals = [
     {
       id: 'test',
-      text: 'Test o’yinini o’ynang',
+      text: 'Variantli testni o‘ynang',
       href: '/games/test',
       done: (profile?.dailyTestCount ?? 0) > 0,
     },
     {
       id: 'match',
-      text: 'Juftlik moslash o’yini',
+      text: 'Mos juftliklarni o‘ynang',
       href: '/games/match',
       done: (profile?.dailyMatchCount ?? 0) > 0,
     },
     {
       id: 'write',
-      text: 'Yozish mashqi',
+      text: 'Yozish amaliyotini bajaring',
       href: '/games/write',
       done: (profile?.dailyWriteCount ?? 0) > 0,
     },
@@ -81,6 +91,14 @@ function AuthenticatedDashboard() {
       desc: "10 000+ so'z, mavzular kesimida",
     },
     {
+      href: '/kanji',
+      icon: null,
+      glyph: '漢',
+      title: 'Kanji',
+      desc: 'N5–N1 · 2212 kanji, yozish mashqi bilan',
+      isNew: true,
+    },
+    {
       href: '/library',
       icon: Library,
       title: "Shaxsiy lug‘atim",
@@ -90,7 +108,7 @@ function AuthenticatedDashboard() {
       href: '/games',
       icon: Gamepad2,
       title: "Mashqlar va o‘yinlar",
-      desc: "Test, juftlik, yozish va Space Shooter",
+      desc: "Test, juftlik, yozish — endi kanji bilan ham",
     },
     {
       href: '/chat',
@@ -161,7 +179,20 @@ function AuthenticatedDashboard() {
           newCount={data?.newCount ?? 0}
           reviewDueCount={data?.reviewDueCount ?? 0}
           totalSaved={data?.totalSaved ?? 0}
+          kanjiDue={kanji?.due ?? 0}
         />
+      </div>
+
+      {/* ── Today's kanji (+ word of the day beside it on wide screens) ── */}
+      <div className="grid grid-cols-1 lg:grid-cols-5 gap-5">
+        <div className="lg:col-span-3 min-w-0">
+          <TodayKanjiCard summary={kanji} failed={kanjiError} />
+        </div>
+        {data?.wordOfTheDay && (
+          <div className="hidden sm:block lg:col-span-2 min-w-0">
+            <WordOfTheDay word={data.wordOfTheDay} />
+          </div>
+        )}
       </div>
 
       {/* Phone-only quick access mirrors the approved compact prototype. */}
@@ -335,13 +366,6 @@ function AuthenticatedDashboard() {
         </div>
       </div>
 
-      {/* ── Word of the day — a real dictionary entry, rotating daily ────── */}
-      {data?.wordOfTheDay && (
-        <div className="hidden sm:block">
-          <WordOfTheDay word={data.wordOfTheDay} />
-        </div>
-      )}
-
       {/* ── Sections ──────────────────────────────────────────────────────
           Compact rows rather than six large gradient tiles: this repeats the
           sidebar, so it should not dominate the page. */}
@@ -350,19 +374,22 @@ function AuthenticatedDashboard() {
           {"Ilova bo'limlari"}
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-          {menuItems.map(({ href, icon: Icon, title, desc }) => (
+          {menuItems.map(({ href, icon: Icon, glyph, title, desc, isNew }) => (
             <Link
               key={href}
               href={href}
-              className="group card-glass p-4 flex items-center gap-3.5 border border-border/40
-                         hover:border-primary/50 hover:shadow-glow-sm transition-all duration-200"
+              className={cn(
+                'group card-glass p-4 flex items-center gap-3.5 border hover:border-primary/50 hover:shadow-glow-sm transition-all duration-200',
+                isNew ? 'border-primary/60 bg-primary/[0.07]' : 'border-border/40',
+              )}
             >
               <span className="w-10 h-10 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center shrink-0 text-primary group-hover:scale-105 transition-transform">
-                <Icon size={18} />
+                {Icon ? <Icon size={18} /> : <span className="font-kanji text-xl font-semibold leading-none">{glyph}</span>}
               </span>
               <span className="flex-1 min-w-0">
-                <span className="block font-bold text-sm text-text-primary truncate group-hover:text-primary transition-colors">
+                <span className="flex items-center gap-1.5 font-bold text-sm text-text-primary truncate group-hover:text-primary transition-colors">
                   {title}
+                  {isNew && <span className="rounded-full bg-primary px-1.5 py-px text-[9px] font-extrabold text-on-primary">YANGI</span>}
                 </span>
                 <span className="block text-[11px] text-text-muted truncate">{desc}</span>
               </span>
@@ -416,13 +443,22 @@ function ReviewCard({
   newCount,
   reviewDueCount,
   totalSaved,
+  kanjiDue,
 }: {
   isLoading: boolean;
   dueCount: number;
   newCount: number;
   reviewDueCount: number;
   totalSaved: number;
+  /** Learned kanji whose SRS review is due — the same queue as the words. */
+  kanjiDue: number;
 }) {
+  const kanjiLink = kanjiDue > 0 && (
+    <Link href="/games/test?source=kanji&set=due&kanjiMode=meaning" className="font-bold text-primary hover:underline">
+      + {kanjiDue} ta kanji takrorlash
+    </Link>
+  );
+
   if (isLoading) return <div className="h-28 skeleton rounded-2xl sm:rounded-xl" />;
 
   if (totalSaved === 0) {
@@ -430,7 +466,7 @@ function ReviewCard({
       <div className="card-glass rounded-[22px] sm:rounded-xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-border/50">
         <div>
           <h2 className="text-lg font-black text-text-primary">{"Birinchi so'zlaringizni saqlang"}</h2>
-          <p className="text-sm text-text-secondary mt-1">{"Bitta so'zdan boshlab ham takrorlash mumkin."}</p>
+          <p className="text-sm text-text-secondary mt-1">{"Bitta so'zdan boshlab ham takrorlash mumkin."} {kanjiLink}</p>
         </div>
         <Link href="/dictionary" className="btn-primary flex w-full sm:w-auto items-center justify-center gap-2 text-sm shrink-0">
           {"Lug'atga o'tish"} <ArrowRight size={15} />
@@ -448,7 +484,9 @@ function ReviewCard({
           </span>
           <div>
             <h2 className="text-lg font-black text-text-primary">{"Bugungi takrorlash tugadi"}</h2>
-            <p className="text-sm text-text-secondary mt-0.5">{"Navbatdagi so'zlar vaqti kelganda shu yerda paydo bo'ladi."}</p>
+            <p className="text-sm text-text-secondary mt-0.5">
+              {kanjiDue > 0 ? <>{"So'zlar takrorlandi."} {kanjiLink}</> : "Navbatdagi so'zlar vaqti kelganda shu yerda paydo bo'ladi."}
+            </p>
           </div>
         </div>
         <Link href="/games" className="btn-ghost flex w-full sm:w-auto items-center justify-center gap-2 text-sm shrink-0">
@@ -479,7 +517,7 @@ function ReviewCard({
             <span className="sm:hidden">Takrorlash vaqti</span>
             <span className="hidden sm:inline">{"Bugungi o'qish navbati"}</span>
           </h2>
-          <p className="text-sm text-text-secondary mt-0.5">{queueParts.join(' · ')}</p>
+          <p className="text-sm text-text-secondary mt-0.5">{queueParts.join(' · ')} {kanjiLink}</p>
           <p className="hidden sm:block text-[11px] text-success mt-1 font-semibold">
             SRS takrorlash kunlik o&rsquo;yin limitini sarflamaydi
           </p>
@@ -496,44 +534,115 @@ function ReviewCard({
   );
 }
 
-function WordOfTheDay({ word }: { word: { id: string; japaneseWord: string; hiragana: string; meaning: string } }) {
-  const speak = () => { void speakWord(word); };
+/**
+ * "Bugungi kanji": the next new kanji of the learner's current level, their
+ * progress in that level and any kanji whose review is due.
+ */
+function TodayKanjiCard({ summary, failed }: { summary: KanjiSummary | null; failed: boolean }) {
+  if (failed) return null;
+  if (!summary) return <div className="h-[260px] skeleton rounded-xl" />;
+
+  const { today, due } = summary;
+  const lvl = summary.levels.find((l) => l.level === today.level);
+  const learned = lvl?.learned ?? 0;
+  const total = lvl?.total ?? 0;
+  const first = today.newChars[0]?.char;
+  const parts = [
+    today.newChars.length > 0 ? `${today.newChars.length} ta yangi` : null,
+    due > 0 ? `${due} ta takrorlash` : null,
+  ].filter(Boolean);
+  const startHref = first ? kanjiHref(first) : due > 0 ? '/games/test?source=kanji&set=due&kanjiMode=meaning' : '/kanji';
 
   return (
-    <div className="card-glass p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-border/40">
-      <div className="min-w-0">
-        <div className="inline-flex items-center gap-1.5 text-[10px] font-bold text-text-muted uppercase tracking-wider mb-1.5">
-          <BookOpen size={12} /> {"Bugungi so'z"}
-        </div>
-        <div className="flex items-baseline gap-2.5 flex-wrap">
-          <span className="text-2xl font-black text-text-primary tracking-wide">
-            {word.japaneseWord}
-          </span>
-          {word.hiragana && word.hiragana !== word.japaneseWord && (
-            <span className="text-sm text-primary font-semibold">({word.hiragana})</span>
-          )}
-          <button
-            onClick={speak}
-            title="Talaffuzni eshitish"
-            className="p-1.5 rounded-lg text-text-muted hover:text-primary hover:bg-surface-2 transition-colors"
-          >
-            <Volume2 size={15} />
-          </button>
-        </div>
-        <p className="text-sm text-text-secondary mt-1 line-clamp-2">{word.meaning}</p>
+    <div className="card-glass h-full p-5 sm:p-6 flex flex-col gap-4">
+      <div className="flex items-center justify-between gap-3">
+        <h2 className="text-xs font-bold text-text-muted uppercase tracking-widest">Bugungi kanji · {today.level}</h2>
+        <Link href="/kanji" className="inline-flex items-center gap-0.5 rounded-full border border-border px-3 py-1 text-xs font-bold text-primary hover:border-primary/50">
+          Kanji markazi <ChevronRight size={13} />
+        </Link>
       </div>
+
+      <div className="flex flex-wrap items-center gap-4 sm:gap-5">
+        <div className="shrink-0 border-r border-border pr-5 text-center">
+          <p className="text-4xl font-black leading-none text-primary">{today.newChars.length + due}</p>
+          <p className="mt-1 text-[10px] font-bold uppercase tracking-wider text-text-muted">kanji</p>
+        </div>
+        <div className="min-w-[150px] flex-1">
+          <p className="text-lg font-black text-text-primary">Bugungi dars</p>
+          <p className="text-sm text-text-secondary">{parts.length ? parts.join(' · ') : 'Hamma kanji o‘rganilgan'}</p>
+        </div>
+        {today.newChars.length > 0 && (
+          <div className="flex gap-2 overflow-x-auto max-sm:w-full">
+            {today.newChars.map((k) => (
+              <KanjiTile key={k.char} size="sm" className="w-14 shrink-0" kanji={{ ...k, state: 'new', srsLevel: null, due: false }} />
+            ))}
+          </div>
+        )}
+      </div>
+
+      <div className="flex items-center gap-3">
+        <div className="h-2 flex-1 overflow-hidden rounded-full bg-surface-2">
+          <div className="h-full rounded-full bg-primary transition-all duration-500" style={{ width: `${total ? (learned / total) * 100 : 0}%` }} />
+        </div>
+        <span className="shrink-0 text-xs font-extrabold text-primary">{learned} / {total} o‘rganildi</span>
+      </div>
+
+      <div className="mt-auto flex flex-wrap gap-2.5">
+        <Link href={startHref} className="btn-primary inline-flex flex-1 sm:flex-none items-center justify-center gap-2 text-sm">
+          Darsni boshlash <ArrowRight size={15} />
+        </Link>
+        <Link href="/kanji" className="btn-ghost inline-flex flex-1 sm:flex-none items-center justify-center text-sm">
+          Barcha kanjilar
+        </Link>
+      </div>
+    </div>
+  );
+}
+
+function WordOfTheDay({ word }: { word: { id: string; japaneseWord: string; hiragana: string; meaning: string } }) {
+  const speak = () => { void speakWord(word); };
+  const [known, setKnown] = useState<Set<string>>(new Set());
+
+  // The word's kanji that have a card become tappable.
+  useEffect(() => {
+    let cancelled = false;
+    kanjiApi.lookup(word.japaneseWord)
+      .then((r: KanjiBrief[]) => { if (!cancelled) setKnown(new Set(r.map((k) => k.char))); })
+      .catch(() => {});
+    return () => { cancelled = true; };
+  }, [word.japaneseWord]);
+
+  return (
+    <div className="card-glass h-full p-5 sm:p-6 flex flex-col gap-2 border-border/40">
+      <div className="inline-flex items-center gap-1.5 text-[10px] font-bold text-text-muted uppercase tracking-wider">
+        <BookOpen size={12} /> {"Bugungi so'z"}
+      </div>
+      <div className="flex items-baseline gap-2.5 flex-wrap">
+        <KanjiLinkedText text={word.japaneseWord} known={known} className="text-[28px] font-black text-text-primary tracking-wide" />
+        {word.hiragana && word.hiragana !== word.japaneseWord && (
+          <span className="text-sm text-primary font-semibold">({word.hiragana})</span>
+        )}
+        <button
+          onClick={speak}
+          title="Talaffuzni eshitish"
+          className="p-1.5 rounded-lg text-text-muted hover:text-primary hover:bg-surface-2 transition-colors"
+        >
+          <Volume2 size={15} />
+        </button>
+      </div>
+      <p className="text-sm text-text-secondary line-clamp-2">{word.meaning}</p>
+      {known.size > 0 && <p className="text-xs text-text-muted">Kanjini bosing — kanji kartasi ochiladi</p>}
 
       <Link
         href={`/dictionary/words?search=${encodeURIComponent(word.japaneseWord)}`}
-        className="text-xs font-bold text-primary hover:text-primary-hover flex items-center gap-1
+        className="mt-auto self-start text-xs font-bold text-primary hover:text-primary-hover flex items-center gap-1
                    border border-primary/20 hover:border-primary/40 bg-primary/5 hover:bg-primary/10
-                   px-3.5 py-2 rounded-xl transition-all shrink-0 justify-center"
+                   px-3.5 py-2 rounded-xl transition-all"
       >
         {"Lug'atda ko'rish"} <ChevronRight size={14} />
       </Link>
     </div>
   );
-
 }
 
 // ─── Main HomePage ────────────────────────────────────────────────────────────

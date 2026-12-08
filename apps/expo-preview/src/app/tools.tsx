@@ -3,12 +3,14 @@ import { router } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { BackHeader } from '../components/back-header';
 import { Screen, Title } from '../components/ui';
+import { FEATURES } from '../lib/features';
 import { radius, useTheme, type ThemeColors, themeColor } from '../lib/theme';
 
 const tools = [
   { title: 'Pomodoro', detail: 'Diqqat bilan o‘rganish uchun taymer', icon: 'timer-outline' as const, href: '/tools/pomodoro' as const },
   { title: 'Kana jadvali', detail: 'Hiragana va katakanani yodlang', icon: 'grid-outline' as const, href: '/tools/kana' as const },
-];
+  { title: 'Kanji', detail: 'Yozilish tartibi, o‘qilishi va testlar', icon: 'brush-outline' as const, href: '/kanji' as const },
+].filter(tool => tool.href !== '/kanji' || FEATURES.kanji);
 
 export default function ToolsScreen() {
   const { colors, styles } = useTheme(createStyles);

@@ -1,20 +1,25 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { animate, motion, type PanInfo, useMotionValue, useTransform } from 'framer-motion';
 import { Check, RotateCcw, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import type { GameAnswer, GameSession, SessionWord } from '@/lib/types';
+import type { GameProgress } from './GameTopBar';
 
 const UNKNOWN_ANSWER = '__FLASHCARD_UNKNOWN__';
 
 export function FlashcardGame({
   session,
   onComplete,
+  onProgress,
 }: {
   session: GameSession;
   onComplete: (answers: GameAnswer[]) => void;
+  /** Feeds the page's top bar: progress line and ★ "Bilaman". */
+  onProgress?: (progress: GameProgress) => void;
 }) {
+  const isKanji = session.source === 'kanji';
   const [index, setIndex] = useState(0);
   const [flipped, setFlipped] = useState(false);
   const [answers, setAnswers] = useState<GameAnswer[]>([]);
@@ -30,7 +35,10 @@ export function FlashcardGame({
   const current = session.words[index];
   const next = session.words[index + 1];
   const knownCount = answers.filter((answer) => answer.answer !== UNKNOWN_ANSWER).length;
-  const unknownCount = answers.length - knownCount;
+
+  useEffect(() => {
+    onProgress?.({ done: answers.length, total: session.words.length, correct: knownCount });
+  }, [answers.length, knownCount, session.words.length, onProgress]);
 
   const choose = async (known: boolean) => {
     if (!current || lockedRef.current) return;
@@ -82,21 +90,6 @@ export function FlashcardGame({
 
   return (
     <div className="mx-auto flex w-full max-w-lg flex-col">
-      <div className="mb-4">
-        <div className="flex items-center justify-between gap-3 text-xs font-bold">
-          <span className="text-danger">Bilmayman: {unknownCount}</span>
-          <span className="text-text-primary">{index + 1} / {session.words.length}</span>
-          <span className="text-success">Bilaman: {knownCount}</span>
-        </div>
-        <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-surface-3">
-          <motion.div
-            className="h-full rounded-full bg-primary"
-            animate={{ width: `${((index + 1) / session.words.length) * 100}%` }}
-            transition={{ type: 'spring', stiffness: 260, damping: 28 }}
-          />
-        </div>
-      </div>
-
       <div className="relative h-[min(55vh,450px)] min-h-[330px] w-full [perspective:1200px]">
         {next && (
           <div className="absolute inset-x-3 inset-y-2 translate-y-3 scale-[0.97] rounded-[28px] border border-border bg-surface-2 shadow-sm" aria-hidden="true">
@@ -138,8 +131,8 @@ export function FlashcardGame({
               flipped && '[transform:rotateY(180deg)]',
             )}
           >
-            <CardFace word={current} back={false} />
-            <CardFace word={current} back />
+            <CardFace word={current} back={false} kanji={isKanji} />
+            <CardFace word={current} back kanji={isKanji} />
           </div>
         </motion.div>
       </div>
@@ -179,7 +172,7 @@ export function FlashcardGame({
   );
 }
 
-function CardFace({ word, back }: { word: SessionWord; back: boolean }) {
+function CardFace({ word, back, kanji }: { word: SessionWord; back: boolean; kanji: boolean }) {
   return (
     <div
       className={cn(
@@ -188,9 +181,12 @@ function CardFace({ word, back }: { word: SessionWord; back: boolean }) {
       )}
     >
       <span className="absolute left-5 top-5 text-[10px] font-extrabold uppercase tracking-[0.14em] text-text-muted">
-        {back ? 'Tarjima' : 'So‘z'}
+        {back ? 'Tarjima' : kanji ? 'Kanji' : 'So‘z'}
       </span>
-      <p className={cn('max-w-full break-words font-extrabold leading-tight text-text-primary', back ? 'text-3xl sm:text-4xl' : 'text-4xl sm:text-5xl')}>
+      <p className={cn(
+        'max-w-full break-words font-extrabold leading-tight text-text-primary',
+        back ? 'text-3xl sm:text-4xl' : kanji ? 'font-kanji text-[110px] sm:text-[130px] font-semibold leading-none' : 'text-4xl sm:text-5xl',
+      )}>
         {back ? word.meaning : word.japaneseWord}
       </p>
       {!back && word.hiragana && word.hiragana !== word.japaneseWord && (

@@ -1,9 +1,8 @@
 import * as Haptics from 'expo-haptics';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import type { GameAnswer, SessionWord } from '../../lib/games';
+import type { GameAnswer, GameProgress, SessionWord } from '../../lib/games';
 import { radius, useTheme, type ThemeColors, themeColor } from '../../lib/theme';
-import { GameProgressBar } from './game-progress-bar';
 
 const GROUP_SIZE = 4;
 
@@ -16,7 +15,8 @@ function shuffleWords(words: SessionWord[]) {
   return result;
 }
 
-export function MatchGame({ words, onComplete, onFeedback, showProgress = true }: { words: SessionWord[]; onComplete: (answers: GameAnswer[]) => void; onFeedback: (correct: boolean) => void; showProgress?: boolean }) {
+/** Word ↔ meaning pairs in boards of four. Progress (matched pairs) goes to the screen's top bar. */
+export function MatchGame({ words, onComplete, onFeedback, onProgress, kanji = false }: { words: SessionWord[]; onComplete: (answers: GameAnswer[]) => void; onFeedback: (correct: boolean) => void; onProgress?: (progress: GameProgress) => void; kanji?: boolean }) {
   const { styles } = useTheme(createStyles);
   const [groupIndex, setGroupIndex] = useState(0);
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -61,6 +61,8 @@ export function MatchGame({ words, onComplete, onFeedback, showProgress = true }
     if (right) {
       const nextMatched = [...matched, selected.id];
       setMatched(nextMatched); setSelectedId(null); setWrongId(null);
+      const done = groupIndex * GROUP_SIZE + nextMatched.length;
+      onProgress?.({ done, total: words.length, correct: done });
       void Haptics.selectionAsync().catch(() => {});
       if (nextMatched.length === group.length) {
         advancingRef.current = true;
@@ -78,17 +80,15 @@ export function MatchGame({ words, onComplete, onFeedback, showProgress = true }
   }
 
   return <View style={styles.content}>
-    {showProgress ? <View style={styles.progressRow}><GameProgressBar completed={groupIndex * GROUP_SIZE + matched.length} total={words.length} /><Text style={styles.progressLabel}>{groupIndex + 1}/{totalGroups}</Text></View> : null}
     <Text style={styles.counter}>Juftliklar</Text>
-    <Text style={styles.instruction}>Avval yaponcha so‘zni, keyin uning ma’nosini tanlang.</Text>
+    <Text style={styles.instruction}>{kanji ? 'Avval kanjini, keyin uning ma’nosini tanlang.' : 'Avval yaponcha so‘zni, keyin uning ma’nosini tanlang.'}</Text>
     <View style={styles.columns}>
-      <View style={styles.column}>{group.map((word) => <Pressable key={word.id} disabled={matched.includes(word.id)} onPress={() => selectWord(word)} style={[styles.tile, selectedId === word.id && styles.selected, matched.includes(word.id) && styles.matched]}><Text style={styles.wordText}>{word.japaneseWord}</Text></Pressable>)}</View>
+      <View style={styles.column}>{group.map((word) => <Pressable key={word.id} disabled={matched.includes(word.id)} onPress={() => selectWord(word)} style={[styles.tile, selectedId === word.id && styles.selected, matched.includes(word.id) && styles.matched]}><Text style={[styles.wordText, kanji && styles.kanjiText]}>{word.japaneseWord}</Text></Pressable>)}</View>
       <View style={styles.column}>{meanings.map((word) => <Pressable key={word.id} disabled={matched.includes(word.id)} onPress={() => selectMeaning(word)} style={[styles.tile, wrongId === word.id && styles.wrong, matched.includes(word.id) && styles.matched]}><Text style={styles.meaningText}>{word.meaning}</Text></Pressable>)}</View>
     </View>
-    <Text style={styles.score}>{matched.length}/{group.length} juftlik topildi</Text>
   </View>;
 }
 
 const createStyles = (colors: ThemeColors) => StyleSheet.create({
-  content: { gap: 18 }, progressRow: { flexDirection: 'row', alignItems: 'center', gap: 12 }, progressLabel: { color: colors.muted, fontSize: 12, fontWeight: '700' }, counter: { color: colors.primary, textAlign: 'center', fontWeight: '900', fontSize: 16 }, instruction: { color: colors.secondary, textAlign: 'center', fontSize: 13, lineHeight: 19 }, columns: { flexDirection: 'row', gap: 10 }, column: { flex: 1, gap: 10 }, tile: { minHeight: 72, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface, borderRadius: radius.small, alignItems: 'center', justifyContent: 'center', padding: 9 }, selected: { borderColor: colors.primary, backgroundColor: themeColor(colors, '#3C2421') }, matched: { borderColor: themeColor(colors, '#B8DAC1'), backgroundColor: themeColor(colors, '#21372A'), opacity: 0.5 }, wrong: { borderColor: colors.danger, backgroundColor: themeColor(colors, '#3C2421') }, wordText: { color: colors.text, fontWeight: '800', fontSize: 16, textAlign: 'center' }, meaningText: { color: colors.text, fontWeight: '700', fontSize: 13, textAlign: 'center' }, score: { color: colors.muted, textAlign: 'center', fontSize: 12 },
+  content: { gap: 18 }, kanjiText: { fontSize: 34, fontWeight: '600' }, counter: { color: colors.primary, textAlign: 'center', fontWeight: '900', fontSize: 16 }, instruction: { color: colors.secondary, textAlign: 'center', fontSize: 13, lineHeight: 19 }, columns: { flexDirection: 'row', gap: 10 }, column: { flex: 1, gap: 10 }, tile: { minHeight: 72, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface, borderRadius: radius.small, alignItems: 'center', justifyContent: 'center', padding: 9 }, selected: { borderColor: colors.primary, backgroundColor: themeColor(colors, '#3C2421') }, matched: { borderColor: themeColor(colors, '#B8DAC1'), backgroundColor: themeColor(colors, '#21372A'), opacity: 0.5 }, wrong: { borderColor: colors.danger, backgroundColor: themeColor(colors, '#3C2421') }, wordText: { color: colors.text, fontWeight: '800', fontSize: 16, textAlign: 'center' }, meaningText: { color: colors.text, fontWeight: '700', fontSize: 13, textAlign: 'center' },
 });

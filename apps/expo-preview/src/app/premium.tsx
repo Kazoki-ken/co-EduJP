@@ -8,7 +8,7 @@ import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context'
 import { AppBackground } from '../components/app-background';
 import { PremiumIcon } from '../components/premium-icon';
 import { PlayPremiumSheet } from '../components/play-premium-sheet';
-import { CenterState } from '../components/ui';
+import { CenterState, CloseButton } from '../components/ui';
 import { api } from '../lib/api';
 import { useAuth } from '../lib/auth';
 import { annualSavings, defaultPremiumPlan, formatLimit, formatSom, type PremiumEntitlement, type PremiumPlans } from '../lib/premium';
@@ -71,7 +71,7 @@ export default function PremiumScreen() {
     <AppBackground premium />
     <View style={styles.page}>
       <View style={styles.topbar}>
-        <Pressable accessibilityRole="button" accessibilityLabel="Premium sahifasini yopish" onPress={goBack} style={styles.close}><Ionicons name="close" size={23} color={colors.text} /></Pressable>
+        <CloseButton label="Premium sahifasini yopish" onPress={goBack} />
         <Text style={styles.brand}>KITSUGO <Text style={styles.brandAccent}>PREMIUM</Text></Text>
         <View style={styles.topSpacer} />
       </View>
@@ -132,7 +132,7 @@ function UsageRow({ title, value }: { title: string; value: string }) {
 }
 const createStyles = (colors: ThemeColors) => StyleSheet.create({
   root: { flex: 1, backgroundColor: colors.background }, page: { flex: 1, width: '100%', maxWidth: 560, alignSelf: 'center' },
-  topbar: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 18, paddingVertical: 10 }, close: { width: 40, height: 40, borderRadius: 20, backgroundColor: themeColor(colors, 'rgba(42,39,37,0.7)'), borderColor: colors.border, borderWidth: 1, alignItems: 'center', justifyContent: 'center' }, brand: { color: colors.secondary, fontSize: 11, letterSpacing: 1.5, fontWeight: '800' }, brandAccent: { color: themeColor(colors, '#FFD17A') }, topSpacer: { width: 40 },
+  topbar: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 18, paddingVertical: 10 }, brand: { color: colors.secondary, fontSize: 11, letterSpacing: 1.5, fontWeight: '800' }, brandAccent: { color: themeColor(colors, '#FFD17A') }, topSpacer: { width: 40 },
   content: { paddingHorizontal: 18, paddingBottom: 18 }, hero: { alignItems: 'center', paddingTop: 18, paddingBottom: 27 }, starHalo: { width: 86, height: 86, borderRadius: 43, borderColor: themeColor(colors, '#745334'), borderWidth: 1, alignItems: 'center', justifyContent: 'center', marginBottom: 22 }, eyebrow: { fontSize: 10, fontWeight: '800', letterSpacing: 1.4, color: themeColor(colors, '#DEB879'), textAlign: 'center' }, title: { fontSize: 33, lineHeight: 39, fontWeight: '900', letterSpacing: -1.1, color: colors.text, textAlign: 'center', marginTop: 11 }, subtitle: { fontSize: 13, lineHeight: 20, textAlign: 'center', color: colors.secondary, marginTop: 12 },
   comparison: { borderTopWidth: 1, borderTopColor: themeColor(colors, 'rgba(112,91,67,0.35)') }, tableHeader: { flexDirection: 'row', alignItems: 'center', minHeight: 56 }, tableLabel: { flex: 1, color: colors.muted, fontSize: 10, paddingRight: 6 }, valueColumn: { width: 62, alignItems: 'center', justifyContent: 'center', alignSelf: 'stretch', paddingVertical: 8 }, premiumColumn: { backgroundColor: themeColor(colors, '#493622'), borderRadius: 10, paddingVertical: 8, alignSelf: 'center' }, freeHeading: { color: colors.secondary, fontSize: 11, fontWeight: '700' }, premiumHeading: { color: themeColor(colors, '#FFCF7D'), fontSize: 10, fontWeight: '800' },
   featureRow: { flexDirection: 'row', minHeight: 68, borderBottomWidth: 1, borderBottomColor: themeColor(colors, 'rgba(58,53,50,0.5)') }, featureLabel: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 10, paddingRight: 6, paddingVertical: 10 }, featureCopy: { flex: 1, gap: 4 }, featureTitle: { color: colors.text, fontWeight: '700', fontSize: 12 }, featureDetail: { color: colors.muted, fontSize: 10, lineHeight: 14 }, value: { color: colors.secondary, fontSize: 11, textAlign: 'center', fontWeight: '600' }, premiumCell: { backgroundColor: 'rgba(242,169,0,0.07)' }, premiumValue: { color: themeColor(colors, '#FFD17A'), fontWeight: '800' },

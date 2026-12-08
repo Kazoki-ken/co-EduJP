@@ -8,7 +8,7 @@ import { isAnswerCorrect } from '../../lib/answer-check';
 import { useBlockSounds } from '../../lib/block-sounds';
 import type { BlocksRecord } from '../../lib/blocks-record';
 import { BLOCK_COLORS, BLOCKS_SIZE, blockFitsAnywhere, blockShapeSize, canPlaceBlock, emptyBlockGrid, newBlockTray, placeBlock, type BlockShape } from '../../lib/blocks-engine';
-import { blocksAnswerPayload, type ArcadeSummary, type GameAnswer, type SessionWord } from '../../lib/games';
+import { blocksAnswerPayload, type ArcadeSummary, type GameAnswer, type GameProgress, type SessionWord } from '../../lib/games';
 
 type Point = { x: number; y: number };
 type Target = { row: number; col: number };
@@ -46,7 +46,8 @@ function DraggableBlock(props: DraggableProps) {
   </View>;
 }
 
-export function BlocksGame({ words, record, onComplete, onDraggingChange }: { words: SessionWord[]; record?: BlocksRecord | null; onComplete: (answers: GameAnswer[], summary: ArcadeSummary) => void; onDraggingChange?: (dragging: boolean) => void }) {
+/** Block puzzle; questions unlock new pieces. Sound mute lives in the screen's top bar, progress is reported to it. */
+export function BlocksGame({ words, record, muted = false, onComplete, onProgress, onDraggingChange }: { words: SessionWord[]; record?: BlocksRecord | null; muted?: boolean; onComplete: (answers: GameAnswer[], summary: ArcadeSummary) => void; onProgress?: (progress: GameProgress) => void; onDraggingChange?: (dragging: boolean) => void }) {
   const { colors, styles } = useTheme(createStyles);
   const { width: windowWidth, height: windowHeight } = useWindowDimensions();
   const [width, setWidth] = useState(Math.min(windowWidth - 24, 560));
@@ -67,7 +68,6 @@ export function BlocksGame({ words, record, onComplete, onDraggingChange }: { wo
   const [questionIndex, setQuestionIndex] = useState(0);
   const [stats, setStats] = useState<Stats>({ score: 0, lines: 0, placed: 0, combo: 0, maxCombo: 0 });
   const [feedback, setFeedback] = useState('Blokni ushlab, taxtaga sudrab olib boring.');
-  const [muted, setMuted] = useState(false);
   const [cleared, setCleared] = useState<string[]>([]);
   const [placedCells, setPlacedCells] = useState<string[]>([]);
   const [popup, setPopup] = useState('');
@@ -77,6 +77,7 @@ export function BlocksGame({ words, record, onComplete, onDraggingChange }: { wo
   const dragRef = useRef<{ slot: number; shape: BlockShape; start: Point; current: Point; moved: boolean } | null>(null);
   const targetRef = useRef<Target | null>(null), statsRef = useRef(stats);
   const outcomes = useRef(new Map<string, GameAnswer>());
+  const rightAnswers = useRef(0);
   const finished = useRef(false), endAfterQuestion = useRef(false), questionStarted = useRef(Date.now());
   const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
   const floating = useRef(new Animated.ValueXY()).current, boardPulse = useRef(new Animated.Value(1)).current;
@@ -182,6 +183,8 @@ export function BlocksGame({ words, record, onComplete, onDraggingChange }: { wo
     const correct = isAnswerCorrect(word, value, 'toMeaning');
     setAnswerFeedback({ value, correct });
     outcomes.current.set(word.id, { wordId: word.id, answer: blocksAnswerPayload(word, wordIndex, value, correct), timeMs: Math.max(1, Date.now() - questionStarted.current) });
+    if (correct) rightAnswers.current += 1;
+    onProgress?.({ done: outcomes.current.size, total: words.length, correct: rightAnswers.current });
     playSound(correct ? 'correct' : 'denied');
     void Haptics.notificationAsync(correct ? Haptics.NotificationFeedbackType.Success : Haptics.NotificationFeedbackType.Error).catch(() => {});
     if (!correct) {
@@ -209,7 +212,7 @@ export function BlocksGame({ words, record, onComplete, onDraggingChange }: { wo
   const ghost = new Set(activeShape && target ? activeShape.cells.map(([x, y]) => `${target.row + y}:${target.col + x}`) : []);
   const miniCell = Math.min(25, Math.max(15, (width / 3 - 28) / 4));
   return <View ref={rootRef} onLayout={(event) => { setWidth(event.nativeEvent.layout.width); setHeight(event.nativeEvent.layout.height); }} style={[styles.root, compact && { gap: 6 }, webInteractionStyle]}>
-    <View style={styles.titleRow}><View><Text testID="blocks-game-record" style={[styles.eyebrow, record && { letterSpacing: 0.5 }]}>{record ? `REKORD: ${record.score} BALL · ${record.maxCombo}× KOMBO` : 'BLOCK PUZZLE'}</Text><Text style={styles.title}>Joyla. Tozala. Yut!</Text></View><Pressable accessibilityRole="button" accessibilityLabel={muted ? 'Ovozni yoqish' : 'Ovozni o‘chirish'} onPress={() => setMuted(!muted)} style={styles.soundButton}><Ionicons name={muted ? 'volume-mute-outline' : 'volume-high-outline'} color={colors.text} size={23} /></Pressable></View>
+    <View style={styles.titleRow}><View><Text testID="blocks-game-record" style={[styles.eyebrow, record && { letterSpacing: 0.5 }]}>{record ? `REKORD: ${record.score} BALL · ${record.maxCombo}× KOMBO` : 'BLOCK PUZZLE'}</Text><Text style={styles.title}>Joyla. Tozala. Yut!</Text></View></View>
     <View style={[styles.hud, compact && { paddingVertical: 8 }]}>
       <View style={styles.scoreBox}><Ionicons name="sparkles" color={colors.accent} size={18} /><View><Text style={styles.hudLabel}>BALL</Text><Text style={[styles.score, compact && { fontSize: 25 }]}>{stats.score.toLocaleString()}</Text></View></View>
       <View style={styles.smallStat}><Text style={styles.hudLabel}>QATOR</Text><Text style={styles.statValue}>{stats.lines}</Text></View>
@@ -244,7 +247,7 @@ export function BlocksGame({ words, record, onComplete, onDraggingChange }: { wo
 
 const createStyles = (colors: ThemeColors) => StyleSheet.create({
   root: { flex: 1, width: '100%', maxWidth: 560, alignSelf: 'center', gap: 8, paddingBottom: 4, position: 'relative' },
-  titleRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 4 }, eyebrow: { color: colors.muted, fontSize: 10, letterSpacing: 2, fontWeight: '800' }, title: { color: colors.text, fontSize: 23, fontWeight: '900', marginTop: 3 }, soundButton: { width: 44, height: 44, borderRadius: 15, backgroundColor: colors.surfaceSoft, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: colors.border },
+  titleRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 4 }, eyebrow: { color: colors.muted, fontSize: 10, letterSpacing: 2, fontWeight: '800' }, title: { color: colors.text, fontSize: 23, fontWeight: '900', marginTop: 3 },
   hud: { flexDirection: 'row', alignItems: 'center', backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, borderRadius: 20, paddingHorizontal: 12, paddingVertical: 12, gap: 6 }, scoreBox: { flex: 1.6, flexDirection: 'row', gap: 6, alignItems: 'center' }, hudLabel: { color: colors.secondary, fontSize: 10, fontWeight: '800', letterSpacing: 1 }, score: { color: colors.accent, fontSize: 29, fontWeight: '900' }, smallStat: { flex: 1, alignItems: 'center' }, statValue: { color: colors.text, fontSize: 22, fontWeight: '900', marginTop: 3 },
   livesBox: { alignItems: 'center', gap: 7 }, hearts: { flexDirection: 'row', gap: 2 }, placementCell: { borderRadius: 6, backgroundColor: '#FFFFFF80', borderWidth: 1, borderColor: '#FFFFFFCC' }, correctChoice: { borderColor: colors.success, backgroundColor: `${colors.success}22` }, wrongChoice: { borderColor: colors.danger, backgroundColor: `${colors.danger}22` },
   boardFrame: { padding: 10, borderRadius: 23, alignSelf: 'center', shadowColor: '#000', shadowOpacity: 0.35, shadowOffset: { width: 0, height: 14 }, shadowRadius: 24, elevation: 8 }, board: { borderRadius: 14, backgroundColor: colors.background, position: 'relative', overflow: 'hidden' }, cell: { position: 'absolute', borderRadius: 6, borderWidth: 1, overflow: 'visible' }, block: { position: 'absolute', borderRadius: 5, borderTopWidth: 2, borderTopColor: '#FFFFFF60', borderBottomWidth: 3, borderBottomColor: '#00000022' }, blockShine: { position: 'absolute', top: 4, left: 5, right: 5, height: 3, borderRadius: 3, backgroundColor: '#FFFFFF32' }, blockGlow: { shadowColor: colors.accent, shadowOpacity: 0.5, shadowRadius: 14, shadowOffset: { width: 0, height: 4 }, elevation: 12 }, clearCell: { backgroundColor: '#E6EBCF', borderRadius: 6 },

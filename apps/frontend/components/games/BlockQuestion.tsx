@@ -104,7 +104,7 @@ export function BlockQuestion({ question, onAnswer, onSkip, skipsLeft }: BlockQu
   return (
     <div className="card-glass p-5 sm:p-6 border-primary/30 animate-fade-in">
       <p className="text-[10px] text-text-muted uppercase tracking-widest font-bold text-center mb-3">
-        {kind === 'choice' ? "To'g'ri ma'nosini tanlang" : 'Yaponchasini yozing'}
+        {kind === 'choice' ? "To‘g‘ri ma’nosini tanlang" : 'Yaponchasini yozing'}
       </p>
 
       {/* Prompt */}
@@ -177,7 +177,7 @@ export function BlockQuestion({ question, onAnswer, onSkip, skipsLeft }: BlockQu
           verdict === 'correct' ? 'text-success' : 'text-danger',
         )}>
           {verdict === 'correct' ? <Check size={16} /> : <X size={16} />}
-          {verdict === 'correct' ? "To'g'ri!" : <>Javob: <span className="text-text-primary">{answerText}</span></>}
+          {verdict === 'correct' ? "To‘g‘ri!" : <>Javob: <span className="text-text-primary">{answerText}</span></>}
         </div>
       )}
 

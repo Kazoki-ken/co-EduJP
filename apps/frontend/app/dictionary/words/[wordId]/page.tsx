@@ -13,6 +13,8 @@ import { useAuth } from '@/context/AuthContext';
 import { WordDetail } from '@/components/dictionary/WordDetail';
 import type { Word } from '@/lib/types';
 import { usePremiumSheet } from '@/components/premium/PremiumSheet';
+import { kanjiApi, type KanjiBrief } from '@/lib/kanjiApi';
+import { KanjiLinkedText } from '@/components/kanji/KanjiBits';
 
 export default function WordPage() {
   const params = useParams();
@@ -27,6 +29,8 @@ export default function WordPage() {
   const [isPlaying, setIsPlaying] = useState(false);
   const [ttsError, setTtsError] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
+  /** Catalog kanji in the word and its example sentences → links to kanji cards. */
+  const [kanji, setKanji] = useState<Map<string, KanjiBrief>>(new Map());
 
   useEffect(() => {
     let cancelled = false;
@@ -36,6 +40,24 @@ export default function WordPage() {
       .finally(() => { if (!cancelled) setIsLoading(false); });
     return () => { cancelled = true; };
   }, [wordId]);
+
+  // A plain string, so saving the word (a new object) does not look the kanji up again.
+  const kanjiText = word
+    ? [
+        word.japaneseWord,
+        ...(word.kanjiInfo ?? []).map((k) => k.kanji),
+        word.exampleSentence ?? '',
+        ...(word.additionalExamples ?? []).map((e) => e.sentence),
+      ].join(' ')
+    : '';
+  useEffect(() => {
+    if (!kanjiText) return;
+    let cancelled = false;
+    kanjiApi.lookup(kanjiText)
+      .then((r) => { if (!cancelled) setKanji(new Map(r.map((k) => [k.char, k]))); })
+      .catch(() => {});
+    return () => { cancelled = true; };
+  }, [kanjiText]);
 
   // The audio element is created per playback and revoked on end, so leaving
   // the page mid-sentence cannot leave a blob URL behind.
@@ -127,7 +149,7 @@ export default function WordPage() {
         <div className="flex items-start justify-between gap-4 flex-wrap">
           <div className="min-w-0">
             <h1 className="text-4xl font-extrabold text-text-primary tracking-wide">
-              {word.japaneseWord}
+              <KanjiLinkedText text={word.japaneseWord} known={new Set(kanji.keys())} linkClassName="border-b-[3px]" />
             </h1>
             {word.hiragana && word.hiragana !== word.japaneseWord && (
               <p className="text-primary/80 font-medium mt-1">({word.hiragana})</p>
@@ -190,7 +212,7 @@ export default function WordPage() {
 
       {/* ── Full detail ────────────────────────────────────────────── */}
       <div className="card-glass p-6">
-        <WordDetail word={word} isAuthenticated={isAuthenticated} />
+        <WordDetail word={word} isAuthenticated={isAuthenticated} kanji={kanji} />
       </div>
     </div>
   );

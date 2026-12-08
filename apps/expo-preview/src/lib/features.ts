@@ -37,4 +37,12 @@ export const FEATURES = {
    * a visible locked placeholder (2.1): switch this off for an App Store build.
    */
   videoCourseTeaser: true,
+  /**
+   * "Kanji": N5–N1 kanji with stroke-order writing practice, tests and games
+   * (docs/KANJI_API.md). Entry points: the Home card and "Bugungi kanji"
+   * widget, kanji in dictionary search and on word pages, the "Kanjilar" tab
+   * in Lug‘atlarim and the Kanji source in O‘yinlar. Off: all of them hide and
+   * metro.config.js leaves the src/app/kanji screens out of the bundle.
+   */
+  kanji: true,
 } as const;

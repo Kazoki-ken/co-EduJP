@@ -1,14 +1,31 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { Loader2, Save, Check } from 'lucide-react';
+import Link from 'next/link';
+import { Loader2, Save, Check, ChevronRight } from 'lucide-react';
 import api from '@/lib/api';
 import type { Word } from '@/lib/types';
+import { cn } from '@/lib/utils';
+import { kanjiHref, type KanjiBrief } from '@/lib/kanjiApi';
+import { KanjiLinkedText, SrsBars, STATE_LABEL } from '@/components/kanji/KanjiBits';
 
 interface WordDetailProps {
   word: Word;
   isAuthenticated: boolean;
+  /** Catalog kanji of this word (GET /kanji/lookup): rows and sentence kanji link to their cards. */
+  kanji?: Map<string, KanjiBrief>;
 }
+
+interface KanjiRow {
+  kanji: string;
+  meaning: string;
+  kunReading: string;
+  onReading: string;
+  strokes: number | null;
+  card: KanjiBrief | undefined;
+}
+
+const KANJI_GRID = 'grid grid-cols-[64px_minmax(120px,1.3fr)_minmax(90px,1fr)_minmax(90px,1fr)_70px_minmax(130px,1.2fr)_130px] gap-2.5 items-center';
 
 /**
  * Everything a word knows: grammar tags, conjugations, kanji breakdown,
@@ -16,7 +33,16 @@ interface WordDetailProps {
  * mnemonic. Lives on the per-word page only — the listings stay a single line
  * per word (see WordCard) so a lesson can be scanned at a glance.
  */
-export function WordDetail({ word, isAuthenticated }: WordDetailProps) {
+export function WordDetail({ word, isAuthenticated, kanji }: WordDetailProps) {
+  const known = new Set(kanji?.keys() ?? []);
+  // The word's own kanji table when it has one; otherwise the catalog kanji found in it.
+  const kanjiRows: KanjiRow[] = word.kanjiInfo && word.kanjiInfo.length > 0
+    ? word.kanjiInfo.map((k) => ({ ...k, strokes: k.strokes || null, card: kanji?.get(k.kanji) }))
+    : Array.from(new Set(Array.from(word.japaneseWord))).filter((ch) => kanji?.has(ch)).map((ch) => {
+        const card = kanji!.get(ch)!;
+        return { kanji: ch, meaning: card.meaning, kunReading: '', onReading: card.romaji, strokes: null, card };
+      });
+  const anyCard = kanjiRows.some((r) => r.card);
   const [note, setNote] = useState(word.userNote || '');
   const [isSavingNote, setIsSavingNote] = useState(false);
   const [noteSaved, setNoteSaved] = useState(false);
@@ -102,33 +128,60 @@ export function WordDetail({ word, isAuthenticated }: WordDetailProps) {
         </div>
       )}
 
-      {/* Kanji Info Table */}
-      {word.kanjiInfo && word.kanjiInfo.length > 0 && (
+      {/* Kanji table — rows of kanji in the catalog open the kanji card */}
+      {kanjiRows.length > 0 && (
         <div className="space-y-2">
-          <h4 className="text-xs font-bold text-text-muted uppercase tracking-wider">Kanji tarkibi</h4>
-          <div className="overflow-x-auto border border-border/50 rounded-xl bg-surface-2/10">
-            <table className="w-full text-xs text-left">
-              <thead>
-                <tr className="bg-surface-2/40 border-b border-border/50 text-text-muted">
-                  <th className="px-3 py-2">Kanji</th>
-                  <th className="px-3 py-2">Ma&apos;nosi</th>
-                  <th className="px-3 py-2">Kun o&apos;qilishi</th>
-                  <th className="px-3 py-2">On o&apos;qilishi</th>
-                  <th className="px-3 py-2 text-right">Chiziqlar</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-border/40">
-                {word.kanjiInfo.map((k, i) => (
-                  <tr key={i} className="hover:bg-surface-2/20 text-text-secondary">
-                    <td className="px-3 py-2 font-extrabold text-text-primary text-sm">{k.kanji}</td>
-                    <td className="px-3 py-2">{k.meaning || '—'}</td>
-                    <td className="px-3 py-2">{k.kunReading || '—'}</td>
-                    <td className="px-3 py-2">{k.onReading || '—'}</td>
-                    <td className="px-3 py-2 text-right">{k.strokes || '—'}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <h4 className="text-xs font-bold text-text-muted uppercase tracking-wider">Kanji tarkibi</h4>
+            {anyCard && <span className="text-xs font-semibold text-primary">Qator bosilsa kanji kartasi ochiladi</span>}
+          </div>
+          <div className="overflow-x-auto border border-border/50 rounded-xl">
+            <div className="min-w-[760px]">
+              <div className={cn(KANJI_GRID, 'px-4 py-2.5 bg-surface-2/40 text-xs font-bold text-text-muted')}>
+                <span>Kanji</span>
+                <span>Ma&apos;nosi</span>
+                <span>Kun o&apos;qilishi</span>
+                <span>On o&apos;qilishi</span>
+                <span>Chiziqlar</span>
+                <span>{isAuthenticated ? 'Mening holatim' : ''}</span>
+                <span />
+              </div>
+              {kanjiRows.map((k, i) => {
+                const cells = (
+                  <>
+                    <span className={cn(
+                      'grid h-12 w-12 place-items-center rounded-xl border font-kanji text-[28px] font-semibold leading-none text-text-primary',
+                      k.card ? 'border-primary/40 bg-surface' : 'border-border/60',
+                    )}>
+                      {k.kanji}
+                    </span>
+                    <span className="text-sm font-semibold text-text-primary">{k.meaning || '—'}</span>
+                    <span className="text-sm text-text-secondary">{k.kunReading || '—'}</span>
+                    <span className="text-sm text-text-secondary">{k.onReading || '—'}</span>
+                    <span className="text-sm text-text-secondary">{k.strokes ?? '—'}</span>
+                    <span>{isAuthenticated && k.card ? <KanjiStatus card={k.card} /> : null}</span>
+                    <span className="justify-self-end">
+                      {k.card && (
+                        <span className="inline-flex items-center gap-0.5 rounded-lg bg-primary px-3 py-2 text-[13px] font-bold text-on-primary group-hover:bg-primary-hover">
+                          Kanji kartasi <ChevronRight size={14} />
+                        </span>
+                      )}
+                    </span>
+                  </>
+                );
+                return k.card ? (
+                  <Link
+                    key={i}
+                    href={kanjiHref(k.kanji)}
+                    className={cn(KANJI_GRID, 'group px-4 py-3 border-t border-border/50 bg-primary/[0.04] hover:bg-primary/[0.09] transition-colors')}
+                  >
+                    {cells}
+                  </Link>
+                ) : (
+                  <div key={i} className={cn(KANJI_GRID, 'px-4 py-3 border-t border-border/50')}>{cells}</div>
+                );
+              })}
+            </div>
           </div>
         </div>
       )}
@@ -139,13 +192,13 @@ export function WordDetail({ word, isAuthenticated }: WordDetailProps) {
         <div className="space-y-3 bg-surface-2/20 border border-border/50 rounded-xl p-3.5">
           {word.exampleSentence && (
             <div className="space-y-0.5">
-              <p className="text-text-primary font-medium">{word.exampleSentence}</p>
+              <KanjiLinkedText text={word.exampleSentence} known={known} className="block text-text-primary font-medium" />
               {word.exampleTranslation && <p className="text-text-muted italic text-xs">{word.exampleTranslation}</p>}
             </div>
           )}
           {word.additionalExamples && word.additionalExamples.map((ex, i) => (
             <div key={i} className="space-y-0.5 border-t border-border/30 pt-2">
-              <p className="text-text-primary font-medium">{ex.sentence}</p>
+              <KanjiLinkedText text={ex.sentence} known={known} className="block text-text-primary font-medium" />
               <p className="text-text-muted italic text-xs">{ex.translation}</p>
             </div>
           ))}
@@ -266,5 +319,20 @@ export function WordDetail({ word, isAuthenticated }: WordDetailProps) {
         </div>
       )}
     </div>
+  );
+}
+
+/** "SRS 2-daraja · saqlangan" with the level bars, or the learning state. */
+function KanjiStatus({ card }: { card: KanjiBrief }) {
+  const label = card.state === 'learned' && card.srsLevel
+    ? `SRS ${card.srsLevel}-daraja`
+    : STATE_LABEL[card.state];
+  return (
+    <span className="flex flex-col gap-1">
+      <span className={cn('text-xs font-bold', card.state === 'new' && !card.saved ? 'text-text-muted' : 'text-primary')}>
+        {label}{card.saved ? ' · saqlangan' : ''}
+      </span>
+      {card.state === 'learned' && <SrsBars level={card.srsLevel} className="w-[82px]" />}
+    </span>
   );
 }

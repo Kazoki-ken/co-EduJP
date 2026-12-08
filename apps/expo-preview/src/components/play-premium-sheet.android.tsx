@@ -1,4 +1,5 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
+import { CloseButton } from './ui';
 import { deepLinkToSubscriptions, finishTransaction, useIAP, type Purchase } from 'expo-iap';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ActivityIndicator, AppState, Modal, Pressable, StyleSheet, Text, View } from 'react-native';
@@ -107,9 +108,7 @@ export function PlayPremiumSheet({ visible, onClose, onCheckStatus }: {
   return <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
     <View style={styles.overlay}>
       <View style={[styles.sheet, { paddingBottom: Math.max(insets.bottom, 18) }]}>
-        <Pressable accessibilityRole="button" accessibilityLabel="Yopish" onPress={onClose} style={styles.close}>
-          <Ionicons name="close" size={22} color={colors.text} />
-        </Pressable>
+        <CloseButton onPress={onClose} style={styles.close} />
         <Text style={styles.title}>KitsuGO Premium</Text>
         <Text style={styles.subtitle}>Obuna avtomatik yangilanadi. Google Play orqali istalgan vaqtda bekor qilishingiz mumkin.</Text>
         {(['monthly', 'yearly'] as const).map(plan => {
@@ -138,7 +137,7 @@ export function PlayPremiumSheet({ visible, onClose, onCheckStatus }: {
 const createStyles = (colors: ThemeColors) => StyleSheet.create({
   overlay: { flex: 1, justifyContent: 'flex-end', backgroundColor: 'rgba(0,0,0,0.7)' },
   sheet: { backgroundColor: colors.surface, borderTopLeftRadius: 28, borderTopRightRadius: 28, paddingHorizontal: 22, paddingTop: 20, gap: 14 },
-  close: { alignSelf: 'flex-end', padding: 4 },
+  close: { alignSelf: 'flex-end' },
   title: { color: colors.text, fontSize: 25, fontWeight: '800' },
   subtitle: { color: colors.secondary, fontSize: 13, lineHeight: 19, marginBottom: 8 },
   option: { flexDirection: 'row', alignItems: 'center', gap: 12, borderWidth: 1, borderColor: colors.border, borderRadius: 16, padding: 16 },

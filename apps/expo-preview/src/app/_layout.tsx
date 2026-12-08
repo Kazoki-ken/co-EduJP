@@ -13,6 +13,9 @@ import { PremiumSheetProvider } from '../components/premium-sheet';
 
 installAppErrorReporter();
 
+/** The kanji section's screens (src/app/kanji), declared only while FEATURES.kanji is on. */
+const KANJI_SCREENS = ['kanji/index', 'kanji/[char]', 'kanji/level/[level]', 'kanji/category/[id]', 'kanji/write/[char]'];
+
 /**
  * Shown instead of a white screen when a screen crashes while rendering; the
  * crash goes to the admin "Xatolar" page.
@@ -78,6 +81,7 @@ function RootNavigator() {
       <Stack.Screen name="game/[type]" />
       <Stack.Screen name="onboarding" />
       <Stack.Screen name="first-lesson" />
+      {FEATURES.kanji ? KANJI_SCREENS.map(name => <Stack.Screen key={name} name={name} />) : null}
       {FEATURES.darslar ? <Stack.Screen name="shorts/index" options={{ animation: 'fade', contentStyle: { backgroundColor: '#161514' } }} /> : null}
       {FEATURES.darslar ? <Stack.Screen name="shorts/[id]" options={{ contentStyle: { backgroundColor: '#161514' } }} /> : null}
     </Stack.Protected>

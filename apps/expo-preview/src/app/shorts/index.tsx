@@ -121,7 +121,7 @@ export default function ShortsFeedScreen() {
 
     {speaking ? null : <View style={[styles.top, { paddingTop: insets.top + 6 }]} pointerEvents="box-none">
       <Pressable accessibilityRole="button" accessibilityLabel="Orqaga" onPress={() => (router.canGoBack() ? router.back() : router.replace('/darslar'))} hitSlop={6} style={styles.back}>
-        <Ionicons name="chevron-back" size={24} color={D.text} />
+        <Ionicons name="arrow-back" size={21} color={D.text} />
       </Pressable>
       <View accessibilityRole="tablist" style={styles.segmentWrap}><View style={styles.segment}>
         {TABS.map(([value, label]) => <Pressable key={value} accessibilityRole="tab" accessibilityState={{ selected: tab === value }} onPress={() => setTab(value)}

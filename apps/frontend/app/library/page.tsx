@@ -33,6 +33,8 @@ import type {
   Word,
 } from '@/lib/types';
 import { SectionTour } from '@/components/layout/SectionTour';
+import { kanjiApi, type KanjiBrief, type KanjiSavedFilter } from '@/lib/kanjiApi';
+import { KanjiTile } from '@/components/kanji/KanjiBits';
 import type { SpotlightStep } from '@/components/layout/SpotlightTour';
 
 const LIBRARY_TOUR_STEPS: SpotlightStep[] = [
@@ -53,7 +55,7 @@ const LIBRARY_TOUR_STEPS: SpotlightStep[] = [
   },
 ];
 
-type LibraryTab = 'topics' | 'books' | 'baseBooks' | 'words';
+type LibraryTab = 'topics' | 'books' | 'baseBooks' | 'words' | 'kanji';
 type SavedBook = Book & { savedAt: string };
 type SavedTopic = Topic & { savedAt: string };
 type SavedWord = Word & { savedAt?: string };
@@ -69,6 +71,12 @@ export default function LibraryPage() {
   const [savedWords, setSavedWords] = useState<SavedWord[]>([]);
   const [savedWordCount, setSavedWordCount] = useState(0);
   const [activeTab, setActiveTab] = useState<LibraryTab>('topics');
+  const [savedKanjiCount, setSavedKanjiCount] = useState(0);
+
+  // /library?tab=kanji (from the kanji hub's "saqlangan" pill) opens that tab.
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get('tab') === 'kanji') setActiveTab('kanji');
+  }, []);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -99,6 +107,8 @@ export default function LibraryPage() {
       setSavedTopics(allSavedTopics.data.data);
       setSavedWords(words.data.data);
       setSavedWordCount(words.data.meta.total);
+      // Kanji are a separate catalog; a failure there must not hide the rest.
+      kanjiApi.saved('all').then((k) => setSavedKanjiCount(k.counts.all)).catch(() => {});
     } catch {
       setError("Lug'atingizni yuklashda xatolik yuz berdi.");
     } finally {
@@ -156,11 +166,14 @@ export default function LibraryPage() {
 
       {/* ── Summary ─────────────────────────────────────────────────── */}
       {summary && (
-        <div data-tour="library-summary" className="hidden sm:grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6">
+        <div data-tour="library-summary" className="hidden sm:grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 mt-6">
           <StatTile label="Mavzular" value={summary.topicCount + externalSavedTopics.length} />
           <StatTile label="Kitoblar" value={summary.bookCount + communitySavedBooks.length} />
           <StatTile label="Baza kitoblari" value={baseSavedBooks.length} />
           <StatTile label="Saqlangan so‘zlar" value={savedWordCount} accent />
+          <button type="button" onClick={() => setActiveTab('kanji')} className="text-left">
+            <StatTile label="Saqlangan kanji" value={savedKanjiCount} accent highlight />
+          </button>
         </div>
       )}
 
@@ -205,6 +218,13 @@ export default function LibraryPage() {
           label="So‘zlar"
           count={savedWordCount}
           onClick={() => setActiveTab('words')}
+        />
+        <LibraryTabButton
+          active={activeTab === 'kanji'}
+          icon={<span aria-hidden="true" className="font-kanji text-[17px] leading-none">漢</span>}
+          label="Kanjilar"
+          count={savedKanjiCount}
+          onClick={() => setActiveTab('kanji')}
         />
       </div>
 
@@ -397,6 +417,8 @@ export default function LibraryPage() {
         </section>
       )}
 
+      {activeTab === 'kanji' && <SavedKanjiPanel onCount={setSavedKanjiCount} />}
+
       {user && summary && summary.publicTopics > 0 && (
         <p className="text-sm text-text-muted mt-10 text-center">
           {"Ochiq mavzularingiz "}
@@ -414,6 +436,105 @@ export default function LibraryPage() {
 }
 
 // ─── Pieces ───────────────────────────────────────────────────────────────────
+
+const KANJI_FILTERS: { id: KanjiSavedFilter; label: string }[] = [
+  { id: 'all', label: 'Hammasi' },
+  { id: 'due', label: 'Takrorlash vaqti' },
+  { id: 'new', label: 'Yangi' },
+];
+
+/** "Kanjilarim": kanji saved with the card's bookmark, each with its SRS level. */
+function SavedKanjiPanel({ onCount }: { onCount: (n: number) => void }) {
+  const [filter, setFilter] = useState<KanjiSavedFilter>('all');
+  const [items, setItems] = useState<KanjiBrief[] | null>(null);
+  const [counts, setCounts] = useState<Record<KanjiSavedFilter, number> | null>(null);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    setItems(null);
+    setError(null);
+    kanjiApi.saved(filter)
+      .then((r) => {
+        if (cancelled) return;
+        setItems(r.results);
+        setCounts(r.counts);
+        onCount(r.counts.all);
+      })
+      .catch((err) => { if (!cancelled) setError(errorMessage(err, 'Kanjilarni yuklab bo‘lmadi.')); });
+    return () => { cancelled = true; };
+  }, [filter, onCount]);
+
+  const practiceHref = `/games?source=kanji&set=${filter === 'due' ? 'due' : 'saved'}`;
+
+  return (
+    <section className="mt-5 sm:mt-6" role="tabpanel">
+      <div className="flex flex-wrap items-end justify-between gap-3 border-b border-border/60 pb-3 mb-5">
+        <div>
+          <h2 className="text-lg font-bold text-text-primary">Kanjilarim</h2>
+          <p className="text-xs text-text-muted mt-0.5">Kanji kartasidagi xatcho‘p bilan saqlanganlar. Har birida SRS darajasi.</p>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          {KANJI_FILTERS.map((f) => (
+            <button
+              key={f.id}
+              type="button"
+              aria-pressed={filter === f.id}
+              onClick={() => setFilter(f.id)}
+              className={cn(
+                'rounded-lg border px-3.5 py-2 text-[13px] font-semibold transition-colors',
+                filter === f.id ? 'border-primary bg-primary/15 text-primary' : 'border-border bg-surface text-text-secondary hover:text-text-primary',
+              )}
+            >
+              {f.label}{counts ? ` · ${counts[f.id]}` : ''}
+            </button>
+          ))}
+          {(counts?.all ?? 0) > 0 && (
+            <Link href={practiceHref} className="btn-primary !px-4 !py-2 text-[13px] inline-flex items-center gap-1">
+              Mashq qilish <ChevronRight size={14} />
+            </Link>
+          )}
+        </div>
+      </div>
+
+      {error ? (
+        <div className="flex items-center gap-3 p-4 rounded-xl bg-danger/10 border border-danger/30 text-danger text-sm">
+          <AlertCircle size={16} className="shrink-0" /> {error}
+        </div>
+      ) : items === null ? (
+        <div className="grid grid-cols-[repeat(auto-fill,minmax(110px,1fr))] gap-3">
+          {Array.from({ length: 8 }).map((_, i) => <div key={i} className="h-[128px] skeleton rounded-2xl" />)}
+        </div>
+      ) : items.length === 0 ? (
+        filter === 'all' ? (
+          <LibraryEmptyState
+            icon={<span className="font-kanji text-2xl leading-none">漢</span>}
+            title="Hali kanji saqlanmagan"
+            description="Kanji kartasini ochib, xatcho‘p tugmasini bosing — u shu yerda SRS darajasi bilan ko‘rinadi."
+            href="/kanji"
+            action="Kanjilarni ko‘rish"
+          />
+        ) : (
+          <EmptyHint text={filter === 'due' ? 'Hozircha takrorlash vaqti kelgan kanji yo‘q.' : 'Saqlangan kanjilarning hammasi o‘rganilgan.'} />
+        )
+      ) : (
+        <div className="grid grid-cols-[repeat(auto-fill,minmax(110px,1fr))] gap-3">
+          {items.map((k) => (
+            <KanjiTile
+              key={k.char}
+              kanji={k}
+              size="lg"
+              showSrs
+              className={cn(
+                k.srsLevel === 5 ? 'bg-primary/20 border-primary/60' : k.due ? 'bg-surface border-primary border-[1.5px]' : 'bg-surface border-border',
+              )}
+            />
+          ))}
+        </div>
+      )}
+    </section>
+  );
+}
 
 function SavedTopicRow({ topic }: { topic: SavedTopic }) {
   return (
@@ -474,9 +595,9 @@ function SavedAuthor({ author }: { author?: { id: string; username: string } | n
   );
 }
 
-function StatTile({ label, value, accent }: { label: string; value: number; accent?: boolean }) {
+function StatTile({ label, value, accent, highlight }: { label: string; value: number; accent?: boolean; highlight?: boolean }) {
   return (
-    <div className="card-glass p-4 text-center">
+    <div className={cn('card-glass p-4 text-center h-full', highlight && 'border-primary/60 bg-primary/[0.07] hover:border-primary transition-colors')}>
       <p className={cn('text-2xl font-extrabold', accent ? 'text-accent' : 'text-text-primary')}>
         {value}
       </p>

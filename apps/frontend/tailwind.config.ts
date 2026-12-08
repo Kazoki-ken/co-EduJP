@@ -76,6 +76,8 @@ const config: Config = {
       fontFamily: {
         sans: ["var(--font-inter)", "system-ui", "sans-serif"],
         mono: ["var(--font-mono)", "monospace"],
+        // Kanji tiles: a brush-like textbook face where the system has one.
+        kanji: ["'Klee One'", "'Yu Kyokasho'", "'YuKyokasho'", "'Hiragino Mincho ProN'", "'Yu Mincho'", "'Noto Serif JP'", "serif"],
       },
       borderRadius: {
         DEFAULT: "0.5rem",

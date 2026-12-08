@@ -14,6 +14,7 @@ import {
   type ArcadeState,
 } from '@/lib/shooterRules';
 import type { GameSession, GameAnswer, SessionWord } from '@/lib/types';
+import type { GameProgress } from './GameTopBar';
 import { Zap, Flame, Heart } from 'lucide-react';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
@@ -78,9 +79,11 @@ const bestKey = (userId?: string) => `vocabjp:shooter:best:${userId ?? 'guest'}`
 interface ShooterCanvasProps {
   session:    GameSession;
   onComplete: (answers: GameAnswer[], stats: ArcadeStats) => void;
+  /** Feeds the page's top bar: the line is the current level's XP, ★ the planets found. */
+  onProgress?: (progress: GameProgress) => void;
 }
 
-export function ShooterCanvas({ session, onComplete }: ShooterCanvasProps) {
+export function ShooterCanvas({ session, onComplete, onProgress }: ShooterCanvasProps) {
   const delay = useSafeTimeout();
   const { user } = useAuth();
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -120,6 +123,7 @@ export function ShooterCanvas({ session, onComplete }: ShooterCanvasProps) {
     wave: 1,
     targetMeaning: '',
     levelUpTo: 0,
+    correct: 0,
   });
   const [done, setDone] = useState(false);
 
@@ -222,6 +226,7 @@ export function ShooterCanvas({ session, onComplete }: ShooterCanvasProps) {
       lives: MAX_LIVES, wave: 1,
       targetMeaning: asteroids[0]?.word.meaning ?? '',
       levelUpTo: 0,
+      correct: 0,
     });
   }, [buildWave]);
 
@@ -236,6 +241,7 @@ export function ShooterCanvas({ session, onComplete }: ShooterCanvasProps) {
       wave: g.wave,
       targetMeaning: g.asteroids[g.targetIdx]?.word.meaning ?? '',
       levelUpTo: g.levelUpTo,
+      correct: g.correct,
     });
   };
 
@@ -542,34 +548,20 @@ export function ShooterCanvas({ session, onComplete }: ShooterCanvasProps) {
     return () => window.removeEventListener('resize', resize);
   }, []);
 
-  const progressPct = (ui.levelProgress / XP_PER_LEVEL) * 100;
+  useEffect(() => {
+    onProgress?.({ done: ui.levelProgress, total: XP_PER_LEVEL, correct: ui.correct });
+  }, [ui.levelProgress, ui.correct, onProgress]);
 
   return (
     <div className="w-full max-w-4xl mx-auto space-y-3">
       {/* ── Question ─────────────────────────────────────────────────────── */}
       <div className="card-glass px-5 py-4 text-center border-primary/30">
         <p className="text-[10px] text-text-muted uppercase tracking-widest font-bold mb-1.5">
-          {"Shu ma'nodagi sayyorani toping"}
+          {"Shu ma’nodagi sayyorani toping"}
         </p>
         <p className="text-xl sm:text-2xl font-black text-text-primary leading-snug">
           {ui.targetMeaning}
         </p>
-      </div>
-
-      {/* ── Level bar ────────────────────────────────────────────────────── */}
-      <div className="card-glass px-4 py-3">
-        <div className="flex items-center justify-between text-xs font-bold mb-1.5">
-          <span className="text-accent">{ui.level}-daraja</span>
-          <span className="text-text-muted tabular-nums">
-            {ui.levelProgress}/{XP_PER_LEVEL} XP
-          </span>
-        </div>
-        <div className="h-2 bg-surface-2 rounded-full overflow-hidden">
-          <div
-            className="h-full bg-gradient-to-r from-primary to-accent transition-all duration-300"
-            style={{ width: `${progressPct}%` }}
-          />
-        </div>
       </div>
 
       {/* ── HUD ──────────────────────────────────────────────────────────── */}
@@ -590,7 +582,8 @@ export function ShooterCanvas({ session, onComplete }: ShooterCanvasProps) {
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="text-xs text-text-muted tabular-nums">{ui.wave}-to&rsquo;lqin</span>
+          <span className="text-xs font-bold text-accent tabular-nums">{ui.level}-daraja</span>
+          <span className="text-xs text-text-muted tabular-nums">{ui.wave}-to&lsquo;lqin</span>
           <span className="flex items-center gap-0.5" title={`${ui.lives} ta jon qoldi`}>
             {Array.from({ length: MAX_LIVES }).map((_, i) => (
               <Heart

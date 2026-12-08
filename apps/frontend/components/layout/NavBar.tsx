@@ -33,11 +33,23 @@ import { LeagueIcon } from '@/components/ui/LeagueIcon';
  * so linking them from here only produced login walls; they are presented as
  * content on the landing page instead.
  *
- * `Lug'at` stays because the dictionary is genuinely browsable while logged out.
+ * `Lug'at` and `Kanji` stay because both are genuinely browsable while logged out.
  * The rest are anchors into the landing page sections.
  */
-const NAV_ITEMS = [
+/** 漢 in place of a lucide icon — the Kanji section has no fitting one. */
+function KanjiIcon({ size = 15 }: { size?: number | string }) {
+  const px = Number(size) || 15;
+  return (
+    <span aria-hidden="true" style={{ width: px, height: px, fontSize: px - 1 }} className="inline-flex items-center justify-center font-kanji font-semibold leading-none">
+      漢
+    </span>
+  );
+}
+
+// Kanji reads are public too, so the section is linked for visitors as well.
+const NAV_ITEMS: { href: string; label: string; icon: React.ComponentType<{ size?: number | string }> }[] = [
   { href: '/dictionary',        label: "Lug'at",          icon: BookOpen },
+  { href: '/kanji',             label: 'Kanji',           icon: KanjiIcon },
   { href: '/#imkoniyatlar',     label: 'Imkoniyatlar',    icon: Sparkles },
   { href: '/#qanday-ishlaydi',  label: 'Qanday ishlaydi', icon: Compass },
   { href: '/#tariflar',         label: 'Tariflar',        icon: Crown },

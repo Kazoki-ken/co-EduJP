@@ -27,10 +27,10 @@ const LEARNING_LEVELS: Record<number, string> = {
 };
 
 /** Games opened from a topic carry the topic page's path, so their back button returns here. */
-const gameHref = (href: string, topicId: string, from: string) =>
-  `${href}?topicId=${encodeURIComponent(topicId)}&from=${encodeURIComponent(from)}`;
+const gameHref = (href: string, topicId: string, from: string, topicName?: string) =>
+  `${href}?topicId=${encodeURIComponent(topicId)}&from=${encodeURIComponent(from)}${topicName ? `&name=${encodeURIComponent(topicName)}` : ''}`;
 
-export function TopicStudyCards({ words, topicId }: { words: LibraryWord[]; topicId?: string }) {
+export function TopicStudyCards({ words, topicId, topicName }: { words: LibraryWord[]; topicId?: string; topicName?: string }) {
   const pathname = usePathname();
   const scrollerRef = useRef<HTMLDivElement>(null);
   const [activeIndex, setActiveIndex] = useState(0);
@@ -95,7 +95,7 @@ export function TopicStudyCards({ words, topicId }: { words: LibraryWord[]; topi
               </button>
               {topicId && (
                 <Link
-                  href={gameHref('/games/cards', topicId, pathname)}
+                  href={gameHref('/games/cards', topicId, pathname, topicName)}
                   aria-label="Flashcard o‘yinini ochish"
                   title="Flashcard o‘yinini ochish"
                   className="absolute bottom-3 right-3 grid h-10 w-10 place-items-center rounded-full text-text-muted transition-colors hover:bg-surface-2 hover:text-primary"
@@ -166,14 +166,14 @@ function CardFace({ word, back }: { word: LibraryWord; back: boolean }) {
 
 const GAME_LINKS = [
   { label: 'Flashcard', Icon: Layers3, href: '/games/cards', minWords: 1 },
-  { label: 'Test', Icon: ListChecks, href: '/games/test', minWords: 4 },
-  { label: 'Moslash', Icon: Link2, href: '/games/match', minWords: 4 },
-  { label: 'Yozish', Icon: PenLine, href: '/games/write', minWords: 4 },
-  { label: 'Kosmik', Icon: Rocket, href: '/games/shooter', minWords: 4 },
-  { label: 'Blok', Icon: Blocks, href: '/games/blocks', minWords: 4 },
+  { label: 'Variantli test', Icon: ListChecks, href: '/games/test', minWords: 4 },
+  { label: 'Mos juftliklar', Icon: Link2, href: '/games/match', minWords: 4 },
+  { label: 'Yozish amaliyoti', Icon: PenLine, href: '/games/write', minWords: 4 },
+  { label: 'Kosmik otishma', Icon: Rocket, href: '/games/shooter', minWords: 4 },
+  { label: 'Blok jumboq', Icon: Blocks, href: '/games/blocks', minWords: 4 },
 ] as const;
 
-export function TopicGameLinks({ topicId, wordCount }: { topicId: string; wordCount: number }) {
+export function TopicGameLinks({ topicId, wordCount, topicName }: { topicId: string; wordCount: number; topicName?: string }) {
   const pathname = usePathname();
   const { user } = useAuth();
   return (
@@ -209,7 +209,7 @@ export function TopicGameLinks({ topicId, wordCount }: { topicId: string; wordCo
           return (
             <Link
               key={label}
-              href={gameHref(href, topicId, pathname)}
+              href={gameHref(href, topicId, pathname, topicName)}
               className="flex min-h-14 items-center gap-2.5 rounded-2xl border border-border bg-surface px-3 py-2 transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-sm active:translate-y-0"
             >
               {content}

@@ -10,6 +10,8 @@ import { AppBackground } from '../../components/app-background';
 import { AppTour, type TourRect, type TourStep } from '../../components/app-tour';
 import { ProfileAvatar } from '../../components/profile-avatar';
 import { MasteryStats } from '../../components/mastery-stats';
+import { KanjiDueChip, KanjiLinkArt, TodayKanjiCard } from '../../components/kanji/home-kanji';
+import { kanjiApi, type KanjiSummary } from '../../lib/kanji';
 import { api } from '../../lib/api';
 import { FEATURES } from '../../lib/features';
 import { useAuth } from '../../lib/auth';
@@ -32,7 +34,9 @@ const quickLinks = [
   { title: 'Lug‘atlarim', detail: 'Saqlanganlar', tourKey: 'library' as const, image: require('../../../assets/home/library-v2.png'), href: '/library' as const },
   { title: 'Asboblar', detail: 'Taymer, kana', tourKey: null, image: require('../../../assets/home/tools-v2.png'), href: '/tools' as const },
   { title: 'Qaydlar', detail: 'Dars yozuvlari', tourKey: null, image: require('../../../assets/home/study-notes-v1.png'), href: '/study-notes' as const },
-].filter(link => link.href !== '/lessons' || FEATURES.studyMap);
+  // Kanji has no PNG art yet: KanjiLinkArt draws its card.
+  { title: 'Kanji', detail: 'Belgilarni o‘rganing', tourKey: null, image: null, href: '/kanji' as const },
+].filter(link => (link.href !== '/lessons' || FEATURES.studyMap) && (link.href !== '/kanji' || FEATURES.kanji));
 /** Four cards per row; a shorter last row keeps the same card width. */
 const LINK_COLUMNS = 4, LINK_GAP = 9;
 
@@ -50,6 +54,7 @@ export default function HomeScreen() {
   const { colors, styles } = useTheme(createStyles);
   const { user, refreshUser } = useAuth();
   const [progress, setProgress] = useState<Progress | null>(null);
+  const [kanji, setKanji] = useState<KanjiSummary | null>(null);
   const [loading, setLoading] = useState(true);
   const [gridWidth, setGridWidth] = useState(0);
   const cardWidth = gridWidth ? (gridWidth - LINK_GAP * (LINK_COLUMNS - 1)) / LINK_COLUMNS : undefined;
@@ -69,11 +74,14 @@ export default function HomeScreen() {
 
   const load = useCallback(async () => {
     setError('');
-    const [progressResult, userResult] = await Promise.allSettled([
+    const [progressResult, userResult, kanjiResult] = await Promise.allSettled([
       api<Progress>('/users/me/progress'),
       refreshUser(),
+      FEATURES.kanji ? kanjiApi.summary() : Promise.resolve(null),
     ]);
     if (progressResult.status === 'fulfilled') setProgress(progressResult.value);
+    // The kanji widget simply stays hidden when its summary fails.
+    if (kanjiResult.status === 'fulfilled') setKanji(kanjiResult.value);
     else setError('Bugungi ma’lumotlar yuklanmadi. Pastga tortib qayta urinib ko‘ring.');
     void userResult;
     setLoading(false);
@@ -174,28 +182,31 @@ export default function HomeScreen() {
         <View style={styles.reviewCard}>
           <Text style={styles.reviewTitle}>Bugungi takrorlash tugadi</Text>
           <Text style={styles.reviewDetail}>Navbatdagi so‘zlar vaqti kelganda shu yerda paydo bo‘ladi.</Text>
+          {kanji ? <KanjiDueChip due={kanji.due} /> : null}
           <Pressable accessibilityRole="button" onPress={() => router.push('/games')} style={styles.reviewButton}><Text style={styles.reviewButtonText}>Baribir mashq qilish</Text><Ionicons name="arrow-forward" size={17} color={colors.onPrimary} /></Pressable>
         </View>
       ) : (
         <View style={styles.reviewGlow}>
           <LinearGradient colors={[themeColor(colors, '#391F1B'), themeColor(colors, '#221D1A'), themeColor(colors, '#402718')]} locations={[0, 0.5, 1]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.reviewDueCard}>
             <View pointerEvents="none" style={styles.reviewDecoration}><Ionicons name="sparkles-outline" size={36} color={themeColor(colors, "#81382D")} /></View>
-            <View style={styles.reviewQueue}><View style={styles.dueBlock}><Text style={styles.dueCount}>{progress.dueTodayCount}</Text><Text style={styles.dueLabel}>SO‘Z</Text></View><View style={styles.queueText}><Text style={styles.reviewTitle}>Takrorlash vaqti</Text><Text style={styles.reviewDetail}>{[progress.newCount > 0 ? `${progress.newCount} ta yangi so‘z` : null, progress.reviewDueCount > 0 ? `${progress.reviewDueCount} ta takrorlash` : null].filter(Boolean).join(' · ')}</Text></View></View>
+            <View style={styles.reviewQueue}><View style={styles.dueBlock}><Text style={styles.dueCount}>{progress.dueTodayCount}</Text><Text style={styles.dueLabel}>SO‘Z</Text></View><View style={styles.queueText}><Text style={styles.reviewTitle}>Takrorlash vaqti</Text><Text style={styles.reviewDetail}>{[progress.newCount > 0 ? `${progress.newCount} ta yangi so‘z` : null, progress.reviewDueCount > 0 ? `${progress.reviewDueCount} ta takrorlash` : null].filter(Boolean).join(' · ')}</Text>{kanji ? <KanjiDueChip due={kanji.due} /> : null}</View></View>
             <Pressable accessibilityRole="button" onPress={() => router.push({ pathname: '/game/[type]', params: { type: 'MIXED', dueOnly: 'true' } })} style={[styles.reviewButton, styles.reviewDueButton]}><Text style={styles.reviewButtonText}>Takrorlashni boshlash</Text><Ionicons name="arrow-forward" size={17} color={colors.onPrimary} /></Pressable>
           </LinearGradient>
         </View>
       )}
       </View>
 
+      {FEATURES.kanji && kanji ? <TodayKanjiCard summary={kanji} /> : null}
+
       <View style={styles.section}>
         <View style={styles.sectionHeader}><Text style={styles.sectionTitle}>Tezkor kirish</Text><Pressable onPress={() => router.push('/tools')}><Text style={styles.sectionAction}>Barchasi →</Text></Pressable></View>
         <View style={styles.linkGrid} onLayout={event => setGridWidth(event.nativeEvent.layout.width)}>
           {quickLinks.map((link) => <View key={link.href} ref={node => { if (link.tourKey) targets.current[link.tourKey] = node; }} collapsable={false} style={[styles.linkCardWrap, cardWidth ? { width: cardWidth, flexGrow: 0 } : null]}>
             <Pressable testID={`home-card-${link.href.slice(1)}`} accessibilityRole="button" accessibilityLabel={`${link.title}. ${link.detail}`} onPress={() => router.push(link.href)} style={({ pressed }) => [styles.linkCard, pressed && styles.pressed]}>
-              <View pointerEvents="none" style={styles.linkArt}>
+              {link.image ? <View pointerEvents="none" style={styles.linkArt}>
                 <View style={styles.linkArtBox} />
                 <Image source={link.image} contentFit="contain" accessible={false} style={styles.linkImage} />
-              </View>
+              </View> : <KanjiLinkArt />}
               <Text style={[styles.linkTitle, windowWidth < 360 && styles.linkTitleCompact]}>{link.title}</Text>
             </Pressable>
           </View>)}

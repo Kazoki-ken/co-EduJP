@@ -35,6 +35,8 @@ const FEATURE_FILES = {
     'src/app/(tabs)/darslar.tsx', 'src/app/shorts', 'src/app/video-words.tsx', 'src/components/shorts',
     'src/lib/shorts-api.ts', 'src/lib/shorts-model.ts',
   ],
+  // Shared kanji components stay (other screens import them behind the flag); the screens go.
+  kanji: ['src/app/kanji'],
 };
 const strippedFeatures = Object.keys(FEATURE_FILES).filter(name => !featureOn(name));
 for (const name of strippedFeatures) for (const file of FEATURE_FILES[name]) {

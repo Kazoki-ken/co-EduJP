@@ -11,6 +11,7 @@ import { isAnswerCorrect } from '@/lib/answerCheck';
 import { speakWord as speak } from '@/lib/speak';
 import { useSafeTimeout } from '@/hooks/useSafeTimeout';
 import type { GameAnswer, GameSession, MixedRound, MixedRoundKind, SessionWord } from '@/lib/types';
+import type { GameProgress } from './GameTopBar';
 
 /**
  * Lives inside a MATCH round. Running out does NOT end the run — it ends the
@@ -42,9 +43,11 @@ const ROUND_META: Record<MixedRoundKind, { label: string; Icon: LucideIcon; chip
 interface MixedGameProps {
   session: GameSession;
   onComplete: (answers: GameAnswer[]) => void;
+  /** Feeds the page's top bar: rounds done and ★ correct rounds. */
+  onProgress?: (progress: GameProgress) => void;
 }
 
-export function MixedGame({ session, onComplete }: MixedGameProps) {
+export function MixedGame({ session, onComplete, onProgress }: MixedGameProps) {
   const rounds = useMemo<MixedRound[]>(() => session.rounds ?? [], [session.rounds]);
   const wordMap = useMemo(
     () => new Map(session.words.map((w) => [w.id, w])),
@@ -53,6 +56,7 @@ export function MixedGame({ session, onComplete }: MixedGameProps) {
 
   const [roundIndex, setRoundIndex] = useState(0);
   const [correctRounds, setCorrectRounds] = useState(0);
+  const [finished, setFinished] = useState(false);
   // Answers accumulate across rounds; the run submits once at the end.
   const answersRef = useRef<GameAnswer[]>([]);
 
@@ -68,6 +72,7 @@ export function MixedGame({ session, onComplete }: MixedGameProps) {
       if (wasClean && rounds[roundIndex]?.kind !== 'MATCH') setCorrectRounds((n) => n + 1);
 
       if (roundIndex + 1 >= rounds.length) {
+        setFinished(true);
         onComplete(answersRef.current);
       } else {
         setRoundIndex((i) => i + 1);
@@ -76,38 +81,24 @@ export function MixedGame({ session, onComplete }: MixedGameProps) {
     [roundIndex, rounds, onComplete],
   );
 
+  useEffect(() => {
+    onProgress?.({ done: finished ? rounds.length : roundIndex, total: rounds.length, correct: correctRounds });
+  }, [finished, roundIndex, rounds.length, correctRounds, onProgress]);
+
   if (!round || roundWords.length === 0) return null;
 
   const meta = ROUND_META[round.kind];
-  const progress = (roundIndex / rounds.length) * 100;
 
   return (
     <div className="max-w-2xl mx-auto">
-      {/* Run-level header — the only thing shared by every round type */}
-      <div className="flex items-center gap-3 mb-3">
-        <div className="flex-1 h-2 bg-surface-2 rounded-full overflow-hidden">
-          <motion.div
-            className="h-full bg-primary rounded-full"
-            animate={{ width: `${progress}%` }}
-            transition={{ duration: 0.4 }}
-          />
-        </div>
-        <span className="text-xs text-text-muted shrink-0 tabular-nums font-semibold">
-          {roundIndex + 1}/{rounds.length}
-        </span>
-      </div>
-
-      <div className="flex items-center justify-between gap-3 mb-6">
+      {/* Which game this round is — the run's progress lives in the top bar. */}
+      <div className="flex justify-center mb-6">
         <span className={cn(
           'badge-chip text-[11px] font-bold px-2.5 py-1 border inline-flex items-center gap-1.5',
           meta.chip,
         )}>
           <meta.Icon size={13} strokeWidth={2.4} />
           {meta.label}
-        </span>
-        <span className="inline-flex items-center gap-1.5 text-[11px] text-text-muted font-semibold">
-          <CheckCircle size={13} className="text-success" />
-          {correctRounds} ta raund
         </span>
       </div>
 
@@ -182,7 +173,7 @@ function TestRound({
     <div>
       <div className="card-glass p-8 text-center mb-5">
         <p className="text-xs text-text-muted mb-3 font-medium uppercase tracking-widest">
-          {"Bu nimani anglatadi?"}
+          {"Bu so‘z nimani anglatadi?"}
         </p>
         <div className="flex items-center justify-center gap-3">
           <p className="text-4xl font-bold text-text-primary tracking-wide">{word.japaneseWord}</p>
@@ -314,7 +305,7 @@ function WriteRound({ word, onDone }: { word: SessionWord; onDone: RoundDone }) 
               ? <CheckCircle size={16} className="shrink-0 mt-0.5" />
               : <XCircle size={16} className="shrink-0 mt-0.5" />}
             <div className="flex-1 min-w-0">
-              <p className="font-semibold">{state === 'correct' ? "To'g'ri!" : "Noto'g'ri"}</p>
+              <p className="font-semibold">{state === 'correct' ? "To‘g‘ri!" : "Noto‘g‘ri"}</p>
               {/* Right or wrong, seeing the written form is the point. */}
               <div className="flex items-center gap-2 mt-1 flex-wrap">
                 <span className="text-text-muted">Javob:</span>
@@ -454,7 +445,7 @@ function MatchRound({ words, onDone }: { words: SessionWord[]; onDone: RoundDone
     <div>
       <div className="flex items-center justify-between gap-3 mb-4">
         <p className="text-sm text-text-muted">
-          {"So'zni bosing, keyin uning ma'nosini bosing."}
+          {"So‘zni bosing, keyin uning ma’nosini bosing."}
         </p>
         <div className="flex items-center gap-1 shrink-0 bg-surface/40 px-3 py-1.5 rounded-full border border-border">
           {Array.from({ length: MATCH_LIVES }).map((_, i) => (
