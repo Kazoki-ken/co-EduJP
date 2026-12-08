@@ -1,14 +1,13 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { LinearGradient } from 'expo-linear-gradient';
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ActivityIndicator, Modal, Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useReducedMotion } from '../../components/island-tab-bar';
-import { BackIcon, CloseIcon, FullscreenIcon, MicIcon, RepeatIcon } from '../../components/shorts/icons';
-import { clipWindow, LandscapePlayer, SeekBar } from '../../components/shorts/landscape-player';
-import { DARK, useVideoTheme, type VideoPalette } from '../../components/shorts/palette';
+import { BackIcon, CloseIcon, ForwardIcon, FullscreenIcon, MicIcon, RepeatIcon } from '../../components/shorts/icons';
+import { clipWindow, LandscapePlayer } from '../../components/shorts/landscape-player';
+import { useVideoTheme, type VideoPalette } from '../../components/shorts/palette';
 import type { PlayerHandle } from '../../components/shorts/player-types';
 import { QuizCard } from '../../components/shorts/quiz-card';
 import { openWordAt, speakStart, useWordStates } from '../../components/shorts/short-view';
@@ -18,13 +17,11 @@ import { WordSheet, type OpenWord } from '../../components/shorts/word-sheet';
 import { WordsList } from '../../components/shorts/words-sheet';
 import { YouTubePlayer } from '../../components/shorts/youtube-player';
 import { shortsApi, type ShortDetail } from '../../lib/shorts-api';
-import { activeLineIndex, clock, DIFFICULTY, videoWords, type ShortLine } from '../../lib/shorts-model';
+import { activeLineIndex, clock, videoWords, type ShortLine } from '../../lib/shorts-model';
 
 type Tab = 'lines' | 'words' | 'speak';
 const RATES = [1, 0.75, 0.5] as const;
 const SLOW = 0.75;
-/** Text on each level pill, as in the design (dark on the pill colour). */
-const PILL_TEXT = { EASY: '#202817', MEDIUM: '#2B1F08', HARD: '#3A1712' } as const;
 /** Where each video was left in this run of the app (ms in the YouTube video), so coming back resumes it. */
 const lastPosition = new Map<string, number>();
 
@@ -68,6 +65,8 @@ export default function VideoScreen() {
   const [speaking, setSpeaking] = useState<number | null>(null);
   const [practiceShown, setPracticeShown] = useState(0);
   const player = useRef<PlayerHandle>(null);
+  const lineBox = useRef<View>(null);
+  const [sheetTop, setSheetTop] = useState<number | null>(null);
   const list = useRef<ScrollView>(null);
   const rowY = useRef<Record<number, number>>({});
   const furthest = useRef(0);
@@ -129,7 +128,10 @@ export default function VideoScreen() {
     const target = openWordAt(lines, lineIdx, wordIndex);
     if (!target) return;
     setPlaying(false);
-    setOpen(target);
+    // The card stops under the line box, so the video and the line stay in view (design «Uzun 6»).
+    const box = lineBox.current;
+    if (box && tab !== 'speak') box.measureInWindow((_x, y, _w, h) => { setSheetTop(y + h); setOpen(target); });
+    else { setSheetTop(null); setOpen(target); }
   };
 
   /** «Shu gapni ayting»: the video stops where it is; the lower half becomes the speaking panel. */
@@ -161,7 +163,6 @@ export default function VideoScreen() {
 
   const playerWidth = Math.min(width, 760);
   const playerHeight = Math.round(playerWidth * 9 / 16);
-  const difficulty = short ? DIFFICULTY[short.difficulty] ?? DIFFICULTY.EASY : null;
   const clip = short ? clipWindow(short.playback, short.durationSec, reported) : { from: 0, to: 1 };
   if (reported > 0) clipLength.current = clip.to - clip.from;
   const paused = !!open || !!sheet;
@@ -181,24 +182,11 @@ export default function VideoScreen() {
         <Pressable accessibilityRole="button" onPress={load} style={styles.retry}><Text style={styles.retryText}>Qayta urinish</Text></Pressable>
       </> : <ActivityIndicator color={D.accent} size="large" />}
     </View> : <>
+      {/* YouTube's player as YouTube draws it — its own controls and full screen, nothing of ours on it (design «Uzun 5»). */}
       <View style={[styles.player, { width: playerWidth, height: playerHeight }]}>
-        <YouTubePlayer ref={player} bare videoId={short.playback.videoId} start={Math.floor(resumeMs.current / 1000)} end={short.playback.end}
+        <YouTubePlayer ref={player} smallUi videoId={short.playback.videoId} start={Math.floor(resumeMs.current / 1000)} end={short.playback.end}
           playing={focused && playing && !paused} onTime={onTime} onPlayingChange={setPlaying} onError={setVideoError} onDuration={setReported}
           onEnded={() => { report(true); lastPosition.delete(short.id); if (short.questions.length && speaking === null) setSheet('quiz'); }} style={StyleSheet.absoluteFill} />
-        <Pressable accessibilityRole="button" accessibilityLabel={playing ? 'Pauza' : 'Davom ettirish'} onPress={() => { stopAt.current = null; setPlaying(p => !p); }} style={StyleSheet.absoluteFill} />
-        <LinearGradient pointerEvents="none" colors={['rgba(22,21,20,0)', 'rgba(22,21,20,0.85)']} style={styles.shade} />
-        {current ? <View style={styles.overlayLine} pointerEvents="box-none">
-          <SubtitleText line={current} positionMs={position} size={19} align="center" variant="plain"
-            selected={open?.lineIndex === lineIndex ? open.wordIndex : null} onWord={i => openWord(lineIndex, i)} />
-        </View> : null}
-        <View style={styles.controls}>
-          <Text style={styles.time}>{clock((position - clip.from) / 1000)}</Text>
-          <View style={{ flex: 1 }}><SeekBar position={position} from={clip.from} to={clip.to} lines={lines} onSeek={seek} /></View>
-          <Text style={styles.time}>{clock((clip.to - clip.from) / 1000)}</Text>
-          <Pressable accessibilityRole="button" accessibilityLabel="To‘liq ekran" onPress={() => { setOpen(null); setSheet('full'); }} hitSlop={8} style={styles.fullscreen}>
-            <FullscreenIcon />
-          </Pressable>
-        </View>
       </View>
       {videoError ? <View style={styles.videoError}><Text style={styles.videoErrorText}>{videoError}</Text></View> : null}
 
@@ -209,13 +197,27 @@ export default function VideoScreen() {
           <Pressable accessibilityRole="button" accessibilityLabel="Gapirishni yopish" onPress={stopSpeaking} hitSlop={6} style={styles.speakClose}><CloseIcon color={D.text} /></Pressable>
         </View>} />
       : <>
-        <View style={styles.metaRow}>
-          {difficulty ? <Text style={[styles.pill, { backgroundColor: difficulty.color, color: PILL_TEXT[short.difficulty] ?? D.onPrimary }]}>{difficulty.label}</Text> : null}
-          <Text style={[styles.meta, { flex: 1, minWidth: 0 }]} numberOfLines={1}>{[short.channelName, reported > 0 ? clock((clip.to - clip.from) / 1000) : short.durationSec > 0 ? clock(short.durationSec) : null, `${lines.length} gap`].filter(Boolean).join(' · ')}</Text>
-          <Pressable accessibilityRole="button" accessibilityLabel={`Tezlik ${rate}x`} onPress={cycleRate} style={styles.chip}><Text style={styles.chipText}>{rate}x</Text></Pressable>
-          <Pressable accessibilityRole="switch" accessibilityState={{ checked: romaji }} onPress={() => setRomaji(r => !r)} style={[styles.chip, romaji && styles.chipOn]}>
-            <Text style={[styles.chipText, romaji && { color: D.onPrimary }]}>Romaji</Text>
-          </Pressable>
+        {/* The line being said, under the player: tap a word for its card. */}
+        <View ref={lineBox} style={styles.lineBox}>
+          <View style={styles.lineHead}>
+            <Text style={styles.lineEyebrow}>{current ? `${clock((current.startMs - clip.from) / 1000)} · GAP ${lineIndex + 1} / ${lines.length}` : `GAP 0 / ${lines.length}`}</Text>
+            <Text style={styles.lineHint}>So‘zni bosing</Text>
+          </View>
+          {current ? <SubtitleText line={current} positionMs={open ? null : position} size={19} shadow={false} palette={D}
+            selected={open?.lineIndex === lineIndex ? open.wordIndex : null} onWord={i => openWord(lineIndex, i)} />
+            : <Text style={styles.lineWait}>Video boshlanishi bilan gap shu yerda chiqadi.</Text>}
+          {romaji && current?.romaji ? <Text style={styles.lineRomaji}>{current.romaji}</Text> : null}
+          <View style={styles.lineControls}>
+            <Pressable accessibilityRole="button" accessibilityLabel="Oldingi gap" onPress={() => seekLine(Math.max(0, lineIndex - 1))} style={styles.small}><BackIcon size={16} width={2.4} color={D.text} /></Pressable>
+            <Pressable accessibilityRole="button" accessibilityLabel="Gapni takrorlash" onPress={() => seekLine(Math.max(0, lineIndex))} style={styles.small}><RepeatIcon size={16} color={D.text} /></Pressable>
+            <Pressable accessibilityRole="button" accessibilityLabel="Keyingi gap" onPress={() => seekLine(Math.min(lines.length - 1, lineIndex + 1))} style={styles.small}><ForwardIcon size={16} width={2.4} color={D.text} /></Pressable>
+            <View style={{ flex: 1 }} />
+            <Pressable accessibilityRole="button" accessibilityLabel="Yotiq ekran: video chapda, gaplar o‘ngda" onPress={() => { setOpen(null); setSheet('full'); }} style={styles.small}><FullscreenIcon size={16} color={D.text} /></Pressable>
+            <Pressable accessibilityRole="button" accessibilityLabel={`Tezlik ${rate}x`} onPress={cycleRate} style={styles.chip}><Text style={styles.chipText}>{rate}x</Text></Pressable>
+            <Pressable accessibilityRole="switch" accessibilityState={{ checked: romaji }} onPress={() => setRomaji(r => !r)} style={[styles.chip, romaji && styles.chipOn]}>
+              <Text style={[styles.chipText, romaji && { color: D.onPrimary }]}>Romaji</Text>
+            </Pressable>
+          </View>
         </View>
 
         <View accessibilityRole="tablist" style={styles.tabs}>
@@ -266,14 +268,11 @@ export default function VideoScreen() {
           <Pressable accessibilityRole="button" disabled={!lines.length} onPress={() => startSpeaking(lineIndex)} style={({ pressed }) => [styles.cta, pressed && { opacity: 0.85 }]}>
             <MicIcon /><Text style={styles.ctaText}>Shu gapni ayting</Text>
           </Pressable>
-          <Pressable accessibilityRole="button" accessibilityLabel="Gapni takrorlash" onPress={() => seekLine(Math.max(0, lineIndex))} style={styles.repeat}>
-            <RepeatIcon color={D.text} />
-          </Pressable>
         </View>
       </>}
 
       <WordSheet shortId={short.id} open={open} state={open?.word ? states[open.word.id] : undefined} onSaved={wordId => markSaved([wordId])}
-        onClose={() => { setOpen(null); if (speaking === null) setPlaying(true); }} onSpeak={i => startSpeaking(i, true)} reduceMotion={reduceMotion} />
+        onClose={() => { setOpen(null); if (speaking === null) setPlaying(true); }} onSpeak={i => startSpeaking(i, true)} reduceMotion={reduceMotion} top={sheetTop ?? undefined} />
       {sheet === 'full' ? <LandscapePlayer visible shortId={short.id} title={short.title} playback={short.playback} durationSec={short.durationSec} lines={lines} startMs={position} rate={rate}
         states={states} onSaved={markSaved}
         onClose={(ms, r) => { setSheet(null); setRate(r as (typeof RATES)[number]); setPosition(ms); player.current?.seekTo(ms); player.current?.setRate(r); setPlaying(true); }}
@@ -289,8 +288,8 @@ export default function VideoScreen() {
   </SafeAreaView>;
 }
 
-// Sizes and colours follow the «LongApp» board one to one (night); by day the
-// same layout takes the day palette. The player and what sits on it stay DARK.
+// Design «Uzun 5»: nothing of ours on the YouTube player (YouTube's rules);
+// the line being said sits under it. Night colours as on the board, day ones by day.
 const createStyles = (D: VideoPalette) => StyleSheet.create({
   root: { flex: 1, backgroundColor: D.background },
   header: { height: 60, flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 12 },
@@ -301,17 +300,17 @@ const createStyles = (D: VideoPalette) => StyleSheet.create({
   retry: { height: 46, paddingHorizontal: 24, borderRadius: 23, backgroundColor: D.primary, alignItems: 'center', justifyContent: 'center' },
   retryText: { color: D.onPrimary, fontSize: 15, fontWeight: '800' },
   player: { alignSelf: 'center', backgroundColor: '#3A3532', overflow: 'hidden' },
-  shade: { position: 'absolute', left: 0, right: 0, bottom: 0, height: 110 },
-  overlayLine: { position: 'absolute', left: 12, right: 12, bottom: 30, alignItems: 'center' },
-  controls: { position: 'absolute', left: 12, right: 12, bottom: 4, flexDirection: 'row', alignItems: 'center', gap: 8 },
-  time: { color: DARK.text, fontSize: 11, fontWeight: '800' },
-  fullscreen: { width: 28, height: 28, alignItems: 'center', justifyContent: 'center' },
+  lineBox: { paddingHorizontal: 16, paddingVertical: 12, gap: 6, backgroundColor: D.surface, borderBottomWidth: 1, borderBottomColor: D.border },
+  lineHead: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  lineEyebrow: { color: D.accent, fontSize: 11, fontWeight: '800', letterSpacing: 0.6 },
+  lineHint: { color: D.muted, fontSize: 11, fontWeight: '700' },
+  lineWait: { color: D.secondary, fontSize: 14, fontWeight: '600' },
+  lineRomaji: { color: D.accent, fontSize: 12, fontWeight: '700' },
+  lineControls: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 4 },
+  small: { width: 40, height: 36, borderRadius: 18, backgroundColor: D.surfaceSoft, alignItems: 'center', justifyContent: 'center' },
   videoError: { margin: 12, padding: 12, borderRadius: 14, backgroundColor: D.surface },
   videoErrorText: { color: D.text, fontSize: 14, fontWeight: '700' },
-  metaRow: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 16, paddingVertical: 10, borderBottomWidth: 1, borderBottomColor: D.border },
-  pill: { paddingHorizontal: 10, paddingVertical: 3, borderRadius: 12, overflow: 'hidden', fontSize: 12, fontWeight: '800' },
-  meta: { color: D.secondary, fontSize: 13, fontWeight: '700' },
-  chip: { height: 32, paddingHorizontal: 10, borderRadius: 16, backgroundColor: D.surfaceSoft, justifyContent: 'center' },
+  chip: { height: 36, paddingHorizontal: 12, borderRadius: 18, backgroundColor: D.surfaceSoft, justifyContent: 'center' },
   chipOn: { backgroundColor: D.primary },
   chipText: { color: D.text, fontSize: 12, fontWeight: '800' },
   tabs: { flexDirection: 'row', borderBottomWidth: 1, borderBottomColor: D.border },
@@ -324,10 +323,10 @@ const createStyles = (D: VideoPalette) => StyleSheet.create({
   row: { flexDirection: 'row', gap: 12, paddingVertical: 12, paddingHorizontal: 16 },
   rowOn: { backgroundColor: D.positiveSoft },
   rowTime: { width: 40, color: D.muted, fontSize: 13, fontWeight: '800' },
-  rowJp: { color: D.secondary, fontSize: 17, lineHeight: 24, fontWeight: '700' },
+  rowJp: { color: D.secondary, fontSize: 15, lineHeight: 22, fontWeight: '700' },
   rowRomaji: { color: D.muted, fontSize: 13, fontWeight: '700' },
   rule: { height: 1, backgroundColor: D.border, marginVertical: 3 },
-  rowUz: { color: D.muted, fontSize: 14, lineHeight: 19, fontWeight: '600' },
+  rowUz: { color: D.muted, fontSize: 13, lineHeight: 18, fontWeight: '600' },
   quizRow: { flexDirection: 'row', alignItems: 'center', gap: 10, margin: 16, padding: 14, borderRadius: 16, backgroundColor: D.surface, borderWidth: 1, borderColor: D.border },
   quizText: { flex: 1, color: D.text, fontSize: 15, fontWeight: '800' },
   speakIntro: { color: D.secondary, fontSize: 14, lineHeight: 20, fontWeight: '600', paddingBottom: 12 },
@@ -342,6 +341,5 @@ const createStyles = (D: VideoPalette) => StyleSheet.create({
   bottom: { flexDirection: 'row', gap: 10, paddingHorizontal: 16, paddingTop: 10, borderTopWidth: 1, borderTopColor: D.border, backgroundColor: D.background },
   cta: { flex: 1, height: 48, borderRadius: 24, backgroundColor: D.primary, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8 },
   ctaText: { color: D.onPrimary, fontSize: 15, fontWeight: '800' },
-  repeat: { width: 48, height: 48, borderRadius: 24, backgroundColor: D.surfaceSoft, alignItems: 'center', justifyContent: 'center' },
   quizClose: { position: 'absolute', right: 16, width: 44, height: 44, borderRadius: 22, backgroundColor: D.surfaceSoft, alignItems: 'center', justifyContent: 'center' },
 });

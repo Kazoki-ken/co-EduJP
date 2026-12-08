@@ -5,6 +5,7 @@ import { useSafeTimeout } from '@/hooks/useSafeTimeout';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Heart } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { sfxAnswer } from '@/lib/gameAudio';
 import type { GameSession, GameAnswer } from '@/lib/types';
 import type { GameProgress } from './GameTopBar';
 
@@ -86,6 +87,7 @@ export function MatchGame({ session, onComplete, onProgress }: MatchGameProps) {
     if (selectedA.wordId === tile.wordId) {
       // MATCH
       isAnimating.current = true;
+      sfxAnswer(true);
       setTiles((prev) => prev.map((t) =>
         t.wordId === tile.wordId ? { ...t, matched: true } : t,
       ));
@@ -113,6 +115,7 @@ export function MatchGame({ session, onComplete, onProgress }: MatchGameProps) {
     } else {
       // MISMATCH — flash red, deselect, lose a life
       isAnimating.current = true;
+      sfxAnswer(false);
       setWrongPair([selectedA.id, tile.id]);
       const wrongAnswer: GameAnswer = {
         wordId: selectedA.wordId,

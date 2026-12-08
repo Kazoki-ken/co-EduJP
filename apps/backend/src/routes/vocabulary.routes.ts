@@ -22,6 +22,7 @@ import {
   saveTopic,
   getMySavedTopics,
   getMyProgress,
+  getMyActivity,
   getMyBadges,
   saveWordNote,
 } from '../controllers/vocabulary.controller';
@@ -112,12 +113,14 @@ router.post('/words/:id/note', authenticate, saveWordNote);
  * GET /api/users/me/saved-books   — Current user's saved books
  * GET /api/users/me/saved-topics  — Current user's saved topics
  * GET /api/users/me/progress      — SRS progress + due-today words
+ * GET /api/users/me/activity      — This week's active days + today's finished reviews
  * GET /api/users/me/badges        — Earned badges
  */
 router.get('/users/me/saved-words', authenticate, getMySavedWords);
 router.get('/users/me/saved-books', authenticate, getMySavedBooks);
 router.get('/users/me/saved-topics', authenticate, getMySavedTopics);
 router.get('/users/me/progress', authenticate, getMyProgress);
+router.get('/users/me/activity', authenticate, getMyActivity);
 router.get('/users/me/badges', authenticate, getMyBadges);
 
 export default router;

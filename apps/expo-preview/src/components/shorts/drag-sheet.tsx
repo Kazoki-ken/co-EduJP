@@ -9,8 +9,13 @@ import { useVideoTheme, type VideoPalette } from './palette';
  * follows the finger: pulled down far enough (or flicked) it closes; let go
  * sooner and it springs back.
  */
-export function DragSheet({ visible, onClose, reduceMotion, label, backdrop, header, children }: {
+export function DragSheet({ visible, onClose, reduceMotion, label, backdrop, header, top, children }: {
   visible: boolean; onClose: () => void; reduceMotion: boolean; label: string;
+  /**
+   * Where the dimmed part starts (screen y). Above it nothing is covered:
+   * the YouTube player and the line under it stay as they are (design «Uzun 6»).
+   */
+  top?: number;
   /** Drawn over the dimmed video, above the sheet (the paused line). */
   backdrop?: ReactNode;
   /** Sits under the handle and drags with it. */
@@ -58,14 +63,14 @@ export function DragSheet({ visible, onClose, reduceMotion, label, backdrop, hea
   const close = () => hide(() => closeRef.current());
 
   return <Modal visible transparent animationType="none" onRequestClose={close} statusBarTranslucent>
-    <Animated.View style={[styles.backdrop, { opacity: dim }]}>
+    <Animated.View style={[styles.backdrop, top != null && { top }, { opacity: dim }]}>
       <Pressable accessibilityRole="button" accessibilityLabel="Videoga qaytish" onPress={close} style={StyleSheet.absoluteFill}>
         <View pointerEvents="none" style={{ paddingTop: insets.top + 110 }}>{backdrop}</View>
       </Pressable>
     </Animated.View>
     <Animated.View accessibilityViewIsModal role="dialog" aria-label={label}
       onLayout={event => { sheetHeight.current = event.nativeEvent.layout.height; }}
-      style={[styles.sheet, { paddingBottom: 20 + insets.bottom, maxHeight: height * 0.78, transform: [{ translateY: offset }] }]}>
+      style={[styles.sheet, { paddingBottom: 20 + insets.bottom, maxHeight: top != null ? Math.max(260, height - top - 14) : height * 0.78, transform: [{ translateY: offset }] }]}>
       <View {...pan.panHandlers} style={styles.grab}>
         <View style={styles.handle} />
         {header}

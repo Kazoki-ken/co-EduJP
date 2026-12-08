@@ -14,6 +14,7 @@ import {
   type ArcadeState,
 } from '@/lib/shooterRules';
 import type { GameSession, GameAnswer, SessionWord } from '@/lib/types';
+import { sfxAnswer } from '@/lib/gameAudio';
 import type { GameProgress } from './GameTopBar';
 import { Zap, Flame, Heart } from 'lucide-react';
 
@@ -330,6 +331,7 @@ export function ShooterCanvas({ session, onComplete, onProgress }: ShooterCanvas
 
         g.floats.push({ x: ast.x, y: ast.y, life: 1, text: `+${outcome.gain}`, color: COLORS.accent });
         g.correct++;
+        sfxAnswer(true);
         g.outcomes.set(ast.word.id, true);
         g.roundStart = Date.now();
 
@@ -353,6 +355,7 @@ export function ShooterCanvas({ session, onComplete, onProgress }: ShooterCanvas
         target.flashTimer = REVEAL_FRAMES;
 
         g.wrong++;
+        sfxAnswer(false);
         g.arcade = applyWrong(g.arcade);
         g.lives -= 1;
         g.outcomes.set(target.word.id, false);

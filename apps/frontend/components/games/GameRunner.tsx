@@ -5,6 +5,8 @@ import { useGameSession, type GameSessionOptions } from '@/hooks/useGameSession'
 import { useGameSubmit } from '@/hooks/useGameSubmit';
 import { useAuth } from '@/context/AuthContext';
 import { useGameSource } from '@/lib/gameSource';
+import { sfxComplete, unlockAudio } from '@/lib/gameAudio';
+import { useGameSound } from '@/hooks/useGameSound';
 import { GameTopBar, type GameProgress } from './GameTopBar';
 import { GameResultView, resultItems, resultSubtitle } from './GameResultView';
 import { GameLoading, GameStartError, useElapsed } from './GameFrame';
@@ -69,6 +71,12 @@ export function GameRunner({
   const lastOptions = useRef<StartOptions | null>(null);
   const lastAnswers = useRef<GameAnswer[]>([]);
   const canSetup = !src.isKanji && !!renderSetup;
+  const sound = useGameSound();
+
+  // Decode the effects ahead of the first answer, so it is not silent.
+  useEffect(() => { if (step === 'play') unlockAudio(); }, [step]);
+  // The finish jingle, once the results are on screen.
+  useEffect(() => { if (step === 'results') sfxComplete(); }, [step]);
 
   const start = useCallback(async (opts: StartOptions) => {
     resetSubmit();
@@ -122,6 +130,7 @@ export function GameRunner({
         closeHref={src.closeHref}
         progress={total ? done / total : 0}
         chip={chip.kind === 'timer' ? { kind: 'timer', seconds } : { kind: 'star', value: correct, label: chip.label }}
+        sound={sound}
       />
 
       {step === 'starting' || step === 'submitting' ? (

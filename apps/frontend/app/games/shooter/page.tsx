@@ -1,6 +1,6 @@
 'use client';
 
-import { Suspense, useCallback, useRef, useState } from 'react';
+import { Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { Rocket } from 'lucide-react';
 import { GameSetup } from '@/components/games/GameSetup';
@@ -13,6 +13,8 @@ import { useGameSubmit } from '@/hooks/useGameSubmit';
 import { useAuth } from '@/context/AuthContext';
 import { useGameSource } from '@/lib/gameSource';
 import { isGameLocked } from '@/lib/gameAccess';
+import { sfxComplete, unlockAudio } from '@/lib/gameAudio';
+import { useGameSound } from '@/hooks/useGameSound';
 import type { GameAnswer, GameType } from '@/lib/types';
 
 type Step = 'setup' | 'starting' | 'play' | 'results';
@@ -36,6 +38,11 @@ function ShooterContent() {
   const [setLabel, setSetLabel] = useState(src.setLabel);
   const [round, setRound] = useState(0);
   const lastOptions = useRef<StartOptions | null>(null);
+  const sound = useGameSound();
+
+  // Decode the effects before the first shot, and ring the finish jingle.
+  useEffect(() => { if (step === 'play') unlockAudio(); }, [step]);
+  useEffect(() => { if (step === 'results') sfxComplete(); }, [step]);
 
   const handleStart = useCallback(async (opts: StartOptions) => {
     // One wave holds 8–12 planets; the run itself is endless and just
@@ -95,6 +102,7 @@ function ShooterContent() {
         closeHref={src.closeHref}
         progress={step === 'results' ? 1 : progress && progress.total ? progress.done / progress.total : 0}
         chip={{ kind: 'star', value: arcade?.correct ?? progress?.correct ?? 0, label: 'Topilgan sayyoralar' }}
+        sound={sound}
       />
 
       {step === 'starting' ? (

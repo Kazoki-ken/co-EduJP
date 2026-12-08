@@ -1,16 +1,17 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { Redirect, Tabs } from 'expo-router';
-import { ActivityIndicator, Easing, StyleSheet, View } from 'react-native';
+import { Easing } from 'react-native';
+import { HomeScreenSkeleton } from '../../components/home/home-skeleton';
 import IslandTabBar, { useReducedMotion } from '../../components/island-tab-bar';
 import { useAuth } from '../../lib/auth';
 import { FEATURES } from '../../lib/features';
-import { useTheme, type ThemeColors } from '../../lib/theme';
+import { useTheme } from '../../lib/theme';
 
 export default function AppTabs() {
-  const { colors, styles } = useTheme(createStyles);
+  const { colors } = useTheme();
   const { user, loading } = useAuth();
   const reducedMotion = useReducedMotion();
-  if (loading) return <View style={styles.loading}><ActivityIndicator color={colors.primary} size="large" /></View>;
+  if (loading) return <HomeScreenSkeleton />;
   if (!user) return <Redirect href="/" />;
   return <Tabs tabBar={props => <IslandTabBar {...props} reducedMotion={reducedMotion} />} screenOptions={{
     headerShown: false,
@@ -32,6 +33,3 @@ export default function AppTabs() {
   </Tabs>;
 }
 
-const createStyles = (colors: ThemeColors) => StyleSheet.create({
-  loading: { flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.background },
-});

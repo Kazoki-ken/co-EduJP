@@ -1,13 +1,13 @@
 import { useEffect, useImperativeHandle, useMemo, useRef } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { WebView, type WebViewMessageEvent } from 'react-native-webview';
-import { BARE_UI_SCALE, playerVars, youtubeErrorText, type PlayerProps } from './player-types';
+import { playerVars, uiScale, youtubeErrorText, type PlayerProps } from './player-types';
 
 // YouTube refuses an embed without a real origin/referrer (errors 152/153).
 const ORIGIN = 'https://edujp.uz';
 
 /** The official YouTube IFrame Player inside a WebView, driven over postMessage. */
-export function YouTubePlayer({ videoId, start, end, playing, bare = false, onTime, onPlayingChange, onDuration, onEnded, onError, style, ref }: PlayerProps) {
+export function YouTubePlayer({ videoId, start, end, playing, bare = false, smallUi = false, onTime, onPlayingChange, onDuration, onEnded, onError, style, ref }: PlayerProps) {
   const web = useRef<WebView>(null);
   const run = (code: string) => web.current?.injectJavaScript(`try{${code}}catch(e){};true;`);
   useImperativeHandle(ref, () => ({
@@ -18,8 +18,10 @@ export function YouTubePlayer({ videoId, start, end, playing, bare = false, onTi
   }));
   useEffect(() => { run(playing ? 'player.playVideo();' : 'player.pauseVideo();'); }, [playing]);
 
+  // Laid out larger and scaled down: YouTube's own text and buttons are small, the video fills the box.
+  const scale = uiScale(bare, smallUi);
   const html = useMemo(() => `<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<style>html,body{margin:0;height:100%;background:#000;overflow:hidden}#p{position:absolute;left:0;top:0;width:100%;height:100%}${bare ? `#p{width:${100 / BARE_UI_SCALE}%;height:${100 / BARE_UI_SCALE}%;transform:scale(${BARE_UI_SCALE});transform-origin:0 0}` : ''}</style></head>
+<style>html,body{margin:0;height:100%;background:#000;overflow:hidden}#p{position:absolute;left:0;top:0;width:100%;height:100%}${scale < 1 ? `#p{width:${100 / scale}%;height:${100 / scale}%;transform:scale(${scale});transform-origin:0 0}` : ''}</style></head>
 <body><div id="p"></div><script src="https://www.youtube.com/iframe_api"></script><script>
 var player,timer;function send(m){window.ReactNativeWebView.postMessage(JSON.stringify(m));}
 function tick(){if(player&&player.getCurrentTime)send({t:'time',v:player.getCurrentTime()});}
@@ -28,7 +30,7 @@ playerVars:${JSON.stringify(playerVars(start, end, bare, ORIGIN))},
 events:{onReady:function(){send({t:'ready',d:player.getDuration()});${playing ? 'player.playVideo();' : ''}},
 onStateChange:function(e){send({t:'state',s:e.data});clearInterval(timer);if(e.data===1)timer=setInterval(tick,100);else tick();},
 onError:function(e){send({t:'error',c:e.data});}}});}
-</script></body></html>`, [videoId, start, end, bare]); // eslint-disable-line react-hooks/exhaustive-deps -- `playing` only matters at load
+</script></body></html>`, [videoId, start, end, bare, scale]); // eslint-disable-line react-hooks/exhaustive-deps -- `playing` only matters at load
 
   const onMessage = (event: WebViewMessageEvent) => {
     let message: { t: string; v?: number; d?: number; s?: number; c?: number };

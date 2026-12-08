@@ -16,12 +16,12 @@ function usePreparedSound(source: number | null) {
 export function useGameSounds(muted: boolean, enabled = true) {
   // Keep iOS's audio session active between these very short sounds. Otherwise
   // every pause/end deactivates it, and the next answer needs another activation.
-  const correctA = usePreparedSound(enabled ? require('../../assets/sounds/games/correct.wav') : null);
-  const correctB = usePreparedSound(enabled ? require('../../assets/sounds/games/correct.wav') : null);
-  const correctC = usePreparedSound(enabled ? require('../../assets/sounds/games/correct.wav') : null);
-  const wrongA = usePreparedSound(enabled ? require('../../assets/sounds/games/wrong.wav') : null);
-  const wrongB = usePreparedSound(enabled ? require('../../assets/sounds/games/wrong.wav') : null);
-  const complete = usePreparedSound(enabled ? require('../../assets/sounds/games/complete.wav') : null);
+  const correctA = usePreparedSound(enabled ? require('../../assets/sounds/games/correct.mp3') : null);
+  const correctB = usePreparedSound(enabled ? require('../../assets/sounds/games/correct.mp3') : null);
+  const correctC = usePreparedSound(enabled ? require('../../assets/sounds/games/correct.mp3') : null);
+  const wrongA = usePreparedSound(enabled ? require('../../assets/sounds/games/wrong.mp3') : null);
+  const wrongB = usePreparedSound(enabled ? require('../../assets/sounds/games/wrong.mp3') : null);
+  const complete = usePreparedSound(enabled ? require('../../assets/sounds/games/complete.mp3') : null);
   const [modeReady, setModeReady] = useState(false);
   const [modeError, setModeError] = useState('');
   const [loadTimedOut, setLoadTimedOut] = useState(false);

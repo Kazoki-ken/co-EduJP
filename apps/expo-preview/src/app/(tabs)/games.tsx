@@ -41,11 +41,10 @@ export default function GamesScreen() {
   const [quota, setQuota] = useState<{ used: number; limit: number } | null>(null);
   const params = useLocalSearchParams<{ source?: string; set?: string }>();
   const [source, setSource] = useState<'words' | 'kanji'>(FEATURES.kanji && params.source === 'kanji' ? 'kanji' : 'words');
-  const [kanjiSet, setKanjiSet] = useState<string | undefined>(params.set);
   // "Saqlangan kanjilar bilan mashq" (Lug‘atlarim) opens this tab on the kanji source.
   useEffect(() => {
     if (!FEATURES.kanji || params.source !== 'kanji') return;
-    setSource('kanji'); setKanjiSet(params.set);
+    setSource('kanji');
     router.setParams({ source: undefined, set: undefined });
   }, [params.source, params.set]);
   const entrances = useRef(games.map(() => new Animated.Value(0))).current;
@@ -96,7 +95,7 @@ export default function GamesScreen() {
       {FEATURES.premium ? <Pressable accessibilityRole="button" onPress={() => router.push('/premium')}><Text style={styles.quotaAction}>Cheksiz →</Text></Pressable> : null}
     </View> : null}
 
-    {source === 'kanji' ? <KanjiGamesPanel key={kanjiSet ?? 'default'} initialSet={kanjiSet} entrances={entrances} /> : <>
+    {source === 'kanji' ? <KanjiGamesPanel entrances={entrances} /> : <>
     <Text style={styles.sectionTitle}>Tavsiya etiladi</Text>
     <View style={[styles.gameList, styles.recommended]}>{recommendedGames.map((game, index) => <EnteringGameCard key={game.id} game={game} progress={entrances[index]} />)}</View>
 

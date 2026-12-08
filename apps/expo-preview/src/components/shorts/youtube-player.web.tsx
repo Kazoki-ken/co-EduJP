@@ -1,6 +1,6 @@
 import { useEffect, useImperativeHandle, useRef } from 'react';
 import { StyleSheet, View } from 'react-native';
-import { BARE_UI_SCALE, playerVars, youtubeErrorText, type PlayerProps } from './player-types';
+import { playerVars, uiScale, youtubeErrorText, type PlayerProps } from './player-types';
 
 type YTPlayer = { playVideo(): void; pauseVideo(): void; seekTo(seconds: number, allowSeekAhead: boolean): void; setPlaybackRate(rate: number): void; getCurrentTime(): number; getDuration(): number; destroy(): void };
 type YTNamespace = { Player: new (element: HTMLElement, options: unknown) => YTPlayer };
@@ -20,7 +20,7 @@ function loadApi(): Promise<YTNamespace> {
 }
 
 /** Browser build: the official IFrame Player API. */
-export function YouTubePlayer({ videoId, start, end, playing, bare = false, onTime, onPlayingChange, onDuration, onEnded, onError, style, ref }: PlayerProps) {
+export function YouTubePlayer({ videoId, start, end, playing, bare = false, smallUi = false, onTime, onPlayingChange, onDuration, onEnded, onError, style, ref }: PlayerProps) {
   const host = useRef<View>(null);
   const player = useRef<YTPlayer | null>(null);
   const ready = useRef(false);
@@ -41,10 +41,11 @@ export function YouTubePlayer({ videoId, start, end, playing, bare = false, onTi
   useEffect(() => {
     let alive = true, timer: ReturnType<typeof setInterval> | undefined;
     const mount = document.createElement('div');
-    // Bare: lay the player out larger and scale it down, so YouTube's own text is small (see BARE_UI_SCALE).
+    // Lay the player out larger and scale it down, so YouTube's own text and buttons are small while the video fills the box.
+    const scale = uiScale(bare, smallUi);
     const box = document.createElement('div');
-    Object.assign(box.style, bare
-      ? { position: 'absolute', left: '0', top: '0', width: `${100 / BARE_UI_SCALE}%`, height: `${100 / BARE_UI_SCALE}%`, transform: `scale(${BARE_UI_SCALE})`, transformOrigin: '0 0' }
+    Object.assign(box.style, scale < 1
+      ? { position: 'absolute', left: '0', top: '0', width: `${100 / scale}%`, height: `${100 / scale}%`, transform: `scale(${scale})`, transformOrigin: '0 0' }
       : { position: 'absolute', left: '0', top: '0', width: '100%', height: '100%' });
     box.appendChild(mount);
     (host.current as unknown as HTMLElement).appendChild(box);
@@ -68,7 +69,7 @@ export function YouTubePlayer({ videoId, start, end, playing, bare = false, onTi
       });
     });
     return () => { alive = false; clearInterval(timer); ready.current = false; player.current?.destroy(); player.current = null; box.remove(); };
-  }, [videoId, start, end, bare]);
+  }, [videoId, start, end, bare, smallUi]);
   return <View ref={host} style={[styles.frame, style]} pointerEvents={bare ? 'none' : 'auto'} />;
 }
 

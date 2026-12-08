@@ -30,9 +30,11 @@ export function PausedLine({ line, wordIndex }: { line: ShortLine | null; wordIn
  * the line and the tapped word lit; the card can play the word, add it to the
  * learner's words (add-only), or open shadowing for this line.
  */
-export function WordSheet({ shortId, open, state, onSaved, onClose, onSpeak, reduceMotion }: {
+export function WordSheet({ shortId, open, state, onSaved, onClose, onSpeak, reduceMotion, top }: {
   shortId: string; open: OpenWord | null; state: WordState | undefined;
   onSaved: (wordId: string) => void; onClose: () => void; onSpeak?: (lineIndex: number) => void; reduceMotion: boolean;
+  /** Screen y the sheet may cover from; the line above it stays visible, so no paused line is drawn. */
+  top?: number;
 }) {
   const { D, styles } = useVideoTheme(createStyles);
   // Kept while the sheet slides away, so it does not empty first.
@@ -66,9 +68,9 @@ export function WordSheet({ shortId, open, state, onSaved, onClose, onSpeak, red
   const formation = shown && word && shown.surface !== word.japaneseWord ? `${word.japaneseWord} → ${shown.surface}` : null;
 
   if (!shown) return null;
-  if (!word) return <NoteSheet shown={shown} visible={!!open} onClose={onClose} onSpeak={onSpeak} reduceMotion={reduceMotion} />;
-  return <DragSheet visible={!!open} onClose={onClose} reduceMotion={reduceMotion} label={`So‘z: ${word.japaneseWord}`}
-    backdrop={<PausedLine line={shown.line} wordIndex={shown.wordIndex} />}>
+  if (!word) return <NoteSheet shown={shown} visible={!!open} onClose={onClose} onSpeak={onSpeak} reduceMotion={reduceMotion} top={top} />;
+  return <DragSheet visible={!!open} onClose={onClose} reduceMotion={reduceMotion} label={`So‘z: ${word.japaneseWord}`} top={top}
+    backdrop={top != null ? undefined : <PausedLine line={shown.line} wordIndex={shown.wordIndex} />}>
     <ScrollView bounces={false} contentContainerStyle={{ gap: 16 }}>
       <View style={styles.head}>
         <Pressable accessibilityRole="link" accessibilityHint="So‘zning to‘liq kartasini ochadi" onPress={() => { onClose(); router.push({ pathname: '/word/[id]', params: { id: word.id } }); }} style={{ flex: 1, gap: 2 }}>
@@ -121,15 +123,15 @@ const PARTICLE_ROMAJI: Record<string, string> = { 'は': 'wa', 'へ': 'e', 'を'
  * (Said): the same sheet, with the admin's note instead of the card, and
  * nothing to save.
  */
-function NoteSheet({ shown, visible, onClose, onSpeak, reduceMotion }: {
-  shown: OpenWord; visible: boolean; onClose: () => void; onSpeak?: (lineIndex: number) => void; reduceMotion: boolean;
+function NoteSheet({ shown, visible, onClose, onSpeak, reduceMotion, top }: {
+  shown: OpenWord; visible: boolean; onClose: () => void; onSpeak?: (lineIndex: number) => void; reduceMotion: boolean; top?: number;
 }) {
   const { styles } = useVideoTheme(createStyles);
   const kana = /^[぀-ヿー]+$/.test(shown.surface);
   // A particle is read differently from its letter: は wa, へ e, を o.
   const romaji = PARTICLE_ROMAJI[shown.surface] ?? (kana ? kanaToRomaji(shown.surface) : null);
-  return <DragSheet visible={visible} onClose={onClose} reduceMotion={reduceMotion} label={`So‘z: ${shown.surface}`}
-    backdrop={<PausedLine line={shown.line} wordIndex={shown.wordIndex} />}>
+  return <DragSheet visible={visible} onClose={onClose} reduceMotion={reduceMotion} label={`So‘z: ${shown.surface}`} top={top}
+    backdrop={top != null ? undefined : <PausedLine line={shown.line} wordIndex={shown.wordIndex} />}>
     <ScrollView bounces={false} contentContainerStyle={{ gap: 16 }}>
       <View style={{ gap: 2 }}>
         {romaji ? <Text style={styles.reading}>{romaji}</Text> : null}
@@ -241,9 +243,10 @@ const createStyles = (D: VideoPalette) => StyleSheet.create({
   paused: { alignItems: 'center', gap: 14, paddingHorizontal: 20 },
   pauseIcon: { width: 64, height: 64, borderRadius: 32, backgroundColor: 'rgba(250,249,246,0.16)', alignItems: 'center', justifyContent: 'center' },
   head: { flexDirection: 'row', alignItems: 'flex-start', gap: 12 },
-  reading: { fontSize: 14, fontWeight: '700', color: D.secondary },
-  word: { fontSize: 40, lineHeight: 48, fontWeight: '700', color: D.text },
-  meaning: { fontSize: 20, fontWeight: '800', color: D.text },
+  reading: { fontSize: 12, fontWeight: '700', color: D.secondary },
+  // Design «Uzun 6»: a little smaller than before (28 / 16).
+  word: { fontSize: 28, lineHeight: 35, fontWeight: '700', color: D.text },
+  meaning: { fontSize: 16, fontWeight: '800', color: D.text },
   round: { width: 52, height: 52, borderRadius: 26, backgroundColor: D.surfaceSoft, alignItems: 'center', justifyContent: 'center' },
   tags: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   tag: { fontSize: 12, fontWeight: '800', color: D.text, backgroundColor: D.surfaceSoft, paddingHorizontal: 10, paddingVertical: 4, borderRadius: 12, overflow: 'hidden' },

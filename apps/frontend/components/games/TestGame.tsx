@@ -6,6 +6,7 @@ import { Volume2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useSafeTimeout } from '@/hooks/useSafeTimeout';
 import { speakWord as speak } from '@/lib/speak';
+import { sfxAnswer } from '@/lib/gameAudio';
 import type { GameSession, GameAnswer, SessionWord } from '@/lib/types';
 import type { GameProgress } from './GameTopBar';
 
@@ -68,6 +69,7 @@ export function TestGame({ session, onComplete, onProgress }: TestGameProps) {
     const correct = option === currentWord.meaning;
     setSelected(option);
     setState(correct ? 'correct' : 'wrong');
+    sfxAnswer(correct);
 
     setAnswers((prev) => [
       ...prev,

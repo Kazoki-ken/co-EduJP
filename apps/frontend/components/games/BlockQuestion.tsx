@@ -1,11 +1,13 @@
 'use client';
 
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useSafeTimeout } from '@/hooks/useSafeTimeout';
+import { useKanaComposer } from '@/hooks/useKanaComposer';
 import { Check, RefreshCw, Send, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { isAnswerCorrect } from '@/lib/answerCheck';
 import type { SessionWord } from '@/lib/types';
+import { KanaAnswerField, KanaKeyboard } from './KanaKeyboard';
 
 /**
  * The question that gates each new set of pieces.
@@ -65,18 +67,14 @@ interface BlockQuestionProps {
 export function BlockQuestion({ question, onAnswer, onSkip, skipsLeft }: BlockQuestionProps) {
   const delay = useSafeTimeout();
   const { word, kind, options } = question;
-  const [typed, setTyped] = useState('');
   const [picked, setPicked] = useState<string | null>(null);
   const [verdict, setVerdict] = useState<'none' | 'correct' | 'wrong'>('none');
-  const inputRef = useRef<HTMLInputElement>(null);
 
   // Reset whenever a different question arrives.
   useEffect(() => {
-    setTyped('');
     setPicked(null);
     setVerdict('none');
-    if (kind === 'write') delay(() => inputRef.current?.focus(), 80);
-  }, [question.word.id, question.index, kind, delay]);
+  }, [question.word.id, question.index, kind]);
 
   const settle = useCallback((raw: string, correct: boolean) => {
     setVerdict(correct ? 'correct' : 'wrong');
@@ -85,10 +83,15 @@ export function BlockQuestion({ question, onAnswer, onSkip, skipsLeft }: BlockQu
     delay(() => onAnswer(raw, correct), correct ? 700 : 1500);
   }, [onAnswer, delay]);
 
-  const submitTyped = useCallback(() => {
+  const submitTyped = useCallback((typed: string) => {
     if (verdict !== 'none' || !typed.trim()) return;
     settle(typed.trim(), isAnswerCorrect(word, typed, 'toJapanese'));
-  }, [verdict, typed, word, settle]);
+  }, [verdict, word, settle]);
+
+  // Japanese is typed on our kana keyboard (or the device's own, if it has one).
+  const kana = useKanaComposer({ onSubmit: submitTyped, disabled: kind !== 'write' || verdict !== 'none' });
+  const { reset } = kana;
+  useEffect(() => { reset(); }, [question.word.id, question.index, reset]);
 
   const pick = useCallback((option: string) => {
     if (verdict !== 'none') return;
@@ -144,29 +147,12 @@ export function BlockQuestion({ question, onAnswer, onSkip, skipsLeft }: BlockQu
         </div>
       ) : (
         /* ── Typed ─────────────────────────────────────────────────────── */
-        <div
-          className={cn(
-            'flex items-center gap-3 w-full rounded-xl border px-4 py-3 transition-all',
-            verdict === 'correct' ? 'border-success bg-success/5'
-            : verdict === 'wrong' ? 'border-danger bg-danger/5'
-            : 'bg-surface/60 border-border/70 focus-within:border-primary',
-          )}
-        >
-          <input
-            ref={inputRef}
-            type="text"
-            value={typed}
-            onChange={(e) => verdict === 'none' && setTyped(e.target.value)}
-            onKeyDown={(e) => e.key === 'Enter' && submitTyped()}
-            placeholder="日本語 — kanji, hiragana yoki katakana…"
-            lang="ja"
-            autoComplete="off"
-            autoCorrect="off"
-            spellCheck={false}
-            disabled={verdict !== 'none'}
-            className="flex-1 min-w-0 bg-transparent text-base text-text-primary
-                       placeholder:text-text-muted outline-none"
+        <div className="space-y-3">
+          <KanaAnswerField
+            composer={kana}
+            verdict={verdict === 'none' ? 'idle' : verdict}
           />
+          <KanaKeyboard composer={kana} />
         </div>
       )}
 
@@ -198,8 +184,8 @@ export function BlockQuestion({ question, onAnswer, onSkip, skipsLeft }: BlockQu
 
         {kind === 'write' && (
           <button
-            onClick={submitTyped}
-            disabled={verdict !== 'none' || !typed.trim()}
+            onClick={kana.submit}
+            disabled={verdict !== 'none' || !kana.value.trim()}
             className="btn-primary flex items-center gap-2 text-sm py-2.5 flex-1 justify-center disabled:opacity-40"
           >
             <Send size={14} /> Javobni tasdiqlash

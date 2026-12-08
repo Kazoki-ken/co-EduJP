@@ -13,6 +13,13 @@ export type PlayerProps = {
    * hidden and the player does not take touches. Its logo and ads are left alone.
    */
   bare?: boolean;
+  /**
+   * YouTube's own controls stay and work, only drawn smaller (its title,
+   * buttons and time): the player is laid out larger and scaled down, so the
+   * video still fills the same box. Used where nothing of ours sits on the
+   * video (design «Uzun 5/7»).
+   */
+  smallUi?: boolean;
   onTime: (ms: number) => void;
   onPlayingChange?: (playing: boolean) => void;
   onDuration?: (seconds: number) => void;
@@ -36,6 +43,11 @@ export function youtubeErrorText(code: number): string {
  * video still fills the box while YouTube's text stays small and out of the way.
  */
 export const BARE_UI_SCALE = 0.5;
+/** YouTube's controls with `smallUi`: smaller, but still big enough to tap. */
+export const SMALL_UI_SCALE = 0.65;
+
+/** How much YouTube's own drawing is scaled down (1 = as YouTube draws it). */
+export const uiScale = (bare: boolean, smallUi: boolean) => (bare ? BARE_UI_SCALE : smallUi ? SMALL_UI_SCALE : 1);
 
 /** IFrame player options shared by the native and web players. */
 export function playerVars(start: number | null, end: number | null, bare: boolean, origin: string) {

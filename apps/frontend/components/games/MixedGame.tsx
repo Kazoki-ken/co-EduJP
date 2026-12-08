@@ -3,15 +3,18 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
-  Volume2, Send, CheckCircle, XCircle, Heart, ListChecks, Link2, PenLine,
+  Volume2, CheckCircle, XCircle, Heart, ListChecks, Link2, PenLine,
   type LucideIcon,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { isAnswerCorrect } from '@/lib/answerCheck';
+import { sfxAnswer } from '@/lib/gameAudio';
 import { speakWord as speak } from '@/lib/speak';
 import { useSafeTimeout } from '@/hooks/useSafeTimeout';
+import { useKanaComposer } from '@/hooks/useKanaComposer';
 import type { GameAnswer, GameSession, MixedRound, MixedRoundKind, SessionWord } from '@/lib/types';
 import type { GameProgress } from './GameTopBar';
+import { KanaAnswerField, KanaKeyboard } from './KanaKeyboard';
 
 /**
  * Lives inside a MATCH round. Running out does NOT end the run — it ends the
@@ -161,6 +164,7 @@ function TestRound({
     if (selected !== null) return;
     setSelected(option);
     const correct = option === word.meaning;
+    sfxAnswer(correct);
     const answer: GameAnswer = {
       wordId: word.id,
       answer: option,
@@ -222,31 +226,28 @@ function TestRound({
 
 function WriteRound({ word, onDone }: { word: SessionWord; onDone: RoundDone }) {
   const delay = useSafeTimeout();
-  const [input, setInput] = useState('');
   const [state, setState] = useState<'idle' | 'correct' | 'wrong'>('idle');
   const startedAt = useRef(Date.now());
-  const inputRef = useRef<HTMLInputElement>(null);
 
-  useEffect(() => {
-    const t = delay(() => inputRef.current?.focus(), 100);
-    return () => clearTimeout(t);
-  }, [delay]);
-
-  const handleSubmit = () => {
+  const handleSubmit = (input: string) => {
     if (state !== 'idle' || !input.trim()) return;
 
     // Same normalisation the server uses, so the instant feedback shown here
     // always agrees with the score that comes back from /games/submit.
     const correct = isAnswerCorrect(word, input, 'toJapanese');
     setState(correct ? 'correct' : 'wrong');
+    sfxAnswer(correct);
 
     const answer: GameAnswer = {
       wordId: word.id,
       answer: input.trim(),
       timeMs: Date.now() - startedAt.current,
     };
-    delay(() => onDone([answer], correct), 1300);
+    delay(() => onDone([answer], correct), correct ? 1300 : 1700);
   };
+
+  // Japanese is typed on our kana keyboard (or the device's own, if it has one).
+  const kana = useKanaComposer({ onSubmit: handleSubmit, disabled: state !== 'idle' });
 
   return (
     <div className="space-y-4">
@@ -258,35 +259,7 @@ function WriteRound({ word, onDone }: { word: SessionWord; onDone: RoundDone }) 
         <p className="text-3xl font-bold text-text-primary leading-snug">{word.meaning}</p>
       </div>
 
-      <div className="relative">
-        <motion.input
-          ref={inputRef}
-          type="text"
-          value={input}
-          onChange={(e) => state === 'idle' && setInput(e.target.value)}
-          onKeyDown={(e) => e.key === 'Enter' && handleSubmit()}
-          placeholder="日本語 — kanji, hiragana yoki katakana…"
-          lang="ja"
-          autoComplete="off"
-          autoCorrect="off"
-          spellCheck={false}
-          animate={state === 'wrong' ? { x: [-6, 6, -6, 0] } : {}}
-          transition={{ duration: 0.3 }}
-          className={cn(
-            'input-field pr-12 text-base',
-            state === 'correct' && 'border-success focus:border-success',
-            state === 'wrong' && 'border-danger focus:border-danger',
-          )}
-        />
-        <button
-          onClick={handleSubmit}
-          disabled={!input.trim() || state !== 'idle'}
-          className="absolute right-3 top-1/2 -translate-y-1/2 text-primary hover:text-primary-hover
-                     disabled:opacity-30 transition-colors"
-        >
-          <Send size={16} />
-        </button>
-      </div>
+      <KanaAnswerField composer={kana} verdict={state} />
 
       <AnimatePresence>
         {state !== 'idle' && (
@@ -325,6 +298,8 @@ function WriteRound({ word, onDone }: { word: SessionWord; onDone: RoundDone }) 
           </motion.div>
         )}
       </AnimatePresence>
+
+      <KanaKeyboard composer={kana} docked />
     </div>
   );
 }
@@ -403,6 +378,7 @@ function MatchRound({ words, onDone }: { words: SessionWord[]; onDone: RoundDone
 
     if (selected.wordId === tile.wordId) {
       busy.current = true;
+      sfxAnswer(true);
       setTiles((prev) =>
         prev.map((t) => (t.wordId === tile.wordId ? { ...t, matched: true } : t)),
       );
@@ -426,6 +402,7 @@ function MatchRound({ words, onDone }: { words: SessionWord[]; onDone: RoundDone
 
     // Wrong pair — flash, deselect, spend a life.
     busy.current = true;
+    sfxAnswer(false);
     setWrongPair([selected.id, tile.id]);
     const remaining = lives - 1;
     setLives(remaining);

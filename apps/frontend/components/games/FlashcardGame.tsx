@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { animate, motion, type PanInfo, useMotionValue, useTransform } from 'framer-motion';
 import { Check, RotateCcw, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { sfxAnswer } from '@/lib/gameAudio';
 import type { GameAnswer, GameSession, SessionWord } from '@/lib/types';
 import type { GameProgress } from './GameTopBar';
 
@@ -44,6 +45,7 @@ export function FlashcardGame({
     if (!current || lockedRef.current) return;
     lockedRef.current = true;
     setLocked(true);
+    sfxAnswer(known);
 
     const nextAnswers = [
       ...answers,

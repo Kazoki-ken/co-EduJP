@@ -1,29 +1,26 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { Image } from 'expo-image';
-import { LinearGradient } from 'expo-linear-gradient';
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, Pressable, RefreshControl, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import { Pressable, RefreshControl, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Notice } from '../../components/ui';
 import { AppBackground } from '../../components/app-background';
 import { AppTour, type TourRect, type TourStep } from '../../components/app-tour';
 import { ProfileAvatar } from '../../components/profile-avatar';
-import { MasteryStats } from '../../components/mastery-stats';
-import { KanjiDueChip, KanjiLinkArt, TodayKanjiCard } from '../../components/kanji/home-kanji';
+import Animated, { FadeIn } from 'react-native-reanimated';
+import { KanjiLinkArt } from '../../components/kanji/home-kanji';
+import { TodayPlanCard } from '../../components/home/today-plan-card';
+import { DailyPracticeCard, TodayKanjiMiniCard } from '../../components/home/mini-cards';
+import { WeeklyActivityCard } from '../../components/home/weekly-activity-card';
+import { HomeMiniSkeleton, HomePlanSkeleton, HomeWeeklySkeleton } from '../../components/home/home-skeleton';
+import { ShimmerProvider } from '../../components/skeleton';
 import { kanjiApi, type KanjiSummary } from '../../lib/kanji';
 import { api } from '../../lib/api';
+import { fetchActivity, fetchProgress, readHomeCache, writeHomeCache, type HomeProgress, type WeeklyActivity } from '../../lib/home-data';
 import { FEATURES } from '../../lib/features';
 import { useAuth } from '../../lib/auth';
 import { useTheme, type ThemeColors, themeColor } from '../../lib/theme';
-
-interface Progress {
-  totalSaved: number;
-  dueTodayCount: number;
-  newCount: number;
-  reviewDueCount: number;
-  levelBreakdown: { level: number; count: number }[];
-}
 
 const quickLinks = [
   { title: 'Lug‘at', detail: 'So‘z qidiring', tourKey: 'dictionary' as const, image: require('../../../assets/home/dictionary-v2.png'), href: '/dictionary' as const },
@@ -42,7 +39,7 @@ const LINK_COLUMNS = 4, LINK_GAP = 9;
 
 type TourKey = 'review' | 'dictionary' | 'games' | 'jlpt' | 'library' | 'profile';
 const tourSteps: (TourStep & { key: TourKey })[] = [
-  { key: 'review', title: 'Bugungi vazifangiz', description: 'Yangi so‘zlarni o‘rganish va vaqti kelganlarini takrorlashni shu yerdan boshlang.' },
+  { key: 'review', title: 'Bugungi reja', description: 'Halqa bugungi takrorlashning qanchasi bajarilganini ko‘rsatadi. Vaqti kelgan so‘z va kanjilarni shu yerdan boshlang.' },
   { key: 'dictionary', title: 'Lug‘at', description: 'Yaponcha yoki o‘zbekcha so‘zni qidiring. Kerakli so‘zlarni saqlab, keyin yana mashq qiling.' },
   { key: 'games', title: 'O‘yinlar', description: 'O‘rgangan so‘zlaringizni flashcard, test va boshqa qisqa mashqlarda mustahkamlang.' },
   { key: 'jlpt', title: 'JLPT tayyorgarlik', description: 'Rasmiy imtihon uslubidagi sinovlarni yechib, JLPT’ga tayyorlaning.' },
@@ -53,9 +50,13 @@ const tourSteps: (TourStep & { key: TourKey })[] = [
 export default function HomeScreen() {
   const { colors, styles } = useTheme(createStyles);
   const { user, refreshUser } = useAuth();
-  const [progress, setProgress] = useState<Progress | null>(null);
+  const [progress, setProgress] = useState<HomeProgress | null>(null);
   const [kanji, setKanji] = useState<KanjiSummary | null>(null);
+  const [activity, setActivity] = useState<WeeklyActivity | null>(null);
+  // True until the first data arrives, from the device cache or the server.
   const [loading, setLoading] = useState(true);
+  const [progressFailed, setProgressFailed] = useState(false);
+  const loaded = useRef(false);
   const [gridWidth, setGridWidth] = useState(0);
   const cardWidth = gridWidth ? (gridWidth - LINK_GAP * (LINK_COLUMNS - 1)) / LINK_COLUMNS : undefined;
   const [refreshing, setRefreshing] = useState(false);
@@ -72,20 +73,46 @@ export default function HomeScreen() {
   const { width: windowWidth, height: windowHeight } = useWindowDimensions();
   const insets = useSafeAreaInsets();
 
+  // The last home data on this device fills the screen at once on a new
+  // start; fresh data replaces it below. Without a cache the skeleton shows.
+  const userId = user?.id;
+  useEffect(() => {
+    if (!userId) return;
+    let active = true;
+    void readHomeCache(userId).then(snapshot => {
+      if (!active || !snapshot || loaded.current) return;
+      setProgress(snapshot.progress);
+      setKanji(snapshot.kanji);
+      setActivity(snapshot.activity);
+      if (snapshot.progress) setLoading(false);
+    });
+    return () => { active = false; };
+  }, [userId]);
+
   const load = useCallback(async () => {
     setError('');
-    const [progressResult, userResult, kanjiResult] = await Promise.allSettled([
-      api<Progress>('/users/me/progress'),
+    const [progressResult, userResult, kanjiResult, activityResult] = await Promise.allSettled([
+      fetchProgress(),
       refreshUser(),
       FEATURES.kanji ? kanjiApi.summary() : Promise.resolve(null),
+      fetchActivity(),
     ]);
-    if (progressResult.status === 'fulfilled') setProgress(progressResult.value);
-    // The kanji widget simply stays hidden when its summary fails.
-    if (kanjiResult.status === 'fulfilled') setKanji(kanjiResult.value);
-    else setError('Bugungi ma’lumotlar yuklanmadi. Pastga tortib qayta urinib ko‘ring.');
     void userResult;
+    loaded.current = true;
+    const next = {
+      progress: progressResult.status === 'fulfilled' ? progressResult.value : null,
+      kanji: kanjiResult.status === 'fulfilled' ? kanjiResult.value : null,
+      activity: activityResult.status === 'fulfilled' ? activityResult.value : null,
+    };
+    // A failed part keeps what is on screen (fresh or cached) rather than blanking it.
+    if (next.progress) setProgress(next.progress);
+    if (next.kanji) setKanji(next.kanji);
+    if (next.activity) setActivity(next.activity);
+    setProgressFailed(!next.progress);
+    if (!next.progress || (FEATURES.kanji && !next.kanji) || !next.activity) setError('Ba’zi ma’lumotlar yangilanmadi. Pastga tortib qayta urinib ko‘ring.');
+    if (userId && next.progress && next.activity && (next.kanji || !FEATURES.kanji)) writeHomeCache(userId, next);
     setLoading(false);
-  }, [refreshUser]);
+  }, [refreshUser, userId]);
 
   useFocusEffect(useCallback(() => { setScreenFocused(true); void load(); return () => setScreenFocused(false); }, [load]));
 
@@ -145,15 +172,12 @@ export default function HomeScreen() {
     setRefreshing(false);
   }
 
-  const goalsDone = [
-    user?.profile?.dailyTestCount,
-    user?.profile?.dailyMatchCount,
-    user?.profile?.dailyWriteCount,
-  ].filter((count) => (count ?? 0) > 0).length;
+  const streak = user?.profile?.streak ?? 0;
 
   return <SafeAreaView edges={['top']} style={styles.root}>
     <AppBackground />
     <ScrollView ref={scroller} contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled" onScroll={event => { scrollY.current = event.nativeEvent.contentOffset.y; }} scrollEventThrottle={16} refreshControl={<RefreshControl refreshing={refreshing} onRefresh={() => void refresh()} tintColor={colors.primary} />} showsVerticalScrollIndicator={false}>
+      <ShimmerProvider>
       <View style={styles.intro}>
         <View style={styles.introTopRow}>
           <Pressable accessibilityRole="button" accessibilityLabel="Qidiruvni ochish" onPress={() => router.push('/search')} style={({ pressed }) => [styles.search, pressed && styles.pressed]}>
@@ -170,33 +194,16 @@ export default function HomeScreen() {
 
       {error ? <Notice message={error} /> : null}
       <View ref={node => { targets.current.review = node; }} collapsable={false}>
-      {loading && !progress ? <View style={styles.reviewCard}><ActivityIndicator color={colors.primary} /></View> : !progress ? (
-        <Pressable onPress={() => void load()} style={styles.reviewCard}><Text style={styles.reviewTitle}>Takrorlash holatini yuklash</Text><Text style={styles.reviewDetail}>Qayta urinish uchun bosing.</Text></Pressable>
-      ) : progress.totalSaved === 0 ? (
-        <View style={styles.reviewCard}>
-          <Text style={styles.reviewTitle}>Birinchi so‘zlaringizni saqlang</Text>
-          <Text style={styles.reviewDetail}>Bitta so‘zdan boshlab ham takrorlash mumkin.</Text>
-          <Pressable accessibilityRole="button" onPress={() => router.push('/dictionary')} style={styles.reviewButton}><Text style={styles.reviewButtonText}>Lug‘atga o‘tish</Text><Ionicons name="arrow-forward" size={17} color={colors.onPrimary} /></Pressable>
-        </View>
-      ) : progress.dueTodayCount === 0 ? (
-        <View style={styles.reviewCard}>
-          <Text style={styles.reviewTitle}>Bugungi takrorlash tugadi</Text>
-          <Text style={styles.reviewDetail}>Navbatdagi so‘zlar vaqti kelganda shu yerda paydo bo‘ladi.</Text>
-          {kanji ? <KanjiDueChip due={kanji.due} /> : null}
-          <Pressable accessibilityRole="button" onPress={() => router.push('/games')} style={styles.reviewButton}><Text style={styles.reviewButtonText}>Baribir mashq qilish</Text><Ionicons name="arrow-forward" size={17} color={colors.onPrimary} /></Pressable>
-        </View>
-      ) : (
-        <View style={styles.reviewGlow}>
-          <LinearGradient colors={[themeColor(colors, '#391F1B'), themeColor(colors, '#221D1A'), themeColor(colors, '#402718')]} locations={[0, 0.5, 1]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.reviewDueCard}>
-            <View pointerEvents="none" style={styles.reviewDecoration}><Ionicons name="sparkles-outline" size={36} color={themeColor(colors, "#81382D")} /></View>
-            <View style={styles.reviewQueue}><View style={styles.dueBlock}><Text style={styles.dueCount}>{progress.dueTodayCount}</Text><Text style={styles.dueLabel}>SO‘Z</Text></View><View style={styles.queueText}><Text style={styles.reviewTitle}>Takrorlash vaqti</Text><Text style={styles.reviewDetail}>{[progress.newCount > 0 ? `${progress.newCount} ta yangi so‘z` : null, progress.reviewDueCount > 0 ? `${progress.reviewDueCount} ta takrorlash` : null].filter(Boolean).join(' · ')}</Text>{kanji ? <KanjiDueChip due={kanji.due} /> : null}</View></View>
-            <Pressable accessibilityRole="button" onPress={() => router.push({ pathname: '/game/[type]', params: { type: 'MIXED', dueOnly: 'true' } })} style={[styles.reviewButton, styles.reviewDueButton]}><Text style={styles.reviewButtonText}>Takrorlashni boshlash</Text><Ionicons name="arrow-forward" size={17} color={colors.onPrimary} /></Pressable>
-          </LinearGradient>
-        </View>
-      )}
+        {loading && !progress ? <HomePlanSkeleton /> : <Animated.View entering={FadeIn.duration(260)}>
+          <TodayPlanCard progress={progress} kanjiDue={kanji?.due ?? 0} activity={activity} streak={streak} failed={progressFailed} onRetry={() => void load()} />
+        </Animated.View>}
       </View>
 
-      {FEATURES.kanji && kanji ? <TodayKanjiCard summary={kanji} /> : null}
+      <View style={styles.minis}>
+        {FEATURES.kanji ? kanji ? <Animated.View entering={FadeIn.duration(260)} style={styles.mini}><TodayKanjiMiniCard summary={kanji} /></Animated.View>
+          : loading ? <HomeMiniSkeleton /> : null : null}
+        <View style={styles.mini}><DailyPracticeCard counts={{ dailyTestCount: user?.profile?.dailyTestCount, dailyMatchCount: user?.profile?.dailyMatchCount, dailyWriteCount: user?.profile?.dailyWriteCount }} /></View>
+      </View>
 
       <View style={styles.section}>
         <View style={styles.sectionHeader}><Text style={styles.sectionTitle}>Tezkor kirish</Text><Pressable onPress={() => router.push('/tools')}><Text style={styles.sectionAction}>Barchasi →</Text></Pressable></View>
@@ -213,14 +220,10 @@ export default function HomeScreen() {
         </View>
       </View>
 
-      <View style={styles.section}>
-        <View style={styles.sectionHeader}><Text style={styles.sectionTitle}>Bugungi natija</Text><Pressable onPress={() => router.push('/games')}><Text style={styles.sectionAction}>Mashqlar →</Text></Pressable></View>
-        <Pressable accessibilityRole="button" accessibilityLabel={`Kunlik maqsad: ${goalsDone} / 3. Mashqlarni ochish`} onPress={() => router.push('/games')} style={styles.goalCard}>
-          <View style={styles.goalHeading}><Text style={styles.goalLabel}>Kunlik maqsad</Text><Text style={styles.goalValue}>{goalsDone} / 3</Text></View>
-          <View style={styles.goalTrack}><View style={[styles.goalFill, { width: `${(goalsDone / 3) * 100}%` }]} /></View>
-        </Pressable>
-        {progress ? <MasteryStats totalSaved={progress.totalSaved} levelBreakdown={progress.levelBreakdown ?? []} /> : null}
-      </View>
+      {loading && !progress ? <HomeWeeklySkeleton /> : progress ? <Animated.View entering={FadeIn.duration(260)}>
+        <WeeklyActivityCard activity={activity} totalSaved={progress.totalSaved} levelBreakdown={progress.levelBreakdown} />
+      </Animated.View> : null}
+      </ShimmerProvider>
     </ScrollView>
     <AppTour visible={tourOpen && screenFocused} steps={tourSteps} index={tourIndex} target={tourRect} busy={tourBusy} error={tourError} onBack={() => { setTourError(''); setTourIndex(value => Math.max(0, value - 1)); }} onNext={() => { if (tourIndex === tourSteps.length - 1) void completeTour(); else { setTourError(''); setTourIndex(value => value + 1); } }} onSkip={() => void completeTour()} />
   </SafeAreaView>;
@@ -240,21 +243,9 @@ const createStyles = (colors: ThemeColors) => StyleSheet.create({
   intro: { gap: 14 },
   greeting: { color: colors.text, fontSize: 26, lineHeight: 30, fontWeight: '900', letterSpacing: -0.5 },
   greetingName: { color: colors.primary },
-  reviewCard: { backgroundColor: themeColor(colors, 'rgba(31,29,28,0.9)'), borderWidth: 1, borderColor: colors.border, borderRadius: 22, padding: 18, minHeight: 142, justifyContent: 'center', gap: 16, overflow: 'hidden' },
-  reviewGlow: { borderRadius: 22, backgroundColor: themeColor(colors, '#211E1D'), shadowColor: colors.primary, shadowOpacity: 0.18, shadowOffset: { width: 0, height: 10 }, shadowRadius: 20, elevation: 5 },
-  reviewDueCard: { borderWidth: 1, borderColor: themeColor(colors, '#5A2B22'), borderRadius: 22, padding: 18, minHeight: 142, justifyContent: 'center', gap: 16, overflow: 'hidden' },
-  reviewDecoration: { position: 'absolute', top: -16, right: -12, width: 80, height: 80, borderRadius: 26, backgroundColor: themeColor(colors, '#3B211D'), alignItems: 'center', justifyContent: 'center' },
-  reviewTitle: { color: colors.text, fontSize: 17, fontWeight: '900' },
-  reviewDetail: { color: colors.secondary, fontSize: 12, lineHeight: 18 },
-  reviewButton: { minHeight: 40, backgroundColor: colors.primary, borderRadius: 10, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8 },
-  reviewDueButton: { shadowColor: colors.primary, shadowOpacity: 0.32, shadowOffset: { width: 0, height: 3 }, shadowRadius: 12, elevation: 4 },
-  reviewButtonText: { color: colors.onPrimary, fontSize: 13, fontWeight: '800' },
-  reviewQueue: { flexDirection: 'row', alignItems: 'center', gap: 16 },
-  dueBlock: { minWidth: 39, paddingRight: 16, borderRightWidth: 1, borderRightColor: colors.border, alignItems: 'center' },
-  dueCount: { color: colors.primary, fontSize: 30, lineHeight: 33, fontWeight: '900' },
-  dueLabel: { color: colors.muted, fontSize: 10, lineHeight: 12, fontWeight: '700', letterSpacing: 1 },
-  queueText: { flex: 1, gap: 3 },
   section: { gap: 12 },
+  minis: { flexDirection: 'row', gap: 12 },
+  mini: { flex: 1, minWidth: 0 },
   sectionHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   sectionTitle: { color: colors.text, fontSize: 16, fontWeight: '900' },
   sectionAction: { color: colors.primary, fontSize: 11, fontWeight: '800' },
@@ -267,10 +258,4 @@ const createStyles = (colors: ThemeColors) => StyleSheet.create({
   pressed: { opacity: 0.7 },
   linkTitle: { color: colors.text, fontSize: 12, lineHeight: 14, fontWeight: '900', textAlign: 'center' },
   linkTitleCompact: { fontSize: 10 },
-  goalCard: { backgroundColor: themeColor(colors, 'rgba(42,39,37,0.9)'), borderWidth: 1, borderColor: colors.border, borderRadius: 20, padding: 15, gap: 12 },
-  goalHeading: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-  goalLabel: { color: colors.secondary, fontSize: 12, fontWeight: '700' },
-  goalValue: { color: colors.primary, fontSize: 12, fontWeight: '900' },
-  goalTrack: { height: 7, borderRadius: 4, backgroundColor: colors.border, overflow: 'hidden' },
-  goalFill: { height: 7, borderRadius: 4, backgroundColor: colors.primary },
 });
