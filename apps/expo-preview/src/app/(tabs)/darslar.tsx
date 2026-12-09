@@ -6,6 +6,7 @@ import { StatusBar } from 'expo-status-bar';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Alert, FlatList, Pressable, RefreshControl, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { AppBackground } from '../../components/app-background';
 import { DARK, useVideoTheme, type VideoPalette } from '../../components/shorts/palette';
 import { compactCount } from '../../components/shorts/short-view';
 import { FEATURES } from '../../lib/features';
@@ -155,6 +156,7 @@ export default function VideoHomeScreen() {
 
   return <SafeAreaView edges={['top']} style={styles.root}>
     <StatusBar style={dark ? 'light' : 'dark'} />
+    {dark ? null : <AppBackground />}
     <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}
       refreshControl={<RefreshControl refreshing={refreshing} onRefresh={() => void load(true)} tintColor={D.primary} colors={[D.primary]} />}>
       <View style={styles.header}>

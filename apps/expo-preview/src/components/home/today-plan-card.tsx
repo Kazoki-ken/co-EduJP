@@ -4,9 +4,9 @@ import { router } from 'expo-router';
 import { useEffect } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import Animated, { Easing, useAnimatedProps, useReducedMotion, useSharedValue, withTiming } from 'react-native-reanimated';
-import Svg, { Circle, Defs, LinearGradient as SvgGradient, Stop } from 'react-native-svg';
+import Svg, { Circle, Defs, LinearGradient as SvgGradient, Path, Stop } from 'react-native-svg';
 import type { HomeProgress, WeeklyActivity } from '../../lib/home-data';
-import { useTheme, type ThemeColors } from '../../lib/theme';
+import { lightColors, useTheme, type ThemeColors } from '../../lib/theme';
 import { homePalette } from './palette';
 
 const AnimatedCircle = Animated.createAnimatedComponent(Circle);
@@ -50,7 +50,20 @@ const ringStyles = StyleSheet.create({
   center: { position: 'absolute', alignItems: 'center' },
   percent: { fontSize: 24, lineHeight: 27, fontWeight: '900', letterSpacing: -0.5 },
   label: { fontSize: 9, lineHeight: 11, fontWeight: '900', letterSpacing: 1.2 },
+  scene: { position: 'absolute', right: 0, bottom: 0 },
 });
+
+/** Day theme only: Mount Fuji and a pale sun in the card's lower-right corner. */
+function FujiScene() {
+  return <View pointerEvents="none" style={ringStyles.scene}>
+    <Svg width={210} height={80} viewBox="0 0 210 80">
+      <Path d="M0 80 L70 20 Q80 12 90 20 L160 80z" fill="#DCEBC0" />
+      <Path d="M60 29 L70 20 Q80 12 90 20 L100 29 L92 34 L84 28 L76 34 L68 28z" fill="#FFFFFF" />
+      <Path d="M100 80 L160 38 Q168 32 176 38 L230 80z" fill="#E8F2D4" />
+      <Circle cx={175} cy={20} r={11} fill="#F7D9A6" opacity={0.8} />
+    </Svg>
+  </View>;
+}
 
 const plural = (count: number, word: string) => `${count} ${word}`;
 
@@ -105,6 +118,7 @@ export function TodayPlanCard({ progress, kanjiDue, activity, streak, failed, on
 
   return <View style={[styles.glow, { shadowColor: palette.shadow, shadowOpacity: palette.shadowOpacity }]}>
     <LinearGradient colors={[palette.heroStart, palette.heroEnd]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={[styles.card, { borderColor: palette.heroBorder }]}>
+      {colors === lightColors ? <FujiScene /> : null}
       <View accessible accessibilityLabel={`Bugungi reja: ${Math.round(value * 100)} foiz bajarildi`}>
         <PlanRing value={value} label="BAJARILDI" />
       </View>

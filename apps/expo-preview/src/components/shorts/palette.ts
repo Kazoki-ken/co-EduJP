@@ -29,15 +29,15 @@ export const DARK: VideoPalette = {
   level: { EASY: '#C3D383', MEDIUM: '#F0BC63', HARD: '#F2A08E' },
 };
 
-/** The app's day colours (lib/theme lightColors), with the Darslar accents darkened to read on white. */
+/** The app's "Matcha bog‘i" day colours (lib/theme lightColors), with the Darslar accents darkened to read on white. */
 export const LIGHT: VideoPalette = {
-  background: '#FFFFFF', surface: '#FFFFFF', surfaceSoft: '#F0EEE9', border: '#DDD8CF',
-  primary: '#9AAE47', accent: '#586625', onPrimary: '#202817',
-  text: '#20251A', soft: '#374151', secondary: '#4B5563', muted: '#6B7280',
-  scrim: 'rgba(32,37,26,0.45)', danger: '#D92350', like: '#D92350',
-  positiveSoft: '#EEF3DD', ruleOn: 'rgba(88,102,37,0.22)',
+  background: '#F7FAEF', surface: '#FFFFFF', surfaceSoft: '#EDF2E2', border: '#DCE6C6',
+  primary: '#8DB33A', accent: '#4C7212', onPrimary: '#1D2A12',
+  text: '#1D2A12', soft: '#36422B', secondary: '#4F5B43', muted: '#6E7B5C',
+  scrim: 'rgba(29,42,18,0.45)', danger: '#D92350', like: '#D92350',
+  positiveSoft: '#EAF3D6', ruleOn: 'rgba(76,114,18,0.22)',
   warn: '#875508', warnSoft: '#FFF1D5',
-  level: { EASY: '#586625', MEDIUM: '#875508', HARD: '#B4412E' },
+  level: { EASY: '#4C7212', MEDIUM: '#875508', HARD: '#B4412E' },
 };
 
 /** Over the picture: always the night palette. */

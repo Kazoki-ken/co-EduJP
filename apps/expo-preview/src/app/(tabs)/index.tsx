@@ -20,7 +20,7 @@ import { api } from '../../lib/api';
 import { fetchActivity, fetchProgress, readHomeCache, writeHomeCache, type HomeProgress, type WeeklyActivity } from '../../lib/home-data';
 import { FEATURES } from '../../lib/features';
 import { useAuth } from '../../lib/auth';
-import { useTheme, type ThemeColors, themeColor } from '../../lib/theme';
+import { useTheme, type ThemeColors, themeColor, lightColors } from '../../lib/theme';
 
 const quickLinks = [
   { title: 'Lug‘at', detail: 'So‘z qidiring', tourKey: 'dictionary' as const, image: require('../../../assets/home/dictionary-v2.png'), href: '/dictionary' as const },
@@ -185,7 +185,7 @@ export default function HomeScreen() {
             <Text style={styles.searchText}>Qidirish</Text>
           </Pressable>
           <View style={styles.profileActions}>
-            <View accessible accessibilityLabel={`${user?.profile?.streak ?? 0} kunlik seriya`} style={styles.streak}><Ionicons name="flame-outline" size={16} color={colors.muted} /><Text style={styles.streakValue}>{user?.profile?.streak ?? 0}</Text></View>
+            <View accessible accessibilityLabel={`${user?.profile?.streak ?? 0} kunlik seriya`} style={styles.streak}><Ionicons name={colors === lightColors ? 'flame' : 'flame-outline'} size={16} color={colors === lightColors ? '#E58A2E' : colors.muted} /><Text style={styles.streakValue}>{user?.profile?.streak ?? 0}</Text></View>
             <View ref={node => { targets.current.profile = node; }} collapsable={false}><Pressable accessibilityRole="button" accessibilityLabel="Profilim" hitSlop={4} onPress={() => router.push('/profile')} style={styles.avatar}><ProfileAvatar username={user?.username ?? ''} avatarUrl={user?.avatarUrl} textStyle={styles.avatarLetter} /></Pressable></View>
           </View>
         </View>
@@ -235,7 +235,7 @@ const createStyles = (colors: ThemeColors) => StyleSheet.create({
   profileActions: { flexDirection: 'row', alignItems: 'center', gap: 9 },
   search: { flex: 1, minWidth: 0, height: 48, paddingHorizontal: 14, gap: 10, borderRadius: 24, backgroundColor: themeColor(colors, 'rgba(31,29,28,0.8)'), borderWidth: 1, borderColor: colors.border, flexDirection: 'row', alignItems: 'center' },
   searchText: { color: colors.secondary, fontSize: 16, fontWeight: '500' },
-  streak: { minWidth: 48, height: 32, paddingHorizontal: 10, borderRadius: 17, backgroundColor: colors.surfaceSoft, borderWidth: 1, borderColor: colors.border, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 5 },
+  streak: { minWidth: 48, height: 32, paddingHorizontal: 10, borderRadius: 17, backgroundColor: colors === lightColors ? colors.surface : colors.surfaceSoft, borderWidth: 1, borderColor: colors.border, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 5 },
   streakValue: { color: colors.text, fontWeight: '800', fontSize: 13 },
   avatar: { width: 48, height: 48, borderRadius: 24, backgroundColor: themeColor(colors, '#3C2421'), borderWidth: 1, borderColor: themeColor(colors, '#6A3630'), alignItems: 'center', justifyContent: 'center' },
   avatarLetter: { color: colors.primary, fontWeight: '900', fontSize: 20 },
@@ -253,7 +253,7 @@ const createStyles = (colors: ThemeColors) => StyleSheet.create({
   linkCardWrap: { width: '22%', flexGrow: 1 },
   linkCard: { flex: 1, minHeight: 93, paddingTop: 4, paddingBottom: 6, alignItems: 'center', gap: 7 },
   linkArt: { width: '100%', height: 62, alignItems: 'center', justifyContent: 'flex-end' },
-  linkArtBox: { width: '85%', maxWidth: 70, height: 54, borderRadius: 15, backgroundColor: colors.background === '#FFFFFF' ? '#E2EBC9' : '#39452A' },
+  linkArtBox: { width: '85%', maxWidth: 70, height: 54, borderRadius: 15, backgroundColor: colors === lightColors ? '#E3EFCB' : '#39452A', borderWidth: colors === lightColors ? 1 : 0, borderColor: '#FFFFFF' },
   linkImage: { position: 'absolute', top: -6, width: '92%', maxWidth: 96, height: 70 },
   pressed: { opacity: 0.7 },
   linkTitle: { color: colors.text, fontSize: 12, lineHeight: 14, fontWeight: '900', textAlign: 'center' },

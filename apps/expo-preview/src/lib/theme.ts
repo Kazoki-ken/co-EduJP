@@ -9,12 +9,13 @@ export const darkColors = {
   avatarStart: '#5A6629', avatarEnd: '#343B18', avatarLetter: '#EFF3E0', avatarBorder: '#8FA242',
 };
 export type ThemeColors = typeof darkColors;
+/** "Matcha bog‘i" day theme: a soft matcha paper behind white cards, fresh lime buttons with dark text. */
 export const lightColors: ThemeColors = {
-  background: '#FFFFFF', surface: '#FFFFFF', surfaceSoft: '#DEDAD2', border: '#CBC5BA',
-  primary: '#9AAE47', primaryDark: '#85983D', accent: '#586625', onPrimary: '#202817', text: '#20251A',
-  secondary: '#4B5563', muted: '#6B7280', success: '#247348', danger: '#D92350',
-  goldButtonStart: '#9AAE47', goldButtonEnd: '#85983D', goldButtonText: '#202817', goldButtonSecondary: '#2E3516',
-  avatarStart: '#EAEFD7', avatarEnd: '#F9FBF4', avatarLetter: '#586429', avatarBorder: '#D1DBA8',
+  background: '#F7FAEF', surface: '#FFFFFF', surfaceSoft: '#EDF2E2', border: '#DCE6C6',
+  primary: '#8DB33A', primaryDark: '#79A02B', accent: '#4C7212', onPrimary: '#1D2A12', text: '#1D2A12',
+  secondary: '#4F5B43', muted: '#6E7B5C', success: '#247348', danger: '#D92350',
+  goldButtonStart: '#9CC24A', goldButtonEnd: '#8DB33A', goldButtonText: '#1D2A12', goldButtonSecondary: '#2E3516',
+  avatarStart: '#DCEBBE', avatarEnd: '#F3F8E6', avatarLetter: '#4C7212', avatarBorder: '#FFFFFF',
 };
 
 export interface ThemeValue {
@@ -39,7 +40,7 @@ export function useTheme<T = undefined>(createStyles?: (colors: ThemeColors) => 
   return { ...theme, styles };
 }
 
-// Day surfaces use white; brand accent tints use Matcha Green.
+// Day surfaces are white on matcha paper; day greys lean matcha green.
 const dayTints: Record<string, string> = {
   '#3C2421': '#FCEAE6', '#3B2421': '#FCEAE6', '#39221F': '#FCEAE6', '#321B17': '#FCEAE6',
   '#391F1B': '#FCEAE6', '#3B211D': '#FCEAE6', '#2D211E': '#FCEAE6', '#3C2621': '#FCEAE6',
@@ -50,29 +51,29 @@ const dayTints: Record<string, string> = {
   '#66502B': '#E4C888', '#756035': '#E4C888', '#6A512D': '#E4C888', '#70522E': '#E4C888',
   '#68512C': '#E4C888', '#68502C': '#E4C888', '#65512D': '#E4C888', '#655132': '#E4C888',
   '#84682C': '#E4C888', '#76512C': '#E4C888', '#705432': '#E4C888', '#6B5130': '#E4C888',
-  '#302E2A': '#DEDAD2', '#322B24': '#DEDAD2', '#211E1D': '#FFFFFF', '#221D1A': '#FFFFFF', '#211E1B': '#DEDAD2',
+  '#302E2A': '#EDF2E2', '#322B24': '#EDF2E2', '#211E1D': '#FFFFFF', '#221D1A': '#FFFFFF', '#211E1B': '#EDF2E2',
   '#1B1918': '#FFFFFF', '#30241D': '#FFFFFF', '#282019': '#FFFFFF', '#292219': '#FFFFFF',
   '#24201B': '#FFFFFF', '#211B18': '#FFFFFF', '#2B251F': '#FFFFFF', '#211D19': '#FFFFFF',
   '#30271F': '#FFFFFF', '#332A24': '#FFFFFF', '#342820': '#FFFFFF', '#30251B': '#FFF0DB',
   '#30291C': '#FFF0DB', '#362B1E': '#FFF0DB', '#3B2D1E': '#FFF0DB', '#3A2D1F': '#FFF0DB',
   '#402718': '#FDE7D8', '#40331E': '#FFF0DB', '#4B321B': '#FFF0DB', '#4A3521': '#FFF0DB',
-  '#4A403A': '#D1D5DB', '#4A3A2E': '#D1D5DB', '#3A3028': '#E5E7EB', '#493622': '#DFC7AA',
+  '#4A403A': '#DCE6C6', '#4A3A2E': '#DCE6C6', '#3A3028': '#E8EFDA', '#493622': '#DFC7AA',
   '#46372B': '#DFC7AA', '#5C4028': '#DFC7AA', '#745334': '#DFC7AA', '#6A5136': '#DFC7AA',
-  '#4E3E2D': '#DFC7AA', '#51402A': '#DFC7AA', '#5D4A31': '#DFC7AA', '#3D332C': '#E5E7EB',
+  '#4E3E2D': '#DFC7AA', '#51402A': '#DFC7AA', '#5D4A31': '#DFC7AA', '#3D332C': '#E8EFDA',
   '#21372A': '#E6F3EA', '#B8DAC1': '#8DC4A1', '#7F1D1D': '#BC382D',
   '#FFD17A': '#875508', '#FFDB91': '#875508', '#FFCF7D': '#875508', '#F7C858': '#875508',
   '#FBE4B3': '#875508', '#EDBC65': '#875508', '#F0BC63': '#875508', '#EBB14E': '#A66C13',
   '#DEB879': '#A66C13', '#CBB99C': '#75644F', '#CDB18D': '#907352', '#C7B7A5': '#75644F',
-  '#736C64': '#6B7280', '#605B55': '#6B7280', '#706453': '#6B7280', '#67594A': '#6B7280',
-  '#524638': '#6B7280', '#66564B': '#6B7280', '#534D47': '#9CA3AF', '#453C2C': '#9CA3AF',
-  '#42342B': '#DEDAD2', '#161514F2': '#FFFFFFF2', '#FFE1A6': '#875508',
+  '#736C64': '#6E7B5C', '#605B55': '#6E7B5C', '#706453': '#6E7B5C', '#67594A': '#6E7B5C',
+  '#524638': '#6E7B5C', '#66564B': '#6E7B5C', '#534D47': '#9AA68A', '#453C2C': '#9AA68A',
+  '#42342B': '#EDF2E2', '#161514F2': '#FFFFFFF2', '#FFE1A6': '#875508',
   '#17192C': '#F2F0FA', '#252A45': '#FFFFFF', '#4C5476': '#D3D2E4', '#707AA4': '#72768C',
   '#9DA9D6': '#636C96', '#F9E8BC': '#875508', '#F9C47D': '#875508', '#FF696A': '#BC382D',
   '#F2A90044': '#E7B55155', '#E8392944': '#E8392922',
   'rgba(31,29,28,0.8)': 'rgba(255,255,255,0.94)', 'rgba(31,29,28,0.9)': 'rgba(255,255,255,0.96)',
-  'rgba(31,29,28,0.88)': 'rgba(255,255,255,0.96)', 'rgba(42,39,37,0.9)': 'rgba(222,218,210,0.96)',
-  'rgba(42,39,37,0.7)': 'rgba(222,218,210,0.88)', 'rgba(22,21,20,0.88)': 'rgba(255,255,255,0.96)',
-  'rgba(21,19,17,0.7)': 'rgba(255,255,255,0.92)', 'rgba(58,53,50,0.5)': 'rgba(229,231,235,0.8)',
+  'rgba(31,29,28,0.88)': 'rgba(255,255,255,0.96)', 'rgba(42,39,37,0.9)': 'rgba(237,242,226,0.96)',
+  'rgba(42,39,37,0.7)': 'rgba(237,242,226,0.9)', 'rgba(22,21,20,0.88)': 'rgba(255,255,255,0.96)',
+  'rgba(21,19,17,0.7)': 'rgba(255,255,255,0.92)', 'rgba(58,53,50,0.5)': 'rgba(232,239,218,0.85)',
   'rgba(112,91,67,0.35)': 'rgba(199,157,96,0.3)', 'rgba(28,25,23,0.4)': 'rgba(42,32,24,0.24)',
 };
 const accentTints: Record<string, string> = {
