@@ -298,6 +298,12 @@ export interface GameSession {
   reviewOnly?: boolean;
   /** Present only for MIXED — the server's fixed 20-round plan. */
   rounds?: MixedRound[];
+  /** "kanji": every SessionWord is a kanji (id = the character). See docs/GAMES_UNIFIED.md. */
+  source?: 'words' | 'kanji';
+  /** Kanji TEST: what the question asks. */
+  kanjiMode?: 'meaning' | 'reading' | null;
+  /** Kanji TEST: other kanji of the same level, used only as extra answer options. */
+  distractors?: SessionWord[];
 }
 
 export interface GameAnswer {
@@ -310,6 +316,8 @@ export interface GameAnswer {
 export interface SrsUpdate {
   wordId: string;
   correct: boolean;
+  /** True when this answer moved the item's SRS level. */
+  srs?: boolean;
   oldLevel: number;
   newLevel: number;
 }
@@ -335,6 +343,8 @@ export interface GameResult {
   coinsEarned: number;
   badgesEarned: EarnedBadge[];
   srsUpdates: SrsUpdate[];
+  /** MIXED: every answer, matching rounds included (they do not score). */
+  answerStats?: { total: number; correct: number; wrong: number; accuracy: number };
 }
 
 // ─── Word List Query ──────────────────────────────────────────────────────────

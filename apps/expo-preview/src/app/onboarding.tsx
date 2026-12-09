@@ -2,7 +2,7 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { Notice, PrimaryButton, Screen } from '../components/ui';
+import { BackButton, Notice, PrimaryButton, Screen } from '../components/ui';
 import { api } from '../lib/api';
 import { useAuth } from '../lib/auth';
 import { readWelcomeAnswers } from '../lib/welcome';
@@ -72,7 +72,7 @@ export default function OnboardingScreen() {
     } catch (cause) { setError(cause instanceof Error ? cause.message : 'Javoblar saqlanmadi.'); }
     finally { setBusy(false); }
   }
-  return <Screen><View style={styles.top}><Pressable onPress={() => step ? setStep(step - 1) : router.replace('/(tabs)')} style={styles.back}><Ionicons name="arrow-back" size={21} color={colors.text} /></Pressable><Text style={styles.step}>{step + 1} / {visible.length}</Text><Pressable onPress={() => router.replace('/(tabs)')}><Text style={styles.skip}>Keyinroq</Text></Pressable></View>
+  return <Screen><View style={styles.top}><BackButton onPress={() => step ? setStep(step - 1) : router.replace('/(tabs)')} /><Text style={styles.step}>{step + 1} / {visible.length}</Text><Pressable onPress={() => router.replace('/(tabs)')}><Text style={styles.skip}>Keyinroq</Text></Pressable></View>
     <View style={styles.track}><View style={[styles.fill, { width: `${((step + 1) / visible.length) * 100}%` }]} /></View>
     <Text style={styles.title}>{question.title}</Text><Text style={styles.subtitle}>{question.subtitle}</Text>
     {error ? <Notice message={error} /> : null}
@@ -80,4 +80,4 @@ export default function OnboardingScreen() {
     <PrimaryButton title={step === visible.length - 1 ? 'Davom etish' : 'Keyingi'} icon="arrow-forward" busy={busy} onPress={() => void next()} />
   </Screen>;
 }
-const createStyles = (colors: ThemeColors) => StyleSheet.create({ top: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }, back: { width: 35, height: 35, justifyContent: 'center' }, step: { color: colors.muted, fontSize: 13, fontWeight: '800' }, skip: { color: colors.primary, fontSize: 13, fontWeight: '800' }, track: { backgroundColor: colors.border, height: 7, borderRadius: 4, overflow: 'hidden' }, fill: { height: 7, backgroundColor: colors.primary }, title: { fontSize: 25, lineHeight: 31, color: colors.text, fontWeight: '900', marginTop: 13 }, subtitle: { color: colors.secondary, fontSize: 14, lineHeight: 21 }, choices: { gap: 9 }, choice: { flexDirection: 'row', alignItems: 'center', gap: 13, minHeight: 63, backgroundColor: colors.surface, borderColor: colors.border, borderWidth: 1, borderRadius: radius.small, padding: 12 }, selected: { backgroundColor: themeColor(colors, '#3C2421'), borderColor: colors.primary }, iconBox: { width: 38, height: 38, borderRadius: 11, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.surfaceSoft }, label: { flex: 1, color: colors.text, fontSize: 14, fontWeight: '700' }, selectedLabel: { color: colors.primary } });
+const createStyles = (colors: ThemeColors) => StyleSheet.create({ top: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }, step: { color: colors.muted, fontSize: 13, fontWeight: '800' }, skip: { color: colors.primary, fontSize: 13, fontWeight: '800' }, track: { backgroundColor: colors.border, height: 7, borderRadius: 4, overflow: 'hidden' }, fill: { height: 7, backgroundColor: colors.primary }, title: { fontSize: 25, lineHeight: 31, color: colors.text, fontWeight: '900', marginTop: 13 }, subtitle: { color: colors.secondary, fontSize: 14, lineHeight: 21 }, choices: { gap: 9 }, choice: { flexDirection: 'row', alignItems: 'center', gap: 13, minHeight: 63, backgroundColor: colors.surface, borderColor: colors.border, borderWidth: 1, borderRadius: radius.small, padding: 12 }, selected: { backgroundColor: themeColor(colors, '#3C2421'), borderColor: colors.primary }, iconBox: { width: 38, height: 38, borderRadius: 11, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.surfaceSoft }, label: { flex: 1, color: colors.text, fontSize: 14, fontWeight: '700' }, selectedLabel: { color: colors.primary } });

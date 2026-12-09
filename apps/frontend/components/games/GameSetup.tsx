@@ -7,18 +7,19 @@ import { cn } from '@/lib/utils';
 import api from '@/lib/api';
 import { UpgradeNotice } from '@/components/premium/UpgradeNotice';
 import { useAuth } from '@/context/AuthContext';
+import { GAME_NAME, wordSetLabel } from '@/lib/gameSource';
 import type { Book, Topic, GameType } from '@/lib/types';
 
-const GAME_LABELS: Record<GameType, { label: string; icon: LucideIcon; desc: string }> = {
-  FLASHCARD: { label: 'Flashcard',       icon: Layers, desc: "Kartalarni surib bilgan va bilmagan so'zlaringizni ajrating" },
-  TEST:    { label: 'Test',            icon: Brain, desc: "4 ta variantdan to'g'ri ma'noni tanlang" },
-  MATCH:   { label: 'Juftlik moslash', icon: Link2, desc: "Yaponcha so'zlarni ma'nosiga moslang" },
-  WRITE:   { label: 'Yozish mashqi',   icon: Keyboard, desc: "O'zbekcha ma'nosidan yaponchasini yozing (kanji, hiragana yoki katakana)" },
-  SHOOTER: { label: 'Space Shooter',   icon: Rocket, desc: "To'g'ri asteroidni bosing!" },
-  BLOCKS:  { label: 'Blok jumboq',     icon: Blocks, desc: "Shakllarni joylang — har yangi to'plam uchun savolga javob bering" },
+const GAME_LABELS: Record<GameType, { icon: LucideIcon; desc: string }> = {
+  FLASHCARD: { icon: Layers, desc: 'Kartalarni surib bilgan va bilmagan so‘zlaringizni ajrating' },
+  TEST:      { icon: Brain, desc: '4 ta variantdan to‘g‘ri ma’noni tanlang' },
+  MATCH:     { icon: Link2, desc: 'Yaponcha so‘zlarni ma’nosiga moslang' },
+  WRITE:     { icon: Keyboard, desc: 'O‘zbekcha ma’nosidan yaponchasini yozing (kanji, hiragana yoki katakana)' },
+  SHOOTER:   { icon: Rocket, desc: 'To‘g‘ri ma’nodagi sayyorani otib tushiring!' },
+  BLOCKS:    { icon: Blocks, desc: 'Shakllarni joylang — har yangi to‘plam uchun savolga javob bering' },
   // MIXED never reaches this screen — it starts with a single button — but the
   // map is keyed by GameType, so it needs an entry.
-  MIXED:   { label: 'Aralash mashq',   icon: Target, desc: "20 ta raund: test, juftlik va yozish aralash keladi" },
+  MIXED:     { icon: Target, desc: '20 ta raund: test, juftlik va yozish aralash keladi' },
 };
 
 const DEFAULT_DIFFICULTY_OPTIONS = [
@@ -45,7 +46,8 @@ interface GameSetupProps {
   defaultDueOnly?: boolean;
   /** Opens the setup with one topic already selected (for topic study pages). */
   defaultTopicId?: string;
-  onStart:    (opts: { gameType: GameType; topicId?: string; bookId?: string; limit: number; dueOnly: boolean }) => void;
+  /** `label` names the chosen words for the end screen ("Mavzu: …", "Kitob: …", "Takrorlash"). */
+  onStart:    (opts: { gameType: GameType; topicId?: string; bookId?: string; limit: number; dueOnly: boolean; label: string }) => void;
 }
 
 export function GameSetup({
@@ -93,7 +95,7 @@ export function GameSetup({
     router.replace('/games');
   }, [isPremium, quotaExceeded, router]);
 
-  const game = GAME_LABELS[gameType];
+  const game = { ...GAME_LABELS[gameType], label: GAME_NAME[gameType] };
   const isMatchGame = gameType === 'MATCH';
   const difficultyOptions = isMatchGame ? MATCH_DIFFICULTY_OPTIONS : DEFAULT_DIFFICULTY_OPTIONS;
 
@@ -160,9 +162,9 @@ export function GameSetup({
             <label className="flex items-center justify-between cursor-pointer group py-2">
               <div>
                 <p className="text-sm font-medium text-text-secondary group-hover:text-text-primary transition-colors">
-                  {"Faqat takrorlash kerak bo'lganlar"}
+                  {"Faqat takrorlash kerak bo‘lganlar"}
                 </p>
-                <p className="text-xs text-text-muted">{"Faqat bugun takrorlanishi kerak bo'lgan so'zlarni ko'rsatish"}</p>
+                <p className="text-xs text-text-muted">{"Faqat bugun takrorlanishi kerak bo‘lgan so‘zlarni ko‘rsatish"}</p>
               </div>
               <div
                 onClick={() => setDueOnly((v) => !v)}
@@ -182,7 +184,7 @@ export function GameSetup({
 
         {isEndless && (
           <p className="text-sm text-text-muted text-center">
-            {"Bu rejim cheksiz — o'yin siz yutqazguningizcha davom etadi."}
+            {"Bu rejim cheksiz — o‘yin siz yutqazguningizcha davom etadi."}
           </p>
         )}
 
@@ -193,7 +195,7 @@ export function GameSetup({
             className="flex items-center gap-1.5 text-xs text-text-muted hover:text-primary transition-colors border border-border/50 rounded-full px-3 py-1.5 bg-surface-2/40"
           >
             <span>
-              <span className="inline-flex items-center gap-1.5"><Settings2 size={14} />{isEndless ? "Kitob / mavzu tanlash" : "Qo'shimcha filtrlar (Kitob/Mavzu/Savollar)"}</span>
+              <span className="inline-flex items-center gap-1.5"><Settings2 size={14} />{isEndless ? "Kitob / mavzu tanlash" : "Qo‘shimcha filtrlar (Kitob/Mavzu/Savollar)"}</span>
             </span>
             {(bookId || topicId || (limit !== (isMatchGame ? 200 : 20) && !difficultyOptions.some((o) => o.value === limit))) && (
               <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
@@ -216,13 +218,24 @@ export function GameSetup({
 
         {/* Start button */}
         <button
-          onClick={() => onStart({ gameType, bookId: bookId || undefined, topicId: topicId || undefined, limit, dueOnly })}
+          onClick={() => onStart({
+            gameType,
+            bookId: bookId || undefined,
+            topicId: topicId || undefined,
+            limit,
+            dueOnly,
+            label: wordSetLabel({
+              dueOnly: dueOnly && !isEndless,
+              topicName: topics.find((t) => t.id === topicId)?.name,
+              bookTitle: books.find((b) => b.id === bookId)?.title,
+            }),
+          })}
           disabled={isLoading}
           className="btn-primary w-full py-3 flex items-center justify-center gap-2 text-base"
         >
           {isLoading
             ? <><div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" /> Yaratilmoqda…</>
-            : <><Play size={18} /> {"O'yinni boshlash"}</>
+            : <><Play size={18} /> {"O‘yinni boshlash"}</>
           }
         </button>
       </div>
@@ -239,8 +252,8 @@ export function GameSetup({
             </button>
 
             <div>
-              <h3 className="text-lg font-bold text-text-primary">{"Qo'shimcha filtrlar"}</h3>
-              <p className="text-xs text-text-muted mt-0.5">{"O'yin so'zlarini kitob, mavzu yoki soni bo'yicha cheklang."}</p>
+              <h3 className="text-lg font-bold text-text-primary">{"Qo‘shimcha filtrlar"}</h3>
+              <p className="text-xs text-text-muted mt-0.5">{"O‘yin so‘zlarini kitob, mavzu yoki soni bo‘yicha cheklang."}</p>
             </div>
 
             {/* Book picker */}
@@ -282,7 +295,7 @@ export function GameSetup({
             {/* Custom Limit Input */}
             <div className="space-y-1.5">
               <label className="flex items-center gap-1.5 text-sm font-medium text-text-secondary">
-                <Zap size={14} className="text-primary" /> {isMatchGame ? "So'zlar soni (kiritish)" : "Savollar soni (kiritish)"}
+                <Zap size={14} className="text-primary" /> {isMatchGame ? "So‘zlar soni (kiritish)" : "Savollar soni (kiritish)"}
               </label>
               <input
                 type="number"
@@ -291,10 +304,10 @@ export function GameSetup({
                 value={limit}
                 onChange={(e) => setLimit(Math.min(isMatchGame ? 200 : 50, Math.max(1, parseInt(e.target.value) || (isMatchGame ? 200 : 20))))}
                 className="input-field bg-surface/80"
-                placeholder={isMatchGame ? "So'zlar sonini kiriting (1-200)" : "Savollar sonini kiriting (1-50)"}
+                placeholder={isMatchGame ? "So‘zlar sonini kiriting (1-200)" : "Savollar sonini kiriting (1-50)"}
               />
               <p className="text-[10px] text-text-muted">
-                {isMatchGame ? "Maxsus so'zlar sonini kiriting (1 dan 200 gacha)." : "Maxsus savollar sonini kiriting (1 dan 50 gacha)."}
+                {isMatchGame ? "Maxsus so‘zlar sonini kiriting (1 dan 200 gacha)." : "Maxsus savollar sonini kiriting (1 dan 50 gacha)."}
               </p>
             </div>
 
@@ -308,7 +321,7 @@ export function GameSetup({
                 }}
                 className="flex-1 py-2 rounded-lg text-xs font-semibold border border-border text-text-muted hover:bg-surface-2 transition-all"
               >
-                {"Filtrlarni o'chirish"}
+                {"Filtrlarni o‘chirish"}
               </button>
               <button
                 onClick={() => setIsModalOpen(false)}

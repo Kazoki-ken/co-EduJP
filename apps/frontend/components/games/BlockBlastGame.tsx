@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useSafeTimeout } from '@/hooks/useSafeTimeout';
-import { Volume2, VolumeX, Flame, Eraser } from 'lucide-react';
+import { Flame, Eraser } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import {
   GRID,
@@ -21,7 +21,6 @@ import {
 } from '@/lib/blockPuzzle';
 import {
   isMuted,
-  setMuted,
   sfxClear,
   sfxCorrect,
   sfxDenied,
@@ -35,6 +34,7 @@ import {
 } from '@/lib/gameAudio';
 import { BlockQuestion, buildQuestion, type AskedQuestion } from './BlockQuestion';
 import type { GameSession, GameAnswer } from '@/lib/types';
+import type { GameProgress } from './GameTopBar';
 
 /** Swaps a player gets per run before the button locks. */
 const MAX_SKIPS = 3;
@@ -60,11 +60,17 @@ interface BlockBlastGameProps {
   session: GameSession;
   userId?: string;
   onComplete: (answers: GameAnswer[], stats: BlockStats) => void;
+  /**
+   * Feeds the page's top bar: the line shows how full the board is (the run
+   * ends when nothing fits), ★ the questions answered right. The sound toggle
+   * lives in the top bar too.
+   */
+  onProgress?: (progress: GameProgress) => void;
 }
 
 type Phase = 'playing' | 'question' | 'over';
 
-export function BlockBlastGame({ session, userId, onComplete }: BlockBlastGameProps) {
+export function BlockBlastGame({ session, userId, onComplete, onProgress }: BlockBlastGameProps) {
   const delay = useSafeTimeout();
   const [grid, setGrid] = useState<Grid>(emptyGrid);
   const [tray, setTray] = useState<Shape[]>(() => randomTray(3));
@@ -75,7 +81,7 @@ export function BlockBlastGame({ session, userId, onComplete }: BlockBlastGamePr
   const [bestCombo, setBestCombo] = useState(0);
   const [perfectClears, setPerfectClears] = useState(0);
   const [phase, setPhase] = useState<Phase>('playing');
-  const [muted, setMutedState] = useState(false);
+  const [questionsCorrect, setQuestionsCorrect] = useState(0);
   const [popups, setPopups] = useState<Popup[]>([]);
 
   // Question gate
@@ -96,21 +102,11 @@ export function BlockBlastGame({ session, userId, onComplete }: BlockBlastGamePr
   const [clearing, setClearing] = useState<Set<string>>(new Set());
 
   // ── Audio lifecycle ──────────────────────────────────────────────────────
-  useEffect(() => {
-    setMutedState(isMuted());
-    return () => stopMusic();
-  }, []);
+  useEffect(() => () => stopMusic(), []);
 
   useEffect(() => {
     if (phase === 'over') stopMusic();
   }, [phase]);
-
-  const toggleMute = () => {
-    const next = !muted;
-    setMutedState(next);
-    setMuted(next);
-    if (!next) { unlockAudio(); startMusic(); }
-  };
 
   /** Keeps the floating piece the same size as the board's cells. */
   useEffect(() => {
@@ -147,6 +143,7 @@ export function BlockBlastGame({ session, userId, onComplete }: BlockBlastGamePr
     if (correct) {
       sfxCorrect();
       qStatsRef.current.correct += 1;
+      setQuestionsCorrect(qStatsRef.current.correct);
       setTray(randomTray(3));
       setQuestion(null);
       setPhase('playing');
@@ -327,6 +324,9 @@ export function BlockBlastGame({ session, userId, onComplete }: BlockBlastGamePr
   }, [phase, grid, tray, score, finish]);
 
   const fillPct = Math.round((filledCount(grid) / (GRID * GRID)) * 100);
+  useEffect(() => {
+    onProgress?.({ done: fillPct, total: 100, correct: questionsCorrect });
+  }, [fillPct, questionsCorrect, onProgress]);
 
   return (
     <div
@@ -369,16 +369,6 @@ export function BlockBlastGame({ session, userId, onComplete }: BlockBlastGamePr
                 </span>
               )}
               <span className="tabular-nums inline-flex items-center gap-1" title="Tozalangan qatorlar"><Eraser size={13} /> {lines}</span>
-              <span className={cn('tabular-nums', fillPct > 75 && 'text-danger font-bold')}>
-                {fillPct}%
-              </span>
-              <button
-                onClick={toggleMute}
-                title={muted ? 'Ovozni yoqish' : "Ovozni o'chirish"}
-                className="p-1.5 rounded-lg hover:bg-surface-2 text-text-muted hover:text-primary transition-colors"
-              >
-                {muted ? <VolumeX size={15} /> : <Volume2 size={15} />}
-              </button>
             </div>
           </div>
 
@@ -434,7 +424,7 @@ export function BlockBlastGame({ session, userId, onComplete }: BlockBlastGamePr
                     isDragged && 'opacity-25 scale-95',
                     !usable && !isDragged && 'opacity-40 grayscale',
                   )}
-                  title={usable ? undefined : "Bu shakl hech qayerga sig'maydi"}
+                  title={usable ? undefined : "Bu shakl hech qayerga sig‘maydi"}
                 >
                   <div
                     className="grid gap-[3px]"
@@ -461,7 +451,7 @@ export function BlockBlastGame({ session, userId, onComplete }: BlockBlastGamePr
           </div>
 
           <p className="text-center text-xs text-text-muted">
-            {"Shakllarni tarmoqqa sudrab tashlang — qator yoki ustun to'lsa tozalanadi."}
+            {"Shakllarni tarmoqqa sudrab tashlang — qator yoki ustun to‘lsa tozalanadi."}
           </p>
         </div>
       </div>

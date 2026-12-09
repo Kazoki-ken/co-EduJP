@@ -5,7 +5,9 @@ import { useSafeTimeout } from '@/hooks/useSafeTimeout';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Heart } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import type { GameSession, GameAnswer, SessionWord } from '@/lib/types';
+import { sfxAnswer } from '@/lib/gameAudio';
+import type { GameSession, GameAnswer } from '@/lib/types';
+import type { GameProgress } from './GameTopBar';
 
 type Tile = {
   id:       string;
@@ -18,11 +20,15 @@ type Tile = {
 interface MatchGameProps {
   session:    GameSession;
   onComplete: (answers: GameAnswer[]) => void;
+  /** Feeds the page's top bar (progress line; the page runs the timer). */
+  onProgress?: (progress: GameProgress) => void;
 }
 
-export function MatchGame({ session, onComplete }: MatchGameProps) {
+export function MatchGame({ session, onComplete, onProgress }: MatchGameProps) {
   const delay = useSafeTimeout();
   const words = session.words;
+  // Kanji: the Japanese column shows single characters, drawn large, without the readings line.
+  const isKanji = session.source === 'kanji';
   const startedAt = useRef<number>(Date.now());
   const ROUND_SIZE = 10;
   const totalRounds = Math.ceil(words.length / ROUND_SIZE);
@@ -46,7 +52,7 @@ export function MatchGame({ session, onComplete }: MatchGameProps) {
     const shuffledWords = [...roundWords].sort(() => Math.random() - 0.5);
     const jpTiles: Tile[] = shuffledWords.map((w) => ({
       id: `jp-${w.id}`,
-      text: w.hiragana && w.hiragana !== w.japaneseWord ? `${w.japaneseWord} (${w.hiragana})` : w.japaneseWord,
+      text: !isKanji && w.hiragana && w.hiragana !== w.japaneseWord ? `${w.japaneseWord} (${w.hiragana})` : w.japaneseWord,
       wordId: w.id,
       side: 'jp',
       matched: false,
@@ -60,7 +66,7 @@ export function MatchGame({ session, onComplete }: MatchGameProps) {
     setTiles([...shuffledJp, ...shuffledEn]);
     setSelectedA(null);
     setWrongPair(null);
-  }, [words, currentRound]);
+  }, [words, currentRound, isKanji]);
 
   const handleSelect = useCallback((tile: Tile) => {
     if (isAnimating.current || tile.matched || lives <= 0) return;
@@ -81,6 +87,7 @@ export function MatchGame({ session, onComplete }: MatchGameProps) {
     if (selectedA.wordId === tile.wordId) {
       // MATCH
       isAnimating.current = true;
+      sfxAnswer(true);
       setTiles((prev) => prev.map((t) =>
         t.wordId === tile.wordId ? { ...t, matched: true } : t,
       ));
@@ -108,6 +115,7 @@ export function MatchGame({ session, onComplete }: MatchGameProps) {
     } else {
       // MISMATCH — flash red, deselect, lose a life
       isAnimating.current = true;
+      sfxAnswer(false);
       setWrongPair([selectedA.id, tile.id]);
       const wrongAnswer: GameAnswer = {
         wordId: selectedA.wordId,
@@ -135,30 +143,25 @@ export function MatchGame({ session, onComplete }: MatchGameProps) {
     }
   }, [selectedA, matched, words, answers, lives, currentRound, totalRounds, onComplete, delay]);
 
-  const progress = (((currentRound - 1) * ROUND_SIZE + matched) / words.length) * 100;
+  const matchedTotal = (currentRound - 1) * ROUND_SIZE + matched;
+  useEffect(() => {
+    onProgress?.({ done: matchedTotal, total: words.length, correct: matchedTotal });
+  }, [matchedTotal, words.length, onProgress]);
+
   const jpTiles  = tiles.filter((t) => t.side === 'jp');
   const enTiles  = tiles.filter((t) => t.side === 'en');
 
   return (
     <div className="max-w-2xl mx-auto">
-      {/* Header with Progress & Lives */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
-        {/* Progress Bar */}
-        <div className="flex-1 flex items-center gap-3">
-          <div className="flex-1 h-2 bg-surface-2 rounded-full overflow-hidden">
-            <motion.div className="h-full bg-primary rounded-full" animate={{ width: `${progress}%` }} transition={{ duration: 0.4 }} />
-          </div>
-          <span className="text-xs text-text-muted shrink-0">
-            Raund {currentRound}/{totalRounds} ({((currentRound - 1) * ROUND_SIZE + matched)}/{words.length})
-          </span>
-        </div>
-
-        {/* Lives Display */}
-        <div className="flex items-center gap-1 shrink-0 bg-surface/30 px-3 py-1.5 rounded-full border border-border">
+      <div className="mb-5 flex flex-col items-center gap-2 text-center">
+        <p className="text-sm text-text-muted">
+          {isKanji ? 'Avval kanjini, keyin uning ma’nosini tanlang.' : 'Yaponcha so‘zni, keyin uning ma’nosini bosing.'}
+        </p>
+        <div className="flex items-center gap-1" aria-label={`${lives} ta jon qoldi`}>
           {Array.from({ length: 5 }).map((_, i) => (
             <Heart
               key={i}
-              size={16}
+              size={15}
               className={cn(
                 'transition-all duration-300',
                 i < lives ? 'text-red-500 fill-red-500 scale-100' : 'text-text-muted opacity-20 scale-75'
@@ -168,10 +171,6 @@ export function MatchGame({ session, onComplete }: MatchGameProps) {
         </div>
       </div>
 
-      <p className="text-center text-sm text-text-muted mb-5">
-        Click a Japanese word, then its English meaning to match the pair.
-      </p>
-
       {/* Two-column grid */}
       <div className="grid grid-cols-2 gap-3">
         <div className="space-y-2">
@@ -179,6 +178,7 @@ export function MatchGame({ session, onComplete }: MatchGameProps) {
             <MatchTile
               key={tile.id}
               tile={tile}
+              large={isKanji}
               isSelected={selectedA?.id === tile.id}
               isWrong={wrongPair?.includes(tile.id) ?? false}
               onClick={() => handleSelect(tile)}
@@ -202,9 +202,9 @@ export function MatchGame({ session, onComplete }: MatchGameProps) {
 }
 
 function MatchTile({
-  tile, isSelected, isWrong, onClick,
+  tile, isSelected, isWrong, onClick, large = false,
 }: {
-  tile: Tile; isSelected: boolean; isWrong: boolean; onClick: () => void;
+  tile: Tile; isSelected: boolean; isWrong: boolean; onClick: () => void; large?: boolean;
 }) {
   return (
     <AnimatePresence>
@@ -219,6 +219,7 @@ function MatchTile({
           onClick={onClick}
           className={cn(
             'w-full px-3 py-3 rounded-xl border text-sm font-medium text-left transition-all duration-150',
+            large && 'py-1.5 text-center font-kanji text-[28px] font-semibold leading-tight',
             isWrong
               ? 'bg-danger/20 border-danger text-danger'
               : isSelected

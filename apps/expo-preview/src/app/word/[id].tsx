@@ -9,6 +9,7 @@ import { api } from '../../lib/api';
 import { usePronunciation } from '../../lib/pronunciation';
 import { radius, useTheme, type ThemeColors, themeColor } from '../../lib/theme';
 import { usePremiumSheet } from '../../components/premium-sheet';
+import { KanjiWordText, useWordKanji, WordKanjiSection } from '../../components/kanji/word-kanji';
 
 interface Word {
   id: string; japaneseWord: string; hiragana: string; meaning: string; isSaved: boolean;
@@ -25,6 +26,7 @@ export default function WordScreen() {
   const [loading, setLoading] = useState(true);
   const { handlePremiumError } = usePremiumSheet();
   const [error, setError] = useState('');
+  const kanji = useWordKanji(word?.japaneseWord);
 
   const load = useCallback(async () => {
     if (!id) return;
@@ -49,7 +51,7 @@ export default function WordScreen() {
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
         {error ? <Notice message={error} /> : null}
         <Card style={styles.hero}>
-          <Text style={styles.japanese}>{word.japaneseWord}</Text>
+          <KanjiWordText text={word.japaneseWord} items={kanji} style={styles.japanese} />
           <Text style={styles.reading}>{word.hiragana}</Text>
           <Text style={styles.meaning}>{word.meaning}</Text>
           <Pressable accessibilityRole="button" accessibilityLabel="Yaponcha talaffuzni eshitish" onPress={() => pronunciation.speakWord(word)} style={styles.speakButton}><Ionicons name="volume-high-outline" size={19} color={colors.primary} /><Text style={styles.speakText}>Talaffuzni eshitish</Text></Pressable>
@@ -57,6 +59,7 @@ export default function WordScreen() {
           <View style={styles.badges}>{word.jlptLevel ? <Text style={styles.badge}>{word.jlptLevel}</Text> : null}{word.partOfSpeech ? <Text style={styles.badge}>{word.partOfSpeech}</Text> : null}</View>
           <Pressable accessibilityRole="button" onPress={() => void toggleSave()} style={styles.saveButton}><Ionicons name={word.isSaved ? 'bookmark' : 'bookmark-outline'} size={19} color={colors.primary} /><Text style={styles.saveText}>{word.isSaved ? 'Saqlangan' : 'So‘zni saqlash'}</Text></Pressable>
         </Card>
+        <WordKanjiSection items={kanji} />
         {word.exampleSentence ? <View style={styles.section}><SectionTitle>Misol</SectionTitle><Card><Text style={styles.example}>{word.exampleSentence}</Text>{word.exampleTranslation ? <Text style={styles.translation}>{word.exampleTranslation}</Text> : null}</Card></View> : null}
         {word.userNote ? <View style={styles.section}><SectionTitle>Izohim</SectionTitle><Card><Text style={styles.translation}>{word.userNote}</Text></Card></View> : null}
         {word.wordTopics?.length ? <View style={styles.section}><SectionTitle>Mavzular</SectionTitle><View style={styles.topicWrap}>{word.wordTopics.map((entry) => <Text key={entry.topic.id} style={styles.topic}>{entry.topic.name}</Text>)}</View></View> : null}

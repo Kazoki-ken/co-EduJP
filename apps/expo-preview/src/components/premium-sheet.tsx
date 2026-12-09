@@ -1,4 +1,5 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
+import { CloseButton } from './ui';
 import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router, useFocusEffect } from 'expo-router';
@@ -132,9 +133,7 @@ function Paywall({ request, onClose, onUpgrade, onDismissed }: { request: Reques
   return <Modal visible={!!request} animationType="slide" transparent statusBarTranslucent onRequestClose={onClose} onDismiss={onDismissed}>
     <View style={styles.root} testID="premium-paywall">
       <LinearGradient colors={['#A9CC63', '#82A942', '#5E7F2A']} style={StyleSheet.absoluteFill} />
-      <Pressable accessibilityRole="button" accessibilityLabel="Yopish" onPress={onClose} style={[styles.close, { top: insets.top + 10 }]}>
-        <Ionicons name="close" size={30} color="#FFFFFF" />
-      </Pressable>
+      <CloseButton onPress={onClose} color="#FFFFFF" style={[styles.close, { top: insets.top + 10 }]} />
       <Text style={[styles.title, { marginTop: insets.top + 62 }]}>{(FEATURES.premium ? copy.title : LIMIT_TITLE[request?.reason ?? 'premium']).toLocaleUpperCase('uz')}</Text>
       <Image source={copy.hero} contentFit="contain" style={styles.hero} accessibilityIgnoresInvertColors />
 
@@ -180,7 +179,7 @@ function Paywall({ request, onClose, onUpgrade, onDismissed }: { request: Reques
 
 const createStyles = (colors: ThemeColors) => StyleSheet.create({
   root: { flex: 1, backgroundColor: '#82A942' },
-  close: { position: 'absolute', left: 18, zIndex: 2, width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
+  close: { position: 'absolute', left: 18, zIndex: 2, backgroundColor: 'rgba(255,255,255,0.16)', borderColor: 'rgba(255,255,255,0.4)' },
   title: { paddingHorizontal: 28, textAlign: 'center', color: '#FFFFFF', fontSize: 30, lineHeight: 34, fontWeight: '900', letterSpacing: 0.3 },
   hero: { flex: 1, width: '100%', maxWidth: 420, alignSelf: 'center', marginTop: 8, marginBottom: -24 },
   sheet: { backgroundColor: colors.surface, borderTopLeftRadius: radius.large + 4, borderTopRightRadius: radius.large + 4, paddingHorizontal: 22, paddingTop: 26, gap: 16, width: '100%', maxWidth: 560, alignSelf: 'center' },

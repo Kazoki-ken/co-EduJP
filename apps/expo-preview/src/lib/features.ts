@@ -31,4 +31,23 @@ export const FEATURES = {
    * entries. Hidden from the app for now (1.0.4); the server's AI is unchanged.
    */
   ai: false,
+  /**
+   * "Darslar": the centre tab with YouTube Shorts, videos and podcasts —
+   * subtitles, tappable words, questions (docs/SHORTS_REJA.md). Takes the
+   * centre slot from the stage map while studyMap is off.
+   */
+  darslar: true,
+  /**
+   * The locked "Video kurs" pill next to "Shorts" in Darslar. Apple may reject
+   * a visible locked placeholder (2.1): switch this off for an App Store build.
+   */
+  videoCourseTeaser: true,
+  /**
+   * "Kanji": N5–N1 kanji with stroke-order writing practice, tests and games
+   * (docs/KANJI_API.md). Entry points: the Home card and "Bugungi kanji"
+   * widget, kanji in dictionary search and on word pages, the "Kanjilar" tab
+   * in Lug‘atlarim and the Kanji source in O‘yinlar. Off: all of them hide and
+   * metro.config.js leaves the src/app/kanji screens out of the bundle.
+   */
+  kanji: true,
 } as const;

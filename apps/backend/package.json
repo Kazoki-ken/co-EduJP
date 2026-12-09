@@ -12,7 +12,9 @@
     "db:studio": "prisma studio",
     "db:generate": "prisma generate",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "kanji:build": "tsx prisma/kanji/build-data.ts",
+    "kanji:import": "tsx prisma/kanji/import.ts"
   },
   "dependencies": {
     "@apple/app-store-server-library": "^3.1.0",

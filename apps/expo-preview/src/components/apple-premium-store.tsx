@@ -1,4 +1,5 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
+import { CloseButton } from './ui';
 import { finishTransaction, getPendingTransactionsIOS, restorePurchases, getAvailablePurchases as readPurchases, useIAP, type Purchase } from 'expo-iap';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ActivityIndicator, AppState, Linking, Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
@@ -85,7 +86,7 @@ export function ApplePremiumStore({ visible, onClose, onCheckStatus }: ApplePrem
     finally { setOperationBusy(false); }
   }
   return <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}><View style={styles.overlay}><ScrollView contentContainerStyle={[styles.sheet, { paddingBottom: Math.max(insets.bottom, 18) }]}>
-    <Pressable accessibilityRole="button" accessibilityLabel="Yopish" onPress={onClose} style={styles.close}><Ionicons name="close" size={22} color={colors.text} /></Pressable>
+    <CloseButton onPress={onClose} style={styles.close} />
     <Text style={styles.title}>KitsuGO Premium</Text>
     <Text style={styles.copy}>Ko‘proq mashqlar, JLPT sinovlari, AI bilan suhbat va rasmli kartochkalar.</Text>
     {(['monthly', 'yearly'] as const).map(key => {
@@ -105,7 +106,7 @@ export function ApplePremiumStore({ visible, onClose, onCheckStatus }: ApplePrem
 }
 const createStyles = (c: ThemeColors) => StyleSheet.create({
   overlay: { flex: 1, justifyContent: 'flex-end', backgroundColor: 'rgba(0,0,0,0.7)', paddingTop: 50 },
-  sheet: { backgroundColor: c.surface, borderTopLeftRadius: 28, borderTopRightRadius: 28, padding: 22, gap: 14 }, close: { alignSelf: 'flex-end', padding: 4 },
+  sheet: { backgroundColor: c.surface, borderTopLeftRadius: 28, borderTopRightRadius: 28, padding: 22, gap: 14 }, close: { alignSelf: 'flex-end' },
   title: { color: c.text, fontSize: 25, fontWeight: '800' }, copy: { color: c.secondary, fontSize: 13, lineHeight: 19 },
   option: { flexDirection: 'row', alignItems: 'center', gap: 12, borderWidth: 1, borderColor: c.border, borderRadius: 16, padding: 16 }, selected: { borderColor: c.primary }, optionText: { flex: 1, gap: 5 }, plan: { color: c.text, fontSize: 16, fontWeight: '700' },
   buy: { backgroundColor: c.primary, minHeight: 54, borderRadius: 16, alignItems: 'center', justifyContent: 'center' }, buyText: { color: c.onPrimary, fontSize: 14, fontWeight: '800' }, disabled: { opacity: 0.5 },

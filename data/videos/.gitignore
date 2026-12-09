@@ -1,0 +1,8 @@
+# Video and audio files stay on the user's PC: only the .json files belong here.
+*.mp4
+*.webm
+*.m4a
+*.mkv
+*.mov
+*.mp3
+*.wav

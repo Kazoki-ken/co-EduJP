@@ -1,0 +1,3989 @@
+{
+  "version": 2,
+  "video": {
+    "youtube": "https://youtu.be/XcgzoXpi-ms",
+    "title": "Yaponiyadan 3 yangilik: avtomatlar, Osaka quvuri, Tokio poyezdi",
+    "format": "video",
+    "difficulty": "oson",
+    "category": "kundalik",
+    "clip": null
+  },
+  "lines": [
+    {
+      "time": "0:00.08 - 0:02.34",
+      "jp": "みなさん、おはようございます。",
+      "romaji": "minasan, ohayō gozaimasu",
+      "uz": "Hammaga xayrli tong.",
+      "words": [
+        {
+          "text": "みなさん",
+          "word": "皆さん",
+          "reading": "みなさん",
+          "meaning": "hammangiz, sizlar",
+          "time": "0:00.08 - 0:00.98"
+        },
+        {
+          "text": "おはようございます",
+          "word": "おはようございます",
+          "reading": "おはようございます",
+          "meaning": "xayrli tong",
+          "time": "0:01.24 - 0:02.34"
+        }
+      ]
+    },
+    {
+      "time": "0:02.80 - 0:06.96",
+      "jp": "こんにちは、こんばんは、あきこです。",
+      "romaji": "konnichiwa, konbanwa, Akiko desu",
+      "uz": "Assalomu alaykum, xayrli kech, men Akikoman.",
+      "words": [
+        {
+          "text": "こんにちは",
+          "word": "こんにちは",
+          "reading": "こんにちは",
+          "meaning": "salom (kunduzi)",
+          "time": "0:02.80 - 0:04.00"
+        },
+        {
+          "text": "こんばんは",
+          "word": "こんばんは",
+          "reading": "こんばんは",
+          "meaning": "xayrli kech",
+          "time": "0:04.50 - 0:05.56"
+        },
+        {
+          "text": "あきこ",
+          "note": "ism — Akiko (boshlovchi)",
+          "time": "0:06.16 - 0:06.60"
+        },
+        {
+          "text": "です",
+          "grammar": true,
+          "time": "0:06.60 - 0:06.96"
+        }
+      ]
+    },
+    {
+      "time": "0:07.58 - 0:15.78",
+      "jp": "今日[きょう]は、日本[にほん]のニュースを3つ話[はな]します。",
+      "romaji": "kyō wa, Nihon no nyūsu o mittsu hanashimasu",
+      "uz": "Bugun Yaponiyadan uchta yangilik aytib beraman.",
+      "words": [
+        {
+          "text": "今日",
+          "word": "今日",
+          "reading": "きょう",
+          "meaning": "bugun",
+          "time": "0:07.58 - 0:08.10"
+        },
+        {
+          "text": "は",
+          "grammar": true,
+          "time": "0:08.10 - 0:08.36"
+        },
+        {
+          "text": "日本",
+          "word": "日本",
+          "reading": "にほん",
+          "meaning": "Yaponiya",
+          "time": "0:09.52 - 0:10.26"
+        },
+        {
+          "text": "の",
+          "grammar": true,
+          "time": "0:10.26 - 0:10.66"
+        },
+        {
+          "text": "ニュース",
+          "word": "ニュース",
+          "reading": "ニュース",
+          "meaning": "yangilik",
+          "time": "0:10.66 - 0:11.48"
+        },
+        {
+          "text": "を",
+          "grammar": true,
+          "time": "0:11.48 - 0:11.86"
+        },
+        {
+          "text": "3つ",
+          "word": "三つ",
+          "reading": "みっつ",
+          "meaning": "uchta",
+          "time": "0:11.86 - 0:14.22"
+        },
+        {
+          "text": "話します",
+          "word": "話す",
+          "reading": "はなす",
+          "meaning": "gapirmoq, aytib bermoq",
+          "form": "ます — muloyim shakl",
+          "time": "0:14.22 - 0:15.78"
+        }
+      ]
+    },
+    {
+      "time": "0:16.82 - 0:23.18",
+      "jp": "1つ、2つ、3つ話[はな]します。",
+      "romaji": "hitotsu, futatsu, mittsu hanashimasu",
+      "uz": "Bitta, ikkita, uchta yangilik aytaman.",
+      "words": [
+        {
+          "text": "1つ",
+          "word": "一つ",
+          "reading": "ひとつ",
+          "meaning": "bitta",
+          "time": "0:16.82 - 0:18.00"
+        },
+        {
+          "text": "2つ",
+          "word": "二つ",
+          "reading": "ふたつ",
+          "meaning": "ikkita",
+          "time": "0:18.82 - 0:19.48"
+        },
+        {
+          "text": "3つ",
+          "word": "三つ",
+          "reading": "みっつ",
+          "meaning": "uchta",
+          "time": "0:20.66 - 0:21.36"
+        },
+        {
+          "text": "話します",
+          "word": "話す",
+          "reading": "はなす",
+          "meaning": "gapirmoq, aytib bermoq",
+          "form": "ます — muloyim shakl",
+          "time": "0:21.36 - 0:23.18"
+        }
+      ]
+    },
+    {
+      "time": "0:23.18 - 0:34.84",
+      "jp": "JLPT N5のレベルで話[はな]します。",
+      "romaji": "JLPT N5 no reberu de hanashimasu",
+      "uz": "JLPT N5 darajasida gapiraman.",
+      "words": [
+        {
+          "text": "JLPT",
+          "note": "JLPT — yapon tili bilish imtihoni",
+          "time": "0:23.18 - 0:27.50"
+        },
+        {
+          "text": "N5",
+          "note": "N5 — eng boshlang‘ich daraja",
+          "time": "0:27.50 - 0:29.76"
+        },
+        {
+          "text": "の",
+          "grammar": true,
+          "time": "0:29.76 - 0:32.60"
+        },
+        {
+          "text": "レベル",
+          "word": "レベル",
+          "reading": "レベル",
+          "meaning": "daraja",
+          "time": "0:32.60 - 0:33.24"
+        },
+        {
+          "text": "で",
+          "grammar": true,
+          "time": "0:33.24 - 0:33.44"
+        },
+        {
+          "text": "話します",
+          "word": "話す",
+          "reading": "はなす",
+          "meaning": "gapirmoq, aytib bermoq",
+          "form": "ます — muloyim shakl",
+          "time": "0:33.44 - 0:34.84"
+        }
+      ]
+    },
+    {
+      "time": "0:34.84 - 0:42.48",
+      "jp": "ぜひ最初[さいしょ]から最後[さいご]まで見[み]ていってください。",
+      "romaji": "zehi saisho kara saigo made mite itte kudasai",
+      "uz": "Albatta boshidan oxirigacha ko‘rib chiqing.",
+      "grammar": "〜てください — muloyim iltimos",
+      "words": [
+        {
+          "text": "ぜひ",
+          "word": "ぜひ",
+          "reading": "ぜひ",
+          "meaning": "albatta, iloji bo‘lsa",
+          "time": "0:34.84 - 0:37.40"
+        },
+        {
+          "text": "最初",
+          "word": "最初",
+          "reading": "さいしょ",
+          "meaning": "boshi, birinchi",
+          "time": "0:37.40 - 0:38.22"
+        },
+        {
+          "text": "から",
+          "grammar": true,
+          "time": "0:38.22 - 0:38.56"
+        },
+        {
+          "text": "最後",
+          "word": "最後",
+          "reading": "さいご",
+          "meaning": "oxiri",
+          "time": "0:38.56 - 0:40.68"
+        },
+        {
+          "text": "まで",
+          "grammar": true,
+          "time": "0:40.68 - 0:41.04"
+        },
+        {
+          "text": "見ていって",
+          "word": "見る",
+          "reading": "みる",
+          "meaning": "ko‘rmoq",
+          "form": "ていって — …ib ketmoq",
+          "time": "0:41.04 - 0:42.06"
+        },
+        {
+          "text": "ください",
+          "grammar": true,
+          "time": "0:42.06 - 0:42.48"
+        }
+      ]
+    },
+    {
+      "time": "0:42.48 - 0:53.35",
+      "jp": "一[ひと]つ目[め]のニュースは自動販売機[じどうはんばいき]について。",
+      "romaji": "hitotsume no nyūsu wa jidō hanbaiki ni tsuite",
+      "uz": "Birinchi yangilik ichimlik avtomatlari haqida.",
+      "grammar": "〜について — …haqida",
+      "words": [
+        {
+          "text": "一つ目",
+          "word": "一つ目",
+          "reading": "ひとつめ",
+          "meaning": "birinchi",
+          "time": "0:42.48 - 0:46.99"
+        },
+        {
+          "text": "の",
+          "grammar": true,
+          "time": "0:46.99 - 0:47.19"
+        },
+        {
+          "text": "ニュース",
+          "word": "ニュース",
+          "reading": "ニュース",
+          "meaning": "yangilik",
+          "time": "0:47.19 - 0:47.83"
+        },
+        {
+          "text": "は",
+          "grammar": true,
+          "time": "0:47.83 - 0:48.25"
+        },
+        {
+          "text": "自動販売機",
+          "word": "自動販売機",
+          "reading": "じどうはんばいき",
+          "meaning": "ichimlik avtomati (avtomat do‘kon)",
+          "time": "0:48.25 - 0:51.49"
+        },
+        {
+          "text": "について",
+          "note": "ni tsuite — …haqida",
+          "time": "0:51.49 - 0:53.35"
+        }
+      ]
+    },
+    {
+      "time": "0:54.33 - 1:00.11",
+      "jp": "2つ目[め]は大阪[おおさか]のニュースです。",
+      "romaji": "futatsume wa Ōsaka no nyūsu desu",
+      "uz": "Ikkinchisi — Osakadan yangilik.",
+      "words": [
+        {
+          "text": "2つ目",
+          "word": "二つ目",
+          "reading": "ふたつめ",
+          "meaning": "ikkinchi",
+          "time": "0:54.33 - 0:55.51"
+        },
+        {
+          "text": "は",
+          "grammar": true,
+          "time": "0:55.51 - 0:55.89"
+        },
+        {
+          "text": "大阪",
+          "note": "Osaka (shahar nomi)",
+          "time": "0:55.89 - 0:57.71"
+        },
+        {
+          "text": "の",
+          "grammar": true,
+          "time": "0:57.71 - 0:59.13"
+        },
+        {
+          "text": "ニュース",
+          "word": "ニュース",
+          "reading": "ニュース",
+          "meaning": "yangilik",
+          "time": "0:59.13 - 0:59.81"
+        },
+        {
+          "text": "です",
+          "grammar": true,
+          "time": "0:59.81 - 1:00.11"
+        }
+      ]
+    },
+    {
+      "time": "1:00.11 - 1:02.23",
+      "jp": "大阪[おおさか]のニュース。",
+      "romaji": "Ōsaka no nyūsu",
+      "uz": "Osaka yangiligi.",
+      "words": [
+        {
+          "text": "大阪",
+          "note": "Osaka (shahar nomi)",
+          "time": "1:00.11 - 1:01.51"
+        },
+        {
+          "text": "の",
+          "grammar": true,
+          "time": "1:01.51 - 1:01.79"
+        },
+        {
+          "text": "ニュース",
+          "word": "ニュース",
+          "reading": "ニュース",
+          "meaning": "yangilik",
+          "time": "1:01.79 - 1:02.23"
+        }
+      ]
+    },
+    {
+      "time": "1:04.12 - 1:09.78",
+      "jp": "3つ目[め]は東京[とうきょう]の電車[でんしゃ]。",
+      "romaji": "mittsume wa Tōkyō no densha",
+      "uz": "Uchinchisi — Tokio poyezdlari.",
+      "words": [
+        {
+          "text": "3つ目",
+          "word": "三つ目",
+          "reading": "みっつめ",
+          "meaning": "uchinchi",
+          "time": "1:04.12 - 1:05.62"
+        },
+        {
+          "text": "は",
+          "grammar": true,
+          "time": "1:05.62 - 1:06.12"
+        },
+        {
+          "text": "東京",
+          "note": "Tokio (Yaponiya poytaxti)",
+          "time": "1:06.12 - 1:08.00"
+        },
+        {
+          "text": "の",
+          "grammar": true,
+          "time": "1:08.00 - 1:08.42"
+        },
+        {
+          "text": "電車",
+          "word": "電車",
+          "reading": "でんしゃ",
+          "meaning": "elektr poyezd",
+          "time": "1:08.42 - 1:09.78"
+        }
+      ]
+    },
+    {
+      "time": "1:10.90 - 1:18.80",
+      "jp": "東京[とうきょう]の電車[でんしゃ]についてのニュースです。",
+      "romaji": "Tōkyō no densha ni tsuite no nyūsu desu",
+      "uz": "Tokio poyezdlari haqidagi yangilik.",
+      "words": [
+        {
+          "text": "東京",
+          "note": "Tokio (Yaponiya poytaxti)",
+          "time": "1:10.90 - 1:12.12"
+        },
+        {
+          "text": "の",
+          "grammar": true,
+          "time": "1:12.12 - 1:12.52"
+        },
+        {
+          "text": "電車",
+          "word": "電車",
+          "reading": "でんしゃ",
+          "meaning": "elektr poyezd",
+          "time": "1:12.52 - 1:14.06"
+        },
+        {
+          "text": "について",
+          "note": "ni tsuite — …haqida",
+          "time": "1:14.06 - 1:16.48"
+        },
+        {
+          "text": "の",
+          "grammar": true,
+          "time": "1:16.48 - 1:16.88"
+        },
+        {
+          "text": "ニュース",
+          "word": "ニュース",
+          "reading": "ニュース",
+          "meaning": "yangilik",
+          "time": "1:16.88 - 1:18.40"
+        },
+        {
+          "text": "です",
+          "grammar": true,
+          "time": "1:18.40 - 1:18.80"
+        }
+      ]
+    },
+    {
+      "time": "1:18.80 - 1:23.01",
+      "jp": "1つ目[め]のニュースです。",
+      "romaji": "hitotsume no nyūsu desu",
+      "uz": "Birinchi yangilik.",
+      "words": [
+        {
+          "text": "1つ目",
+          "word": "一つ目",
+          "reading": "ひとつめ",
+          "meaning": "birinchi",
+          "time": "1:18.80 - 1:21.83"
+        },
+        {
+          "text": "の",
+          "grammar": true,
+          "time": "1:21.83 - 1:22.03"
+        },
+        {
+          "text": "ニュース",
+          "word": "ニュース",
+          "reading": "ニュース",
+          "meaning": "yangilik",
+          "time": "1:22.03 - 1:22.57"
+        },
+        {
+          "text": "です",
+          "grammar": true,
+          "time": "1:22.57 - 1:23.01"
+        }
+      ]
+    },
+    {
+      "time": "1:23.01 - 1:33.10",
+      "jp": "みなさんは、日本[にほん]で自動販売機[じどうはんばいき]を見[み]ましたか？",
+      "romaji": "minasan wa, Nihon de jidō hanbaiki o mimashita ka?",
+      "uz": "Yaponiyada ichimlik avtomatlarini ko‘rganmisiz?",
+      "words": [
+        {
+          "text": "みなさん",
+          "word": "皆さん",
+          "reading": "みなさん",
+          "meaning": "hammangiz, sizlar",
+          "time": "1:23.01 - 1:26.26"
+        },
+        {
+          "text": "は",
+          "grammar": true,
+          "time": "1:26.26 - 1:26.68"
+        },
+        {
+          "text": "日本",
+          "word": "日本",
+          "reading": "にほん",
+          "meaning": "Yaponiya",
+          "time": "1:27.30 - 1:28.20"
+        },
+        {
+          "text": "で",
+          "grammar": true,
+          "time": "1:28.20 - 1:28.78"
+        },
+        {
+          "text": "自動販売機",
+          "word": "自動販売機",
+          "reading": "じどうはんばいき",
+          "meaning": "ichimlik avtomati (avtomat do‘kon)",
+          "time": "1:28.78 - 1:31.00"
+        },
+        {
+          "text": "を",
+          "grammar": true,
+          "time": "1:31.00 - 1:31.26"
+        },
+        {
+          "text": "見ました",
+          "word": "見る",
+          "reading": "みる",
+          "meaning": "ko‘rmoq",
+          "form": "ました — muloyim o‘tgan zamon",
+          "time": "1:31.26 - 1:32.80"
+        },
+        {
+          "text": "か",
+          "grammar": true,
+          "time": "1:32.80 - 1:33.10"
+        }
+      ]
+    },
+    {
+      "time": "1:34.24 - 1:37.64",
+      "jp": "見[み]た。見[み]ていない。",
+      "romaji": "mita. mite inai.",
+      "uz": "Ko‘rdim. Ko‘rmaganman.",
+      "words": [
+        {
+          "text": "見た",
+          "word": "見る",
+          "reading": "みる",
+          "meaning": "ko‘rmoq",
+          "form": "た — oddiy o‘tgan zamon",
+          "time": "1:34.24 - 1:34.96"
+        },
+        {
+          "text": "見ていない",
+          "word": "見る",
+          "reading": "みる",
+          "meaning": "ko‘rmoq",
+          "form": "ていない — …magan",
+          "time": "1:36.42 - 1:37.64"
+        }
+      ]
+    },
+    {
+      "time": "1:39.30 - 1:49.54",
+      "jp": "自動販売機[じどうはんばいき]で飲[の]み物[もの]を買[か]いましたか？",
+      "romaji": "jidō hanbaiki de nomimono o kaimashita ka?",
+      "uz": "Avtomatdan ichimlik sotib olganmisiz?",
+      "words": [
+        {
+          "text": "自動販売機",
+          "word": "自動販売機",
+          "reading": "じどうはんばいき",
+          "meaning": "ichimlik avtomati (avtomat do‘kon)",
+          "time": "1:39.30 - 1:40.98"
+        },
+        {
+          "text": "で",
+          "grammar": true,
+          "time": "1:40.98 - 1:41.32"
+        },
+        {
+          "text": "飲み物",
+          "word": "飲み物",
+          "reading": "のみもの",
+          "meaning": "ichimlik",
+          "time": "1:41.32 - 1:43.08"
+        },
+        {
+          "text": "を",
+          "grammar": true,
+          "time": "1:43.08 - 1:46.34"
+        },
+        {
+          "text": "買いました",
+          "word": "買う",
+          "reading": "かう",
+          "meaning": "sotib olmoq",
+          "form": "ました — muloyim o‘tgan zamon",
+          "time": "1:46.34 - 1:49.22"
+        },
+        {
+          "text": "か",
+          "grammar": true,
+          "time": "1:49.22 - 1:49.54"
+        }
+      ]
+    },
+    {
+      "time": "1:50.92 - 1:57.32",
+      "jp": "買[か]わなかった。買[か]う、買[か]わない。買[か]いましたか？",
+      "romaji": "kawanakatta. kau, kawanai. kaimashita ka?",
+      "uz": "Sotib olmadim. Olmoq, olmaslik. Sotib oldingizmi?",
+      "words": [
+        {
+          "text": "買わなかった",
+          "word": "買う",
+          "reading": "かう",
+          "meaning": "sotib olmoq",
+          "form": "なかった — o‘tgan zamon inkor",
+          "time": "1:50.92 - 1:52.32"
+        },
+        {
+          "text": "買う",
+          "word": "買う",
+          "reading": "かう",
+          "meaning": "sotib olmoq",
+          "time": "1:53.36 - 1:54.34"
+        },
+        {
+          "text": "買わない",
+          "word": "買う",
+          "reading": "かう",
+          "meaning": "sotib olmoq",
+          "form": "ない — inkor",
+          "time": "1:54.50 - 1:55.32"
+        },
+        {
+          "text": "買いました",
+          "word": "買う",
+          "reading": "かう",
+          "meaning": "sotib olmoq",
+          "form": "ました — muloyim o‘tgan zamon",
+          "time": "1:55.88 - 1:57.06"
+        },
+        {
+          "text": "か",
+          "grammar": true,
+          "time": "1:57.06 - 1:57.32"
+        }
+      ]
+    },
+    {
+      "time": "1:59.94 - 2:07.76",
+      "jp": "日本[にほん]には、たくさん、たくさんの自動販売機[じどうはんばいき]があります。",
+      "romaji": "Nihon ni wa, takusan, takusan no jidō hanbaiki ga arimasu",
+      "uz": "Yaponiyada juda ko‘p ichimlik avtomatlari bor.",
+      "words": [
+        {
+          "text": "日本",
+          "word": "日本",
+          "reading": "にほん",
+          "meaning": "Yaponiya",
+          "time": "1:59.94 - 2:00.38"
+        },
+        {
+          "text": "に",
+          "grammar": true,
+          "time": "2:00.38 - 2:00.67"
+        },
+        {
+          "text": "は",
+          "grammar": true,
+          "time": "2:00.67 - 2:00.96"
+        },
+        {
+          "text": "たくさん",
+          "word": "たくさん",
+          "reading": "たくさん",
+          "meaning": "ko‘p",
+          "time": "2:01.36 - 2:02.86"
+        },
+        {
+          "text": "たくさん",
+          "word": "たくさん",
+          "reading": "たくさん",
+          "meaning": "ko‘p",
+          "time": "2:03.02 - 2:04.58"
+        },
+        {
+          "text": "の",
+          "grammar": true,
+          "time": "2:04.58 - 2:04.96"
+        },
+        {
+          "text": "自動販売機",
+          "word": "自動販売機",
+          "reading": "じどうはんばいき",
+          "meaning": "ichimlik avtomati (avtomat do‘kon)",
+          "time": "2:04.96 - 2:06.54"
+        },
+        {
+          "text": "が",
+          "grammar": true,
+          "time": "2:06.54 - 2:06.78"
+        },
+        {
+          "text": "あります",
+          "word": "ある",
+          "reading": "ある",
+          "meaning": "bor bo‘lmoq (narsa)",
+          "form": "ます — muloyim shakl",
+          "time": "2:06.78 - 2:07.76"
+        }
+      ]
+    },
+    {
+      "time": "2:08.70 - 2:10.24",
+      "jp": "たくさんある。",
+      "romaji": "takusan aru",
+      "uz": "Juda ko‘p bor.",
+      "words": [
+        {
+          "text": "たくさん",
+          "word": "たくさん",
+          "reading": "たくさん",
+          "meaning": "ko‘p",
+          "time": "2:08.70 - 2:09.66"
+        },
+        {
+          "text": "ある",
+          "word": "ある",
+          "reading": "ある",
+          "meaning": "bor bo‘lmoq (narsa)",
+          "time": "2:09.66 - 2:10.24"
+        }
+      ]
+    },
+    {
+      "time": "2:11.71 - 2:16.29",
+      "jp": "ですが、しかし、",
+      "romaji": "desu ga, shikashi,",
+      "uz": "Biroq, lekin…",
+      "words": [
+        {
+          "text": "です",
+          "grammar": true,
+          "time": "2:11.71 - 2:12.93"
+        },
+        {
+          "text": "が",
+          "note": "ga — «lekin»: gapni qarama-qarshi bog‘laydi",
+          "time": "2:12.93 - 2:13.43"
+        },
+        {
+          "text": "しかし",
+          "word": "しかし",
+          "reading": "しかし",
+          "meaning": "lekin, biroq",
+          "time": "2:13.71 - 2:16.29"
+        }
+      ]
+    },
+    {
+      "time": "2:17.23 - 2:24.23",
+      "jp": "この自動販売機[じどうはんばいき]が減[へ]るかもしれません。",
+      "romaji": "kono jidō hanbaiki ga heru kamoshiremasen",
+      "uz": "bu avtomatlar kamayib ketishi mumkin.",
+      "grammar": "〜かもしれません — …bo‘lishi mumkin",
+      "words": [
+        {
+          "text": "この",
+          "word": "この",
+          "reading": "この",
+          "meaning": "bu",
+          "time": "2:17.23 - 2:18.43"
+        },
+        {
+          "text": "自動販売機",
+          "word": "自動販売機",
+          "reading": "じどうはんばいき",
+          "meaning": "ichimlik avtomati (avtomat do‘kon)",
+          "time": "2:18.43 - 2:20.99"
+        },
+        {
+          "text": "が",
+          "grammar": true,
+          "time": "2:20.99 - 2:21.37"
+        },
+        {
+          "text": "減る",
+          "word": "減る",
+          "reading": "へる",
+          "meaning": "kamaymoq",
+          "time": "2:21.37 - 2:22.95"
+        },
+        {
+          "text": "かもしれません",
+          "note": "kamo shiremasen — …bo‘lishi mumkin (taxmin)",
+          "time": "2:22.95 - 2:24.23"
+        }
+      ]
+    },
+    {
+      "time": "2:25.75 - 2:29.19",
+      "jp": "減[へ]る、減[へ]る、",
+      "romaji": "heru, heru,",
+      "uz": "«Heru», «heru»…",
+      "words": [
+        {
+          "text": "減る",
+          "word": "減る",
+          "reading": "へる",
+          "meaning": "kamaymoq",
+          "time": "2:25.75 - 2:26.39"
+        },
+        {
+          "text": "減る",
+          "word": "減る",
+          "reading": "へる",
+          "meaning": "kamaymoq",
+          "time": "2:27.95 - 2:29.19"
+        }
+      ]
+    },
+    {
+      "time": "2:29.51 - 2:35.13",
+      "jp": "増[ふ]えるは多[おお]くなる、増[ふ]える、",
+      "romaji": "fueru wa ōku naru, fueru,",
+      "uz": "«Fueru» — ko‘payib bormoq degani.",
+      "words": [
+        {
+          "text": "増える",
+          "word": "増える",
+          "reading": "ふえる",
+          "meaning": "ko‘paymoq",
+          "time": "2:29.51 - 2:31.09"
+        },
+        {
+          "text": "は",
+          "grammar": true,
+          "time": "2:31.09 - 2:31.79"
+        },
+        {
+          "text": "多く",
+          "word": "多い",
+          "reading": "おおい",
+          "meaning": "ko‘p",
+          "form": "く — ravish shakli",
+          "time": "2:31.79 - 2:33.17"
+        },
+        {
+          "text": "なる",
+          "word": "なる",
+          "reading": "なる",
+          "meaning": "bo‘lmoq, aylanmoq",
+          "time": "2:33.17 - 2:33.47"
+        },
+        {
+          "text": "増える",
+          "word": "増える",
+          "reading": "ふえる",
+          "meaning": "ko‘paymoq",
+          "time": "2:33.99 - 2:35.13"
+        }
+      ]
+    },
+    {
+      "time": "2:36.87 - 2:40.57",
+      "jp": "少[すく]なくなるが減[へ]る。",
+      "romaji": "sukunaku naru ga heru",
+      "uz": "Kam bo‘lib qolish esa — «heru».",
+      "words": [
+        {
+          "text": "少なく",
+          "word": "少ない",
+          "reading": "すくない",
+          "meaning": "kam",
+          "form": "く — ravish shakli",
+          "time": "2:36.87 - 2:37.93"
+        },
+        {
+          "text": "なる",
+          "word": "なる",
+          "reading": "なる",
+          "meaning": "bo‘lmoq, aylanmoq",
+          "time": "2:37.93 - 2:38.47"
+        },
+        {
+          "text": "が",
+          "grammar": true,
+          "time": "2:38.47 - 2:39.25"
+        },
+        {
+          "text": "減る",
+          "word": "減る",
+          "reading": "へる",
+          "meaning": "kamaymoq",
+          "time": "2:39.25 - 2:40.57"
+        }
+      ]
+    },
+    {
+      "time": "2:40.57 - 2:48.54",
+      "jp": "自動販売機[じどうはんばいき]が減[へ]るかもしれない。",
+      "romaji": "jidō hanbaiki ga heru kamoshirenai",
+      "uz": "Avtomatlar kamayishi mumkin.",
+      "words": [
+        {
+          "text": "自動販売機",
+          "word": "自動販売機",
+          "reading": "じどうはんばいき",
+          "meaning": "ichimlik avtomati (avtomat do‘kon)",
+          "time": "2:40.57 - 2:44.32"
+        },
+        {
+          "text": "が",
+          "grammar": true,
+          "time": "2:44.32 - 2:44.68"
+        },
+        {
+          "text": "減る",
+          "word": "減る",
+          "reading": "へる",
+          "meaning": "kamaymoq",
+          "time": "2:44.68 - 2:46.06"
+        },
+        {
+          "text": "かもしれない",
+          "note": "kamo shirenai — …bo‘lishi mumkin (oddiy shakl)",
+          "time": "2:46.06 - 2:48.54"
+        }
+      ]
+    },
+    {
+      "time": "2:51.64 - 2:53.38",
+      "jp": "理由[りゆう]は",
+      "romaji": "riyū wa",
+      "uz": "Sababi —",
+      "words": [
+        {
+          "text": "理由",
+          "word": "理由",
+          "reading": "りゆう",
+          "meaning": "sabab",
+          "time": "2:51.64 - 2:52.98"
+        },
+        {
+          "text": "は",
+          "grammar": true,
+          "time": "2:52.98 - 2:53.38"
+        }
+      ]
+    },
+    {
+      "time": "2:56.74 - 2:58.30",
+      "jp": "なぜなら",
+      "romaji": "nazenara",
+      "uz": "chunki",
+      "words": [
+        {
+          "text": "なぜなら",
+          "word": "なぜなら",
+          "reading": "なぜなら",
+          "meaning": "chunki",
+          "time": "2:56.74 - 2:58.30"
+        }
+      ]
+    },
+    {
+      "time": "3:00.80 - 3:04.00",
+      "jp": "お金[かね]がかかるからです。",
+      "romaji": "okane ga kakaru kara desu",
+      "uz": "bunga pul ketadi.",
+      "words": [
+        {
+          "text": "お金",
+          "word": "お金",
+          "reading": "おかね",
+          "meaning": "pul",
+          "time": "3:00.80 - 3:01.92"
+        },
+        {
+          "text": "が",
+          "grammar": true,
+          "time": "3:01.92 - 3:02.32"
+        },
+        {
+          "text": "かかる",
+          "word": "かかる",
+          "reading": "かかる",
+          "meaning": "(pul, vaqt) ketmoq, talab qilmoq",
+          "time": "3:02.32 - 3:03.32"
+        },
+        {
+          "text": "から",
+          "grammar": true,
+          "time": "3:03.32 - 3:03.58"
+        },
+        {
+          "text": "です",
+          "grammar": true,
+          "time": "3:03.58 - 3:04.00"
+        }
+      ]
+    },
+    {
+      "time": "3:04.00 - 3:07.54",
+      "jp": "お金[かね]がかかります。",
+      "romaji": "okane ga kakarimasu",
+      "uz": "Pul ketadi.",
+      "words": [
+        {
+          "text": "お金",
+          "word": "お金",
+          "reading": "おかね",
+          "meaning": "pul",
+          "time": "3:04.00 - 3:05.82"
+        },
+        {
+          "text": "が",
+          "grammar": true,
+          "time": "3:05.82 - 3:06.18"
+        },
+        {
+          "text": "かかります",
+          "word": "かかる",
+          "reading": "かかる",
+          "meaning": "(pul, vaqt) ketmoq, talab qilmoq",
+          "form": "ます — muloyim shakl",
+          "time": "3:06.18 - 3:07.54"
+        }
+      ]
+    },
+    {
+      "time": "3:08.82 - 3:15.67",
+      "jp": "あと、使[つか]う人[ひと]が減[へ]っています。",
+      "romaji": "ato, tsukau hito ga hette imasu",
+      "uz": "Yana, ulardan foydalanadigan odamlar kamaymoqda.",
+      "words": [
+        {
+          "text": "あと",
+          "word": "あと",
+          "reading": "あと",
+          "meaning": "yana, bundan tashqari",
+          "time": "3:08.82 - 3:10.04"
+        },
+        {
+          "text": "使う",
+          "word": "使う",
+          "reading": "つかう",
+          "meaning": "ishlatmoq, foydalanmoq",
+          "time": "3:10.04 - 3:13.07"
+        },
+        {
+          "text": "人",
+          "word": "人",
+          "reading": "ひと",
+          "meaning": "odam, kishi",
+          "time": "3:13.07 - 3:13.37"
+        },
+        {
+          "text": "が",
+          "grammar": true,
+          "time": "3:13.37 - 3:13.79"
+        },
+        {
+          "text": "減っています",
+          "word": "減る",
+          "reading": "へる",
+          "meaning": "kamaymoq",
+          "form": "ています — davomli",
+          "time": "3:13.79 - 3:15.67"
+        }
+      ]
+    },
+    {
+      "time": "3:15.67 - 3:22.32",
+      "jp": "使[つか]う人[ひと]が減[へ]っています。",
+      "romaji": "tsukau hito ga hette imasu",
+      "uz": "Foydalanuvchilar kamaymoqda.",
+      "words": [
+        {
+          "text": "使う",
+          "word": "使う",
+          "reading": "つかう",
+          "meaning": "ishlatmoq, foydalanmoq",
+          "time": "3:15.67 - 3:18.24"
+        },
+        {
+          "text": "人",
+          "word": "人",
+          "reading": "ひと",
+          "meaning": "odam, kishi",
+          "time": "3:18.24 - 3:18.68"
+        },
+        {
+          "text": "が",
+          "grammar": true,
+          "time": "3:19.88 - 3:20.64"
+        },
+        {
+          "text": "減っています",
+          "word": "減る",
+          "reading": "へる",
+          "meaning": "kamaymoq",
+          "form": "ています — davomli",
+          "time": "3:20.64 - 3:22.32"
+        }
+      ]
+    },
+    {
+      "time": "3:22.44 - 3:28.06",
+      "jp": "自動販売機[じどうはんばいき]で買[か]わない、",
+      "romaji": "jidō hanbaiki de kawanai,",
+      "uz": "Odamlar avtomatdan sotib olmaydigan,",
+      "words": [
+        {
+          "text": "自動販売機",
+          "word": "自動販売機",
+          "reading": "じどうはんばいき",
+          "meaning": "ichimlik avtomati (avtomat do‘kon)",
+          "time": "3:22.44 - 3:25.60"
+        },
+        {
+          "text": "で",
+          "grammar": true,
+          "time": "3:25.60 - 3:25.92"
+        },
+        {
+          "text": "買わない",
+          "word": "買う",
+          "reading": "かう",
+          "meaning": "sotib olmoq",
+          "form": "ない — inkor",
+          "time": "3:25.92 - 3:28.06"
+        }
+      ]
+    },
+    {
+      "time": "3:28.32 - 3:32.62",
+      "jp": "買[か]わないようになっています。",
+      "romaji": "kawanai yō ni natte imasu",
+      "uz": "olmaydigan bo‘lib qolishmoqda.",
+      "grammar": "〜ようになる — …adigan bo‘lib qolmoq",
+      "words": [
+        {
+          "text": "買わない",
+          "word": "買う",
+          "reading": "かう",
+          "meaning": "sotib olmoq",
+          "form": "ない — inkor",
+          "time": "3:28.32 - 3:30.18"
+        },
+        {
+          "text": "よう",
+          "note": "yō — …adigan holat (〜ようになる qolipi)",
+          "time": "3:31.10 - 3:31.48"
+        },
+        {
+          "text": "に",
+          "grammar": true,
+          "time": "3:31.48 - 3:31.72"
+        },
+        {
+          "text": "なっています",
+          "word": "なる",
+          "reading": "なる",
+          "meaning": "bo‘lmoq, aylanmoq",
+          "form": "ています — davomli",
+          "time": "3:31.72 - 3:32.62"
+        }
+      ]
+    },
+    {
+      "time": "3:34.63 - 3:39.29",
+      "jp": "自動販売機[じどうはんばいき]はお金[かね]がかかります。",
+      "romaji": "jidō hanbaiki wa okane ga kakarimasu",
+      "uz": "Avtomatlarga pul ketadi.",
+      "words": [
+        {
+          "text": "自動販売機",
+          "word": "自動販売機",
+          "reading": "じどうはんばいき",
+          "meaning": "ichimlik avtomati (avtomat do‘kon)",
+          "time": "3:34.63 - 3:36.41"
+        },
+        {
+          "text": "は",
+          "grammar": true,
+          "time": "3:36.41 - 3:36.71"
+        },
+        {
+          "text": "お金",
+          "word": "お金",
+          "reading": "おかね",
+          "meaning": "pul",
+          "time": "3:36.71 - 3:37.81"
+        },
+        {
+          "text": "が",
+          "grammar": true,
+          "time": "3:37.81 - 3:38.17"
+        },
+        {
+          "text": "かかります",
+          "word": "かかる",
+          "reading": "かかる",
+          "meaning": "(pul, vaqt) ketmoq, talab qilmoq",
+          "form": "ます — muloyim shakl",
+          "time": "3:38.17 - 3:39.29"
+        }
+      ]
+    },
+    {
+      "time": "3:40.27 - 3:46.29",
+      "jp": "この機械[きかい]、機械[きかい]、マシンを",
+      "romaji": "kono kikai, kikai, mashin o",
+      "uz": "Bu mashinani, apparatni",
+      "words": [
+        {
+          "text": "この",
+          "word": "この",
+          "reading": "この",
+          "meaning": "bu",
+          "time": "3:40.27 - 3:41.11"
+        },
+        {
+          "text": "機械",
+          "word": "機械",
+          "reading": "きかい",
+          "meaning": "mashina, mexanizm",
+          "time": "3:41.11 - 3:42.17"
+        },
+        {
+          "text": "機械",
+          "word": "機械",
+          "reading": "きかい",
+          "meaning": "mashina, mexanizm",
+          "time": "3:42.29 - 3:43.95"
+        },
+        {
+          "text": "マシン",
+          "word": "マシン",
+          "reading": "マシン",
+          "meaning": "mashina, apparat",
+          "time": "3:44.41 - 3:45.49"
+        },
+        {
+          "text": "を",
+          "grammar": true,
+          "time": "3:45.49 - 3:46.29"
+        }
+      ]
+    },
+    {
+      "time": "3:46.29 - 3:51.43",
+      "jp": "直[なお]す人[ひと]、直[なお]す人[ひと]や、",
+      "romaji": "naosu hito, naosu hito ya,",
+      "uz": "tuzatadigan odamlar,",
+      "words": [
+        {
+          "text": "直す",
+          "word": "直す",
+          "reading": "なおす",
+          "meaning": "tuzatmoq, ta’mirlamoq",
+          "time": "3:46.29 - 3:47.79"
+        },
+        {
+          "text": "人",
+          "word": "人",
+          "reading": "ひと",
+          "meaning": "odam, kishi",
+          "time": "3:47.79 - 3:48.09"
+        },
+        {
+          "text": "直す",
+          "word": "直す",
+          "reading": "なおす",
+          "meaning": "tuzatmoq, ta’mirlamoq",
+          "time": "3:48.27 - 3:50.17"
+        },
+        {
+          "text": "人",
+          "word": "人",
+          "reading": "ひと",
+          "meaning": "odam, kishi",
+          "time": "3:50.17 - 3:51.03"
+        },
+        {
+          "text": "や",
+          "grammar": true,
+          "time": "3:51.03 - 3:51.43"
+        }
+      ]
+    },
+    {
+      "time": "3:52.61 - 4:00.47",
+      "jp": "自動販売機[じどうはんばいき]に飲[の]み物[もの]、飲[の]み物[もの]を入[い]れる人[ひと]、",
+      "romaji": "jidō hanbaiki ni nomimono, nomimono o ireru hito,",
+      "uz": "avtomatga ichimlik soladigan odamlar —",
+      "words": [
+        {
+          "text": "自動販売機",
+          "word": "自動販売機",
+          "reading": "じどうはんばいき",
+          "meaning": "ichimlik avtomati (avtomat do‘kon)",
+          "time": "3:52.61 - 3:54.65"
+        },
+        {
+          "text": "に",
+          "grammar": true,
+          "time": "3:54.65 - 3:55.15"
+        },
+        {
+          "text": "飲み物",
+          "word": "飲み物",
+          "reading": "のみもの",
+          "meaning": "ichimlik",
+          "time": "3:55.15 - 3:56.73"
+        },
+        {
+          "text": "飲み物",
+          "word": "飲み物",
+          "reading": "のみもの",
+          "meaning": "ichimlik",
+          "time": "3:57.03 - 3:58.17"
+        },
+        {
+          "text": "を",
+          "grammar": true,
+          "time": "3:58.17 - 3:58.79"
+        },
+        {
+          "text": "入れる",
+          "word": "入れる",
+          "reading": "いれる",
+          "meaning": "solmoq, joylamoq",
+          "time": "3:58.79 - 4:00.15"
+        },
+        {
+          "text": "人",
+          "word": "人",
+          "reading": "ひと",
+          "meaning": "odam, kishi",
+          "time": "4:00.15 - 4:00.47"
+        }
+      ]
+    },
+    {
+      "time": "4:02.52 - 4:04.90",
+      "jp": "お金[かね]がかかります。",
+      "romaji": "okane ga kakarimasu",
+      "uz": "bularning hammasiga pul ketadi.",
+      "words": [
+        {
+          "text": "お金",
+          "word": "お金",
+          "reading": "おかね",
+          "meaning": "pul",
+          "time": "4:02.52 - 4:03.38"
+        },
+        {
+          "text": "が",
+          "grammar": true,
+          "time": "4:03.38 - 4:03.80"
+        },
+        {
+          "text": "かかります",
+          "word": "かかる",
+          "reading": "かかる",
+          "meaning": "(pul, vaqt) ketmoq, talab qilmoq",
+          "form": "ます — muloyim shakl",
+          "time": "4:03.80 - 4:04.90"
+        }
+      ]
+    },
+    {
+      "time": "4:04.90 - 4:13.72",
+      "jp": "コンビニや、スーパー、ドラッグストアで",
+      "romaji": "konbini ya, sūpā, doraggusutoa de",
+      "uz": "Konbini, supermarket yoki dorixona-do‘konlardan",
+      "words": [
+        {
+          "text": "コンビニ",
+          "word": "コンビニ",
+          "reading": "コンビニ",
+          "meaning": "konbini (kecha-kunduz ochiq do‘kon)",
+          "time": "4:04.90 - 4:08.04"
+        },
+        {
+          "text": "や",
+          "grammar": true,
+          "time": "4:08.04 - 4:08.38"
+        },
+        {
+          "text": "スーパー",
+          "word": "スーパー",
+          "reading": "スーパー",
+          "meaning": "supermarket",
+          "time": "4:08.70 - 4:10.34"
+        },
+        {
+          "text": "ドラッグストア",
+          "word": "ドラッグストア",
+          "reading": "ドラッグストア",
+          "meaning": "dorixona-do‘kon (drogeriya)",
+          "time": "4:10.88 - 4:12.58"
+        },
+        {
+          "text": "で",
+          "grammar": true,
+          "time": "4:12.58 - 4:13.72"
+        }
+      ]
+    },
+    {
+      "time": "4:13.72 - 4:16.58",
+      "jp": "買[か]うと安[やす]いです。",
+      "romaji": "kau to yasui desu",
+      "uz": "sotib olsangiz, arzon.",
+      "grammar": "〜と — …sa (shart)",
+      "words": [
+        {
+          "text": "買う",
+          "word": "買う",
+          "reading": "かう",
+          "meaning": "sotib olmoq",
+          "time": "4:13.72 - 4:15.00"
+        },
+        {
+          "text": "と",
+          "note": "to — …sa: shart («sotib olsangiz»)",
+          "time": "4:15.00 - 4:15.22"
+        },
+        {
+          "text": "安い",
+          "word": "安い",
+          "reading": "やすい",
+          "meaning": "arzon",
+          "time": "4:15.22 - 4:16.18"
+        },
+        {
+          "text": "です",
+          "grammar": true,
+          "time": "4:16.18 - 4:16.58"
+        }
+      ]
+    },
+    {
+      "time": "4:17.60 - 4:22.96",
+      "jp": "コンビニや、スーパー、または",
+      "romaji": "konbini ya, sūpā, mata wa",
+      "uz": "Konbini, supermarket yoki",
+      "words": [
+        {
+          "text": "コンビニ",
+          "word": "コンビニ",
+          "reading": "コンビニ",
+          "meaning": "konbini (kecha-kunduz ochiq do‘kon)",
+          "time": "4:17.60 - 4:18.86"
+        },
+        {
+          "text": "や",
+          "grammar": true,
+          "time": "4:18.86 - 4:19.18"
+        },
+        {
+          "text": "スーパー",
+          "word": "スーパー",
+          "reading": "スーパー",
+          "meaning": "supermarket",
+          "time": "4:20.08 - 4:22.08"
+        },
+        {
+          "text": "または",
+          "word": "または",
+          "reading": "または",
+          "meaning": "yoki",
+          "time": "4:22.28 - 4:22.96"
+        }
+      ]
+    },
+    {
+      "time": "4:22.96 - 4:30.24",
+      "jp": "ドラッグストアで飲[の]み物[もの]を買[か]うと安[やす]いです。",
+      "romaji": "doraggusutoa de nomimono o kau to yasui desu",
+      "uz": "dorixona-do‘konlardan ichimlik olsangiz, arzonroq.",
+      "words": [
+        {
+          "text": "ドラッグストア",
+          "word": "ドラッグストア",
+          "reading": "ドラッグストア",
+          "meaning": "dorixona-do‘kon (drogeriya)",
+          "time": "4:22.96 - 4:24.90"
+        },
+        {
+          "text": "で",
+          "grammar": true,
+          "time": "4:24.90 - 4:25.18"
+        },
+        {
+          "text": "飲み物",
+          "word": "飲み物",
+          "reading": "のみもの",
+          "meaning": "ichimlik",
+          "time": "4:25.18 - 4:26.84"
+        },
+        {
+          "text": "を",
+          "grammar": true,
+          "time": "4:26.84 - 4:27.16"
+        },
+        {
+          "text": "買う",
+          "word": "買う",
+          "reading": "かう",
+          "meaning": "sotib olmoq",
+          "time": "4:27.16 - 4:27.98"
+        },
+        {
+          "text": "と",
+          "note": "to — …sa: shart («sotib olsangiz»)",
+          "time": "4:27.98 - 4:28.20"
+        },
+        {
+          "text": "安い",
+          "word": "安い",
+          "reading": "やすい",
+          "meaning": "arzon",
+          "time": "4:28.20 - 4:29.84"
+        },
+        {
+          "text": "です",
+          "grammar": true,
+          "time": "4:29.84 - 4:30.24"
+        }
+      ]
+    },
+    {
+      "time": "4:33.06 - 4:38.62",
+      "jp": "なので、自動販売機[じどうはんばいき]を使[つか]う人[ひと]が減[へ]っています。",
+      "romaji": "nanode, jidō hanbaiki o tsukau hito ga hette imasu",
+      "uz": "Shuning uchun avtomatlardan foydalanadiganlar kamaymoqda.",
+      "words": [
+        {
+          "text": "なので",
+          "note": "nanode — shuning uchun (gap boshida)",
+          "time": "4:33.06 - 4:33.68"
+        },
+        {
+          "text": "自動販売機",
+          "word": "自動販売機",
+          "reading": "じどうはんばいき",
+          "meaning": "ichimlik avtomati (avtomat do‘kon)",
+          "time": "4:33.68 - 4:35.30"
+        },
+        {
+          "text": "を",
+          "grammar": true,
+          "time": "4:35.30 - 4:35.44"
+        },
+        {
+          "text": "使う",
+          "word": "使う",
+          "reading": "つかう",
+          "meaning": "ishlatmoq, foydalanmoq",
+          "time": "4:35.44 - 4:35.98"
+        },
+        {
+          "text": "人",
+          "word": "人",
+          "reading": "ひと",
+          "meaning": "odam, kishi",
+          "time": "4:35.98 - 4:36.20"
+        },
+        {
+          "text": "が",
+          "grammar": true,
+          "time": "4:36.20 - 4:36.58"
+        },
+        {
+          "text": "減っています",
+          "word": "減る",
+          "reading": "へる",
+          "meaning": "kamaymoq",
+          "form": "ています — davomli",
+          "time": "4:36.58 - 4:38.62"
+        }
+      ]
+    },
+    {
+      "time": "4:38.62 - 4:43.42",
+      "jp": "みなさんの国[くに]には、",
+      "romaji": "minasan no kuni ni wa,",
+      "uz": "Sizlarning mamlakatingizda",
+      "words": [
+        {
+          "text": "みなさん",
+          "word": "皆さん",
+          "reading": "みなさん",
+          "meaning": "hammangiz, sizlar",
+          "time": "4:38.62 - 4:42.14"
+        },
+        {
+          "text": "の",
+          "grammar": true,
+          "time": "4:42.14 - 4:42.46"
+        },
+        {
+          "text": "国",
+          "word": "国",
+          "reading": "くに",
+          "meaning": "mamlakat",
+          "time": "4:42.46 - 4:42.96"
+        },
+        {
+          "text": "に",
+          "grammar": true,
+          "time": "4:42.96 - 4:43.19"
+        },
+        {
+          "text": "は",
+          "grammar": true,
+          "time": "4:43.19 - 4:43.42"
+        }
+      ]
+    },
+    {
+      "time": "4:43.42 - 4:49.66",
+      "jp": "自動販売機[じどうはんばいき]がありますか、ないですか。",
+      "romaji": "jidō hanbaiki ga arimasu ka, nai desu ka",
+      "uz": "ichimlik avtomatlari bormi, yo‘qmi?",
+      "words": [
+        {
+          "text": "自動販売機",
+          "word": "自動販売機",
+          "reading": "じどうはんばいき",
+          "meaning": "ichimlik avtomati (avtomat do‘kon)",
+          "time": "4:43.42 - 4:45.38"
+        },
+        {
+          "text": "が",
+          "grammar": true,
+          "time": "4:45.38 - 4:45.62"
+        },
+        {
+          "text": "あります",
+          "word": "ある",
+          "reading": "ある",
+          "meaning": "bor bo‘lmoq (narsa)",
+          "form": "ます — muloyim shakl",
+          "time": "4:45.62 - 4:46.92"
+        },
+        {
+          "text": "か",
+          "grammar": true,
+          "time": "4:46.92 - 4:47.36"
+        },
+        {
+          "text": "ない",
+          "word": "ない",
+          "reading": "ない",
+          "meaning": "yo‘q",
+          "time": "4:47.36 - 4:49.16"
+        },
+        {
+          "text": "です",
+          "grammar": true,
+          "time": "4:49.16 - 4:49.49"
+        },
+        {
+          "text": "か",
+          "grammar": true,
+          "time": "4:49.49 - 4:49.66"
+        }
+      ]
+    },
+    {
+      "time": "4:51.30 - 4:52.54",
+      "jp": "ある、ない。",
+      "romaji": "aru, nai",
+      "uz": "Bor, yo‘q.",
+      "words": [
+        {
+          "text": "ある",
+          "word": "ある",
+          "reading": "ある",
+          "meaning": "bor bo‘lmoq (narsa)",
+          "time": "4:51.30 - 4:51.92"
+        },
+        {
+          "text": "ない",
+          "word": "ない",
+          "reading": "ない",
+          "meaning": "yo‘q",
+          "time": "4:51.92 - 4:52.54"
+        }
+      ]
+    },
+    {
+      "time": "4:53.34 - 4:55.82",
+      "jp": "コメント欄[らん]で教[おし]えてください。",
+      "romaji": "komento-ran de oshiete kudasai",
+      "uz": "Izohlarda yozib qoldiring.",
+      "grammar": "〜てください — muloyim iltimos",
+      "words": [
+        {
+          "text": "コメント欄",
+          "word": "コメント欄",
+          "reading": "コメントらん",
+          "meaning": "izohlar bo‘limi",
+          "time": "4:53.34 - 4:54.50"
+        },
+        {
+          "text": "で",
+          "grammar": true,
+          "time": "4:54.50 - 4:54.74"
+        },
+        {
+          "text": "教えて",
+          "word": "教える",
+          "reading": "おしえる",
+          "meaning": "o‘rgatmoq, aytib bermoq",
+          "form": "て-shakl",
+          "time": "4:54.74 - 4:55.36"
+        },
+        {
+          "text": "ください",
+          "grammar": true,
+          "time": "4:55.36 - 4:55.82"
+        }
+      ]
+    },
+    {
+      "time": "4:56.92 - 5:04.52",
+      "jp": "二[ふた]つ目[め]のニュースは、大阪[おおさか]で起[お]きた不思議[ふしぎ]なニュースです。",
+      "romaji": "futatsume no nyūsu wa, Ōsaka de okita fushigi na nyūsu desu",
+      "uz": "Ikkinchi yangilik — Osakada sodir bo‘lgan g‘alati voqea.",
+      "words": [
+        {
+          "text": "二つ目",
+          "word": "二つ目",
+          "reading": "ふたつめ",
+          "meaning": "ikkinchi",
+          "time": "4:56.92 - 4:58.12"
+        },
+        {
+          "text": "の",
+          "grammar": true,
+          "time": "4:58.12 - 4:58.30"
+        },
+        {
+          "text": "ニュース",
+          "word": "ニュース",
+          "reading": "ニュース",
+          "meaning": "yangilik",
+          "time": "4:58.30 - 4:58.84"
+        },
+        {
+          "text": "は",
+          "grammar": true,
+          "time": "4:58.84 - 4:59.24"
+        },
+        {
+          "text": "大阪",
+          "note": "Osaka (shahar nomi)",
+          "time": "4:59.44 - 5:00.68"
+        },
+        {
+          "text": "で",
+          "grammar": true,
+          "time": "5:00.68 - 5:01.02"
+        },
+        {
+          "text": "起きた",
+          "word": "起きる",
+          "reading": "おきる",
+          "meaning": "sodir bo‘lmoq",
+          "form": "た — o‘tgan zamon",
+          "time": "5:01.02 - 5:01.96"
+        },
+        {
+          "text": "不思議な",
+          "word": "不思議",
+          "reading": "ふしぎ",
+          "meaning": "g‘alati, sirli",
+          "form": "な — otdan oldin",
+          "time": "5:01.96 - 5:03.58"
+        },
+        {
+          "text": "ニュース",
+          "word": "ニュース",
+          "reading": "ニュース",
+          "meaning": "yangilik",
+          "time": "5:03.58 - 5:04.14"
+        },
+        {
+          "text": "です",
+          "grammar": true,
+          "time": "5:04.14 - 5:04.52"
+        }
+      ]
+    },
+    {
+      "time": "5:08.76 - 5:14.16",
+      "jp": "道路[どうろ]から急[きゅう]に",
+      "romaji": "dōro kara kyū ni",
+      "uz": "Yo‘ldan birdaniga",
+      "words": [
+        {
+          "text": "道路",
+          "word": "道路",
+          "reading": "どうろ",
+          "meaning": "yo‘l, ko‘cha",
+          "time": "5:08.76 - 5:09.78"
+        },
+        {
+          "text": "から",
+          "grammar": true,
+          "time": "5:09.78 - 5:10.16"
+        },
+        {
+          "text": "急に",
+          "word": "急に",
+          "reading": "きゅうに",
+          "meaning": "birdan, to‘satdan",
+          "time": "5:10.16 - 5:14.16"
+        }
+      ]
+    },
+    {
+      "time": "5:14.16 - 5:20.98",
+      "jp": "大[おお]きな鉄[てつ]の管[かん]が出[で]てきました。",
+      "romaji": "ōkina tetsu no kan ga dete kimashita",
+      "uz": "katta temir quvur chiqib keldi.",
+      "words": [
+        {
+          "text": "大きな",
+          "word": "大きな",
+          "reading": "おおきな",
+          "meaning": "katta",
+          "time": "5:14.16 - 5:16.88"
+        },
+        {
+          "text": "鉄",
+          "word": "鉄",
+          "reading": "てつ",
+          "meaning": "temir",
+          "time": "5:16.88 - 5:17.86"
+        },
+        {
+          "text": "の",
+          "grammar": true,
+          "time": "5:17.86 - 5:18.24"
+        },
+        {
+          "text": "管",
+          "word": "管",
+          "reading": "かん",
+          "meaning": "quvur",
+          "time": "5:18.24 - 5:18.78"
+        },
+        {
+          "text": "が",
+          "grammar": true,
+          "time": "5:18.78 - 5:19.30"
+        },
+        {
+          "text": "出てきました",
+          "word": "出てくる",
+          "reading": "でてくる",
+          "meaning": "chiqib kelmoq",
+          "form": "ました — muloyim o‘tgan zamon",
+          "time": "5:19.30 - 5:20.98"
+        }
+      ]
+    },
+    {
+      "time": "5:20.98 - 5:26.84",
+      "jp": "道路[どうろ]、地面[じめん]、地面[じめん]から",
+      "romaji": "dōro, jimen, jimen kara",
+      "uz": "Yo‘ldan, yerdan, yer ostidan",
+      "words": [
+        {
+          "text": "道路",
+          "word": "道路",
+          "reading": "どうろ",
+          "meaning": "yo‘l, ko‘cha",
+          "time": "5:20.98 - 5:23.04"
+        },
+        {
+          "text": "地面",
+          "word": "地面",
+          "reading": "じめん",
+          "meaning": "yer (sirti)",
+          "time": "5:23.22 - 5:24.44"
+        },
+        {
+          "text": "地面",
+          "word": "地面",
+          "reading": "じめん",
+          "meaning": "yer (sirti)",
+          "time": "5:24.62 - 5:26.16"
+        },
+        {
+          "text": "から",
+          "grammar": true,
+          "time": "5:26.16 - 5:26.84"
+        }
+      ]
+    },
+    {
+      "time": "5:26.84 - 5:35.64",
+      "jp": "鉄[てつ]の管[かん]、パイプが出[で]てきました。",
+      "romaji": "tetsu no kan, paipu ga dete kimashita",
+      "uz": "temir quvur — truba chiqib keldi.",
+      "words": [
+        {
+          "text": "鉄",
+          "word": "鉄",
+          "reading": "てつ",
+          "meaning": "temir",
+          "time": "5:26.84 - 5:28.52"
+        },
+        {
+          "text": "の",
+          "grammar": true,
+          "time": "5:28.52 - 5:29.00"
+        },
+        {
+          "text": "管",
+          "word": "管",
+          "reading": "かん",
+          "meaning": "quvur",
+          "time": "5:29.00 - 5:30.20"
+        },
+        {
+          "text": "パイプ",
+          "word": "パイプ",
+          "reading": "パイプ",
+          "meaning": "quvur, truba",
+          "time": "5:31.36 - 5:32.48"
+        },
+        {
+          "text": "が",
+          "grammar": true,
+          "time": "5:32.48 - 5:33.54"
+        },
+        {
+          "text": "出てきました",
+          "word": "出てくる",
+          "reading": "でてくる",
+          "meaning": "chiqib kelmoq",
+          "form": "ました — muloyim o‘tgan zamon",
+          "time": "5:33.54 - 5:35.64"
+        }
+      ]
+    },
+    {
+      "time": "5:37.85 - 5:39.45",
+      "jp": "こんな感[かん]じです。",
+      "romaji": "konna kanji desu",
+      "uz": "Mana, shunaqa.",
+      "words": [
+        {
+          "text": "こんな",
+          "word": "こんな",
+          "reading": "こんな",
+          "meaning": "shunday, bunday",
+          "time": "5:37.85 - 5:38.65"
+        },
+        {
+          "text": "感じ",
+          "word": "感じ",
+          "reading": "かんじ",
+          "meaning": "ko‘rinish, taassurot",
+          "time": "5:38.65 - 5:38.99"
+        },
+        {
+          "text": "です",
+          "grammar": true,
+          "time": "5:38.99 - 5:39.45"
+        }
+      ]
+    },
+    {
+      "time": "5:40.96 - 5:47.64",
+      "jp": "なんと、この鉄[てつ]のパイプは",
+      "romaji": "nanto, kono tetsu no paipu wa",
+      "uz": "Tasavvur qiling, bu temir quvurning",
+      "words": [
+        {
+          "text": "なんと",
+          "word": "なんと",
+          "reading": "なんと",
+          "meaning": "voy, tasavvur qiling (hayrat)",
+          "time": "5:40.96 - 5:42.50"
+        },
+        {
+          "text": "この",
+          "word": "この",
+          "reading": "この",
+          "meaning": "bu",
+          "time": "5:42.50 - 5:44.62"
+        },
+        {
+          "text": "鉄",
+          "word": "鉄",
+          "reading": "てつ",
+          "meaning": "temir",
+          "time": "5:44.62 - 5:45.58"
+        },
+        {
+          "text": "の",
+          "grammar": true,
+          "time": "5:45.58 - 5:46.00"
+        },
+        {
+          "text": "パイプ",
+          "word": "パイプ",
+          "reading": "パイプ",
+          "meaning": "quvur, truba",
+          "time": "5:46.00 - 5:47.22"
+        },
+        {
+          "text": "は",
+          "grammar": true,
+          "time": "5:47.22 - 5:47.64"
+        }
+      ]
+    },
+    {
+      "time": "5:47.64 - 5:53.56",
+      "jp": "直径[ちょっけい]3.5メートルです。",
+      "romaji": "chokkei san-ten-go mētoru desu",
+      "uz": "diametri 3,5 metr.",
+      "words": [
+        {
+          "text": "直径",
+          "word": "直径",
+          "reading": "ちょっけい",
+          "meaning": "diametr",
+          "time": "5:47.64 - 5:49.42"
+        },
+        {
+          "text": "3.5",
+          "note": "san ten go — 3,5",
+          "time": "5:49.42 - 5:52.02"
+        },
+        {
+          "text": "メートル",
+          "word": "メートル",
+          "reading": "メートル",
+          "meaning": "metr",
+          "time": "5:52.02 - 5:53.18"
+        },
+        {
+          "text": "です",
+          "grammar": true,
+          "time": "5:53.18 - 5:53.56"
+        }
+      ]
+    },
+    {
+      "time": "5:54.50 - 5:56.66",
+      "jp": "3.5メートル。",
+      "romaji": "san-ten-go mētoru",
+      "uz": "3,5 metr.",
+      "words": [
+        {
+          "text": "3.5",
+          "note": "san ten go — 3,5",
+          "time": "5:54.50 - 5:56.04"
+        },
+        {
+          "text": "メートル",
+          "word": "メートル",
+          "reading": "メートル",
+          "meaning": "metr",
+          "time": "5:56.04 - 5:56.66"
+        }
+      ]
+    },
+    {
+      "time": "5:58.70 - 6:07.06",
+      "jp": "そして、地面[じめん]から13メートルも出[で]てきました。",
+      "romaji": "soshite, jimen kara jūsan mētoru mo dete kimashita",
+      "uz": "Va yerdan naq 13 metr chiqib turibdi.",
+      "words": [
+        {
+          "text": "そして",
+          "word": "そして",
+          "reading": "そして",
+          "meaning": "va, keyin",
+          "time": "5:58.70 - 5:59.54"
+        },
+        {
+          "text": "地面",
+          "word": "地面",
+          "reading": "じめん",
+          "meaning": "yer (sirti)",
+          "time": "5:59.54 - 6:00.70"
+        },
+        {
+          "text": "から",
+          "grammar": true,
+          "time": "6:00.70 - 6:02.44"
+        },
+        {
+          "text": "13",
+          "note": "jūsan — 13",
+          "time": "6:02.44 - 6:04.36"
+        },
+        {
+          "text": "メートル",
+          "word": "メートル",
+          "reading": "メートル",
+          "meaning": "metr",
+          "time": "6:04.36 - 6:05.18"
+        },
+        {
+          "text": "も",
+          "note": "mo — sondan keyin: «naq shuncha», ko‘pligini ta’kidlaydi",
+          "time": "6:05.18 - 6:06.02"
+        },
+        {
+          "text": "出てきました",
+          "word": "出てくる",
+          "reading": "でてくる",
+          "meaning": "chiqib kelmoq",
+          "form": "ました — muloyim o‘tgan zamon",
+          "time": "6:06.02 - 6:07.06"
+        }
+      ]
+    },
+    {
+      "time": "6:08.44 - 6:12.38",
+      "jp": "13メートルの高[たか]さです。",
+      "romaji": "jūsan mētoru no takasa desu",
+      "uz": "Balandligi 13 metr.",
+      "words": [
+        {
+          "text": "13",
+          "note": "jūsan — 13",
+          "time": "6:08.44 - 6:09.18"
+        },
+        {
+          "text": "メートル",
+          "word": "メートル",
+          "reading": "メートル",
+          "meaning": "metr",
+          "time": "6:09.18 - 6:10.16"
+        },
+        {
+          "text": "の",
+          "grammar": true,
+          "time": "6:10.16 - 6:11.12"
+        },
+        {
+          "text": "高さ",
+          "word": "高さ",
+          "reading": "たかさ",
+          "meaning": "balandlik",
+          "time": "6:11.12 - 6:12.02"
+        },
+        {
+          "text": "です",
+          "grammar": true,
+          "time": "6:12.02 - 6:12.38"
+        }
+      ]
+    },
+    {
+      "time": "6:13.50 - 6:17.86",
+      "jp": "直径[ちょっけい]が3.5メートル。",
+      "romaji": "chokkei ga san-ten-go mētoru",
+      "uz": "Diametri 3,5 metr,",
+      "words": [
+        {
+          "text": "直径",
+          "word": "直径",
+          "reading": "ちょっけい",
+          "meaning": "diametr",
+          "time": "6:13.50 - 6:14.62"
+        },
+        {
+          "text": "が",
+          "grammar": true,
+          "time": "6:14.62 - 6:14.94"
+        },
+        {
+          "text": "3.5",
+          "note": "san ten go — 3,5",
+          "time": "6:14.94 - 6:17.16"
+        },
+        {
+          "text": "メートル",
+          "word": "メートル",
+          "reading": "メートル",
+          "meaning": "metr",
+          "time": "6:17.16 - 6:17.86"
+        }
+      ]
+    },
+    {
+      "time": "6:19.28 - 6:24.46",
+      "jp": "そして13メートルの高[たか]さです。",
+      "romaji": "soshite jūsan mētoru no takasa desu",
+      "uz": "balandligi esa 13 metr.",
+      "words": [
+        {
+          "text": "そして",
+          "word": "そして",
+          "reading": "そして",
+          "meaning": "va, keyin",
+          "time": "6:19.28 - 6:20.02"
+        },
+        {
+          "text": "13",
+          "note": "jūsan — 13",
+          "time": "6:20.02 - 6:20.76"
+        },
+        {
+          "text": "メートル",
+          "word": "メートル",
+          "reading": "メートル",
+          "meaning": "metr",
+          "time": "6:20.76 - 6:22.42"
+        },
+        {
+          "text": "の",
+          "grammar": true,
+          "time": "6:22.42 - 6:22.68"
+        },
+        {
+          "text": "高さ",
+          "word": "高さ",
+          "reading": "たかさ",
+          "meaning": "balandlik",
+          "time": "6:22.68 - 6:23.92"
+        },
+        {
+          "text": "です",
+          "grammar": true,
+          "time": "6:23.92 - 6:24.46"
+        }
+      ]
+    },
+    {
+      "time": "6:25.46 - 6:27.94",
+      "jp": "とても驚[おどろ]きました。",
+      "romaji": "totemo odorokimashita",
+      "uz": "Juda hayron qoldim.",
+      "words": [
+        {
+          "text": "とても",
+          "word": "とても",
+          "reading": "とても",
+          "meaning": "juda",
+          "time": "6:25.46 - 6:26.68"
+        },
+        {
+          "text": "驚きました",
+          "word": "驚く",
+          "reading": "おどろく",
+          "meaning": "hayron qolmoq",
+          "form": "ました — muloyim o‘tgan zamon",
+          "time": "6:26.68 - 6:27.94"
+        }
+      ]
+    },
+    {
+      "time": "6:28.92 - 6:33.00",
+      "jp": "けがをした人[ひと]はいませんでした。",
+      "romaji": "kega o shita hito wa imasen deshita",
+      "uz": "Jarohat olganlar bo‘lmadi.",
+      "words": [
+        {
+          "text": "けが",
+          "word": "怪我",
+          "reading": "けが",
+          "meaning": "jarohat, shikast",
+          "time": "6:28.92 - 6:29.82"
+        },
+        {
+          "text": "を",
+          "grammar": true,
+          "time": "6:29.82 - 6:30.00"
+        },
+        {
+          "text": "した",
+          "word": "する",
+          "reading": "する",
+          "meaning": "qilmoq",
+          "form": "た — o‘tgan zamon",
+          "time": "6:30.00 - 6:30.32"
+        },
+        {
+          "text": "人",
+          "word": "人",
+          "reading": "ひと",
+          "meaning": "odam, kishi",
+          "time": "6:30.32 - 6:30.64"
+        },
+        {
+          "text": "は",
+          "grammar": true,
+          "time": "6:30.64 - 6:30.86"
+        },
+        {
+          "text": "いませんでした",
+          "word": "いる",
+          "reading": "いる",
+          "meaning": "bor bo‘lmoq (jonli)",
+          "form": "ませんでした — muloyim o‘tgan zamon inkor",
+          "time": "6:30.86 - 6:33.00"
+        }
+      ]
+    },
+    {
+      "time": "6:33.00 - 6:39.58",
+      "jp": "けがをした人[ひと]はいないですが、",
+      "romaji": "kega o shita hito wa inai desu ga,",
+      "uz": "Jarohatlanganlar yo‘q, lekin",
+      "words": [
+        {
+          "text": "けが",
+          "word": "怪我",
+          "reading": "けが",
+          "meaning": "jarohat, shikast",
+          "time": "6:33.00 - 6:34.54"
+        },
+        {
+          "text": "を",
+          "grammar": true,
+          "time": "6:34.54 - 6:34.72"
+        },
+        {
+          "text": "した",
+          "word": "する",
+          "reading": "する",
+          "meaning": "qilmoq",
+          "form": "た — o‘tgan zamon",
+          "time": "6:34.72 - 6:35.10"
+        },
+        {
+          "text": "人",
+          "word": "人",
+          "reading": "ひと",
+          "meaning": "odam, kishi",
+          "time": "6:35.10 - 6:35.56"
+        },
+        {
+          "text": "は",
+          "grammar": true,
+          "time": "6:35.56 - 6:35.83"
+        },
+        {
+          "text": "いない",
+          "word": "いる",
+          "reading": "いる",
+          "meaning": "bor bo‘lmoq (jonli)",
+          "form": "ない — inkor",
+          "time": "6:35.83 - 6:37.34"
+        },
+        {
+          "text": "です",
+          "grammar": true,
+          "time": "6:37.34 - 6:39.08"
+        },
+        {
+          "text": "が",
+          "note": "ga — «lekin»: gapni qarama-qarshi bog‘laydi",
+          "time": "6:39.08 - 6:39.58"
+        }
+      ]
+    },
+    {
+      "time": "6:40.46 - 6:45.34",
+      "jp": "この道[みち]、道[みち]を通[とお]れません。",
+      "romaji": "kono michi, michi o tōremasen",
+      "uz": "bu yo‘ldan o‘tib bo‘lmaydi.",
+      "words": [
+        {
+          "text": "この",
+          "word": "この",
+          "reading": "この",
+          "meaning": "bu",
+          "time": "6:40.46 - 6:40.64"
+        },
+        {
+          "text": "道",
+          "word": "道",
+          "reading": "みち",
+          "meaning": "yo‘l",
+          "time": "6:40.64 - 6:41.48"
+        },
+        {
+          "text": "道",
+          "word": "道",
+          "reading": "みち",
+          "meaning": "yo‘l",
+          "time": "6:42.32 - 6:43.06"
+        },
+        {
+          "text": "を",
+          "grammar": true,
+          "time": "6:43.06 - 6:43.52"
+        },
+        {
+          "text": "通れません",
+          "word": "通る",
+          "reading": "とおる",
+          "meaning": "o‘tmoq",
+          "form": "れません — …a olmaydi (imkon inkori)",
+          "time": "6:43.52 - 6:45.34"
+        }
+      ]
+    },
+    {
+      "time": "6:46.00 - 6:50.32",
+      "jp": "通[とお]ることができないです。",
+      "romaji": "tōru koto ga dekinai desu",
+      "uz": "O‘tishning iloji yo‘q.",
+      "grammar": "〜ことができる — …a olmoq",
+      "words": [
+        {
+          "text": "通る",
+          "word": "通る",
+          "reading": "とおる",
+          "meaning": "o‘tmoq",
+          "time": "6:46.88 - 6:47.00"
+        },
+        {
+          "text": "こと",
+          "word": "こと",
+          "reading": "こと",
+          "meaning": "narsa, ish (fe’lni otga aylantiradi)",
+          "time": "6:47.00 - 6:47.34"
+        },
+        {
+          "text": "が",
+          "grammar": true,
+          "time": "6:47.34 - 6:47.78"
+        },
+        {
+          "text": "できない",
+          "word": "できる",
+          "reading": "できる",
+          "meaning": "qila olmoq",
+          "form": "ない — inkor",
+          "time": "6:47.78 - 6:49.12"
+        },
+        {
+          "text": "です",
+          "grammar": true,
+          "time": "6:49.12 - 6:50.32"
+        }
+      ]
+    },
+    {
+      "time": "6:51.38 - 6:55.48",
+      "jp": "しかも、なぜ、なんで",
+      "romaji": "shikamo, naze, nande",
+      "uz": "Ustiga-ustak, nega, nima uchun",
+      "words": [
+        {
+          "text": "しかも",
+          "word": "しかも",
+          "reading": "しかも",
+          "meaning": "ustiga-ustak",
+          "time": "6:51.38 - 6:52.46"
+        },
+        {
+          "text": "なぜ",
+          "word": "なぜ",
+          "reading": "なぜ",
+          "meaning": "nega",
+          "time": "6:53.38 - 6:53.76"
+        },
+        {
+          "text": "なんで",
+          "word": "なんで",
+          "reading": "なんで",
+          "meaning": "nega (so‘zlashuvda)",
+          "time": "6:54.72 - 6:55.48"
+        }
+      ]
+    },
+    {
+      "time": "6:55.48 - 7:02.94",
+      "jp": "この鉄[てつ]のパイプが出[で]てきたのか、わかりません。",
+      "romaji": "kono tetsu no paipu ga dete kita no ka, wakarimasen",
+      "uz": "bu temir quvur nega chiqib kelgani noma’lum.",
+      "words": [
+        {
+          "text": "この",
+          "word": "この",
+          "reading": "この",
+          "meaning": "bu",
+          "time": "6:55.48 - 6:56.86"
+        },
+        {
+          "text": "鉄",
+          "word": "鉄",
+          "reading": "てつ",
+          "meaning": "temir",
+          "time": "6:56.86 - 6:57.62"
+        },
+        {
+          "text": "の",
+          "grammar": true,
+          "time": "6:57.62 - 6:57.92"
+        },
+        {
+          "text": "パイプ",
+          "word": "パイプ",
+          "reading": "パイプ",
+          "meaning": "quvur, truba",
+          "time": "6:57.92 - 6:58.78"
+        },
+        {
+          "text": "が",
+          "grammar": true,
+          "time": "6:58.78 - 6:59.14"
+        },
+        {
+          "text": "出てきた",
+          "word": "出てくる",
+          "reading": "でてくる",
+          "meaning": "chiqib kelmoq",
+          "form": "た — o‘tgan zamon",
+          "time": "6:59.14 - 7:00.44"
+        },
+        {
+          "text": "のか",
+          "note": "no ka — …ganini (gap ichidagi savol)",
+          "time": "7:00.44 - 7:00.88"
+        },
+        {
+          "text": "わかりません",
+          "word": "わかる",
+          "reading": "わかる",
+          "meaning": "tushunmoq, bilmoq",
+          "form": "ません — muloyim inkor",
+          "time": "7:00.88 - 7:02.94"
+        }
+      ]
+    },
+    {
+      "time": "7:03.94 - 7:11.20",
+      "jp": "なぜ？なんで？原因[げんいん]がわからないです。",
+      "romaji": "naze? nande? gen’in ga wakaranai desu",
+      "uz": "Nega? Nima uchun? Sababi noma’lum.",
+      "words": [
+        {
+          "text": "なぜ",
+          "word": "なぜ",
+          "reading": "なぜ",
+          "meaning": "nega",
+          "time": "7:03.94 - 7:04.72"
+        },
+        {
+          "text": "なんで",
+          "word": "なんで",
+          "reading": "なんで",
+          "meaning": "nega (so‘zlashuvda)",
+          "time": "7:05.78 - 7:06.72"
+        },
+        {
+          "text": "原因",
+          "word": "原因",
+          "reading": "げんいん",
+          "meaning": "sabab",
+          "time": "7:08.08 - 7:08.62"
+        },
+        {
+          "text": "が",
+          "grammar": true,
+          "time": "7:08.62 - 7:09.46"
+        },
+        {
+          "text": "わからない",
+          "word": "わかる",
+          "reading": "わかる",
+          "meaning": "tushunmoq, bilmoq",
+          "form": "ない — inkor",
+          "time": "7:09.46 - 7:10.84"
+        },
+        {
+          "text": "です",
+          "grammar": true,
+          "time": "7:10.84 - 7:11.20"
+        }
+      ]
+    },
+    {
+      "time": "7:11.84 - 7:13.54",
+      "jp": "まだわかりません。",
+      "romaji": "mada wakarimasen",
+      "uz": "Hali bilinmaydi.",
+      "words": [
+        {
+          "text": "まだ",
+          "word": "まだ",
+          "reading": "まだ",
+          "meaning": "hali",
+          "time": "7:11.84 - 7:12.38"
+        },
+        {
+          "text": "わかりません",
+          "word": "わかる",
+          "reading": "わかる",
+          "meaning": "tushunmoq, bilmoq",
+          "form": "ません — muloyim inkor",
+          "time": "7:12.38 - 7:13.54"
+        }
+      ]
+    },
+    {
+      "time": "7:15.89 - 7:18.15",
+      "jp": "とても不思議[ふしぎ]なニュースです。",
+      "romaji": "totemo fushigi na nyūsu desu",
+      "uz": "Juda g‘alati yangilik.",
+      "words": [
+        {
+          "text": "とても",
+          "word": "とても",
+          "reading": "とても",
+          "meaning": "juda",
+          "time": "7:15.89 - 7:16.39"
+        },
+        {
+          "text": "不思議な",
+          "word": "不思議",
+          "reading": "ふしぎ",
+          "meaning": "g‘alati, sirli",
+          "form": "な — otdan oldin",
+          "time": "7:16.39 - 7:17.25"
+        },
+        {
+          "text": "ニュース",
+          "word": "ニュース",
+          "reading": "ニュース",
+          "meaning": "yangilik",
+          "time": "7:17.25 - 7:17.75"
+        },
+        {
+          "text": "です",
+          "grammar": true,
+          "time": "7:17.75 - 7:18.15"
+        }
+      ]
+    },
+    {
+      "time": "7:20.56 - 7:28.20",
+      "jp": "三[みっ]つ目[め]のニュースは、東京[とうきょう]の電車[でんしゃ]についてのニュースです。",
+      "romaji": "mittsume no nyūsu wa, Tōkyō no densha ni tsuite no nyūsu desu",
+      "uz": "Uchinchi yangilik Tokio poyezdlari haqida.",
+      "words": [
+        {
+          "text": "三つ目",
+          "word": "三つ目",
+          "reading": "みっつめ",
+          "meaning": "uchinchi",
+          "time": "7:20.56 - 7:21.18"
+        },
+        {
+          "text": "の",
+          "grammar": true,
+          "time": "7:21.18 - 7:21.40"
+        },
+        {
+          "text": "ニュース",
+          "word": "ニュース",
+          "reading": "ニュース",
+          "meaning": "yangilik",
+          "time": "7:21.40 - 7:22.04"
+        },
+        {
+          "text": "は",
+          "grammar": true,
+          "time": "7:22.04 - 7:22.50"
+        },
+        {
+          "text": "東京",
+          "note": "Tokio (Yaponiya poytaxti)",
+          "time": "7:23.28 - 7:23.90"
+        },
+        {
+          "text": "の",
+          "grammar": true,
+          "time": "7:23.90 - 7:24.30"
+        },
+        {
+          "text": "電車",
+          "word": "電車",
+          "reading": "でんしゃ",
+          "meaning": "elektr poyezd",
+          "time": "7:24.30 - 7:25.62"
+        },
+        {
+          "text": "について",
+          "note": "ni tsuite — …haqida",
+          "time": "7:25.62 - 7:27.16"
+        },
+        {
+          "text": "の",
+          "grammar": true,
+          "time": "7:27.16 - 7:27.36"
+        },
+        {
+          "text": "ニュース",
+          "word": "ニュース",
+          "reading": "ニュース",
+          "meaning": "yangilik",
+          "time": "7:27.36 - 7:27.82"
+        },
+        {
+          "text": "です",
+          "grammar": true,
+          "time": "7:27.82 - 7:28.20"
+        }
+      ]
+    },
+    {
+      "time": "7:29.00 - 7:31.80",
+      "jp": "東京[とうきょう]の電車[でんしゃ]についてです。",
+      "romaji": "Tōkyō no densha ni tsuite desu",
+      "uz": "Tokio poyezdlari haqida.",
+      "words": [
+        {
+          "text": "東京",
+          "note": "Tokio (Yaponiya poytaxti)",
+          "time": "7:29.00 - 7:29.86"
+        },
+        {
+          "text": "の",
+          "grammar": true,
+          "time": "7:29.86 - 7:30.12"
+        },
+        {
+          "text": "電車",
+          "word": "電車",
+          "reading": "でんしゃ",
+          "meaning": "elektr poyezd",
+          "time": "7:30.12 - 7:30.86"
+        },
+        {
+          "text": "について",
+          "note": "ni tsuite — …haqida",
+          "time": "7:30.86 - 7:31.44"
+        },
+        {
+          "text": "です",
+          "grammar": true,
+          "time": "7:31.44 - 7:31.80"
+        }
+      ]
+    },
+    {
+      "time": "7:32.60 - 7:38.12",
+      "jp": "みなさんは、東京[とうきょう]に行[い]ったことがありますか？",
+      "romaji": "minasan wa, Tōkyō ni itta koto ga arimasu ka?",
+      "uz": "Tokioda bo‘lganmisiz?",
+      "grammar": "〜たことがある — …gan tajriba",
+      "words": [
+        {
+          "text": "みなさん",
+          "word": "皆さん",
+          "reading": "みなさん",
+          "meaning": "hammangiz, sizlar",
+          "time": "7:32.60 - 7:33.80"
+        },
+        {
+          "text": "は",
+          "grammar": true,
+          "time": "7:33.80 - 7:34.26"
+        },
+        {
+          "text": "東京",
+          "note": "Tokio (Yaponiya poytaxti)",
+          "time": "7:34.74 - 7:35.48"
+        },
+        {
+          "text": "に",
+          "grammar": true,
+          "time": "7:35.48 - 7:35.74"
+        },
+        {
+          "text": "行った",
+          "word": "行く",
+          "reading": "いく",
+          "meaning": "bormoq",
+          "form": "た — o‘tgan zamon",
+          "time": "7:35.74 - 7:36.32"
+        },
+        {
+          "text": "こと",
+          "word": "こと",
+          "reading": "こと",
+          "meaning": "narsa, ish (fe’lni otga aylantiradi)",
+          "time": "7:36.32 - 7:36.56"
+        },
+        {
+          "text": "が",
+          "grammar": true,
+          "time": "7:36.56 - 7:36.88"
+        },
+        {
+          "text": "あります",
+          "word": "ある",
+          "reading": "ある",
+          "meaning": "bor bo‘lmoq (narsa)",
+          "form": "ます — muloyim shakl",
+          "time": "7:36.88 - 7:37.72"
+        },
+        {
+          "text": "か",
+          "grammar": true,
+          "time": "7:37.72 - 7:38.12"
+        }
+      ]
+    },
+    {
+      "time": "7:39.08 - 7:41.20",
+      "jp": "行[い]ったことがある。",
+      "romaji": "itta koto ga aru",
+      "uz": "Borganman.",
+      "words": [
+        {
+          "text": "行った",
+          "word": "行く",
+          "reading": "いく",
+          "meaning": "bormoq",
+          "form": "た — o‘tgan zamon",
+          "time": "7:39.08 - 7:39.88"
+        },
+        {
+          "text": "こと",
+          "word": "こと",
+          "reading": "こと",
+          "meaning": "narsa, ish (fe’lni otga aylantiradi)",
+          "time": "7:39.88 - 7:40.14"
+        },
+        {
+          "text": "が",
+          "grammar": true,
+          "time": "7:40.14 - 7:40.48"
+        },
+        {
+          "text": "ある",
+          "word": "ある",
+          "reading": "ある",
+          "meaning": "bor bo‘lmoq (narsa)",
+          "time": "7:40.48 - 7:41.20"
+        }
+      ]
+    },
+    {
+      "time": "7:42.04 - 7:44.56",
+      "jp": "行[い]ったことがない。",
+      "romaji": "itta koto ga nai",
+      "uz": "Bormaganman.",
+      "words": [
+        {
+          "text": "行った",
+          "word": "行く",
+          "reading": "いく",
+          "meaning": "bormoq",
+          "form": "た — o‘tgan zamon",
+          "time": "7:42.04 - 7:43.02"
+        },
+        {
+          "text": "こと",
+          "word": "こと",
+          "reading": "こと",
+          "meaning": "narsa, ish (fe’lni otga aylantiradi)",
+          "time": "7:43.02 - 7:43.28"
+        },
+        {
+          "text": "が",
+          "grammar": true,
+          "time": "7:43.28 - 7:43.68"
+        },
+        {
+          "text": "ない",
+          "word": "ない",
+          "reading": "ない",
+          "meaning": "yo‘q",
+          "time": "7:43.68 - 7:44.56"
+        }
+      ]
+    },
+    {
+      "time": "7:45.66 - 7:50.72",
+      "jp": "東京[とうきょう]で電車[でんしゃ]に乗[の]りましたか？",
+      "romaji": "Tōkyō de densha ni norimashita ka?",
+      "uz": "Tokioda poyezdga chiqqanmisiz?",
+      "words": [
+        {
+          "text": "東京",
+          "note": "Tokio (Yaponiya poytaxti)",
+          "time": "7:45.66 - 7:46.80"
+        },
+        {
+          "text": "で",
+          "grammar": true,
+          "time": "7:46.80 - 7:47.16"
+        },
+        {
+          "text": "電車",
+          "word": "電車",
+          "reading": "でんしゃ",
+          "meaning": "elektr poyezd",
+          "time": "7:47.16 - 7:48.20"
+        },
+        {
+          "text": "に",
+          "grammar": true,
+          "time": "7:48.20 - 7:48.42"
+        },
+        {
+          "text": "乗りました",
+          "word": "乗る",
+          "reading": "のる",
+          "meaning": "minmoq, chiqmoq (transportga)",
+          "form": "ました — muloyim o‘tgan zamon",
+          "time": "7:48.42 - 7:50.38"
+        },
+        {
+          "text": "か",
+          "grammar": true,
+          "time": "7:50.38 - 7:50.72"
+        }
+      ]
+    },
+    {
+      "time": "7:52.36 - 7:54.00",
+      "jp": "乗[の]っていない。",
+      "romaji": "notte inai",
+      "uz": "Chiqmaganman.",
+      "words": [
+        {
+          "text": "乗っていない",
+          "word": "乗る",
+          "reading": "のる",
+          "meaning": "minmoq, chiqmoq (transportga)",
+          "form": "ていない — …magan",
+          "time": "7:52.36 - 7:54.00"
+        }
+      ]
+    },
+    {
+      "time": "7:54.00 - 7:56.70",
+      "jp": "乗[の]る、乗[の]らない。",
+      "romaji": "noru, noranai",
+      "uz": "Chiqmoq, chiqmaslik.",
+      "words": [
+        {
+          "text": "乗る",
+          "word": "乗る",
+          "reading": "のる",
+          "meaning": "minmoq, chiqmoq (transportga)",
+          "time": "7:54.00 - 7:55.32"
+        },
+        {
+          "text": "乗らない",
+          "word": "乗る",
+          "reading": "のる",
+          "meaning": "minmoq, chiqmoq (transportga)",
+          "form": "ない — inkor",
+          "time": "7:55.58 - 7:56.70"
+        }
+      ]
+    },
+    {
+      "time": "7:57.95 - 8:03.27",
+      "jp": "東京[とうきょう]で電車[でんしゃ]が止[と]まりました。",
+      "romaji": "Tōkyō de densha ga tomarimashita",
+      "uz": "Tokioda poyezd to‘xtab qoldi.",
+      "words": [
+        {
+          "text": "東京",
+          "note": "Tokio (Yaponiya poytaxti)",
+          "time": "7:57.95 - 7:59.35"
+        },
+        {
+          "text": "で",
+          "grammar": true,
+          "time": "7:59.35 - 7:59.75"
+        },
+        {
+          "text": "電車",
+          "word": "電車",
+          "reading": "でんしゃ",
+          "meaning": "elektr poyezd",
+          "time": "7:59.75 - 8:01.27"
+        },
+        {
+          "text": "が",
+          "grammar": true,
+          "time": "8:01.27 - 8:01.53"
+        },
+        {
+          "text": "止まりました",
+          "word": "止まる",
+          "reading": "とまる",
+          "meaning": "to‘xtamoq",
+          "form": "ました — muloyim o‘tgan zamon",
+          "time": "8:01.53 - 8:03.27"
+        }
+      ]
+    },
+    {
+      "time": "8:03.27 - 8:07.01",
+      "jp": "電車[でんしゃ]が止[と]まりました。",
+      "romaji": "densha ga tomarimashita",
+      "uz": "Poyezd to‘xtab qoldi.",
+      "words": [
+        {
+          "text": "電車",
+          "word": "電車",
+          "reading": "でんしゃ",
+          "meaning": "elektr poyezd",
+          "time": "8:03.27 - 8:05.25"
+        },
+        {
+          "text": "が",
+          "grammar": true,
+          "time": "8:05.25 - 8:05.51"
+        },
+        {
+          "text": "止まりました",
+          "word": "止まる",
+          "reading": "とまる",
+          "meaning": "to‘xtamoq",
+          "form": "ました — muloyim o‘tgan zamon",
+          "time": "8:05.51 - 8:07.01"
+        }
+      ]
+    },
+    {
+      "time": "8:08.55 - 8:13.11",
+      "jp": "その電車[でんしゃ]に1000人[にん]も乗[の]っていました。",
+      "romaji": "sono densha ni sen-nin mo notte imashita",
+      "uz": "O‘sha poyezdda naq 1000 kishi bor edi.",
+      "words": [
+        {
+          "text": "その",
+          "word": "その",
+          "reading": "その",
+          "meaning": "o‘sha",
+          "time": "8:08.55 - 8:09.39"
+        },
+        {
+          "text": "電車",
+          "word": "電車",
+          "reading": "でんしゃ",
+          "meaning": "elektr poyezd",
+          "time": "8:09.39 - 8:10.33"
+        },
+        {
+          "text": "に",
+          "grammar": true,
+          "time": "8:10.33 - 8:10.69"
+        },
+        {
+          "text": "1000人",
+          "note": "sen-nin — 1000 kishi",
+          "time": "8:10.69 - 8:12.03"
+        },
+        {
+          "text": "も",
+          "note": "mo — sondan keyin: «naq shuncha», ko‘pligini ta’kidlaydi",
+          "time": "8:12.03 - 8:12.25"
+        },
+        {
+          "text": "乗っていました",
+          "word": "乗る",
+          "reading": "のる",
+          "meaning": "minmoq, chiqmoq (transportga)",
+          "form": "ていました — …ib turgan edi",
+          "time": "8:12.25 - 8:13.11"
+        }
+      ]
+    },
+    {
+      "time": "8:13.11 - 8:17.17",
+      "jp": "1、10、100、1000人[にん]。",
+      "romaji": "ichi, jū, hyaku, sen-nin",
+      "uz": "Bir, o‘n, yuz, ming kishi.",
+      "words": [
+        {
+          "text": "1",
+          "note": "ichi — 1",
+          "time": "8:13.11 - 8:14.25"
+        },
+        {
+          "text": "10",
+          "note": "jū — 10",
+          "time": "8:14.33 - 8:14.93"
+        },
+        {
+          "text": "100",
+          "note": "hyaku — 100",
+          "time": "8:15.53 - 8:15.95"
+        },
+        {
+          "text": "1000人",
+          "note": "sen-nin — 1000 kishi",
+          "time": "8:16.31 - 8:17.17"
+        }
+      ]
+    },
+    {
+      "time": "8:17.17 - 8:19.95",
+      "jp": "1000人[にん]も乗[の]っていました。",
+      "romaji": "sen-nin mo notte imashita",
+      "uz": "Naq 1000 kishi bor edi.",
+      "words": [
+        {
+          "text": "1000人",
+          "note": "sen-nin — 1000 kishi",
+          "time": "8:17.17 - 8:18.79"
+        },
+        {
+          "text": "も",
+          "note": "mo — sondan keyin: «naq shuncha», ko‘pligini ta’kidlaydi",
+          "time": "8:18.79 - 8:19.07"
+        },
+        {
+          "text": "乗っていました",
+          "word": "乗る",
+          "reading": "のる",
+          "meaning": "minmoq, chiqmoq (transportga)",
+          "form": "ていました — …ib turgan edi",
+          "time": "8:19.07 - 8:19.95"
+        }
+      ]
+    },
+    {
+      "time": "8:19.95 - 8:24.43",
+      "jp": "たくさんの人[ひと]が困[こま]りました。",
+      "romaji": "takusan no hito ga komarimashita",
+      "uz": "Ko‘p odam qiynalib qoldi.",
+      "words": [
+        {
+          "text": "たくさん",
+          "word": "たくさん",
+          "reading": "たくさん",
+          "meaning": "ko‘p",
+          "time": "8:19.95 - 8:21.89"
+        },
+        {
+          "text": "の",
+          "grammar": true,
+          "time": "8:21.89 - 8:22.13"
+        },
+        {
+          "text": "人",
+          "word": "人",
+          "reading": "ひと",
+          "meaning": "odam, kishi",
+          "time": "8:22.13 - 8:22.35"
+        },
+        {
+          "text": "が",
+          "grammar": true,
+          "time": "8:22.35 - 8:22.83"
+        },
+        {
+          "text": "困りました",
+          "word": "困る",
+          "reading": "こまる",
+          "meaning": "qiynalmoq, noqulay ahvolga tushmoq",
+          "form": "ました — muloyim o‘tgan zamon",
+          "time": "8:22.83 - 8:24.43"
+        }
+      ]
+    },
+    {
+      "time": "8:24.43 - 8:29.57",
+      "jp": "理由[りゆう]は停電[ていでん]です。",
+      "romaji": "riyū wa teiden desu",
+      "uz": "Sababi — elektr o‘chishi.",
+      "words": [
+        {
+          "text": "理由",
+          "word": "理由",
+          "reading": "りゆう",
+          "meaning": "sabab",
+          "time": "8:24.43 - 8:27.53"
+        },
+        {
+          "text": "は",
+          "grammar": true,
+          "time": "8:27.53 - 8:27.97"
+        },
+        {
+          "text": "停電",
+          "word": "停電",
+          "reading": "ていでん",
+          "meaning": "elektr o‘chishi",
+          "time": "8:27.97 - 8:29.15"
+        },
+        {
+          "text": "です",
+          "grammar": true,
+          "time": "8:29.15 - 8:29.57"
+        }
+      ]
+    },
+    {
+      "time": "8:29.57 - 8:37.71",
+      "jp": "停電[ていでん]が起[お]きたので、電車[でんしゃ]が止[と]まりました。",
+      "romaji": "teiden ga okita node, densha ga tomarimashita",
+      "uz": "Elektr o‘chgani uchun poyezd to‘xtab qoldi.",
+      "grammar": "〜ので — …gani uchun (sabab)",
+      "words": [
+        {
+          "text": "停電",
+          "word": "停電",
+          "reading": "ていでん",
+          "meaning": "elektr o‘chishi",
+          "time": "8:29.57 - 8:31.31"
+        },
+        {
+          "text": "が",
+          "grammar": true,
+          "time": "8:31.31 - 8:32.47"
+        },
+        {
+          "text": "起きた",
+          "word": "起きる",
+          "reading": "おきる",
+          "meaning": "sodir bo‘lmoq",
+          "form": "た — o‘tgan zamon",
+          "time": "8:32.47 - 8:33.35"
+        },
+        {
+          "text": "ので",
+          "grammar": true,
+          "time": "8:33.35 - 8:34.95"
+        },
+        {
+          "text": "電車",
+          "word": "電車",
+          "reading": "でんしゃ",
+          "meaning": "elektr poyezd",
+          "time": "8:34.95 - 8:35.97"
+        },
+        {
+          "text": "が",
+          "grammar": true,
+          "time": "8:35.97 - 8:36.35"
+        },
+        {
+          "text": "止まりました",
+          "word": "止まる",
+          "reading": "とまる",
+          "meaning": "to‘xtamoq",
+          "form": "ました — muloyim o‘tgan zamon",
+          "time": "8:36.35 - 8:37.71"
+        }
+      ]
+    },
+    {
+      "time": "8:37.71 - 8:45.83",
+      "jp": "止[と]まる、ストップする、動[うご]かないということです。",
+      "romaji": "tomaru, sutoppu suru, ugokanai to iu koto desu",
+      "uz": "«Tomaru» — to‘xtamoq, ya’ni yurmay qolish degani.",
+      "words": [
+        {
+          "text": "止まる",
+          "word": "止まる",
+          "reading": "とまる",
+          "meaning": "to‘xtamoq",
+          "time": "8:37.71 - 8:39.73"
+        },
+        {
+          "text": "ストップする",
+          "word": "ストップする",
+          "reading": "ストップする",
+          "meaning": "to‘xtamoq (stop)",
+          "time": "8:39.99 - 8:41.73"
+        },
+        {
+          "text": "動かない",
+          "word": "動く",
+          "reading": "うごく",
+          "meaning": "harakatlanmoq, yurmoq",
+          "form": "ない — inkor",
+          "time": "8:43.25 - 8:44.47"
+        },
+        {
+          "text": "ということ",
+          "note": "to iu koto — ya’ni, …degani",
+          "time": "8:44.47 - 8:45.31"
+        },
+        {
+          "text": "です",
+          "grammar": true,
+          "time": "8:45.31 - 8:45.83"
+        }
+      ]
+    },
+    {
+      "time": "8:46.99 - 8:55.37",
+      "jp": "電車[でんしゃ]の中[なか]にいた人[ひと]は、線路[せんろ]を歩[ある]いて行[い]きました。",
+      "romaji": "densha no naka ni ita hito wa, senro o aruite ikimashita",
+      "uz": "Poyezd ichidagi odamlar temir yo‘l bo‘ylab piyoda ketishdi.",
+      "words": [
+        {
+          "text": "電車",
+          "word": "電車",
+          "reading": "でんしゃ",
+          "meaning": "elektr poyezd",
+          "time": "8:46.99 - 8:48.19"
+        },
+        {
+          "text": "の",
+          "grammar": true,
+          "time": "8:48.19 - 8:48.45"
+        },
+        {
+          "text": "中",
+          "word": "中",
+          "reading": "なか",
+          "meaning": "ichi",
+          "time": "8:48.45 - 8:49.47"
+        },
+        {
+          "text": "に",
+          "grammar": true,
+          "time": "8:49.47 - 8:49.79"
+        },
+        {
+          "text": "いた",
+          "word": "いる",
+          "reading": "いる",
+          "meaning": "bor bo‘lmoq (jonli)",
+          "form": "た — o‘tgan zamon",
+          "time": "8:49.79 - 8:50.53"
+        },
+        {
+          "text": "人",
+          "word": "人",
+          "reading": "ひと",
+          "meaning": "odam, kishi",
+          "time": "8:50.53 - 8:50.83"
+        },
+        {
+          "text": "は",
+          "grammar": true,
+          "time": "8:50.83 - 8:51.33"
+        },
+        {
+          "text": "線路",
+          "word": "線路",
+          "reading": "せんろ",
+          "meaning": "temir yo‘l izi",
+          "time": "8:51.33 - 8:52.85"
+        },
+        {
+          "text": "を",
+          "grammar": true,
+          "time": "8:52.85 - 8:53.25"
+        },
+        {
+          "text": "歩いて",
+          "word": "歩く",
+          "reading": "あるく",
+          "meaning": "piyoda yurmoq",
+          "form": "て-shakl",
+          "time": "8:53.25 - 8:54.53"
+        },
+        {
+          "text": "行きました",
+          "word": "行く",
+          "reading": "いく",
+          "meaning": "bormoq",
+          "form": "ました — muloyim o‘tgan zamon",
+          "time": "8:54.53 - 8:55.37"
+        }
+      ]
+    },
+    {
+      "time": "8:55.37 - 8:58.63",
+      "jp": "線路[せんろ]を歩[ある]きました。",
+      "romaji": "senro o arukimashita",
+      "uz": "Temir yo‘l bo‘ylab yurishdi.",
+      "words": [
+        {
+          "text": "線路",
+          "word": "線路",
+          "reading": "せんろ",
+          "meaning": "temir yo‘l izi",
+          "time": "8:55.37 - 8:57.15"
+        },
+        {
+          "text": "を",
+          "grammar": true,
+          "time": "8:57.15 - 8:57.45"
+        },
+        {
+          "text": "歩きました",
+          "word": "歩く",
+          "reading": "あるく",
+          "meaning": "piyoda yurmoq",
+          "form": "ました — muloyim o‘tgan zamon",
+          "time": "8:57.45 - 8:58.63"
+        }
+      ]
+    },
+    {
+      "time": "8:58.63 - 9:04.13",
+      "jp": "9時間[じかん]も止[と]まったそうです。",
+      "romaji": "ku-jikan mo tomatta sō desu",
+      "uz": "Aytishlaricha, poyezd 9 soat to‘xtab turgan.",
+      "grammar": "〜そうです — …ekan (eshitilgan gap)",
+      "words": [
+        {
+          "text": "9",
+          "note": "ku — 9",
+          "time": "8:58.63 - 8:59.61"
+        },
+        {
+          "text": "時間",
+          "word": "時間",
+          "reading": "じかん",
+          "meaning": "soat (davomiylik), vaqt",
+          "time": "9:01.37 - 9:01.83"
+        },
+        {
+          "text": "も",
+          "note": "mo — sondan keyin: «naq shuncha», ko‘pligini ta’kidlaydi",
+          "time": "9:01.83 - 9:02.31"
+        },
+        {
+          "text": "止まった",
+          "word": "止まる",
+          "reading": "とまる",
+          "meaning": "to‘xtamoq",
+          "form": "た — o‘tgan zamon",
+          "time": "9:02.31 - 9:03.23"
+        },
+        {
+          "text": "そう",
+          "note": "sō — …ekan (eshitgan gapni yetkazish)",
+          "time": "9:03.23 - 9:03.63"
+        },
+        {
+          "text": "です",
+          "grammar": true,
+          "time": "9:03.63 - 9:04.13"
+        }
+      ]
+    },
+    {
+      "time": "9:05.35 - 9:09.53",
+      "jp": "9時間[じかん]も動[うご]かなかったそうです。",
+      "romaji": "ku-jikan mo ugokanakatta sō desu",
+      "uz": "9 soat yurmay turgan ekan.",
+      "words": [
+        {
+          "text": "9",
+          "note": "ku — 9",
+          "time": "9:05.35 - 9:06.07"
+        },
+        {
+          "text": "時間",
+          "word": "時間",
+          "reading": "じかん",
+          "meaning": "soat (davomiylik), vaqt",
+          "time": "9:06.07 - 9:06.55"
+        },
+        {
+          "text": "も",
+          "note": "mo — sondan keyin: «naq shuncha», ko‘pligini ta’kidlaydi",
+          "time": "9:06.55 - 9:07.03"
+        },
+        {
+          "text": "動かなかった",
+          "word": "動く",
+          "reading": "うごく",
+          "meaning": "harakatlanmoq, yurmoq",
+          "form": "なかった — o‘tgan zamon inkor",
+          "time": "9:07.03 - 9:08.45"
+        },
+        {
+          "text": "そう",
+          "note": "sō — …ekan (eshitgan gapni yetkazish)",
+          "time": "9:08.45 - 9:09.13"
+        },
+        {
+          "text": "です",
+          "grammar": true,
+          "time": "9:09.13 - 9:09.53"
+        }
+      ]
+    },
+    {
+      "time": "9:10.57 - 9:14.45",
+      "jp": "みなさんの国[くに]の電車[でんしゃ]はどうですか？",
+      "romaji": "minasan no kuni no densha wa dō desu ka?",
+      "uz": "Sizlarning mamlakatingizda poyezdlar qanday?",
+      "words": [
+        {
+          "text": "みなさん",
+          "word": "皆さん",
+          "reading": "みなさん",
+          "meaning": "hammangiz, sizlar",
+          "time": "9:10.57 - 9:11.11"
+        },
+        {
+          "text": "の",
+          "grammar": true,
+          "time": "9:11.11 - 9:11.35"
+        },
+        {
+          "text": "国",
+          "word": "国",
+          "reading": "くに",
+          "meaning": "mamlakat",
+          "time": "9:11.35 - 9:11.63"
+        },
+        {
+          "text": "の",
+          "grammar": true,
+          "time": "9:11.63 - 9:11.93"
+        },
+        {
+          "text": "電車",
+          "word": "電車",
+          "reading": "でんしゃ",
+          "meaning": "elektr poyezd",
+          "time": "9:11.93 - 9:13.11"
+        },
+        {
+          "text": "は",
+          "grammar": true,
+          "time": "9:13.11 - 9:13.37"
+        },
+        {
+          "text": "どう",
+          "word": "どう",
+          "reading": "どう",
+          "meaning": "qanday",
+          "time": "9:13.37 - 9:13.99"
+        },
+        {
+          "text": "です",
+          "grammar": true,
+          "time": "9:13.99 - 9:14.30"
+        },
+        {
+          "text": "か",
+          "grammar": true,
+          "time": "9:14.30 - 9:14.45"
+        }
+      ]
+    },
+    {
+      "time": "9:15.53 - 9:17.55",
+      "jp": "よく止[と]まりますか？",
+      "romaji": "yoku tomarimasu ka?",
+      "uz": "Tez-tez to‘xtab qoladimi?",
+      "words": [
+        {
+          "text": "よく",
+          "word": "よく",
+          "reading": "よく",
+          "meaning": "tez-tez; yaxshi",
+          "time": "9:15.53 - 9:16.01"
+        },
+        {
+          "text": "止まります",
+          "word": "止まる",
+          "reading": "とまる",
+          "meaning": "to‘xtamoq",
+          "form": "ます — muloyim shakl",
+          "time": "9:16.01 - 9:17.25"
+        },
+        {
+          "text": "か",
+          "grammar": true,
+          "time": "9:17.25 - 9:17.55"
+        }
+      ]
+    },
+    {
+      "time": "9:18.25 - 9:19.17",
+      "jp": "止[と]まらない？",
+      "romaji": "tomaranai?",
+      "uz": "Yoki to‘xtamaydimi?",
+      "words": [
+        {
+          "text": "止まらない",
+          "word": "止まる",
+          "reading": "とまる",
+          "meaning": "to‘xtamoq",
+          "form": "ない — inkor",
+          "time": "9:18.25 - 9:19.17"
+        }
+      ]
+    },
+    {
+      "time": "9:19.43 - 9:25.63",
+      "jp": "今日[きょう]の動画[どうが]では、日本[にほん]のニュースを3つ話[はな]しました。",
+      "romaji": "kyō no dōga de wa, Nihon no nyūsu o mittsu hanashimashita",
+      "uz": "Bugungi videoda Yaponiyadan uchta yangilik aytib berdim.",
+      "words": [
+        {
+          "text": "今日",
+          "word": "今日",
+          "reading": "きょう",
+          "meaning": "bugun",
+          "time": "9:19.43 - 9:19.65"
+        },
+        {
+          "text": "の",
+          "grammar": true,
+          "time": "9:19.65 - 9:19.83"
+        },
+        {
+          "text": "動画",
+          "word": "動画",
+          "reading": "どうが",
+          "meaning": "video",
+          "time": "9:19.83 - 9:20.11"
+        },
+        {
+          "text": "で",
+          "grammar": true,
+          "time": "9:20.11 - 9:20.31"
+        },
+        {
+          "text": "は",
+          "grammar": true,
+          "time": "9:20.31 - 9:20.51"
+        },
+        {
+          "text": "日本",
+          "word": "日本",
+          "reading": "にほん",
+          "meaning": "Yaponiya",
+          "time": "9:20.87 - 9:21.47"
+        },
+        {
+          "text": "の",
+          "grammar": true,
+          "time": "9:21.47 - 9:21.85"
+        },
+        {
+          "text": "ニュース",
+          "word": "ニュース",
+          "reading": "ニュース",
+          "meaning": "yangilik",
+          "time": "9:21.85 - 9:22.39"
+        },
+        {
+          "text": "を",
+          "grammar": true,
+          "time": "9:22.39 - 9:22.75"
+        },
+        {
+          "text": "3つ",
+          "word": "三つ",
+          "reading": "みっつ",
+          "meaning": "uchta",
+          "time": "9:22.75 - 9:24.55"
+        },
+        {
+          "text": "話しました",
+          "word": "話す",
+          "reading": "はなす",
+          "meaning": "gapirmoq, aytib bermoq",
+          "form": "ました — muloyim o‘tgan zamon",
+          "time": "9:24.55 - 9:25.63"
+        }
+      ]
+    },
+    {
+      "time": "9:26.53 - 9:28.87",
+      "jp": "何[なに]が面白[おもしろ]かったですか。",
+      "romaji": "nani ga omoshirokatta desu ka",
+      "uz": "Sizga qaysi biri qiziq bo‘ldi?",
+      "words": [
+        {
+          "text": "何",
+          "word": "何",
+          "reading": "なに",
+          "meaning": "nima",
+          "time": "9:26.53 - 9:27.19"
+        },
+        {
+          "text": "が",
+          "grammar": true,
+          "time": "9:27.19 - 9:27.45"
+        },
+        {
+          "text": "面白かった",
+          "word": "面白い",
+          "reading": "おもしろい",
+          "meaning": "qiziqarli",
+          "form": "かった — o‘tgan zamon",
+          "time": "9:27.45 - 9:28.47"
+        },
+        {
+          "text": "です",
+          "grammar": true,
+          "time": "9:28.47 - 9:28.74"
+        },
+        {
+          "text": "か",
+          "grammar": true,
+          "time": "9:28.74 - 9:28.87"
+        }
+      ]
+    },
+    {
+      "time": "9:30.31 - 9:33.37",
+      "jp": "最後[さいご]まで見[み]ていただきありがとうございました。",
+      "romaji": "saigo made mite itadaki arigatō gozaimashita",
+      "uz": "Oxirigacha ko‘rganingiz uchun rahmat.",
+      "words": [
+        {
+          "text": "最後",
+          "word": "最後",
+          "reading": "さいご",
+          "meaning": "oxiri",
+          "time": "9:30.31 - 9:30.97"
+        },
+        {
+          "text": "まで",
+          "grammar": true,
+          "time": "9:30.97 - 9:31.29"
+        },
+        {
+          "text": "見ていただき",
+          "word": "見る",
+          "reading": "みる",
+          "meaning": "ko‘rmoq",
+          "form": "ていただき — (hurmat) …ganingiz uchun",
+          "time": "9:31.29 - 9:32.23"
+        },
+        {
+          "text": "ありがとうございました",
+          "word": "ありがとうございます",
+          "reading": "ありがとうございます",
+          "meaning": "katta rahmat",
+          "form": "ました — qilingan ish uchun",
+          "time": "9:32.23 - 9:33.37"
+        }
+      ]
+    },
+    {
+      "time": "9:34.67 - 9:37.75",
+      "jp": "また次[つぎ]の動画[どうが]でお会[あ]いしましょう。",
+      "romaji": "mata tsugi no dōga de oai shimashō",
+      "uz": "Keyingi videoda yana ko‘rishamiz.",
+      "words": [
+        {
+          "text": "また",
+          "word": "また",
+          "reading": "また",
+          "meaning": "yana",
+          "time": "9:34.67 - 9:35.33"
+        },
+        {
+          "text": "次",
+          "word": "次",
+          "reading": "つぎ",
+          "meaning": "keyingi",
+          "time": "9:35.33 - 9:35.99"
+        },
+        {
+          "text": "の",
+          "grammar": true,
+          "time": "9:35.99 - 9:36.17"
+        },
+        {
+          "text": "動画",
+          "word": "動画",
+          "reading": "どうが",
+          "meaning": "video",
+          "time": "9:36.17 - 9:36.45"
+        },
+        {
+          "text": "で",
+          "grammar": true,
+          "time": "9:36.45 - 9:36.71"
+        },
+        {
+          "text": "お会いしましょう",
+          "word": "会う",
+          "reading": "あう",
+          "meaning": "uchrashmoq, ko‘rishmoq",
+          "form": "お〜しましょう — hurmatli taklif",
+          "time": "9:36.71 - 9:37.75"
+        }
+      ]
+    },
+    {
+      "time": "9:38.51 - 9:39.43",
+      "jp": "またね。",
+      "romaji": "mata ne",
+      "uz": "Ko‘rishguncha!",
+      "words": [
+        {
+          "text": "またね",
+          "word": "またね",
+          "reading": "またね",
+          "meaning": "ko‘rishguncha, xayr",
+          "time": "9:38.51 - 9:39.43"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "question": "«自動販売機» nima degani?",
+      "options": [
+        "ichimlik avtomati",
+        "elektr poyezd",
+        "supermarket",
+        "temir quvur"
+      ],
+      "answer": "ichimlik avtomati",
+      "line": 7
+    },
+    {
+      "question": "Qaysi gapni eshitdingiz?",
+      "options": [
+        "Yaponiyada juda ko‘p ichimlik avtomatlari bor.",
+        "Yaponiyada avtomatlar yo‘q.",
+        "Yaponiyada avtomatlar juda qimmat."
+      ],
+      "answer": "Yaponiyada juda ko‘p ichimlik avtomatlari bor.",
+      "line": 17
+    },
+    {
+      "question": "«減る» nima degani?",
+      "options": [
+        "kamaymoq",
+        "ko‘paymoq",
+        "sotib olmoq",
+        "to‘xtamoq"
+      ],
+      "answer": "kamaymoq",
+      "line": 21
+    },
+    {
+      "question": "«増える» nima degani?",
+      "options": [
+        "ko‘paymoq",
+        "kamaymoq",
+        "tuzatmoq"
+      ],
+      "answer": "ko‘paymoq",
+      "line": 22
+    },
+    {
+      "question": "Avtomatlar nega kamaymoqda?",
+      "options": [
+        "Ularga pul ketadi",
+        "Ular juda katta",
+        "Ular hamma joyda buzilgan"
+      ],
+      "answer": "Ularga pul ketadi",
+      "line": 27
+    },
+    {
+      "question": "Gapni to‘ldiring: コンビニで買う＿安いです",
+      "options": [
+        "と",
+        "を",
+        "の"
+      ],
+      "answer": "と",
+      "line": 39
+    },
+    {
+      "question": "Ichimlikni qayerdan olish arzonroq?",
+      "options": [
+        "Konbini va supermarketdan",
+        "Avtomatdan",
+        "Poyezddan"
+      ],
+      "answer": "Konbini va supermarketdan",
+      "line": 41
+    },
+    {
+      "question": "Ikkinchi yangilik qaysi shaharda bo‘lgan?",
+      "options": [
+        "Osakada",
+        "Tokioda",
+        "Kiotoda"
+      ],
+      "answer": "Osakada",
+      "line": 47
+    },
+    {
+      "question": "Yo‘ldan nima chiqib keldi?",
+      "options": [
+        "Katta temir quvur",
+        "Suv",
+        "Ichimlik avtomati"
+      ],
+      "answer": "Katta temir quvur",
+      "line": 49
+    },
+    {
+      "question": "Quvur yerdan qancha balandlikda chiqdi?",
+      "options": [
+        "13 metr",
+        "3,5 metr",
+        "30 metr"
+      ],
+      "answer": "13 metr",
+      "line": 56
+    },
+    {
+      "question": "«けがをした人はいませんでした» tarjimasi qaysi?",
+      "options": [
+        "Jarohat olganlar bo‘lmadi.",
+        "Ko‘p odam jarohatlandi.",
+        "Yo‘ldan o‘tib bo‘lmadi."
+      ],
+      "answer": "Jarohat olganlar bo‘lmadi.",
+      "line": 61
+    },
+    {
+      "question": "Gapni to‘ldiring: 東京に行った＿＿がありますか？",
+      "options": [
+        "こと",
+        "もの",
+        "ひと"
+      ],
+      "answer": "こと",
+      "line": 72
+    },
+    {
+      "question": "Poyezdda nechta odam bor edi?",
+      "options": [
+        "1000",
+        "100",
+        "10"
+      ],
+      "answer": "1000",
+      "line": 80
+    },
+    {
+      "question": "«停電» nima degani?",
+      "options": [
+        "elektr o‘chishi",
+        "temir yo‘l izi",
+        "poyezd bekati"
+      ],
+      "answer": "elektr o‘chishi",
+      "line": 84
+    },
+    {
+      "question": "Poyezd nega to‘xtadi?",
+      "options": [
+        "Elektr o‘chgani uchun",
+        "Yer qimirlagani uchun",
+        "Yo‘ldan quvur chiqqani uchun"
+      ],
+      "answer": "Elektr o‘chgani uchun",
+      "line": 85
+    },
+    {
+      "question": "Qaysi gapni eshitdingiz?",
+      "options": [
+        "Poyezd 9 soat to‘xtab turgan ekan.",
+        "Poyezd 3 soat to‘xtab turgan ekan.",
+        "Poyezd 1 soat to‘xtab turgan ekan."
+      ],
+      "answer": "Poyezd 9 soat to‘xtab turgan ekan.",
+      "line": 89
+    }
+  ]
+}

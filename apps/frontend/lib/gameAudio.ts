@@ -1,59 +1,88 @@
 /**
- * Sound for the block-puzzle mode, synthesised with the Web Audio API.
+ * Sound for every game (answer feedback, the finish jingle, and the block
+ * puzzle's effects and music), played from recorded MP3 files.
  *
- * Deliberately no audio files: the whole soundtrack is a few oscillators, so
- * there is nothing to download, nothing to host, and it cannot block the game
- * from starting. Browsers refuse to start audio before a user gesture, so the
- * context is created lazily on the first play/`resume()` call.
+ * The files live in `public/sounds/games` (CC0 recordings — see the README
+ * there for sources). Effects are decoded once into Web Audio buffers so they
+ * start instantly and can overlap; the background music streams through a
+ * single looping <audio> element. Browsers refuse to start audio before a user
+ * gesture, so everything is created lazily on the first play/`unlockAudio()`.
+ *
+ * Audio is best-effort throughout: a browser that blocks it, a missing file or
+ * a failed decode must never break the game, so failures are swallowed.
  */
 
-type Ctx = AudioContext & { __blocksMaster?: GainNode };
+const BASE = '/sounds/games';
 
-let ctx: Ctx | null = null;
+type Effect = 'pick' | 'place' | 'denied' | 'clear' | 'clear-big' | 'correct' | 'wrong' | 'over' | 'complete';
+
+const EFFECTS: readonly Effect[] = ['pick', 'place', 'denied', 'clear', 'clear-big', 'correct', 'wrong', 'over', 'complete'];
+
+/** Per-effect level, so quick UI ticks don't drown out the jingles. */
+const LEVEL: Record<Effect, number> = {
+  pick: 0.45,
+  place: 0.6,
+  denied: 0.55,
+  clear: 0.7,
+  'clear-big': 0.75,
+  correct: 0.6,
+  wrong: 0.55,
+  over: 0.7,
+  complete: 0.7,
+};
+
+const MASTER = 0.9;
+const MUSIC_VOLUME = 0.28;
+
+let ctx: AudioContext | null = null;
 let master: GainNode | null = null;
-let musicTimer: ReturnType<typeof setInterval> | null = null;
-let musicStep = 0;
+let music: HTMLAudioElement | null = null;
+let musicWanted = false;
 let muted = false;
+/** True once Web Audio has failed, so we stop retrying on every single sound. */
+let audioBroken = false;
 
-const MUTE_KEY = 'vocabjp:blocks:muted';
+const buffers = new Map<Effect, AudioBuffer>();
+const loading = new Map<Effect, Promise<AudioBuffer | null>>();
+
+/** One switch for every game. The key the block puzzle used first is still read. */
+const MUTE_KEY = 'vocabjp:games:muted';
+const LEGACY_MUTE_KEY = 'vocabjp:blocks:muted';
 
 export const isMuted = (): boolean => {
   if (typeof window === 'undefined') return false;
   if (muted) return true;
-  try { return localStorage.getItem(MUTE_KEY) === '1'; } catch { return false; }
+  try {
+    const saved = localStorage.getItem(MUTE_KEY) ?? localStorage.getItem(LEGACY_MUTE_KEY);
+    return saved === '1';
+  } catch { return false; }
 };
 
 export const setMuted = (value: boolean) => {
   muted = value;
-  try { localStorage.setItem(MUTE_KEY, value ? '1' : '0'); } catch { /* ignore */ }
+  try {
+    localStorage.setItem(MUTE_KEY, value ? '1' : '0');
+    localStorage.removeItem(LEGACY_MUTE_KEY);
+  } catch { /* ignore */ }
   if (master && ctx) {
-    master.gain.setTargetAtTime(value ? 0 : 0.9, ctx.currentTime, 0.05);
+    master.gain.setTargetAtTime(value ? 0 : MASTER, ctx.currentTime, 0.05);
   }
   if (value) stopMusic();
 };
 
-/** True once audio has failed, so we stop retrying on every single sound. */
-let audioBroken = false;
-
-/**
- * Returns the shared AudioContext, creating it on first use.
- *
- * Everything here is best-effort: a browser that refuses to build an
- * AudioContext (autoplay policy, no output device, privacy mode) must not be
- * able to break the game, so failures are swallowed and audio simply stays off.
- */
-const ensure = (): Ctx | null => {
+/** Returns the shared AudioContext, creating it on first use. */
+const ensure = (): AudioContext | null => {
   if (typeof window === 'undefined' || audioBroken) return null;
   try {
     if (!ctx) {
       const AC = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
       if (!AC) { audioBroken = true; return null; }
-      ctx = new AC() as Ctx;
+      ctx = new AC();
       master = ctx.createGain();
-      master.gain.value = isMuted() ? 0 : 0.9;
+      master.gain.value = isMuted() ? 0 : MASTER;
       master.connect(ctx.destination);
     }
-    if (ctx.state === 'suspended') void ctx.resume();
+    if (ctx.state === 'suspended') void ctx.resume().catch(() => {});
     return ctx;
   } catch {
     audioBroken = true;
@@ -61,124 +90,134 @@ const ensure = (): Ctx | null => {
   }
 };
 
-/** Call from a click handler once, so later sounds are allowed to play. */
-export const unlockAudio = () => { ensure(); };
+const load = (effect: Effect): Promise<AudioBuffer | null> => {
+  const cached = buffers.get(effect);
+  if (cached) return Promise.resolve(cached);
+  const pending = loading.get(effect);
+  if (pending) return pending;
 
-interface ToneOptions {
-  freq: number;
-  /** Seconds. */
-  duration?: number;
-  type?: OscillatorType;
-  gain?: number;
-  /** Seconds from now. */
-  delay?: number;
-  /** Slide to this frequency over the note's life. */
-  slideTo?: number;
-}
-
-const tone = ({ freq, duration = 0.12, type = 'sine', gain = 0.2, delay = 0, slideTo }: ToneOptions) => {
   const c = ensure();
-  if (!c || !master || isMuted()) return;
+  if (!c) return Promise.resolve(null);
 
-  try {
-    const start = c.currentTime + delay;
-    const osc = c.createOscillator();
-    const env = c.createGain();
+  const request = fetch(`${BASE}/${effect}.mp3`)
+    .then((res) => {
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return res.arrayBuffer();
+    })
+    // Callback form as well as the promise: older Safari only supports callbacks.
+    .then((data) => new Promise<AudioBuffer>((resolve, reject) => {
+      const result = c.decodeAudioData(data, resolve, reject);
+      if (result && typeof result.then === 'function') result.then(resolve, reject);
+    }))
+    .then((buffer) => { buffers.set(effect, buffer); return buffer; })
+    .catch(() => null)
+    .finally(() => { loading.delete(effect); });
 
-    osc.type = type;
-    osc.frequency.setValueAtTime(freq, start);
-    if (slideTo) osc.frequency.exponentialRampToValueAtTime(Math.max(slideTo, 1), start + duration);
+  loading.set(effect, request);
+  return request;
+};
 
-    // Short attack, exponential tail — a plain gate would click audibly.
-    env.gain.setValueAtTime(0.0001, start);
-    env.gain.exponentialRampToValueAtTime(gain, start + 0.012);
-    env.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+/** Starts fetching and decoding every effect so the first move is not silent. */
+const preload = () => { for (const effect of EFFECTS) void load(effect); };
 
-    osc.connect(env);
-    env.connect(master);
-    osc.start(start);
-    osc.stop(start + duration + 0.02);
-  } catch {
-    // A single failed note is never worth interrupting the game for.
-  }
+/** Call from a click handler once, so later sounds are allowed to play. */
+export const unlockAudio = () => {
+  if (ensure()) preload();
+};
+
+const play = (effect: Effect) => {
+  if (isMuted()) return;
+  const c = ensure();
+  if (!c || !master) return;
+
+  const start = (buffer: AudioBuffer) => {
+    if (isMuted() || !master) return;
+    try {
+      const source = c.createBufferSource();
+      const gain = c.createGain();
+      source.buffer = buffer;
+      gain.gain.value = LEVEL[effect];
+      source.connect(gain);
+      gain.connect(master);
+      source.start();
+    } catch {
+      // A single failed sound is never worth interrupting the game for.
+    }
+  };
+
+  const ready = buffers.get(effect);
+  if (ready) { start(ready); return; }
+
+  // Not decoded yet (first use): play it as soon as it arrives, unless that
+  // takes so long the sound would no longer match what happened on screen.
+  const asked = performance.now();
+  void load(effect).then((buffer) => {
+    if (buffer && performance.now() - asked < 400) start(buffer);
+  });
 };
 
 // ─── Effects ──────────────────────────────────────────────────────────────────
 
 /** Picking a piece up. */
-export const sfxPick = () => tone({ freq: 420, duration: 0.07, type: 'triangle', gain: 0.12 });
+export const sfxPick = () => play('pick');
 
 /** Dropping a piece onto the board. */
-export const sfxPlace = () => {
-  tone({ freq: 240, duration: 0.09, type: 'square', gain: 0.1 });
-  tone({ freq: 360, duration: 0.07, type: 'triangle', gain: 0.08, delay: 0.03 });
-};
+export const sfxPlace = () => play('place');
 
 /** Rejected placement. */
-export const sfxDenied = () => tone({ freq: 150, duration: 0.14, type: 'sawtooth', gain: 0.09, slideTo: 90 });
+export const sfxDenied = () => play('denied');
 
-/**
- * Line clear — a rising arpeggio that gets longer and brighter the more lines
- * went at once, so a four-line clear is audibly a bigger deal than a single.
- */
-export const sfxClear = (lines: number) => {
-  const scale = [523.25, 659.25, 783.99, 1046.5, 1318.5, 1568];
-  const notes = Math.min(2 + lines, scale.length);
-  for (let i = 0; i < notes; i++) {
-    tone({ freq: scale[i], duration: 0.16, type: 'triangle', gain: 0.16, delay: i * 0.055 });
-  }
-};
+/** Line clear — clearing two or more lines at once gets the bigger jingle. */
+export const sfxClear = (lines: number) => play(lines >= 2 ? 'clear-big' : 'clear');
 
-export const sfxCorrect = () => {
-  tone({ freq: 587.33, duration: 0.11, type: 'triangle', gain: 0.16 });
-  tone({ freq: 880, duration: 0.16, type: 'triangle', gain: 0.14, delay: 0.09 });
-};
+export const sfxCorrect = () => play('correct');
 
-export const sfxWrong = () => {
-  tone({ freq: 220, duration: 0.16, type: 'sawtooth', gain: 0.12 });
-  tone({ freq: 165, duration: 0.22, type: 'sawtooth', gain: 0.1, delay: 0.1 });
-};
+export const sfxWrong = () => play('wrong');
 
-export const sfxGameOver = () => {
-  [440, 349.23, 293.66, 220].forEach((f, i) =>
-    tone({ freq: f, duration: 0.3, type: 'triangle', gain: 0.16, delay: i * 0.16 }));
-};
+export const sfxGameOver = () => play('over');
+
+/** A question game's run is finished and its results are on screen. */
+export const sfxComplete = () => play('complete');
+
+/** Answer feedback for the question games. */
+export const sfxAnswer = (correct: boolean) => (correct ? sfxCorrect() : sfxWrong());
 
 // ─── Background music ─────────────────────────────────────────────────────────
 
 /**
- * A slow four-bar loop in A minor. Sparse on purpose — this plays under a game
- * that also wants the player reading vocabulary, so it stays out of the way.
+ * "Hot Springs Town" by Kistol (CC0) — a calm koto loop that stays out of the
+ * way while the player reads vocabulary.
  */
-const BASS = [110, 110, 146.83, 130.81];
-const PAD  = [
-  [220, 261.63, 329.63],
-  [220, 261.63, 329.63],
-  [293.66, 349.23, 440],
-  [261.63, 329.63, 392],
-];
-
 export const startMusic = () => {
-  if (musicTimer || isMuted()) return;
-  const c = ensure();
-  if (!c) return;
-
-  const beat = () => {
-    if (isMuted()) return;
-    const bar = musicStep % 4;
-
-    tone({ freq: BASS[bar], duration: 0.5, type: 'sine', gain: 0.09 });
-    if (musicStep % 2 === 0) {
-      PAD[bar].forEach((f, i) =>
-        tone({ freq: f, duration: 0.8, type: 'sine', gain: 0.035, delay: i * 0.02 }));
+  if (typeof window === 'undefined' || isMuted()) return;
+  musicWanted = true;
+  try {
+    if (!music) {
+      music = new Audio(`${BASE}/music.mp3`);
+      music.loop = true;
+      music.preload = 'auto';
+      music.volume = MUSIC_VOLUME;
     }
-    musicStep += 1;
-  };
-
-  beat();
-  musicTimer = setInterval(beat, 900);
+    if (music.paused) {
+      void music.play().catch(() => {
+        // Autoplay was refused (no gesture yet); the next startMusic() retries.
+      });
+    }
+  } catch {
+    // No <audio> support — play on without music.
+  }
 };
 
 export const stopMusic = () => {
-  if (musicTimer) { clearInterval(musicTimer); musicTimer = null; }
+  musicWanted = false;
+  try { music?.pause(); } catch { /* ignore */ }
 };
+
+/** Pause music while the tab is hidden; resume it on return if it was playing. */
+if (typeof document !== 'undefined') {
+  document.addEventListener('visibilitychange', () => {
+    if (!music) return;
+    if (document.hidden) { try { music.pause(); } catch { /* ignore */ } }
+    else if (musicWanted && !isMuted()) startMusic();
+  });
+}

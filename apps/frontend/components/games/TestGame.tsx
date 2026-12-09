@@ -1,21 +1,27 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Volume2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useSafeTimeout } from '@/hooks/useSafeTimeout';
 import { speakWord as speak } from '@/lib/speak';
+import { sfxAnswer } from '@/lib/gameAudio';
 import type { GameSession, GameAnswer, SessionWord } from '@/lib/types';
+import type { GameProgress } from './GameTopBar';
 
-// Build 4 options: 1 correct + 3 distractors from session pool
+// Build 4 options: 1 correct + 3 distractors from the session pool (kanji also
+// get the server's extra same-level kanji), never two identical texts.
 function buildOptions(word: SessionWord, pool: SessionWord[]): string[] {
-  const correct    = word.meaning;
-  const distractors = pool
-    .filter((w) => w.id !== word.id)
-    .sort(() => Math.random() - 0.5)
-    .slice(0, 3)
-    .map((w) => w.meaning);
+  const correct = word.meaning;
+  const seen = new Set([correct]);
+  const distractors: string[] = [];
+  for (const w of [...pool].sort(() => Math.random() - 0.5)) {
+    if (distractors.length >= 3) break;
+    if (w.id === word.id || seen.has(w.meaning)) continue;
+    seen.add(w.meaning);
+    distractors.push(w.meaning);
+  }
 
   // Pad with repeats if pool is tiny
   while (distractors.length < 3) {
@@ -30,11 +36,16 @@ type AnswerState = 'idle' | 'correct' | 'wrong';
 interface TestGameProps {
   session:    GameSession;
   onComplete: (answers: GameAnswer[]) => void;
+  /** Feeds the page's top bar (progress line and ★). */
+  onProgress?: (progress: GameProgress) => void;
 }
 
-export function TestGame({ session, onComplete }: TestGameProps) {
+export function TestGame({ session, onComplete, onProgress }: TestGameProps) {
   const delay = useSafeTimeout();
   const words       = session.words;
+  const isKanji     = session.source === 'kanji';
+  const reading     = isKanji && session.kanjiMode === 'reading';
+  const pool        = useMemo(() => [...words, ...(session.distractors ?? [])], [words, session.distractors]);
   const [index,     setIndex]     = useState(0);
   const [options,   setOptions]   = useState<string[]>([]);
   const [selected,  setSelected]  = useState<string | null>(null);
@@ -46,11 +57,11 @@ export function TestGame({ session, onComplete }: TestGameProps) {
 
   // Rebuild options when index changes
   useEffect(() => {
-    setOptions(buildOptions(currentWord, words));
+    setOptions(buildOptions(currentWord, pool));
     setSelected(null);
     setState('idle');
     startedAt.current = Date.now();
-  }, [index, words]); // eslint-disable-line
+  }, [index, pool]); // eslint-disable-line
 
   const handleSelect = useCallback((option: string) => {
     if (state !== 'idle') return;
@@ -58,6 +69,7 @@ export function TestGame({ session, onComplete }: TestGameProps) {
     const correct = option === currentWord.meaning;
     setSelected(option);
     setState(correct ? 'correct' : 'wrong');
+    sfxAnswer(correct);
 
     setAnswers((prev) => [
       ...prev,
@@ -74,26 +86,29 @@ export function TestGame({ session, onComplete }: TestGameProps) {
     }, 900);
   }, [state, currentWord, index, words, answers, onComplete, delay]);
 
+  useEffect(() => {
+    onProgress?.({
+      done: answers.length,
+      total: words.length,
+      correct: answers.filter((a) => a.answer === words.find((w) => w.id === a.wordId)?.meaning).length,
+    });
+  }, [answers, words, onProgress]);
+
+  // Keys 1–4 pick an option.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const n = Number(e.key);
+      if (state === 'idle' && n >= 1 && n <= options.length) handleSelect(options[n - 1]);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [state, options, handleSelect]);
+
   // TTS
   const handleTts = useCallback(() => speak(currentWord), [currentWord]);
 
-  const progress = ((index) / words.length) * 100;
-
   return (
     <div className="max-w-xl mx-auto">
-      {/* Progress bar */}
-      <div className="flex items-center gap-3 mb-6">
-        <div className="flex-1 h-2 bg-surface-2 rounded-full overflow-hidden">
-          <motion.div
-            className="h-full bg-primary rounded-full"
-            initial={{ width: 0 }}
-            animate={{ width: `${progress}%` }}
-            transition={{ duration: 0.4 }}
-          />
-        </div>
-        <span className="text-xs text-text-muted shrink-0">{index + 1}/{words.length}</span>
-      </div>
-
       {/* Question card */}
       <AnimatePresence mode="wait">
         <motion.div
@@ -104,19 +119,28 @@ export function TestGame({ session, onComplete }: TestGameProps) {
           transition={{ duration: 0.25 }}
         >
           <div className="card-glass p-8 text-center mb-5">
-            <p className="text-xs text-text-muted mb-3 font-medium uppercase tracking-widest">
-              What does this mean?
+            <p className="text-xs text-text-muted mb-3 font-bold">
+              {!isKanji ? 'Bu so‘z nimani anglatadi?' : reading ? 'Bu kanji qanday o‘qiladi?' : 'Bu kanji nimani anglatadi?'}
             </p>
             <div className="flex items-center justify-center gap-3">
-              <p className="text-4xl font-bold text-text-primary tracking-wide">
+              <p className={cn(
+                'font-bold text-text-primary',
+                isKanji ? 'font-kanji text-[96px] sm:text-[112px] font-semibold leading-none my-2' : 'text-4xl tracking-wide',
+              )}>
                 {currentWord.japaneseWord}
               </p>
-              <button onClick={handleTts} className="p-2 rounded-lg hover:bg-surface-2 text-text-muted hover:text-primary transition-colors">
-                <Volume2 size={18} />
-              </button>
+              {/* Kanji: the audio would read the answer out. */}
+              {!isKanji && (
+                <button onClick={handleTts} aria-label="Talaffuzni eshitish" className="p-2 rounded-lg hover:bg-surface-2 text-text-muted hover:text-primary transition-colors">
+                  <Volume2 size={18} />
+                </button>
+              )}
             </div>
             {currentWord.hiragana !== currentWord.japaneseWord && (
               <p className="text-primary/70 text-lg mt-1">{currentWord.hiragana}</p>
+            )}
+            {reading && state !== 'idle' && currentWord.exampleTranslation && (
+              <p className="mt-2 text-sm font-semibold text-text-secondary">{currentWord.exampleTranslation}</p>
             )}
           </div>
 
@@ -147,7 +171,8 @@ export function TestGame({ session, onComplete }: TestGameProps) {
                   }
                   transition={{ duration: 0.3 }}
                   className={cn(
-                    'card-glass px-4 py-4 text-sm text-left font-medium',
+                    'card-glass px-4 py-4 text-left font-medium',
+                    reading ? 'text-center text-lg' : 'text-sm',
                     'hover:border-primary/50 transition-all duration-200 cursor-pointer',
                     bgClass,
                     dimmed && 'opacity-40',

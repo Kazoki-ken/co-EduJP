@@ -12,6 +12,8 @@ import { scoreMixedRecall } from '../utils/mixedScoring';
 import { weekBounds } from '../utils/week';
 import { streakAfterStudy } from './streak.service';
 import { consumeGameQuota, effectiveTier } from './entitlement.service';
+import { gradeKanjiSession, kanjiSessionWords } from '../kanji/games';
+import type { QuizType, SetQuery } from '../kanji/service';
 import { ensureLearningProgress, getLearningWordIds } from './learningPool.service';
 import { assertGameAccess } from './game-access.service';
 
@@ -34,7 +36,7 @@ export const SRS_INTERVALS: Record<number, number> = {
  * How many correct answers are needed to advance one XP tick.
  * Each level requires XP_PER_LEVEL correct answers before levelling up.
  */
-const XP_PER_LEVEL = 3;
+export const XP_PER_LEVEL = 3;
 
 /**
  * Profile XP is an arcade reward. Learning/review modes improve SRS progress,
@@ -75,6 +77,11 @@ export interface GenerateSessionOptions {
   dueOnly?: boolean;
   /** Client's `getTimezoneOffset()`, so the daily quota rolls over locally. */
   timezoneOffset?: number;
+  /** "kanji": play kanji from a kanji set instead of saved words (src/kanji/games.ts). */
+  source?: 'words' | 'kanji';
+  kanjiSet?: SetQuery;
+  /** Kanji TEST: ask the reading or the meaning. */
+  kanjiMode?: QuizType;
 }
 
 export interface AnswerDto {
@@ -102,6 +109,8 @@ interface GameSessionResult {
   srsUpdates: Array<{
     wordId: string;
     correct: boolean;
+    /** Whether this answer moved the item's SRS (TEST/WRITE/MIXED recall, learned kanji). */
+    srs?: boolean;
     oldLevel: number;
     newLevel: number;
     oldXp: number;
@@ -148,6 +157,7 @@ const storedSessionResult = (value: Prisma.JsonValue | null): GameSessionResult 
  */
 export const generateSession = async (opts: GenerateSessionOptions) => {
   await assertGameAccess(opts.userId, opts.gameType);
+  if (opts.source === 'kanji') return generateKanjiSession(opts);
   // Ordinary MIXED has no setup screen and always pulls the same pool size.
   // Review MIXED uses the due queue and asks every target once; both plans are
   // rebuilt from the stored word list during submission.
@@ -430,6 +440,48 @@ export const generateSession = async (opts: GenerateSessionOptions) => {
   };
 };
 
+/**
+ * A kanji game session: same table, quota and response shape as words, with
+ * kanji characters as the "word ids". The review set (source "due") is
+ * unlimited, like dueOnly word reviews.
+ */
+async function generateKanjiSession(opts: GenerateSessionOptions) {
+  const set: SetQuery = opts.kanjiSet ?? { source: 'saved', limit: 20 };
+  const defaultLimit = opts.gameType === 'TEST' ? 10 : 20;
+  const limit = Math.min(opts.limit ?? defaultLimit, opts.gameType === 'FLASHCARD' ? 30 : 50);
+  const mode: QuizType = opts.kanjiMode === 'reading' ? 'reading' : 'meaning';
+  const { chars, words, distractors } = await kanjiSessionWords({ userId: opts.userId, gameType: opts.gameType, set: { ...set, limit }, mode });
+  const now = new Date();
+  const reviewOnly = set.source === 'due';
+  const data = {
+    userId: opts.userId,
+    wordIds: chars,
+    gameType: opts.gameType,
+    reviewOnly,
+    source: 'kanji',
+    kanjiMode: opts.gameType === 'TEST' ? mode : null,
+    expiresAt: new Date(now.getTime() + SESSION_TTL_MS),
+  };
+  const session = reviewOnly
+    ? await prisma.gameSession.create({ data })
+    : await prisma.$transaction(async (tx) => {
+        await consumeGameQuota(opts.userId, opts.timezoneOffset ?? 0, tx);
+        return tx.gameSession.create({ data });
+      });
+  return {
+    sessionId: session.id,
+    gameType: opts.gameType,
+    expiresAt: session.expiresAt,
+    words,
+    reviewOnly,
+    source: 'kanji' as const,
+    kanjiMode: data.kanjiMode,
+    /** Extra answer options for TEST (other kanji of the same level). */
+    distractors,
+    rounds: undefined as ReturnType<typeof mixedPlanForSession>['rounds'] | undefined,
+  };
+}
+
 // ─── 2. Submit Session + SRS Scoring ─────────────────────────────────────────
 
 /**
@@ -464,6 +516,17 @@ export const submitSession = async (userId: string, dto: SubmitSessionDto, timez
   if (!profile) throw createError('Profil topilmadi.', 404);
 
   const { streak: newStreak, newDay: shouldResetDaily } = streakAfterStudy(profile, now, timezoneOffset);
+
+  // ── Kanji sessions: graded against the kanji catalog, finished like words ──
+  if (session.source === 'kanji') {
+    const graded = await gradeKanjiSession(userId, session, dto.answers, now);
+    return finishSubmission({
+      userId, sessionId: dto.sessionId, gameType: session.gameType, now, newStreak, shouldResetDaily,
+      totalCorrect: graded.totalCorrect, totalQuestions: graded.totalQuestions, answeredCount: graded.answeredCount,
+      accuracy: graded.accuracy, isPerfect: graded.isPerfect, totalXp: 0, totalCoins: 0,
+      srsUpdates: graded.srsUpdates, wordsLearned: graded.learnedUp, applyProgress: graded.apply,
+    });
+  }
 
   // ── Fetch reference words ─────────────────────────────────────────────────
   const sessionWordIds = session.wordIds;
@@ -547,15 +610,7 @@ export const submitSession = async (userId: string, dto: SubmitSessionDto, timez
   let totalXp = 0;
   const totalCoins = 0;
 
-  const srsUpdates: Array<{
-    wordId: string;
-    correct: boolean;
-    oldLevel: number;
-    newLevel: number;
-    oldXp: number;
-    newXp: number;
-    nextReviewDate: Date;
-  }> = [];
+  const srsUpdates: SrsUpdate[] = [];
 
   const progressMutations: Prisma.UserWordProgressUpsertArgs[] = [];
 
@@ -634,6 +689,7 @@ export const submitSession = async (userId: string, dto: SubmitSessionDto, timez
 
     srsUpdates.push({
       wordId,
+      srs: wordAffectsSrs,
       correct: wordAffectsSrs ? recallCorrect : isWordCorrect,
       oldLevel,
       newLevel,
@@ -678,23 +734,69 @@ export const submitSession = async (userId: string, dto: SubmitSessionDto, timez
       : 0;
   const isPerfect = totalQuestions > 0 && totalCorrect === totalQuestions;
 
+  return finishSubmission({
+    userId, sessionId: dto.sessionId, gameType: session.gameType, now, newStreak, shouldResetDaily,
+    totalCorrect, totalQuestions, answeredCount, accuracy, isPerfect, totalXp, totalCoins,
+    srsUpdates, wordsLearned: srsUpdates.filter((u) => u.newLevel > u.oldLevel).length,
+    answerStats: mixedScore?.answerStats,
+    applyProgress: async (tx) => { for (const mutation of progressMutations) await tx.userWordProgress.upsert(mutation); },
+  });
+};
+
+type SrsUpdate = {
+  wordId: string;
+  correct: boolean;
+  srs?: boolean;
+  oldLevel: number;
+  newLevel: number;
+  oldXp: number;
+  newXp: number;
+  nextReviewDate: Date;
+};
+
+interface FinishSubmission {
+  userId: string;
+  sessionId: string;
+  gameType: GameType;
+  now: Date;
+  newStreak: number;
+  shouldResetDaily: boolean;
+  totalCorrect: number;
+  totalQuestions: number;
+  answeredCount: number;
+  accuracy: number;
+  isPerfect: boolean;
+  totalXp: number;
+  totalCoins: number;
+  srsUpdates: SrsUpdate[];
+  wordsLearned: number;
+  answerStats?: GameSessionResult['answerStats'];
+  applyProgress: (tx: Prisma.TransactionClient) => Promise<void>;
+}
+
+/**
+ * Stores a graded session: profile streak and daily goals, SRS progress,
+ * weekly stats and badges, all in one transaction. Words and kanji share it,
+ * so both count the same towards goals, streak and the leaderboard.
+ */
+async function finishSubmission(f: FinishSubmission): Promise<GameSessionResult> {
+  const { userId, now, newStreak, shouldResetDaily, totalXp, totalCoins } = f;
   const resultWithoutBadges = {
-    ...(mixedScore && { answerStats: mixedScore.answerStats }),
-    sessionId: dto.sessionId,
-    gameType: session.gameType,
-    totalQuestions,
+    ...(f.answerStats && { answerStats: f.answerStats }),
+    sessionId: f.sessionId,
+    gameType: f.gameType,
+    totalQuestions: f.totalQuestions,
     /** How many of the session's words the player actually attempted. */
-    answeredCount,
-    totalCorrect,
-    accuracy,
+    answeredCount: f.answeredCount,
+    totalCorrect: f.totalCorrect,
+    accuracy: f.accuracy,
     xpEarned: totalXp,
     coinsEarned: totalCoins,
-    srsUpdates: srsUpdates.map((update) => ({
+    srsUpdates: f.srsUpdates.map((update) => ({
       ...update,
       nextReviewDate: update.nextReviewDate.toISOString(),
     })),
   };
-
   // The conditional update is the idempotency gate. PostgreSQL locks this row,
   // so concurrent submissions cannot both pass `completed: false`. The winner
   // stores every side effect and the response in one transaction; later calls
@@ -702,7 +804,7 @@ export const submitSession = async (userId: string, dto: SubmitSessionDto, timez
   return prisma.$transaction(async (tx): Promise<GameSessionResult> => {
     const claimed = await tx.gameSession.updateMany({
       where: {
-        id: dto.sessionId,
+        id: f.sessionId,
         userId,
         completed: false,
         expiresAt: { gte: now },
@@ -712,7 +814,7 @@ export const submitSession = async (userId: string, dto: SubmitSessionDto, timez
 
     if (claimed.count === 0) {
       const currentSession = await tx.gameSession.findUnique({
-        where: { id: dto.sessionId },
+        where: { id: f.sessionId },
       });
 
       if (!currentSession) throw createError('O‘yin topilmadi.', 404);
@@ -733,27 +835,25 @@ export const submitSession = async (userId: string, dto: SubmitSessionDto, timez
         ...(totalXp > 0 && { xp: { increment: totalXp } }),
         lastGameDate: now,
         streak: newStreak,
-        dailyTestCount: shouldResetDaily ? (session.gameType === 'TEST' ? 1 : 0) : (session.gameType === 'TEST' ? { increment: 1 } : undefined),
-        dailyMatchCount: shouldResetDaily ? (session.gameType === 'MATCH' ? 1 : 0) : (session.gameType === 'MATCH' ? { increment: 1 } : undefined),
-        dailyWriteCount: shouldResetDaily ? (session.gameType === 'WRITE' ? 1 : 0) : (session.gameType === 'WRITE' ? { increment: 1 } : undefined),
+        dailyTestCount: shouldResetDaily ? (f.gameType === 'TEST' ? 1 : 0) : (f.gameType === 'TEST' ? { increment: 1 } : undefined),
+        dailyMatchCount: shouldResetDaily ? (f.gameType === 'MATCH' ? 1 : 0) : (f.gameType === 'MATCH' ? { increment: 1 } : undefined),
+        dailyWriteCount: shouldResetDaily ? (f.gameType === 'WRITE' ? 1 : 0) : (f.gameType === 'WRITE' ? { increment: 1 } : undefined),
       },
     });
 
-    for (const mutation of progressMutations) {
-      await tx.userWordProgress.upsert(mutation);
-    }
+    await f.applyProgress(tx);
 
     await updateWeeklyStats(userId, {
-      wordsLearned: srsUpdates.filter((u) => u.newLevel > u.oldLevel).length,
+      wordsLearned: f.wordsLearned,
       gamesPlayed: 1,
-      correctAnswers: totalCorrect,
-      totalQuestions,
+      correctAnswers: f.totalCorrect,
+      totalQuestions: f.totalQuestions,
       coinsEarned: totalCoins,
       xpEarned: totalXp,
     }, tx, now);
 
     const badgesEarned = await evaluateBadges(userId, {
-      isPerfectGame: isPerfect,
+      isPerfectGame: f.isPerfect,
     }, tx);
 
     const result: GameSessionResult = {
@@ -762,13 +862,13 @@ export const submitSession = async (userId: string, dto: SubmitSessionDto, timez
     };
 
     await tx.gameSession.update({
-      where: { id: dto.sessionId },
+      where: { id: f.sessionId },
       data: { resultJson: result as unknown as Prisma.InputJsonValue },
     });
 
     return result;
   });
-};
+}
 
 
 

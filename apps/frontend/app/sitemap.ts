@@ -11,6 +11,7 @@ interface IdRow { id: string; createdAt?: string }
 const STATIC_PAGES: Array<[path: string, priority: number, changeFrequency: 'daily' | 'weekly' | 'monthly']> = [
   ['/', 1, 'weekly'],
   ['/dictionary', 0.9, 'daily'],
+  ['/kanji', 0.8, 'weekly'],
   ['/jlpt', 0.8, 'weekly'],
   ['/jlpt/moji', 0.6, 'weekly'],
   ['/jlpt/bunpou', 0.6, 'weekly'],

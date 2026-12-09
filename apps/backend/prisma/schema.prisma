@@ -91,26 +91,26 @@ enum GameType {
 // ─── Core Auth ────────────────────────────────────────────────────────────────
 
 model User {
-  aiProfile AiProfile?
-  aiSessions AiSession[]
-  id           String   @id @default(cuid())
-  username     String   @unique
-  email        String?  @unique
-  phone        String?  @unique
-  telegramId   String?  @unique @map("telegram_id")
-  passwordHash String?  @map("password_hash") // Optional: social login users have no password
-  googleId     String?  @unique @map("google_id") // Google OAuth ID
-  appleAccountToken String? @unique @map("apple_account_token")
-  appleIdentity AppleIdentity?
-  appleSubscriptions AppleSubscription[]
-  googleProfilePending Boolean @default(false) @map("google_profile_pending")
-  avatarUrl    String?  @map("avatar_url") // Google or a custom profile picture
-  coverUrl     String?  @map("cover_url")
-  profileGifEnabled Boolean @default(false) @map("profile_gif_enabled")
-  profileGifChanges ProfileGifPermissionChange[] @relation("ProfileGifRecipient")
+  aiProfile               AiProfile?
+  aiSessions              AiSession[]
+  id                      String                       @id @default(cuid())
+  username                String                       @unique
+  email                   String?                      @unique
+  phone                   String?                      @unique
+  telegramId              String?                      @unique @map("telegram_id")
+  passwordHash            String?                      @map("password_hash") // Optional: social login users have no password
+  googleId                String?                      @unique @map("google_id") // Google OAuth ID
+  appleAccountToken       String?                      @unique @map("apple_account_token")
+  appleIdentity           AppleIdentity?
+  appleSubscriptions      AppleSubscription[]
+  googleProfilePending    Boolean                      @default(false) @map("google_profile_pending")
+  avatarUrl               String?                      @map("avatar_url") // Google or a custom profile picture
+  coverUrl                String?                      @map("cover_url")
+  profileGifEnabled       Boolean                      @default(false) @map("profile_gif_enabled")
+  profileGifChanges       ProfileGifPermissionChange[] @relation("ProfileGifRecipient")
   profileGifChangesIssued ProfileGifPermissionChange[] @relation("ProfileGifIssuer")
-  role         Role     @default(USER)
-  createdAt    DateTime @default(now()) @map("created_at")
+  role                    Role                         @default(USER)
+  createdAt               DateTime                     @default(now()) @map("created_at")
 
   // ── Subscription ──
   // `tier` is the effective tier and `premiumUntil` is when it lapses.
@@ -119,30 +119,35 @@ model User {
   tier         Tier      @default(FREE)
   premiumUntil DateTime? @map("premium_until")
 
-  profile          Profile?
-  words            Word[]             @relation("AuthorWords")
-  savedWords       SavedWord[]
-  savedBooks       SavedBook[]
-  savedTopics      SavedTopic[]
-  wordProgress     UserWordProgress[]
-  weeklyStats      WeeklyStat[]
-  badges           UserBadge[]
-  gameSessions     GameSession[]
-  authSessions     AuthSession[]
-  wordNotes        UserWordNote[]
-  refreshTokens    RefreshToken[]
-  books            Book[]             @relation("AuthoredBooks")
-  topics           Topic[]            @relation("AuthoredTopics")
-  premiumGrants    PremiumGrant[]     @relation("GrantRecipient")
+  profile           Profile?
+  words             Word[]             @relation("AuthorWords")
+  savedWords        SavedWord[]
+  savedBooks        SavedBook[]
+  savedTopics       SavedTopic[]
+  wordProgress      UserWordProgress[]
+  weeklyStats       WeeklyStat[]
+  badges            UserBadge[]
+  gameSessions      GameSession[]
+  authSessions      AuthSession[]
+  wordNotes         UserWordNote[]
+  refreshTokens     RefreshToken[]
+  books             Book[]             @relation("AuthoredBooks")
+  topics            Topic[]            @relation("AuthoredTopics")
+  premiumGrants     PremiumGrant[]     @relation("GrantRecipient")
   playSubscriptions PlaySubscription[]
-  grantsIssued     PremiumGrant[]     @relation("GrantIssuer")
-  payments         PaymentRequest[]   @relation("PaymentBuyer")
-  paymentsReviewed PaymentRequest[]   @relation("PaymentReviewer")
-  jlptAttempts     JlptAttempt[]
-  loginSessions    LoginSession[]
-  contentReports   ContentReport[]    @relation("ContentReporter")
-  blocksMade       UserBlock[]        @relation("Blocker")
-  blockedBy        UserBlock[]        @relation("Blocked")
+  grantsIssued      PremiumGrant[]     @relation("GrantIssuer")
+  payments          PaymentRequest[]   @relation("PaymentBuyer")
+  paymentsReviewed  PaymentRequest[]   @relation("PaymentReviewer")
+  jlptAttempts      JlptAttempt[]
+  loginSessions     LoginSession[]
+  contentReports    ContentReport[]    @relation("ContentReporter")
+  blocksMade        UserBlock[]        @relation("Blocker")
+  blockedBy         UserBlock[]        @relation("Blocked")
+  shortProgress     ShortProgress[]
+  shortsCreated     ShortVideo[]       @relation("ShortCreator")
+  shortWordSaves    ShortWordSave[]
+  kanjiProgress     UserKanjiProgress[]
+  savedKanji        SavedKanji[]
 
   @@map("users")
 }
@@ -218,47 +223,50 @@ model UserBlock {
 }
 
 model AiProfile {
-  userId String @id @map("user_id")
-  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
-  termsVersion String? @map("terms_version")
-  termsAt DateTime? @map("terms_at")
-  adultVersion String? @map("adult_version")
-  adultAt DateTime? @map("adult_at")
-  tokenLimit Int? @map("token_limit")
-  busyUntil DateTime @default(now()) @map("busy_until")
+  userId       String    @id @map("user_id")
+  user         User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  termsVersion String?   @map("terms_version")
+  termsAt      DateTime? @map("terms_at")
+  adultVersion String?   @map("adult_version")
+  adultAt      DateTime? @map("adult_at")
+  tokenLimit   Int?      @map("token_limit")
+  busyUntil    DateTime  @default(now()) @map("busy_until")
+
   @@map("ai_profiles")
 }
 
 model AiSession {
-  id String @id @default(cuid())
-  userId String @map("user_id")
-  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  id        String    @id @default(cuid())
+  userId    String    @map("user_id")
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
   // The Sensei persona the learner talks to.
-  personaId String @map("persona_id")
-  adult Boolean @default(false)
-  startedAt DateTime @default(now()) @map("started_at")
+  personaId String    @map("persona_id")
+  adult     Boolean   @default(false)
+  startedAt DateTime  @default(now()) @map("started_at")
   deletedAt DateTime? @map("deleted_at")
-  turns AiTurn[]
+  turns     AiTurn[]
+
   @@index([userId, startedAt])
   @@map("ai_sessions")
 }
 
 model AiTurn {
-  id String @id @default(cuid())
-  sessionId String @map("session_id")
-  session AiSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
-  requestId String @map("request_id")
-  status String @default("PENDING")
-  input String @default("")
-  reply String @default("")
-  audio Boolean @default(false)
-  inputTokens Int @default(0) @map("input_tokens")
-  outputTokens Int @default(0) @map("output_tokens")
-  totalTokens Int @default(0) @map("total_tokens")
-  cost Float @default(0)
-  ttsTokens Int @default(0) @map("tts_tokens")
-  ttsCost Float @default(0) @map("tts_cost")
-  createdAt DateTime @default(now()) @map("created_at")
+  id           String    @id @default(cuid())
+  sessionId    String    @map("session_id")
+  session      AiSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  requestId    String    @map("request_id")
+  status       String    @default("PENDING")
+  input        String    @default("")
+  reply        String    @default("")
+  audio        Boolean   @default(false)
+  inputTokens  Int       @default(0) @map("input_tokens")
+  outputTokens Int       @default(0) @map("output_tokens")
+  totalTokens  Int       @default(0) @map("total_tokens")
+  cost         Float     @default(0)
+  ttsTokens    Int       @default(0) @map("tts_tokens")
+  ttsCost      Float     @default(0) @map("tts_cost")
+  createdAt    DateTime  @default(now()) @map("created_at")
+
   @@unique([sessionId, requestId])
   @@index([sessionId, createdAt])
   @@map("ai_turns")
@@ -316,14 +324,15 @@ model PaymentRequest {
 // admin grant can be traced. Payment webhooks will write rows here too, which
 // is why `externalId` exists: it makes a provider's retry idempotent.
 model ProfileGifPermissionChange {
-  id          String @id @default(cuid())
-  userId      String @map("user_id")
+  id          String   @id @default(cuid())
+  userId      String   @map("user_id")
   enabled     Boolean
-  changedById String? @map("changed_by_id")
+  changedById String?  @map("changed_by_id")
   note        String?
   createdAt   DateTime @default(now()) @map("created_at")
-  user        User @relation("ProfileGifRecipient", fields: [userId], references: [id], onDelete: Cascade)
-  changedBy   User? @relation("ProfileGifIssuer", fields: [changedById], references: [id], onDelete: SetNull)
+  user        User     @relation("ProfileGifRecipient", fields: [userId], references: [id], onDelete: Cascade)
+  changedBy   User?    @relation("ProfileGifIssuer", fields: [changedById], references: [id], onDelete: SetNull)
+
   @@index([userId, createdAt])
   @@map("profile_gif_permission_changes")
 }
@@ -356,34 +365,37 @@ model PremiumGrant {
 // Tokens are kept server-side so renewals and revocations can be reconciled
 // even when the app is closed. Never return purchaseToken in an API response.
 model AppleIdentity {
-  userId String @id @map("user_id")
-  subject String @unique
+  userId                String @id @map("user_id")
+  subject               String @unique
   refreshTokenEncrypted String @map("refresh_token_encrypted")
-  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user                  User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
   @@map("apple_identities")
 }
 
 model AppleAuthChallenge {
-  hash String @id
-  purpose String
-  userId String? @map("user_id")
+  hash      String   @id
+  purpose   String
+  userId    String?  @map("user_id")
   expiresAt DateTime @map("expires_at")
+
   @@index([expiresAt])
   @@map("apple_auth_challenges")
 }
 
 model AppleSubscription {
-  id String @id @default(cuid())
-  originalTransactionId String @map("original_transaction_id")
-  environment String
-  userId String @map("user_id")
-  productId String @map("product_id")
-  transactionId String @map("transaction_id")
-  expiresAt DateTime? @map("expires_at")
-  status Int
-  active Boolean @default(false)
-  checkedAt DateTime @default(now()) @map("checked_at")
-  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  id                    String    @id @default(cuid())
+  originalTransactionId String    @map("original_transaction_id")
+  environment           String
+  userId                String    @map("user_id")
+  productId             String    @map("product_id")
+  transactionId         String    @map("transaction_id")
+  expiresAt             DateTime? @map("expires_at")
+  status                Int
+  active                Boolean   @default(false)
+  checkedAt             DateTime  @default(now()) @map("checked_at")
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
   @@unique([environment, originalTransactionId])
   @@index([userId])
   @@index([checkedAt])
@@ -391,12 +403,12 @@ model AppleSubscription {
 }
 
 model PlaySubscription {
-  id            String   @id @default(cuid())
-  userId        String   @map("user_id")
-  purchaseToken String   @map("purchase_token")
-  tokenHash     String   @unique @map("token_hash")
-  productId     String   @map("product_id")
-  basePlanId    String   @map("base_plan_id")
+  id            String    @id @default(cuid())
+  userId        String    @map("user_id")
+  purchaseToken String    @map("purchase_token")
+  tokenHash     String    @unique @map("token_hash")
+  productId     String    @map("product_id")
+  basePlanId    String    @map("base_plan_id")
   state         String
   expiresAt     DateTime? @map("expires_at")
   checkedAt     DateTime  @default(now()) @map("checked_at")
@@ -417,17 +429,17 @@ model PlaySubscription {
 // Only the SHA-256 hash is stored, so a database leak does not hand out
 // usable tokens.
 model RefreshToken {
-  id        String    @id @default(cuid())
-  tokenHash String    @unique @map("token_hash")
-  userId    String    @map("user_id")
-  expiresAt DateTime  @map("expires_at")
-  createdAt DateTime  @default(now()) @map("created_at")
-  revokedAt DateTime? @map("revoked_at")
-  userAgent String?   @map("user_agent")
-  loginSessionId String? @map("login_session_id")
-  revokedReason String? @map("revoked_reason")
-  replacementClaims Json? @map("replacement_claims")
-  loginSession LoginSession? @relation(fields: [loginSessionId], references: [id], onDelete: Cascade)
+  id                String        @id @default(cuid())
+  tokenHash         String        @unique @map("token_hash")
+  userId            String        @map("user_id")
+  expiresAt         DateTime      @map("expires_at")
+  createdAt         DateTime      @default(now()) @map("created_at")
+  revokedAt         DateTime?     @map("revoked_at")
+  userAgent         String?       @map("user_agent")
+  loginSessionId    String?       @map("login_session_id")
+  revokedReason     String?       @map("revoked_reason")
+  replacementClaims Json?         @map("replacement_claims")
+  loginSession      LoginSession? @relation(fields: [loginSessionId], references: [id], onDelete: Cascade)
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
@@ -437,15 +449,16 @@ model RefreshToken {
 }
 
 model LoginSession {
-  id String @id @default(uuid())
-  userId String @map("user_id")
-  createdAt DateTime @default(now()) @map("created_at")
-  expiresAt DateTime @map("expires_at")
-  revokedAt DateTime? @map("revoked_at")
-  revokedReason String? @map("revoked_reason")
-  userAgent String? @map("user_agent")
-  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  id            String         @id @default(uuid())
+  userId        String         @map("user_id")
+  createdAt     DateTime       @default(now()) @map("created_at")
+  expiresAt     DateTime       @map("expires_at")
+  revokedAt     DateTime?      @map("revoked_at")
+  revokedReason String?        @map("revoked_reason")
+  userAgent     String?        @map("user_agent")
+  user          User           @relation(fields: [userId], references: [id], onDelete: Cascade)
   refreshTokens RefreshToken[]
+
   @@index([userId, revokedAt])
   @@map("login_sessions")
 }
@@ -527,12 +540,12 @@ model Book {
 }
 
 model Topic {
-  id       String  @id @default(cuid())
-  name     String
+  id          String  @id @default(cuid())
+  name        String
   description String?
-  bookId   String? @map("book_id")
-  authorId String? @map("author_id")
-  isPublic Boolean @default(false) @map("is_public")
+  bookId      String? @map("book_id")
+  authorId    String? @map("author_id")
+  isPublic    Boolean @default(false) @map("is_public")
 
   author      User?        @relation("AuthoredTopics", fields: [authorId], references: [id], onDelete: Cascade)
   book        Book?        @relation(fields: [bookId], references: [id], onDelete: SetNull)
@@ -576,11 +589,14 @@ model Word {
   compounds          Json?
   homonyms           Json?    @map("homonyms")
 
-  author       User?              @relation("AuthorWords", fields: [authorId], references: [id], onDelete: SetNull)
-  wordTopics   WordTopic[]
-  savedWords   SavedWord[]
-  userProgress UserWordProgress[]
-  wordNotes    UserWordNote[]
+  author         User?              @relation("AuthorWords", fields: [authorId], references: [id], onDelete: SetNull)
+  wordTopics     WordTopic[]
+  savedWords     SavedWord[]
+  userProgress   UserWordProgress[]
+  wordNotes      UserWordNote[]
+  shortLineWords ShortLineWord[]
+  shortWordSaves ShortWordSave[]
+  candidates     WordCandidate[]
 
   @@index([authorId])
   @@map("words")
@@ -722,6 +738,11 @@ model GameSession {
   gameType   GameType @map("game_type")
   completed  Boolean  @default(false)
   reviewOnly Boolean  @default(false) @map("review_only")
+  /// "words" or "kanji": a kanji session keeps kanji characters in wordIds
+  /// and grades them against the kanji catalog (src/kanji/games.ts).
+  source     String   @default("words")
+  /// Kanji TEST only: "reading" or "meaning".
+  kanjiMode  String?  @map("kanji_mode")
   resultJson Json?    @map("result_json")
   expiresAt  DateTime @map("expires_at")
   createdAt  DateTime @default(now()) @map("created_at")
@@ -1022,4 +1043,296 @@ model JlptAttemptAnswer {
 
   @@unique([attemptId, questionId])
   @@map("jlpt_attempt_answers")
+}
+
+// ── Darslar: shorts, long videos and podcasts (docs/SHORTS_REJA.md) ─────────
+// The media never lives here: YouTube keeps its own, ours sit in Cloudflare R2
+// as HLS. We store what the learner studies: timed lines, tappable words and
+// questions. Content usually arrives as a Claude package (admin "Claude
+// paketi"), is checked, and is written as a DRAFT the admin publishes.
+
+model ShortVideo {
+  id           String    @id @default(cuid())
+  /// Always YOUTUBE for now: every video is an embedded YouTube video
+  provider     String    @default("YOUTUBE")
+  /// YouTube video id
+  externalId   String    @map("external_id")
+  /// VERTICAL (9:16 short) | WIDE (16:9 video or podcast)
+  format       String
+  title        String
+  /// EASY | MEDIUM | HARD — shown as Oson / O'rtacha / Qiyin
+  difficulty   String    @default("EASY")
+  topic        String?
+  /// YouTube only: play part of a longer video (IFrame start/end params)
+  startSec     Int?      @map("start_sec")
+  endSec       Int?      @map("end_sec")
+  durationSec  Int       @default(0) @map("duration_sec")
+  /// Shown under the player as the source credit
+  channelName  String?   @map("channel_name")
+  thumbnailUrl String?   @map("thumbnail_url")
+  /// DRAFT | PUBLISHED | BROKEN (YouTube video removed, private or not embeddable)
+  status       String    @default("DRAFT")
+  brokenReason String?   @map("broken_reason")
+  checkedAt    DateTime? @map("checked_at")
+  publishedAt  DateTime? @map("published_at")
+  createdById  String?   @map("created_by_id")
+  createdAt    DateTime  @default(now()) @map("created_at")
+  updatedAt    DateTime  @updatedAt @map("updated_at")
+
+  createdBy  User?           @relation("ShortCreator", fields: [createdById], references: [id], onDelete: SetNull)
+  lines      ShortLine[]
+  questions  ShortQuestion[]
+  progress   ShortProgress[]
+  wordSaves  ShortWordSave[]
+  banners    ShortBanner[]
+  candidates WordCandidate[]
+
+  @@unique([provider, externalId, startSec])
+  @@index([status, format, publishedAt])
+  @@map("short_videos")
+}
+
+model ShortLine {
+  id        String  @id @default(cuid())
+  shortId   String  @map("short_id")
+  idx       Int
+  startMs   Int     @map("start_ms")
+  endMs     Int     @map("end_ms")
+  /// Japanese as shown, e.g. これ、温めてください
+  jp        String
+  /// Whole line in hiragana; the phone compares speech against it
+  kana      String
+  romaji    String?
+  uz        String
+  /// [{ "text": "温", "reading": "あたた" }, { "text": "めて" }] — ruby segments
+  furigana  Json?
+  /// Grammar note shown on the word card, e.g. 〜てください — muloyim iltimos
+  grammar   String?
+  /// Offered in "Gapirib ko'r"
+  shadowing Boolean @default(true)
+
+  short     ShortVideo      @relation(fields: [shortId], references: [id], onDelete: Cascade)
+  words     ShortLineWord[]
+  wordSaves ShortWordSave[]
+
+  @@unique([shortId, idx])
+  @@map("short_lines")
+}
+
+/// A piece of a line: a dictionary word, a candidate still waiting for the
+/// admin's approval (the learner sees it but cannot save it yet), or a piece
+/// with only a note (particles, names) or only a time.
+model ShortLineWord {
+  id          String  @id @default(cuid())
+  lineId      String  @map("line_id")
+  wordId      String? @map("word_id")
+  candidateId String? @map("candidate_id")
+  /// The form as it appears in the line (温めて for 温める)
+  surface     String
+  charStart   Int     @map("char_start")
+  charEnd     Int     @map("char_end")
+  /// How the line bends the word, e.g. て-shakl
+  formNote    String? @map("form_note")
+  /// When the word is said (video time, ms): the karaoke follows the voice
+  /// word by word. Null = estimated from the line's timing.
+  startMs     Int?    @map("start_ms")
+  endMs       Int?    @map("end_ms")
+  /// Explanation for a piece with no dictionary card: a particle (は — mavzu
+  /// belgisi), a name (Said — ism). Without a card or a note the piece is only
+  /// timed text, not tappable.
+  note        String?
+
+  line      ShortLine      @relation(fields: [lineId], references: [id], onDelete: Cascade)
+  word      Word?          @relation(fields: [wordId], references: [id], onDelete: Cascade)
+  candidate WordCandidate? @relation(fields: [candidateId], references: [id], onDelete: Cascade)
+
+  @@index([lineId])
+  @@index([wordId])
+  @@index([candidateId])
+  @@map("short_line_words")
+}
+
+/// A new word from a Claude package with every dictionary field, kept out of
+/// the dictionary until the admin approves it (then wordId points at the card).
+model WordCandidate {
+  id           String    @id @default(cuid())
+  japaneseWord String    @map("japanese_word")
+  hiragana     String
+  meaning      String
+  /// The whole entry in the lesson-file shape (scripts/lessons/source/helpers.cjs)
+  data         Json
+  /// PENDING | APPROVED | REJECTED
+  status       String    @default("PENDING")
+  shortId      String?   @map("short_id")
+  wordId       String?   @map("word_id")
+  reviewedAt   DateTime? @map("reviewed_at")
+  createdAt    DateTime  @default(now()) @map("created_at")
+  updatedAt    DateTime  @updatedAt @map("updated_at")
+
+  short ShortVideo?     @relation(fields: [shortId], references: [id], onDelete: SetNull)
+  word  Word?           @relation(fields: [wordId], references: [id], onDelete: SetNull)
+  links ShortLineWord[]
+
+  @@index([status, createdAt])
+  @@index([japaneseWord, hiragana])
+  @@map("word_candidates")
+}
+
+model ShortQuestion {
+  id         String   @id @default(cuid())
+  shortId    String   @map("short_id")
+  idx        Int
+  prompt     String
+  choices    String[]
+  correctIdx Int      @map("correct_idx")
+  /// The line the question is about (its clip plays above the choices)
+  lineIdx    Int?     @map("line_idx")
+
+  short ShortVideo @relation(fields: [shortId], references: [id], onDelete: Cascade)
+
+  @@unique([shortId, idx])
+  @@map("short_questions")
+}
+
+model ShortProgress {
+  userId         String   @map("user_id")
+  shortId        String   @map("short_id")
+  watchedMs      Int      @default(0) @map("watched_ms")
+  completed      Boolean  @default(false)
+  liked          Boolean  @default(false)
+  saved          Boolean  @default(false)
+  /// Best on-device speech match (0-100); scored on the phone, no AI call
+  bestSpeakScore Int?     @map("best_speak_score")
+  createdAt      DateTime @default(now()) @map("created_at")
+  updatedAt      DateTime @updatedAt @map("updated_at")
+
+  user  User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  short ShortVideo @relation(fields: [shortId], references: [id], onDelete: Cascade)
+
+  @@id([userId, shortId])
+  @@index([userId, updatedAt])
+  @@index([shortId])
+  @@map("short_progress")
+}
+
+/// Where a learner saved a word from: the SavedWord row itself stays the one
+/// source of truth for the deck; this only remembers the video and line.
+model ShortWordSave {
+  userId  String   @map("user_id")
+  wordId  String   @map("word_id")
+  shortId String?  @map("short_id")
+  lineId  String?  @map("line_id")
+  savedAt DateTime @default(now()) @map("saved_at")
+
+  user  User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  word  Word        @relation(fields: [wordId], references: [id], onDelete: Cascade)
+  short ShortVideo? @relation(fields: [shortId], references: [id], onDelete: SetNull)
+  line  ShortLine?  @relation(fields: [lineId], references: [id], onDelete: SetNull)
+
+  @@id([userId, wordId])
+  @@index([userId, savedAt])
+  @@map("short_word_saves")
+}
+
+/// The rotating banner at the top of Darslar.
+model ShortBanner {
+  id        String    @id @default(cuid())
+  eyebrow   String?
+  title     String
+  detail    String?
+  imageUrl  String?   @map("image_url")
+  shortId   String?   @map("short_id")
+  sortOrder Int       @default(0) @map("sort_order")
+  active    Boolean   @default(true)
+  startsAt  DateTime? @map("starts_at")
+  endsAt    DateTime? @map("ends_at")
+  createdAt DateTime  @default(now()) @map("created_at")
+  updatedAt DateTime  @updatedAt @map("updated_at")
+
+  short ShortVideo? @relation(fields: [shortId], references: [id], onDelete: SetNull)
+
+  @@index([active, sortOrder])
+  @@map("short_banners")
+}
+
+// ─── Kanji ────────────────────────────────────────────────────────────────────
+// Imported from the kanji prototype (prisma/kanji-import.ts): readings from
+// KANJIDIC (CC BY-SA 4.0), stroke order from KanjiVG (CC BY-SA 3.0) — both
+// must be credited wherever kanji are shown.
+
+/// A themed group of kanji inside one JLPT level ("Kundalik harakatlar").
+model KanjiCategory {
+  id    String @id // "<level>-<slug>", e.g. "n5-harakatlar"
+  level String // N5 … N1
+  slug  String
+  name  String
+  icon  String // a kanji that stands for the group
+  order Int
+
+  kanji Kanji[]
+
+  @@unique([level, slug])
+  @@index([level, order])
+  @@map("kanji_categories")
+}
+
+model Kanji {
+  char        String  @id
+  level       String // N5 … N1
+  categoryId  String  @map("category_id")
+  order       Int // position inside its category
+  meaning     String // Uzbek
+  onyomi      String
+  kunyomi     String
+  romaji      String
+  strokeCount Int     @map("stroke_count")
+  note        String? // where the shape comes from
+  /// [{ char, meaning, target }] — target is the kanji a part links to, or null.
+  parts       Json    @default("[]")
+  /// [{ word, kana, romaji, meaning }]
+  examples    Json    @default("[]")
+  /// { paths: string[], nums: {x,y,n}[], comps: [char, original, strokeIndexes][] } from KanjiVG
+  strokes     Json
+
+  category KanjiCategory       @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  progress UserKanjiProgress[]
+  saves    SavedKanji[]
+
+  @@index([level, categoryId, order])
+  @@map("kanji")
+}
+
+/// The same SRS as UserWordProgress (level 1–5, nextReviewDate), plus the two
+/// writing exercises: a kanji is learned once both are done, and only then
+/// joins the review queue.
+model UserKanjiProgress {
+  userId         String    @map("user_id")
+  kanjiChar      String    @map("kanji_char")
+  xp             Int       @default(0)
+  level          Int       @default(1)
+  nextReviewDate DateTime? @map("next_review_date") // null until learned
+  lastReviewedAt DateTime? @map("last_reviewed_at")
+  guidedDone     Boolean   @default(false) @map("guided_done")
+  recallDone     Boolean   @default(false) @map("recall_done")
+  learnedAt      DateTime? @map("learned_at")
+
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  kanji Kanji @relation(fields: [kanjiChar], references: [char], onDelete: Cascade)
+
+  @@id([userId, kanjiChar])
+  @@index([userId, nextReviewDate])
+  @@map("user_kanji_progress")
+}
+
+model SavedKanji {
+  userId    String   @map("user_id")
+  kanjiChar String   @map("kanji_char")
+  savedAt   DateTime @default(now()) @map("saved_at")
+
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  kanji Kanji @relation(fields: [kanjiChar], references: [char], onDelete: Cascade)
+
+  @@id([userId, kanjiChar])
+  @@index([userId, savedAt])
+  @@map("saved_kanji")
 }

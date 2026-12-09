@@ -1,123 +1,48 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
-import { useRouter, useSearchParams } from 'next/navigation';
-import Link from 'next/link';
+import { Suspense, useEffect } from 'react';
+import { useRouter } from 'next/navigation';
 import {
-  ChevronLeft, Play, AlertCircle, Loader2, Shuffle, ListChecks, Link2, PenLine,
+  Play, AlertCircle, Loader2, Shuffle, ListChecks, Link2, PenLine,
   type LucideIcon,
 } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { MixedGame } from '@/components/games/MixedGame';
-import { GameResults } from '@/components/games/GameResults';
-import { useGameSession } from '@/hooks/useGameSession';
-import { useGameSubmit } from '@/hooks/useGameSubmit';
+import { GameRunner } from '@/components/games/GameRunner';
 import { UpgradeNotice, QuotaBar } from '@/components/premium/UpgradeNotice';
 import { useAuth } from '@/context/AuthContext';
-import type { GameAnswer, GameType } from '@/lib/types';
-
-type Step = 'intro' | 'play' | 'results';
 
 /**
  * The combined review mode.
  *
  * Deliberately has no setup screen: no topic picker, no length picker, no
  * SRS-only toggle. One button, then 20 server-dealt rounds. Everything that
- * would otherwise be a setting is decided by the backend.
+ * would otherwise be a setting is decided by the backend. ?review=1 is the
+ * dashboard's unlimited review run.
  */
 export default function MixedGamePage() {
-  const GAME_TYPE: GameType = 'MIXED';
-  const router = useRouter();
-  const { isPremium } = useAuth();
-  const searchParams = useSearchParams();
-  const reviewOnly = searchParams.get('review') === '1';
-  const {
-    session, isLoading: sessionLoading, error: sessionError, quotaExceeded,
-    fetchSession, reset: resetSession,
-  } = useGameSession();
-  const {
-    result, isLoading: submitLoading, error: submitError,
-    submit, reset: resetSubmit,
-  } = useGameSubmit();
-  const [step, setStep] = useState<Step>('intro');
-
-  useEffect(() => {
-    if (isPremium || !quotaExceeded || !window.matchMedia('(max-width: 639px)').matches) return;
-    sessionStorage.setItem('show-game-premium-prompt', '1');
-    router.replace('/games');
-  }, [isPremium, quotaExceeded, router]);
-
-  const handleStart = useCallback(async () => {
-    const s = await fetchSession({ gameType: GAME_TYPE, dueOnly: reviewOnly });
-    if (s) setStep('play');
-  }, [fetchSession, reviewOnly]);
-
-  const handleComplete = useCallback(async (answers: GameAnswer[]) => {
-    if (!session) return;
-    const r = await submit(session.sessionId, answers);
-    if (r) setStep('results');
-  }, [session, submit]);
-
-  const handlePlayAgain = useCallback(() => {
-    resetSession();
-    resetSubmit();
-    setStep('intro');
-  }, [resetSession, resetSubmit]);
-
-  const redirectingForQuota =
-    !isPremium &&
-    quotaExceeded &&
-    typeof window !== 'undefined' &&
-    window.matchMedia('(max-width: 639px)').matches;
-
-  if (redirectingForQuota) {
-    return (
-      <div className="flex items-center justify-center gap-3 py-24">
-        <Loader2 size={22} className="animate-spin text-primary" />
-        <span className="text-sm text-text-muted">O‘yinlar sahifasiga qaytilmoqda…</span>
-      </div>
-    );
-  }
-
   return (
-    <div data-game-active={step === 'play' ? 'true' : undefined} className="page-container py-10">
-      <Link
-        href="/games"
-        className="inline-flex items-center gap-1.5 text-sm text-text-muted
-                   hover:text-primary transition-colors mb-8"
-      >
-        <ChevronLeft size={14} /> O&rsquo;yinlarga qaytish
-      </Link>
-
-      {submitError && (
-        <div className="mb-4 p-3 rounded-xl bg-danger/10 border border-danger/30 text-danger text-sm">
-          {submitError}
-        </div>
-      )}
-
-      {submitLoading ? (
-        <div className="flex items-center justify-center py-24 gap-3">
-          <Loader2 size={22} className="animate-spin text-primary" />
-          <span className="text-text-muted">Natijalar saqlanmoqda…</span>
-        </div>
-      ) : step === 'intro' ? (
-        <Intro
-          isLoading={sessionLoading}
-          error={sessionError}
-          quotaExceeded={quotaExceeded}
-          reviewOnly={reviewOnly}
-          onStart={handleStart}
-        />
-      ) : step === 'play' && session ? (
-        <MixedGame session={session} onComplete={handleComplete} />
-      ) : step === 'results' && result ? (
-        <GameResults
-          result={result}
-          onPlayAgain={handlePlayAgain}
-          onGoHome={() => router.push('/games')}
-        />
-      ) : null}
-    </div>
+    <Suspense fallback={null}>
+      <GameRunner
+        gameType="MIXED"
+        wordsLimit={20}
+        autoStart={false}
+        chip={{ kind: 'star', label: 'To‘g‘ri raundlar' }}
+        renderSetup={(s) => (
+          <Intro
+            isLoading={s.isLoading}
+            error={s.error}
+            quotaExceeded={s.quotaExceeded}
+            reviewOnly={s.dueOnly}
+            onStart={() => s.onStart({ gameType: 'MIXED', dueOnly: s.dueOnly })}
+          />
+        )}
+        renderGame={(session, onComplete, onProgress) => (
+          <MixedGame session={session} onComplete={onComplete} onProgress={onProgress} />
+        )}
+        resultNote={(result) => (result.answerStats ? 'Juftlik moslash natijaga va SRSga ta’sir qilmaydi.' : undefined)}
+      />
+    </Suspense>
   );
 }
 
@@ -130,6 +55,16 @@ function Intro({
   reviewOnly: boolean;
   onStart: () => void;
 }) {
+  const router = useRouter();
+  const { isPremium } = useAuth();
+
+  // Free learners on a phone go back to the hub, where the Premium sheet explains the limit.
+  useEffect(() => {
+    if (isPremium || !quotaExceeded || !window.matchMedia('(max-width: 639px)').matches) return;
+    sessionStorage.setItem('show-game-premium-prompt', '1');
+    router.replace('/games');
+  }, [isPremium, quotaExceeded, router]);
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 16 }}
@@ -145,8 +80,8 @@ function Intro({
       </h1>
       <p className="text-text-secondary mb-8 leading-relaxed">
         {reviewOnly
-          ? "Navbatdagi har bir so'z bir marta mashq qilinadi. Bu SRS sessiyasi cheksiz."
-          : "20 ta raund. Har raundda uchta o'yindan biri tasodifiy tushadi — variantli test, mos juftliklar yoki yozish amaliyoti."}
+          ? "Navbatdagi har bir so‘z bir marta mashq qilinadi. Bu SRS sessiyasi cheksiz."
+          : "20 ta raund. Har raundda uchta o‘yindan biri tasodifiy tushadi — variantli test, mos juftliklar yoki yozish amaliyoti."}
       </p>
 
       <div className="card-glass p-5 mb-6 space-y-4 text-left">
@@ -154,19 +89,19 @@ function Intro({
           Icon={ListChecks}
           tint="bg-emerald-500/15 text-emerald-400 border-emerald-500/30"
           title="Variantli test"
-          desc="To'rtta variantdan to'g'ri ma'noni tanlang."
+          desc="To‘rtta variantdan to‘g‘ri ma’noni tanlang."
         />
         <Rule
           Icon={Link2}
           tint="bg-stone-500/15 text-stone-300 border-stone-500/30"
           title="Mos juftliklar"
-          desc="3 ta jon beriladi. Jonlar tugasa, o'sha raund topilgan juftliklar bilan birga hisobga olinmaydi."
+          desc="3 ta jon beriladi. Jonlar tugasa, o‘sha raund topilgan juftliklar bilan birga hisobga olinmaydi."
         />
         <Rule
           Icon={PenLine}
           tint="bg-red-500/15 text-red-400 border-red-500/30"
           title="Yozish amaliyoti"
-          desc="O'zbekcha ma'nosidan yaponchasini yozing."
+          desc="O‘zbekcha ma’nosidan yaponchasini yozing."
         />
       </div>
 
@@ -205,8 +140,8 @@ function Intro({
 
       <p className="text-[11px] text-text-muted mt-4">
         {reviewOnly
-          ? "Raundlar bugungi navbatga moslanadi; yangi va muddati kelgan so'zlargina baholanadi."
-          : "Raundlar soni va so'zlar server tomonidan belgilanadi — sozlash talab qilinmaydi."}
+          ? "Raundlar bugungi navbatga moslanadi; yangi va muddati kelgan so‘zlargina baholanadi."
+          : "Raundlar soni va so‘zlar server tomonidan belgilanadi — sozlash talab qilinmaydi."}
       </p>
     </motion.div>
   );

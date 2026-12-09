@@ -295,6 +295,16 @@
     animation: micPulse 1.6s ease-out infinite;
   }
 
+  /* Kana keyboard answer line: a soft blinking caret. */
+  @keyframes kanaCaret {
+    0%, 45%   { opacity: 1; }
+    55%, 100% { opacity: 0; }
+  }
+
+  .kana-caret {
+    animation: kanaCaret 1.05s ease-in-out infinite;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .sakura-petal,
     .mic-ring {

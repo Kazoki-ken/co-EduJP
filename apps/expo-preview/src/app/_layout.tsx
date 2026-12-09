@@ -1,6 +1,6 @@
 import { Stack, ThemeProvider as NavigationThemeProvider, DarkTheme, DefaultTheme } from 'expo-router';
 import { useEffect, useMemo } from 'react';
-import { ActivityIndicator, Pressable, Text, View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
 import { AuthProvider, useAuth } from '../lib/auth';
@@ -10,8 +10,12 @@ import { FEATURES } from '../lib/features';
 import { installAppErrorReporter, reportAppError } from '../lib/error-reporter';
 import { UpdateGate } from '../components/update-gate';
 import { PremiumSheetProvider } from '../components/premium-sheet';
+import { HomeScreenSkeleton } from '../components/home/home-skeleton';
 
 installAppErrorReporter();
+
+/** The kanji section's screens (src/app/kanji), declared only while FEATURES.kanji is on. */
+const KANJI_SCREENS = ['kanji/index', 'kanji/[char]', 'kanji/level/[level]', 'kanji/category/[id]', 'kanji/write/[char]'];
 
 /**
  * Shown instead of a white screen when a screen crashes while rendering; the
@@ -33,7 +37,8 @@ function RootNavigator() {
   const { user, loading } = useAuth();
   const navigationTheme = useMemo(() => ({ ...(mode === 'dark' ? DarkTheme : DefaultTheme), colors: { ...(mode === 'dark' ? DarkTheme.colors : DefaultTheme.colors), background: colors.background, card: colors.surface, text: colors.text, border: colors.border, primary: colors.primary, notification: colors.primary } }), [mode, colors]);
   // Restore the account before evaluating protected routes on a reload/deep link.
-  if (loading) return <><StatusBar style={mode === 'dark' ? 'light' : 'dark'} /><View style={{ flex: 1, backgroundColor: colors.background, alignItems: 'center', justifyContent: 'center' }}><ActivityIndicator color={colors.primary} /></View></>;
+  // The home screen's outline, not a spinner, while the session is restored.
+  if (loading) return <><StatusBar style={mode === 'dark' ? 'light' : 'dark'} /><HomeScreenSkeleton /></>;
   return <NavigationThemeProvider value={navigationTheme}><StatusBar animated style={mode === 'dark' ? 'light' : 'dark'} /><Stack screenOptions={{ headerShown: false, animation: 'slide_from_right', contentStyle: { backgroundColor: colors.background } }}>
     <Stack.Screen name="index" />
     <Stack.Protected guard={!user}>
@@ -60,6 +65,7 @@ function RootNavigator() {
       <Stack.Screen name="profile-appearance" />
       <Stack.Screen name="saved-words" />
       <Stack.Screen name="blocked-users" />
+      <Stack.Screen name="settings" />
       <Stack.Screen name="tools" />
       <Stack.Screen name="tools/kana" />
       <Stack.Screen name="tools/pomodoro" />
@@ -78,6 +84,9 @@ function RootNavigator() {
       <Stack.Screen name="game/[type]" />
       <Stack.Screen name="onboarding" />
       <Stack.Screen name="first-lesson" />
+      {FEATURES.kanji ? KANJI_SCREENS.map(name => <Stack.Screen key={name} name={name} />) : null}
+      {FEATURES.darslar ? <Stack.Screen name="shorts/index" options={{ animation: 'fade', contentStyle: { backgroundColor: '#161514' } }} /> : null}
+      {FEATURES.darslar ? <Stack.Screen name="shorts/[id]" options={{ contentStyle: { backgroundColor: '#161514' } }} /> : null}
     </Stack.Protected>
     <Stack.Protected guard={user?.role === 'ADMIN' && !user.googleProfilePending}><Stack.Screen name="admin-profile-gif" /></Stack.Protected>
   </Stack></NavigationThemeProvider>;

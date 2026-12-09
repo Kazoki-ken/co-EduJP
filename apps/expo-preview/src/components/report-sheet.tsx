@@ -5,7 +5,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { api } from '../lib/api';
 import { confirmBlock } from '../lib/blocks';
 import { useTheme, type ThemeColors } from '../lib/theme';
-import { Notice, PrimaryButton } from './ui';
+import { CloseButton, Notice, PrimaryButton } from './ui';
 
 export type ReportTarget = 'TOPIC' | 'BOOK' | 'USER' | 'AI_TURN';
 type Reason = 'SPAM' | 'OFFENSIVE' | 'INAPPROPRIATE_IMAGE' | 'WRONG_CONTENT' | 'OTHER';
@@ -65,7 +65,7 @@ export function ReportSheet({ visible, targetType, targetId, onClose }: { visibl
           <View style={styles.header}>
             <Ionicons name="flag-outline" size={20} color={colors.danger} />
             <Text style={styles.title}>Shikoyat qilish</Text>
-            <Pressable accessibilityRole="button" accessibilityLabel="Yopish" disabled={busy} onPress={onClose} style={styles.close}><Ionicons name="close" size={22} color={colors.muted} /></Pressable>
+            <CloseButton disabled={busy} onPress={onClose} />
           </View>
           <Text style={styles.detail}>Bu {TARGET_LABEL[targetType]}da nima noto‘g‘ri?</Text>
           {reasonsFor(targetType).map((item) => {
@@ -100,7 +100,7 @@ const createStyles = (colors: ThemeColors) => StyleSheet.create({
   content: { paddingHorizontal: 18, paddingBottom: 6, gap: 10 },
   header: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   title: { flex: 1, color: colors.text, fontSize: 18, fontWeight: '800' },
-  close: { width: 36, height: 36, alignItems: 'center', justifyContent: 'center' },
+  
   detail: { color: colors.secondary, fontSize: 13, lineHeight: 19 },
   reason: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 13, borderRadius: 16, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.background },
   reasonActive: { borderColor: colors.primary },

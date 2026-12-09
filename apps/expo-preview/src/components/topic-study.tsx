@@ -6,10 +6,10 @@ import { Animated, FlatList, Modal, Platform, Pressable, StyleSheet, Text, View,
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTheme, type ThemeColors, themeColor } from '../lib/theme';
 import { CardImage } from './card-image';
-import { Notice } from './ui';
+import { BackButton, Notice, RoundIconButton } from './ui';
 import { usePronunciation } from '../lib/pronunciation';
 import { useAuth } from '../lib/auth';
-import { isGameHidden, isGameLocked } from '../lib/games';
+import { GAME_TITLES, isGameHidden, isGameLocked, type GameType } from '../lib/games';
 
 type Icon = keyof typeof Ionicons.glyphMap;
 export interface StudyWord { id: string; japaneseWord: string; hiragana?: string | null; meaning: string; imageUrl?: string | null }
@@ -32,8 +32,8 @@ export function TopicToolbar({ actions }: { actions: TopicAction[] }) {
   return <View style={styles.toolbar}>
     {open && Platform.OS === 'web' ? <Pressable accessibilityLabel="Menyuni yopish" onPress={close} style={styles.menuBackdrop} /> : null}
     <View style={styles.toolbarRow}>
-      <Pressable accessibilityRole="button" accessibilityLabel="Orqaga" onPress={() => router.back()} style={styles.back}><Ionicons name="chevron-back" size={22} color={colors.text} /></Pressable>
-      <Pressable accessibilityRole="button" accessibilityLabel="Mavzu menyusi" accessibilityState={{ expanded: open }} onPress={() => setOpen(!open)} style={styles.more}><Ionicons name="ellipsis-horizontal" size={23} color={colors.secondary} /></Pressable>
+      <BackButton />
+      <RoundIconButton icon="ellipsis-horizontal" label="Mavzu menyusi" active={open} onPress={() => setOpen(!open)} />
     </View>
     {Platform.OS === 'web' ? open ? menu : null : <Modal visible={open} transparent animationType="none" statusBarTranslucent onRequestClose={close} onDismiss={() => { const action = pendingAction.current; pendingAction.current = undefined; action?.(); }}><View style={{ flex: 1 }}><Pressable accessibilityLabel="Menyuni yopish" onPress={close} style={StyleSheet.absoluteFill} />{menu}</View></Modal>}
   </View>;
@@ -102,14 +102,14 @@ export function TopicInfo({ name, author, count, onAuthor, description }: { name
   </View>;
 }
 
-const games: { type: string; title: string; icon: Icon; min: number }[] = [
-  { type: 'FLASHCARD', title: 'Flashcard', icon: 'layers-outline', min: 1 },
-  { type: 'TEST', title: 'Test', icon: 'list-outline', min: 4 },
-  { type: 'MATCH', title: 'Moslash', icon: 'link-outline', min: 4 },
-  { type: 'WRITE', title: 'Yozish', icon: 'pencil-outline', min: 4 },
-  { type: 'SHOOTER', title: 'Kosmik', icon: 'rocket-outline', min: 4 },
-  { type: 'BLOCKS', title: 'Blok', icon: 'grid-outline', min: 4 },
-];
+const games: { type: GameType; title: string; icon: Icon; min: number }[] = ([
+  { type: 'FLASHCARD', icon: 'layers-outline', min: 1 },
+  { type: 'TEST', icon: 'list-outline', min: 4 },
+  { type: 'MATCH', icon: 'link-outline', min: 4 },
+  { type: 'WRITE', icon: 'pencil-outline', min: 4 },
+  { type: 'SHOOTER', icon: 'rocket-outline', min: 4 },
+  { type: 'BLOCKS', icon: 'grid-outline', min: 4 },
+] as const).map((game) => ({ ...game, title: GAME_TITLES[game.type] }));
 export function TopicGameLinks({ topicId, count, saved = true }: { topicId: string; count: number; saved?: boolean }) {
   const { colors, styles } = useTheme(createStyles);
   const { user } = useAuth();
@@ -133,8 +133,8 @@ export const createTopicPageStyles = (colors: ThemeColors) => StyleSheet.create(
 const createStyles = (colors: ThemeColors) => StyleSheet.create({
   toolbar: { zIndex: 20, width: '100%', maxWidth: 560, alignSelf: 'center', paddingHorizontal: 16, paddingTop: 14, paddingBottom: 20 },
   toolbarRow: { flexDirection: 'row', justifyContent: 'space-between' },
-  back: { width: 44, height: 44, borderRadius: 22, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface, alignItems: 'center', justifyContent: 'center' },
-  more: { width: 58, height: 44, borderRadius: 22, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface, alignItems: 'center', justifyContent: 'center' },
+  
+  
   menuBackdrop: { position: 'absolute', top: 0, left: 0, right: 0, bottom: -3000 },
   menu: { position: 'absolute', top: 64, right: 16, width: 224, padding: 6, borderRadius: 24, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, elevation: 8 },
   menuAction: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 12, paddingVertical: 10 }, menuText: { color: colors.text, fontSize: 13, fontWeight: '700', flex: 1 }, menuSeparator: { height: 1, backgroundColor: colors.border, marginHorizontal: 0, marginVertical: 4 }, soon: { color: colors.muted, fontSize: 9 },

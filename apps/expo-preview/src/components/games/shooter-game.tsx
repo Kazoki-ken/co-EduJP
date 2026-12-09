@@ -4,7 +4,7 @@ import * as Haptics from 'expo-haptics';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useEffect, useRef, useState } from 'react';
 import { Animated, Pressable, StyleSheet, Text, View } from 'react-native';
-import type { ArcadeSummary, GameAnswer, SessionWord } from '../../lib/games';
+import type { ArcadeSummary, GameAnswer, GameProgress, SessionWord } from '../../lib/games';
 
 const palette = [
   ['#BAC97C', '#A53A6F'], ['#559BD6', '#374E9A'], ['#B8C878', '#A2B74E'],
@@ -20,7 +20,7 @@ function shuffled<T>(items: T[]): T[] {
   return copy;
 }
 
-export function ShooterGame({ words, onComplete, onFeedback }: { words: SessionWord[]; onComplete: (answers: GameAnswer[], summary: ArcadeSummary) => void; onFeedback: (correct: boolean) => void }) {
+export function ShooterGame({ words, onComplete, onFeedback, onProgress }: { words: SessionWord[]; onComplete: (answers: GameAnswer[], summary: ArcadeSummary) => void; onFeedback: (correct: boolean) => void; onProgress?: (progress: GameProgress) => void }) {
   const { colors, styles } = useTheme(createStyles);
   const [wave, setWave] = useState(() => shuffled(words));
   const [target, setTarget] = useState(0);
@@ -31,6 +31,7 @@ export function ShooterGame({ words, onComplete, onFeedback }: { words: SessionW
   const [waveNumber, setWaveNumber] = useState(1);
   const [wrongId, setWrongId] = useState<string | null>(null);
   const outcomes = useRef(new Map<string, boolean>());
+  const hits = useRef(0);
   const startedAt = useRef(Date.now());
   const finished = useRef(false);
   const bob = useRef(new Animated.Value(0)).current;
@@ -59,8 +60,12 @@ export function ShooterGame({ words, onComplete, onFeedback }: { words: SessionW
     const answer = wave[target];
     if (!answer) return;
     onFeedback(answer.id === word.id);
+    if (answer.id === word.id) hits.current += 1;
+    // Progress = how many of the session's words were asked at least once.
+    const report = () => onProgress?.({ done: outcomes.current.size, total: words.length, correct: hits.current });
     if (answer.id !== word.id) {
       outcomes.current.set(answer.id, false);
+      report();
       setWrongId(word.id);
       setTimeout(() => setWrongId(null), 500);
       setStreak(0);
@@ -72,6 +77,7 @@ export function ShooterGame({ words, onComplete, onFeedback }: { words: SessionW
       return;
     }
     outcomes.current.set(answer.id, true);
+    report();
     void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
     setScore((current) => current + 10 + Math.min(streak, 5) * 2);
     setStreak((current) => current + 1);

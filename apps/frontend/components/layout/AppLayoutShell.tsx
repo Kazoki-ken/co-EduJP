@@ -23,6 +23,7 @@ import {
   GraduationCap,
   Plus,
   Coins,
+  Clapperboard,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useSiteName, useMaintenance } from '@/lib/siteConfig';
@@ -40,9 +41,23 @@ import { NEED_WORDS_EVENT } from '@/hooks/useGameSession';
 
 /** Pages a visitor can read without an account — the ones worth indexing. */
 const PUBLIC_EXACT = new Set(['/', '/premium', '/leaderboard', '/ai-terms', '/jlpt']);
-const PUBLIC_PREFIXES = ['/dictionary', '/tools', '/jlpt/moji', '/jlpt/bunpou', '/jlpt/dokkai', '/jlpt/choukai'];
+const PUBLIC_PREFIXES = ['/dictionary', '/kanji', '/tools', '/jlpt/moji', '/jlpt/bunpou', '/jlpt/dokkai', '/jlpt/choukai'];
 const isPublicPath = (pathname: string) =>
   PUBLIC_EXACT.has(pathname) || PUBLIC_PREFIXES.some((p) => pathname === p || pathname.startsWith(`${p}/`));
+
+/** The sidebar's Kanji item: the 漢 glyph sized like the lucide icons around it. */
+function KanjiNavIcon({ size = 17, className }: { size?: number | string; className?: string }) {
+  const px = Number(size) || 17;
+  return (
+    <span
+      aria-hidden="true"
+      style={{ width: px, height: px, fontSize: px - 1 }}
+      className={cn('inline-flex items-center justify-center font-kanji font-semibold leading-none', className)}
+    >
+      漢
+    </span>
+  );
+}
 
 const useIsomorphicLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
 
@@ -195,9 +210,11 @@ export function AppLayoutShell({ children }: { children: React.ReactNode }) {
   // Authenticated Sidebar/Bottom-Nav Layout.
   // Profile and Premium deliberately sit outside this list — they are pinned
   // to the bottom of the sidebar rather than mixed into the main navigation.
-  const navItems = [
+  const navItems: { href: string; label: string; icon: React.ComponentType<{ size?: number | string; className?: string }>; isNew?: boolean }[] = [
     { href: '/', label: 'Bosh sahifa', icon: LayoutDashboard },
     { href: '/dictionary', label: "Lug‘at", icon: BookOpen },
+    { href: '/kanji', label: 'Kanji', icon: KanjiNavIcon, isNew: true },
+    { href: '/video', label: 'Video', icon: Clapperboard },
     { href: '/jlpt', label: 'JLPT tayyorgarlik', icon: GraduationCap },
     { href: '/library', label: "Shaxsiy lug‘atim", icon: Library },
     { href: '/games', label: "Mashqlar va o‘yinlar", icon: Gamepad2 },
@@ -263,6 +280,9 @@ export function AppLayoutShell({ children }: { children: React.ReactNode }) {
                 <div className="flex items-center gap-2.5 min-w-0">
                   <Icon size={17} className={cn('transition-transform group-hover:scale-110', active ? 'text-primary' : 'text-text-muted group-hover:text-text-primary')} />
                   <span className="truncate">{item.label}</span>
+                  {item.isNew && !active && (
+                    <span className="shrink-0 rounded-full bg-primary px-1.5 py-px text-[9px] font-extrabold text-on-primary">YANGI</span>
+                  )}
                 </div>
                 {active && <ChevronRight size={14} className="text-primary" />}
               </Link>

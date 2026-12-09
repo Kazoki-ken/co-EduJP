@@ -204,7 +204,7 @@ export default function LibraryTopicPage() {
         </button>
       )}
 
-      <TopicStudyCards words={words} topicId={topicId} />
+      <TopicStudyCards topicName={topic?.name} words={words} topicId={topicId} />
 
       <section className="mt-7">
         <h1 className="break-words text-[27px] font-extrabold leading-tight tracking-tight text-text-primary sm:text-4xl">
@@ -238,7 +238,7 @@ export default function LibraryTopicPage() {
         )}
       </section>
 
-      <TopicGameLinks topicId={topicId} wordCount={words.length} />
+      <TopicGameLinks topicId={topicId} topicName={topic?.name} wordCount={words.length} />
 
       {words.length > 0 && words.length < 4 && (
         <div className="mt-4 flex items-center gap-3 rounded-xl border border-accent/30 bg-accent/10 p-4 text-sm text-accent">

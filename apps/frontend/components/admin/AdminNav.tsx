@@ -55,7 +55,7 @@ export function AdminNav({
           </button>
         </div>
         <nav className="admin-nav-list">
-          {['ASOSIY', 'O‘QUV MATERIALLARI', 'TIZIM'].map((group) => (
+          {['ASOSIY', 'O‘QUV MATERIALLARI', 'DARSLAR', 'TIZIM'].map((group) => (
             <div key={group} className="admin-nav-group">
               <p>{group}</p>
               {ADMIN_NAV.filter((item) => item.group === group).map(

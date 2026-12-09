@@ -22,10 +22,13 @@ export function useGameSubmit(): UseGameSubmitResult {
       setIsLoading(true);
       setError(null);
       try {
-        // Backend only needs wordId + answer (timeMs is frontend-only for now)
+        // The backend grades wordId + answer; MIXED also needs the round each
+        // answer belongs to (timeMs stays frontend-only for now).
         const payload = {
           sessionId,
-          answers: answers.map(({ wordId, answer }) => ({ wordId, answer })),
+          answers: answers.map(({ wordId, answer, roundIndex }) => (
+            roundIndex === undefined ? { wordId, answer } : { wordId, answer, roundIndex }
+          )),
         };
         const { data } = await api.post<GameResult>('/games/submit', payload);
         setResult(data);
@@ -33,7 +36,7 @@ export function useGameSubmit(): UseGameSubmitResult {
       } catch (err: unknown) {
         const msg =
           (err as { response?: { data?: { error?: string } } })
-            ?.response?.data?.error ?? 'Failed to submit session.';
+            ?.response?.data?.error ?? 'Natijani saqlab bo‘lmadi. Qayta urinib ko‘ring.';
         setError(msg);
         return null;
       } finally {

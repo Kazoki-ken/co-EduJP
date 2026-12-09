@@ -13,8 +13,9 @@ import { rememberSearch, SEARCH_QUERY_MAX_LENGTH } from '../../lib/search-histor
 import { radius, useTheme, type ThemeColors, themeColor } from '../../lib/theme';
 import { usePremiumSheet } from '../../components/premium-sheet';
 import { FEATURES } from '../../lib/features';
+import { KanjiSearchResults, KanjiSearchStrip, useSearchKanji } from '../../components/kanji/dictionary-kanji';
 
-type Tab = 'words' | 'topics' | 'books' | 'users';
+type Tab = 'words' | 'kanji' | 'topics' | 'books' | 'users';
 interface Word { id: string; japaneseWord: string; hiragana: string; meaning: string; isSaved: boolean }
 interface Book { id: string; title: string; description?: string|null; _count?: { topics: number }; isSaved: boolean }
 interface Topic { id: string; name: string; bookId?: string|null; _count?: { wordTopics: number }; isSaved: boolean }
@@ -23,6 +24,8 @@ interface Page<T> { data: T[]; meta: { page: number; totalPages: number; total: 
 
 const tabs = [
   { id: 'words', label: 'So‘zlar' },
+  // Kanji appear only in search (and on word pages): no separate kanji browser here.
+  ...(FEATURES.kanji ? [{ id: 'kanji', label: '漢 Kanji' } as const] : []),
   { id: 'topics', label: 'Mavzular' },
   { id: 'books', label: 'Kitoblar' },
   { id: 'users', label: 'Mualliflar' },
@@ -64,7 +67,9 @@ export default function DictionaryScreen() {
     if (append) setMore(true); else setLoading(true);
     setError('');
     try {
-      if (tab === 'words') {
+      if (tab === 'kanji') {
+        // KanjiSearchResults loads its own list.
+      } else if (tab === 'words') {
         const result = await api<Page<Word>>(`/words?page=${nextPage}&limit=25&compact=true${term ? `&search=${encodeURIComponent(term)}` : ''}`);
         if (serial !== requestId.current) return;
         setWords((current) => append ? [...current, ...result.data] : result.data);
@@ -115,6 +120,7 @@ export default function DictionaryScreen() {
     } catch (cause) { if (!handlePremiumError(cause, 'library')) setError(cause instanceof Error ? cause.message : 'So‘z saqlanmadi.'); }
   }
 
+  const searchKanji = useSearchKanji(term, words.slice(0, 25).map((item) => item.japaneseWord), FEATURES.kanji && tab === 'words');
   const filteredTopics = topics.filter((item) => item.name.toLocaleLowerCase().includes(term.toLocaleLowerCase()));
   const filteredBooks = books.filter((item) => `${item.title} ${item.description ?? ''}`.toLocaleLowerCase().includes(term.toLocaleLowerCase()));
   const directoryItems = tab === 'topics' ? filteredTopics : tab === 'books' ? filteredBooks : authors;
@@ -123,13 +129,13 @@ export default function DictionaryScreen() {
   return <SafeAreaView edges={['top']} style={styles.root}><AppBackground />
     <View style={[styles.search, searchFocused && styles.searchFocused]}>
       <Pressable accessibilityRole="button" accessibilityLabel="Qidirish" onPress={submitSearch} style={styles.searchIcon}><Ionicons name="search-outline" size={23} color={colors.secondary} /></Pressable>
-      <TextInput accessibilityLabel="Lug‘atdan qidirish" value={query} onChangeText={setQuery} onFocus={() => setSearchFocused(true)} onBlur={() => setSearchFocused(false)} placeholder="So‘z, romaji yoki ma’no" placeholderTextColor={colors.muted} selectionColor={colors.primary} autoCorrect={false} autoCapitalize="none" maxLength={SEARCH_QUERY_MAX_LENGTH} style={styles.searchInput} clearButtonMode="while-editing" returnKeyType="search" onSubmitEditing={submitSearch} />
+      <TextInput accessibilityLabel="Lug‘atdan qidirish" value={query} onChangeText={setQuery} onFocus={() => setSearchFocused(true)} onBlur={() => setSearchFocused(false)} placeholder={FEATURES.kanji ? 'So‘z, romaji, ma’no yoki kanji' : 'So‘z, romaji yoki ma’no'} placeholderTextColor={colors.muted} selectionColor={colors.primary} autoCorrect={false} autoCapitalize="none" maxLength={SEARCH_QUERY_MAX_LENGTH} style={styles.searchInput} clearButtonMode="while-editing" returnKeyType="search" onSubmitEditing={submitSearch} />
     </View>
     <View style={styles.tabsRow}>{tabs.map((item) => <Pressable key={item.id} accessibilityRole="tab" accessibilityState={{ selected: tab === item.id }} onPress={() => selectTab(item.id)} style={[styles.tab, tab === item.id && styles.activeTab]}><Text style={[styles.tabText, tab === item.id && styles.activeTabText]}>{item.label}</Text></Pressable>)}</View>
-    <Text style={styles.subtitle}>{tab === 'words' ? `${total.toLocaleString()} ta so‘z` : tab === 'users' ? 'Ulashilgan materiallar' : `${count} ta ${tab === 'books' ? 'kitob' : 'mavzu'}`}</Text>
+    <Text style={styles.subtitle}>{tab === 'words' ? `${total.toLocaleString()} ta so‘z` : tab === 'kanji' ? 'N5–N1 kanjilari' : tab === 'users' ? 'Ulashilgan materiallar' : `${count} ta ${tab === 'books' ? 'kitob' : 'mavzu'}`}</Text>
     {error ? <View style={styles.error}><Notice message={error} /></View> : null}
-    {loading ? <CenterState title="Yuklanmoqda" busy /> : tab === 'words' ? <FlatList data={words} keyExtractor={(item) => item.id} contentContainerStyle={styles.list} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false} initialNumToRender={12} maxToRenderPerBatch={12} windowSize={7}
-      ListHeaderComponent={!term ? <Text style={styles.sectionHeading}>Namuna so‘zlar</Text> : null}
+    {tab === 'kanji' ? <KanjiSearchResults term={term} /> : loading ? <CenterState title="Yuklanmoqda" busy /> : tab === 'words' ? <FlatList data={words} keyExtractor={(item) => item.id} contentContainerStyle={styles.list} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false} initialNumToRender={12} maxToRenderPerBatch={12} windowSize={7}
+      ListHeaderComponent={!term ? <Text style={styles.sectionHeading}>Namuna so‘zlar</Text> : <KanjiSearchStrip items={searchKanji} onAll={() => selectTab('kanji')} />}
       renderItem={({ item }) => <Pressable onPress={() => router.push({ pathname: '/word/[id]', params: { id: item.id } })} style={({ pressed }) => [styles.row, pressed && { opacity: 0.7 }]}><View style={styles.rowMain}><Text style={styles.japanese}>{item.japaneseWord}</Text><Text style={styles.reading}>{item.hiragana}</Text><Text style={styles.detail}>{item.meaning}</Text></View><Pressable accessibilityLabel={item.isSaved ? 'So‘zni saqlanganlardan olish' : 'So‘zni saqlash'} onPress={() => void toggleWord(item)} style={styles.bookmark}><Ionicons name={item.isSaved ? 'bookmark' : 'bookmark-outline'} size={21} color={item.isSaved ? colors.primary : colors.muted} /></Pressable></Pressable>}
       ListEmptyComponent={<CenterState title="So‘z topilmadi" detail="Boshqa so‘zni qidirib ko‘ring." icon="search-outline" />}
       ListFooterComponent={more ? <ActivityIndicator color={colors.primary} style={{ margin: 18 }} /> : null}

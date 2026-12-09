@@ -2,12 +2,12 @@ import { setAudioModeAsync, useAudioPlayer } from 'expo-audio';
 import { useCallback, useEffect } from 'react';
 
 export function useBlockSounds(muted: boolean) {
-  const pick = useAudioPlayer(require('../../assets/sounds/blocks/pick.wav'));
-  const place = useAudioPlayer(require('../../assets/sounds/blocks/place.wav'));
-  const clear = useAudioPlayer(require('../../assets/sounds/blocks/clear.wav'));
-  const correct = useAudioPlayer(require('../../assets/sounds/blocks/correct.wav'));
-  const denied = useAudioPlayer(require('../../assets/sounds/blocks/denied.wav'));
-  const over = useAudioPlayer(require('../../assets/sounds/blocks/over.wav'));
+  const pick = useAudioPlayer(require('../../assets/sounds/blocks/pick.mp3'));
+  const place = useAudioPlayer(require('../../assets/sounds/blocks/place.mp3'));
+  const clear = useAudioPlayer(require('../../assets/sounds/blocks/clear.mp3'));
+  const correct = useAudioPlayer(require('../../assets/sounds/blocks/correct.mp3'));
+  const denied = useAudioPlayer(require('../../assets/sounds/blocks/denied.mp3'));
+  const over = useAudioPlayer(require('../../assets/sounds/blocks/over.mp3'));
 
   useEffect(() => {
     void setAudioModeAsync({ playsInSilentMode: true, interruptionMode: 'mixWithOthers', shouldPlayInBackground: false }).catch(() => {});

@@ -1,14 +1,16 @@
 import { AppBackground } from '../../components/app-background';
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { router, useFocusEffect } from 'expo-router';
-import { useCallback, useState } from 'react';
+import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
+import { useCallback, useEffect, useState } from 'react';
 import { ActivityIndicator, Pressable, RefreshControl, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { KeyboardSheet } from '../../components/keyboard-sheet';
-import { Card, CenterState, Notice, PrimaryButton } from '../../components/ui';
+import { Card, CenterState, CloseButton, Notice, PrimaryButton } from '../../components/ui';
 import { usePremiumSheet } from '../../components/premium-sheet';
 import { api, jsonBody } from '../../lib/api';
 import { useAuth } from '../../lib/auth';
+import { FEATURES } from '../../lib/features';
+import { LibraryKanjiPanel } from '../../components/kanji/library-kanji';
 import { radius, useTheme, type ThemeColors, themeColor } from '../../lib/theme';
 
 interface LibrarySummary { bookCount: number; topicCount: number; wordCount: number; publicTopics: number }
@@ -21,7 +23,15 @@ interface SavedPage<T> { data: T[]; meta: { page: number; totalPages: number } }
 export default function LibraryScreen() {
   const { colors, styles } = useTheme(createStyles);
   const { user } = useAuth();
-  const [tab, setTab] = useState<'books' | 'topics'>('books');
+  const params = useLocalSearchParams<{ tab?: string }>();
+  const [tab, setTab] = useState<'books' | 'topics' | 'kanji'>(FEATURES.kanji && params.tab === 'kanji' ? 'kanji' : 'books');
+  const [kanjiCount, setKanjiCount] = useState<number | null>(null);
+  // Opened again from the kanji hub's bookmark button: switch to the tab and consume the param.
+  useEffect(() => {
+    if (!FEATURES.kanji || params.tab !== 'kanji') return;
+    setTab('kanji');
+    router.setParams({ tab: undefined });
+  }, [params.tab]);
   const [summary, setSummary] = useState<LibrarySummary | null>(null);
   const [books, setBooks] = useState<MyBook[]>([]);
   const [topics, setTopics] = useState<MyTopic[]>([]);
@@ -91,11 +101,11 @@ export default function LibraryScreen() {
 
   return <SafeAreaView edges={['top']} style={styles.root}><AppBackground />
     <ScrollView contentContainerStyle={styles.content} refreshControl={<RefreshControl refreshing={refreshing} onRefresh={() => { setRefreshing(true); void load(); }} tintColor={colors.primary} />} showsVerticalScrollIndicator={false}>
-      <View style={styles.header}><View><Text style={styles.title}>Lug‘atlarim</Text><Text style={styles.subtitle}>Yaratgan va saqlagan materiallaringiz</Text></View><Pressable accessibilityRole="button" accessibilityLabel="Yangi yaratish" onPress={() => { if (tab === 'topics') router.push('/new-topic'); else setCreateOpen(true); }} style={styles.addButton}><Ionicons name="add" size={24} color={colors.onPrimary} /></Pressable></View>
+      <View style={styles.header}><View><Text style={styles.title}>Lug‘atlarim</Text><Text style={styles.subtitle}>Yaratgan va saqlagan materiallaringiz</Text></View><Pressable accessibilityRole="button" accessibilityLabel="Yangi yaratish" onPress={() => { if (tab === 'kanji') router.push('/kanji'); else if (tab === 'topics') router.push('/new-topic'); else setCreateOpen(true); }} style={styles.addButton}><Ionicons name="add" size={24} color={colors.onPrimary} /></Pressable></View>
       {error ? <Notice message={error} /> : null}
-      <View style={styles.stats}><Card style={styles.stat}><Text style={styles.statNumber}>{summary?.bookCount ?? '—'}</Text><Text style={styles.statLabel}>Yaratgan kitob</Text></Card><Card style={styles.stat}><Text style={styles.statNumber}>{summary?.topicCount ?? '—'}</Text><Text style={styles.statLabel}>Yaratgan mavzu</Text></Card><Card style={styles.stat}><Text style={styles.statNumber}>{summary?.wordCount ?? '—'}</Text><Text style={styles.statLabel}>Yaratgan so‘z</Text></Card></View>
-      <View style={styles.segment}><Pressable onPress={() => setTab('books')} style={[styles.segmentButton, tab === 'books' && styles.segmentSelected]}><Text style={[styles.segmentText, tab === 'books' && styles.segmentTextSelected]}>Kitoblar</Text></Pressable><Pressable onPress={() => setTab('topics')} style={[styles.segmentButton, tab === 'topics' && styles.segmentSelected]}><Text style={[styles.segmentText, tab === 'topics' && styles.segmentTextSelected]}>Mavzular</Text></Pressable></View>
-      {loading ? <ActivityIndicator size="large" color={colors.primary} style={{ marginTop: 50 }} /> : tab === 'books' ? <>
+      <View style={styles.stats}><Card style={styles.stat}><Text style={styles.statNumber}>{summary?.bookCount ?? '—'}</Text><Text style={styles.statLabel}>Yaratgan kitob</Text></Card><Card style={styles.stat}><Text style={styles.statNumber}>{summary?.topicCount ?? '—'}</Text><Text style={styles.statLabel}>Yaratgan mavzu</Text></Card>{tab === 'kanji' ? <Card style={StyleSheet.flatten([styles.stat, styles.statActive])}><Text style={styles.statNumber}>{kanjiCount ?? '—'}</Text><Text style={styles.statLabel}>Saqlangan kanji</Text></Card> : <Card style={styles.stat}><Text style={styles.statNumber}>{summary?.wordCount ?? '—'}</Text><Text style={styles.statLabel}>Yaratgan so‘z</Text></Card>}</View>
+      <View style={styles.segment}><Pressable onPress={() => setTab('books')} style={[styles.segmentButton, tab === 'books' && styles.segmentSelected]}><Text style={[styles.segmentText, tab === 'books' && styles.segmentTextSelected]}>Kitoblar</Text></Pressable><Pressable onPress={() => setTab('topics')} style={[styles.segmentButton, tab === 'topics' && styles.segmentSelected]}><Text style={[styles.segmentText, tab === 'topics' && styles.segmentTextSelected]}>Mavzular</Text></Pressable>{FEATURES.kanji ? <Pressable accessibilityRole="tab" accessibilityState={{ selected: tab === 'kanji' }} onPress={() => setTab('kanji')} style={[styles.segmentButton, styles.segmentKanji, tab === 'kanji' && styles.segmentSelected]}><Text style={[styles.segmentText, styles.segmentGlyph, tab === 'kanji' && styles.segmentTextSelected]}>漢</Text><Text style={[styles.segmentText, tab === 'kanji' && styles.segmentTextSelected]}>Kanjilar</Text></Pressable> : null}</View>
+      {tab === 'kanji' ? <LibraryKanjiPanel onCount={setKanjiCount} /> : loading ? <ActivityIndicator size="large" color={colors.primary} style={{ marginTop: 50 }} /> : tab === 'books' ? <>
         {books.length > 0 ? <Text style={styles.sectionTitle}>Kitoblarim</Text> : null}
         {books.map(book => <Pressable key={book.id} accessibilityRole="button" onPress={() => router.push({ pathname: '/my-book/[id]', params: { id: book.id } })} style={styles.row}><View style={styles.rowIcon}><Ionicons name="book-outline" size={22} color={colors.primary} /></View><View style={styles.rowText}><Text style={styles.rowTitle}>{book.title}</Text><Text style={styles.rowDetail}>{book._count.topics} ta mavzu{book.description ? ` · ${book.description}` : ''}</Text><View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}><Ionicons name={book.isPublic ? 'globe-outline' : 'lock-closed-outline'} size={12} color={colors.primary} /><Text style={styles.visibility}>{book.isPublic ? 'Ochiq' : 'Shaxsiy'}</Text></View></View><Ionicons name="chevron-forward" size={18} color={colors.muted} /></Pressable>)}
         {externalSavedBooks.length > 0 ? <Text style={styles.sectionTitle}>Saqlangan kitoblar</Text> : null}
@@ -111,7 +121,7 @@ export default function LibraryScreen() {
         {!topics.length && !externalSavedTopics.length && savedTopicPage >= savedTopicPages ? <CenterState title="Hali mavzu yo‘q" detail="Mavzu yarating yoki boshqalarning mavzusini saqlang." icon="layers-outline" action="Mavzu yaratish" onAction={() => router.push('/new-topic')} /> : null}
       </>}
     </ScrollView>
-    <KeyboardSheet visible={createOpen} onClose={() => setCreateOpen(false)}><View style={styles.modal}><View style={styles.modalHeader}><Text style={styles.modalTitle}>Yangi kitob</Text><Pressable accessibilityRole="button" accessibilityLabel="Yaratish oynasini yopish" onPress={() => setCreateOpen(false)}><Ionicons name="close" size={24} color={colors.secondary} /></Pressable></View><TextInput value={name} onChangeText={setName} placeholder="Kitob nomi" placeholderTextColor={colors.muted} autoFocus style={styles.modalInput} maxLength={120} /><PrimaryButton title="Yaratish" busy={creating} onPress={() => void create()} /></View></KeyboardSheet>
+    <KeyboardSheet visible={createOpen} onClose={() => setCreateOpen(false)}><View style={styles.modal}><View style={styles.modalHeader}><Text style={styles.modalTitle}>Yangi kitob</Text><CloseButton label="Yaratish oynasini yopish" onPress={() => setCreateOpen(false)} /></View><TextInput value={name} onChangeText={setName} placeholder="Kitob nomi" placeholderTextColor={colors.muted} autoFocus style={styles.modalInput} maxLength={120} /><PrimaryButton title="Yaratish" busy={creating} onPress={() => void create()} /></View></KeyboardSheet>
   </SafeAreaView>;
 }
 
@@ -120,6 +130,7 @@ const createStyles = (colors: ThemeColors) => StyleSheet.create({
   header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }, title: { color: colors.text, fontSize: 27, fontWeight: '900' }, subtitle: { color: colors.muted, fontSize: 12, marginTop: 4 }, addButton: { width: 44, height: 44, borderRadius: 14, backgroundColor: colors.primary, alignItems: 'center', justifyContent: 'center' },
   stats: { flexDirection: 'row', gap: 9 }, stat: { flex: 1, alignItems: 'center', paddingVertical: 13, paddingHorizontal: 4 }, statNumber: { color: colors.primary, fontSize: 20, fontWeight: '900' }, statLabel: { color: colors.muted, fontSize: 11, marginTop: 3 },
   segment: { flexDirection: 'row', borderRadius: radius.small, padding: 4, backgroundColor: colors.surfaceSoft }, segmentButton: { flex: 1, paddingVertical: 11, alignItems: 'center', borderRadius: 9 }, segmentSelected: { backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border }, segmentText: { color: colors.muted, fontWeight: '700' }, segmentTextSelected: { color: colors.primary },
+  segmentKanji: { flexDirection: 'row', justifyContent: 'center', gap: 5 }, segmentGlyph: { fontWeight: '600' }, statActive: { borderColor: colors.primary, borderWidth: 1.5, backgroundColor: themeColor(colors, '#3C2421') },
   sectionTitle: { color: colors.text, fontSize: 17, fontWeight: '800', marginTop: 6 }, more: { alignSelf: 'center', paddingHorizontal: 20, paddingVertical: 12 }, moreText: { color: colors.primary, fontWeight: '800' },
   row: { flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: colors.surface, borderColor: colors.border, borderWidth: 1, borderRadius: radius.small, padding: 13 }, rowIcon: { width: 44, height: 44, borderRadius: 11, backgroundColor: themeColor(colors, '#3C2421'), alignItems: 'center', justifyContent: 'center' }, rowText: { flex: 1 }, rowTitle: { color: colors.text, fontSize: 15, fontWeight: '800' }, rowDetail: { color: colors.muted, fontSize: 12, marginTop: 4 }, visibility: { color: colors.primary, fontSize: 11, marginTop: 5, fontWeight: '700' },
   modal: { backgroundColor: colors.background, borderTopLeftRadius: radius.large, borderTopRightRadius: radius.large, padding: 22, gap: 20, paddingBottom: 38 }, modalHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }, modalTitle: { color: colors.text, fontSize: 21, fontWeight: '800' }, modalInput: { backgroundColor: colors.surface, borderColor: colors.border, borderWidth: 1, borderRadius: radius.small, paddingHorizontal: 14, minHeight: 52, fontSize: 16, color: colors.text },

@@ -33,11 +33,15 @@ import { motion } from 'framer-motion';
 import { cn } from '@/lib/utils';
 import { SectionTour } from '@/components/layout/SectionTour';
 import type { SpotlightStep } from '@/components/layout/SpotlightTour';
+import { kanjiApi, type KanjiBrief } from '@/lib/kanjiApi';
+import { KanjiResultCard } from '@/components/kanji/KanjiBits';
 
-type Tab = 'words' | 'topics' | 'books' | 'users';
+type Tab = 'words' | 'kanji' | 'topics' | 'books' | 'users';
 
-const TABS: { id: Tab; label: string; icon: LucideIcon }[] = [
+/** `icon: null` draws the 漢 glyph — there is no lucide icon for kanji. */
+const TABS: { id: Tab; label: string; icon: LucideIcon | null }[] = [
   { id: 'words', label: "So'zlar", icon: Search },
+  { id: 'kanji', label: 'Kanji', icon: null },
   { id: 'topics', label: 'Mavzular', icon: Tag },
   { id: 'books', label: 'Kitoblar', icon: Book },
   { id: 'users', label: 'Foydalanuvchi', icon: User },
@@ -45,6 +49,7 @@ const TABS: { id: Tab; label: string; icon: LucideIcon }[] = [
 
 const PLACEHOLDER: Record<Tab, string> = {
   words: "So'z, romaji (taberu) yoki ma'nosini yozing...",
+  kanji: 'Kanji, o‘qilishi (yasu, やす) yoki ma’nosini (tog‘) yozing...',
   topics: "Mavzu nomi yoki so'z qidiring...",
   books: "Kitob nomi yoki so'z qidiring...",
   users: "Foydalanuvchi nomini yozing...",
@@ -107,6 +112,13 @@ export default function DictionaryPage() {
   const [authorsLoading, setAuthorsLoading] = useState(false);
   const [authorsError, setAuthorsError] = useState<string | null>(null);
 
+  /** Kanji tab results (searched as you type, like the users tab). */
+  const [kanjiResults, setKanjiResults] = useState<KanjiBrief[]>([]);
+  const [kanjiLoading, setKanjiLoading] = useState(false);
+  /** The KANJI block above word results: kanji matching the term + kanji inside the found words. */
+  const [wordKanji, setWordKanji] = useState<KanjiBrief[]>([]);
+  const [kanjiTotal, setKanjiTotal] = useState<number | null>(null);
+
   const inputRef = useRef<HTMLInputElement>(null);
   const resultsRef = useRef<HTMLDivElement>(null);
 
@@ -145,6 +157,13 @@ export default function DictionaryPage() {
   useEffect(() => {
     api.get<{ meta: { total: number } }>('/words', { params: { limit: 1 } })
       .then(({ data }) => setWordCount(data.meta.total))
+      .catch(() => {});
+  }, []);
+
+  // "· 2 212 ta kanji" next to the word count.
+  useEffect(() => {
+    kanjiApi.summary()
+      .then((s) => setKanjiTotal(s.levels.reduce((sum, l) => sum + l.total, 0)))
       .catch(() => {});
   }, []);
 
@@ -187,6 +206,21 @@ export default function DictionaryPage() {
     return () => clearTimeout(timer);
   }, [activeTab, query]);
 
+  // The Kanji tab searches as you type (submitted on phones), like the users tab.
+  useEffect(() => {
+    if (activeTab !== 'kanji') return;
+    const term = query;
+    if (!term) { setKanjiResults([]); setKanjiLoading(false); return; }
+    setKanjiLoading(true);
+    const timer = setTimeout(() => {
+      kanjiApi.search(term, 60)
+        .then(setKanjiResults)
+        .catch(() => setKanjiResults([]))
+        .finally(() => setKanjiLoading(false));
+    }, 280);
+    return () => clearTimeout(timer);
+  }, [activeTab, query]);
+
   /**
    * The hero owns the whole first screen until there is actually something to
    * show — merely selecting a tab is not enough. "So'zlar" only shrinks it
@@ -198,6 +232,7 @@ export default function DictionaryPage() {
   const showResults =
     (activeTab === 'words' && wordsQuery !== '') ||
     (activeTab === 'users' && isSearching) ||
+    (activeTab === 'kanji' && isSearching) ||
     ((activeTab === 'topics' || activeTab === 'books') && (isSearching || browseAll));
 
   const filteredTopics = useMemo(
@@ -240,6 +275,38 @@ export default function DictionaryPage() {
     { enabled: activeTab === 'words' && wordsQuery !== '' },
   );
 
+  // Kanji for the word results: those matching the term itself ("yasu", "休")
+  // plus the catalog kanji written in the words found ("yasumi" → 休み → 休).
+  const resultWordsText = wordResults.map((w) => w.japaneseWord).join(' ');
+  useEffect(() => {
+    if (activeTab !== 'words' || !wordsQuery) { setWordKanji([]); return; }
+    let cancelled = false;
+    Promise.all([
+      kanjiApi.search(wordsQuery, 6).catch(() => [] as KanjiBrief[]),
+      resultWordsText ? kanjiApi.lookup(resultWordsText).catch(() => [] as KanjiBrief[]) : Promise.resolve([] as KanjiBrief[]),
+    ]).then(([found, inWords]) => {
+      if (cancelled) return;
+      const seen = new Set<string>();
+      const merged: KanjiBrief[] = [];
+      // Kanji shared by most of the found words first: they are what the term is about.
+      const share = (c: string) => wordResults.filter((w) => w.japaneseWord.includes(c)).length;
+      // With several words found, only kanji most of them share (休 for "yasumi"), not every kanji on the page.
+      const n = wordResults.length;
+      const lookedUp = [...inWords]
+        .filter((k) => n < 3 || share(k.char) >= Math.ceil(n / 2))
+        .sort((a, b) => share(b.char) - share(a.char));
+      for (const k of [...found.filter((k) => wordsQuery.includes(k.char)), ...lookedUp, ...found]) {
+        if (seen.has(k.char)) continue;
+        seen.add(k.char);
+        merged.push(k);
+      }
+      setWordKanji(merged.slice(0, 4));
+    });
+    return () => { cancelled = true; };
+    // wordResults is read through resultWordsText; the array itself changes identity on every fetch.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activeTab, wordsQuery, resultWordsText]);
+
   const {
     words: sampleWords,
     isLoading: sampleWordsLoading,
@@ -259,7 +326,7 @@ export default function DictionaryPage() {
     if (!inputQuery) return;
     // On the users tab the directory already filters as you type, so Enter
     // must not yank the learner over to a word search.
-    if (activeTab === 'users') return;
+    if (activeTab === 'users' || activeTab === 'kanji') return;
 
     setActiveTab('words');
     setWordsQuery(inputQuery);
@@ -389,7 +456,9 @@ export default function DictionaryPage() {
                   className="absolute inset-0 bg-primary rounded-lg shadow-glow-sm"
                 />
               )}
-              <Icon size={14} className="relative z-10" />
+              {Icon
+                ? <Icon size={14} className="relative z-10" />
+                : <span aria-hidden="true" className="relative z-10 font-kanji text-[15px] leading-none">漢</span>}
               <span className="relative z-10">{label}</span>
             </button>
           ))}
@@ -518,6 +587,9 @@ export default function DictionaryPage() {
                   {wordCount !== null && (
                     <span className="text-text-muted"> · {wordCount.toLocaleString()} ta so‘z</span>
                   )}
+                  {kanjiTotal !== null && (
+                    <span className="text-text-muted"> · {kanjiTotal.toLocaleString()} ta kanji</span>
+                  )}
                 </span>
               </Link>
             ) : null}
@@ -547,7 +619,7 @@ export default function DictionaryPage() {
 
       {/* A few real database items keep the compact mobile screen useful
           before the learner submits a search. */}
-      {!showResults && activeTab !== 'users' && (
+      {!showResults && activeTab !== 'users' && activeTab !== 'kanji' && (
         <section className="mt-2 sm:hidden">
           <h2 className="mb-3 text-[15px] font-bold text-text-primary">
             {activeTab === 'words'
@@ -650,7 +722,18 @@ export default function DictionaryPage() {
                     <span className="text-text-primary font-semibold">
                       {wordsMeta?.total ?? 0}
                     </span>
-                    {" ta so'z topildi"}
+                    {wordKanji.length > 0 ? (
+                      <>
+                        {" ta so'z va "}
+                        <span className="text-text-primary font-semibold">{wordKanji.length}</span>
+                        {' ta kanji topildi'}
+                      </>
+                    ) : " ta so'z topildi"}
+                  </>
+                ) : activeTab === 'kanji' ? (
+                  <>
+                    <span className="text-text-primary font-semibold">{kanjiLoading ? '…' : kanjiResults.length}</span>
+                    {' ta kanji topildi'}
                   </>
                 ) : activeTab === 'users' ? (
                   <>
@@ -696,6 +779,21 @@ export default function DictionaryPage() {
                 />
               ) : (
                 <>
+                  {wordKanji.length > 0 && (
+                    <section aria-label="Kanji" className="mb-7">
+                      <h3 className="mb-2.5 text-xs font-extrabold uppercase tracking-widest text-text-muted">Kanji</h3>
+                      <div className={cn('grid grid-cols-1 gap-3', wordKanji.length > 1 && 'lg:grid-cols-2')}>
+                        {wordKanji.map((k, i) => {
+                          const inWords = wordResults.filter((w) => w.japaneseWord.includes(k.char)).length;
+                          const note = inWords === 0 ? undefined
+                            : inWords === wordResults.length && inWords > 1 ? `topilgan ${inWords} ta so‘zning hammasida bor`
+                              : `topilgan so‘zlardan ${inWords} tasida bor`;
+                          return <KanjiResultCard key={k.char} kanji={k} note={note} highlight={i === 0} showState={isAuthenticated} />;
+                        })}
+                      </div>
+                      <h3 className="mt-7 text-xs font-extrabold uppercase tracking-widest text-text-muted">So‘zlar</h3>
+                    </section>
+                  )}
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                     {wordResults.map((word) => (
                       <WordResultRow
@@ -720,6 +818,26 @@ export default function DictionaryPage() {
                     />
                   )}
                 </>
+              )
+            ) : activeTab === 'kanji' ? (
+              kanjiLoading && kanjiResults.length === 0 ? (
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
+                  {Array.from({ length: 4 }).map((_, i) => (
+                    <div key={i} className="h-[98px] skeleton rounded-xl" />
+                  ))}
+                </div>
+              ) : kanjiResults.length === 0 ? (
+                <EmptyState
+                  icon={Search}
+                  message="Kanji topilmadi"
+                  description="Kanjining o‘zini, o‘qilishini (yasu, やす) yoki o‘zbekcha ma’nosini yozing."
+                />
+              ) : (
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
+                  {kanjiResults.map((k, i) => (
+                    <KanjiResultCard key={k.char} kanji={k} highlight={i === 0} showState={isAuthenticated} />
+                  ))}
+                </div>
               )
             ) : activeTab === 'users' ? (
               authorsError ? (

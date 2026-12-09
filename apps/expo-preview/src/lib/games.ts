@@ -23,7 +23,20 @@ export interface GameSession {
   words: SessionWord[];
   reviewOnly?: boolean;
   rounds?: { index: number; kind: 'TEST' | 'MATCH' | 'WRITE'; wordIds: string[] }[];
+  /** "kanji" sessions: word ids are kanji characters (GET /games/session?source=kanji). */
+  source?: GameSource;
+  kanjiMode?: KanjiGameMode | null;
+  /** Kanji TEST: other kanji of the same level, extra answer options only. */
+  distractors?: SessionWord[];
 }
+
+export type GameSource = 'words' | 'kanji';
+export type KanjiGameMode = 'meaning' | 'reading';
+/** Game types that can be played with kanji. */
+export const KANJI_GAME_TYPES: GameType[] = ['FLASHCARD', 'TEST', 'MATCH'];
+
+/** What a running game reports to the screen's top bar. */
+export interface GameProgress { done: number; total: number; correct: number }
 
 export interface GameAnswer { wordId: string; answer: string; timeMs: number; roundIndex?: number }
 
@@ -48,7 +61,20 @@ export interface GameResult {
   xpEarned: number;
   coinsEarned: number;
   badgesEarned: { id: string; name: string; icon?: string | null }[];
+  /** One entry per asked item; `srs` is true when this answer moved the SRS level. */
+  srsUpdates?: { wordId: string; correct: boolean; srs?: boolean; oldLevel: number; newLevel: number }[];
 }
+
+/** One name per game (docs/GAMES_UNIFIED.md). */
+export const GAME_TITLES: Record<GameType, string> = {
+  FLASHCARD: 'Flashcard', TEST: 'Variantli test', MATCH: 'Mos juftliklar', WRITE: 'Yozish amaliyoti',
+  MIXED: 'Aralash mashq', BLOCKS: 'Blok jumboq', SHOOTER: 'Kosmik otishma',
+};
+/** Short names for "<Game> tugadi" on the end screen. */
+export const GAME_SHORT_TITLES: Record<GameType, string> = {
+  FLASHCARD: 'Flashcard', TEST: 'Test', MATCH: 'Mos juftliklar', WRITE: 'Yozish',
+  MIXED: 'Aralash mashq', BLOCKS: 'Blok jumboq', SHOOTER: 'Kosmik otishma',
+};
 
 /** Games left out of every list in this build (FEATURES.kosmik); a deep link to one goes back. */
 export const isGameHidden = (type: string): boolean => type === 'SHOOTER' && !FEATURES.kosmik;

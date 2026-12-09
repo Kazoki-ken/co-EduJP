@@ -27,6 +27,8 @@ import {
   getUserBadges,
   upsertWordNote,
 } from '../services/vocabulary.service';
+import { getWeeklyActivity } from '../services/activity.service';
+import { timezoneOffsetOf } from '../utils/timezone';
 
 // ─── Validation Schemas ───────────────────────────────────────────────────────
 
@@ -239,6 +241,10 @@ export const getMySavedTopics = async (req: AuthenticatedRequest, res: Response)
 export const getMyProgress = async (req: AuthenticatedRequest, res: Response): Promise<void> => {
   const progress = await getUserProgress(req.user!.id);
   res.json(progress);
+};
+
+export const getMyActivity = async (req: AuthenticatedRequest, res: Response): Promise<void> => {
+  res.json(await getWeeklyActivity(req.user!.id, timezoneOffsetOf(req)));
 };
 
 export const getMyBadges = async (req: AuthenticatedRequest, res: Response): Promise<void> => {

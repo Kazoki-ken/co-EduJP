@@ -23,10 +23,17 @@ const SessionQuerySchema = z.object({
     .string()
     .transform((v) => v === 'true')
     .optional(),
+  /** "kanji": play kanji (set/value pick which ones, kanjiMode picks what a TEST asks). */
+  source: z.enum(['words', 'kanji']).default('words'),
+  set: z.enum(['saved', 'due', 'level', 'category']).default('saved'),
+  value: z.string().max(60).optional(),
+  kanjiMode: z.enum(['reading', 'meaning']).default('meaning'),
 });
 
 const AnswerSchema = z.object({
-  wordId: z.string().cuid('Invalid wordId'),
+  // A word id (cuid) or, in a kanji session, a kanji character. Either way it is
+  // graded only if it belongs to the stored session.
+  wordId: z.string().min(1).max(40),
   answer: z.string().min(0).max(500),
   roundIndex: z.number().int().min(0).max(199).optional(),
 });
@@ -65,7 +72,7 @@ export const getGameSession = async (
     return;
   }
 
-  const { type, topicId, bookId, limit, dueOnly } = parsed.data;
+  const { type, topicId, bookId, limit, dueOnly, source, set, value, kanjiMode } = parsed.data;
 
   const timezoneOffset = req.headers['x-timezone-offset']
     ? parseInt(req.headers['x-timezone-offset'] as string, 10)
@@ -81,6 +88,9 @@ export const getGameSession = async (
     limit,
     dueOnly: dueOnly ?? false,
     timezoneOffset: Number.isNaN(timezoneOffset) ? 0 : timezoneOffset,
+    source,
+    kanjiSet: { source: set, value, limit },
+    kanjiMode,
   });
 
   res.json(result);
